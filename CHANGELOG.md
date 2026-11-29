@@ -2,6 +2,12 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 1.1.1（2026-11-30）
+
+- 修复发布清单未包含 `mcp/package.json`：1.1.0 的发布工作流在 MCP 步骤以旧版本 1.0.0 重复发布而失败。
+- `scripts/bump-version.mjs` 与 `scripts/check.sh` 同步校验 `mcp/package.json` 及 `package-lock.json` 的
+  workspace 版本。
+
 ## 1.1.0（2026-11-30）
 
 - Qoder 插件清单声明 `"rules": "./rules/"`；Qoder IDE 以 Rules 组件加载治理章程，`SessionStart` 不再注入全文。

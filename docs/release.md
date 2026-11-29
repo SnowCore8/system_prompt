@@ -21,10 +21,11 @@
 
 ## 版本规则
 
-六个清单的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、
-仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json`、`npm/qwen/package.json` 与
-`package-lock.json` 的根版本。版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh`
-校验一致，`scripts/dist.sh` 校验三包版本且不推导或改写版本。
+七个清单的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、
+仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json`、`npm/qwen/package.json`、
+`mcp/package.json` 与 `package-lock.json` 的根版本及 workspace 版本。版本用
+`node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验三包版本
+且不推导或改写版本。
 
 | 变更 | 版本位 |
 |---|---|
