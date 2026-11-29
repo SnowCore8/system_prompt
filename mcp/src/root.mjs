@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
-export function findPackageRoot(needs) {
-  const candidates = [join(HERE, '..'), join(HERE, '..', '..')];
+export function findPackageRoot(needs, origin = HERE) {
+  const candidates = [join(origin, '..'), join(origin, '..', '..')];
   for (const base of candidates) {
     if (needs.every((rel) => existsSync(join(base, rel)))) return base;
   }
