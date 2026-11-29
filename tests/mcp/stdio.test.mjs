@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SERVER = join(REPO, 'mcp', 'server.mjs');
+const VERSION = JSON.parse(readFileSync(join(REPO, 'mcp', 'package.json'), 'utf8')).version;
 
 function rpcCall(child, request) {
   return new Promise((resolve, reject) => {
@@ -45,6 +47,7 @@ test('stdio 冒烟：initialize → tools/list → tools/call', async (t) => {
     params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'smoke', version: '0' } },
   });
   assert.equal(init.result.serverInfo.name, 'se-governance');
+  assert.equal(init.result.serverInfo.version, VERSION);
 
   const list = await rpcCall(child, { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
   const names = list.result.tools.map((tool) => tool.name);

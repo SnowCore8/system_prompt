@@ -1,10 +1,10 @@
 /** 读取 skills/ 目录的 frontmatter 索引。 */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-export const SKILLS_PATH = join(HERE, '..', '..', 'skills');
+import { findPackageRoot } from './root.mjs';
+
+export const SKILLS_PATH = join(findPackageRoot(['skills']), 'skills');
 
 export function listSkills() {
   if (!existsSync(SKILLS_PATH)) return [];

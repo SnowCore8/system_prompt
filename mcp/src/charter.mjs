@@ -1,10 +1,14 @@
 /** 加载治理章程并建立条款索引。 */
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-export const RULES_PATH = join(HERE, '..', '..', 'rules', 'global-user-constraints.md');
+import { findPackageRoot } from './root.mjs';
+
+export const RULES_PATH = join(
+  findPackageRoot(['rules/global-user-constraints.md']),
+  'rules',
+  'global-user-constraints.md',
+);
 
 export function loadCharter() {
   try {
