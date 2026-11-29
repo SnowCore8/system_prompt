@@ -19,7 +19,7 @@ MAX_LINES = 250
 MAX_DESCRIPTION_BYTES = 1024
 HINT = re.compile(r"\[[^\]]+\]")
 INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
-NUMBERED_HEADING = re.compile(r"^## (\d+)\.", re.M)
+NUMBERED_HEADING = re.compile(r"^## (\d+)\.\s+(.+)$", re.M)
 HISTORY_TERMS = ("来源清单", "取证日期", "版本基线", "历史沿革", "新旧对照", "迁移说明")
 INVENTORY = REPO / "docs" / "prompt-inventory.md"
 INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
@@ -119,7 +119,7 @@ class SkillsMetaTest(unittest.TestCase):
                 self.assertTrue(rows, "维度索引没有可解析的行")
                 numbers = [int(row[0]) for row in rows]
                 self.assertEqual(numbers, list(range(1, len(rows) + 1)), "维度编号不连续")
-                for number, _name, rule, detail in rows:
+                for number, name, rule, detail in rows:
                     self.assertTrue(rule.strip().endswith("。"), "首条规则列应是一句规则")
                     match = re.fullmatch(r"\s*`?references/([\w./-]+)`?\s+第\s+(\d+)\s+节\s*", detail.strip())
                     self.assertTrue(match, f"详情列格式不符: {detail}")
@@ -129,6 +129,11 @@ class SkillsMetaTest(unittest.TestCase):
                     self.assertGreaterEqual(
                         len(headings), int(match.group(2)),
                         f"{match.group(1)} 的编号节不足",
+                    )
+                    titles = {int(index): title.strip() for index, title in headings}
+                    self.assertEqual(
+                        titles.get(int(match.group(2))), name.strip(),
+                        f"维度名与 {match.group(1)} 第 {match.group(2)} 节标题不一致",
                     )
 
     def test_no_prefix_self_reference(self) -> None:
