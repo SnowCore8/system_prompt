@@ -20,6 +20,31 @@ skip() {
   printf '跳过: %s\n' "$*" >&2
 }
 
+check_rules_entry() {
+  local platform="$1" file="$2" snippet lines expected actual body
+  snippet="scripts/rules-front-matter/$platform.yml"
+  lines="$(wc -l < "$snippet" | tr -d '[:space:]')"
+  expected="$(cat "$snippet")"
+  actual="$(head -n "$lines" "$file")"
+  if [ "$actual" != "$expected" ]; then
+    fail "$file 缺少 $platform front matter"
+  fi
+  expected="$(cat rules/global-user-constraints.md)"
+  body="$(tail -n +$((lines + 1)) "$file")"
+  if [ "$body" != "$expected" ]; then
+    fail "$file 正文与 rules/global-user-constraints.md 不一致"
+  fi
+}
+
+check_rules_body() {
+  local file="$1" expected actual
+  expected="$(cat rules/global-user-constraints.md)"
+  actual="$(cat "$file")"
+  if [ "$actual" != "$expected" ]; then
+    fail "$file 应为无头正文且与 rules/global-user-constraints.md 一致"
+  fi
+}
+
 command -v python3 >/dev/null 2>&1 || {
   echo "未找到 python3" >&2
   exit 2
@@ -153,6 +178,12 @@ fi
 if ! bash scripts/materialize.sh qwen "$staged/qwen" >/dev/null; then
   fail "组装 Qwen 包"
 fi
+if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
+  fail "组装 DSH 包"
+fi
+check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
+check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
+check_rules_body "$staged/dsh/rules/global-user-constraints.md"
 if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" <<'PY'
 import json, re, sys
 from pathlib import Path
@@ -196,6 +227,8 @@ if not (qdir / str(qoder.get("skills", ""))).is_dir():
     problems.append("Qoder 插件的 skills 路径不存在")
 if not (qdir / "rules" / "global-user-constraints.md").is_file():
     problems.append("Qoder 包缺少 rules/global-user-constraints.md")
+if qoder.get("rules") != "./rules/":
+    problems.append("Qoder 插件未声明 rules 组件")
 
 
 def hook_commands(node):

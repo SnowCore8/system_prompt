@@ -7,7 +7,7 @@
 
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
-| Qoder | `SessionStart` | 章程全文（`source=resume` 跳过；缺失或超过 64 KiB 时输出提示） |
+| Qoder | 插件 `rules/`（IDE） | 章程作为 Rules 组件注入，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
 | Qoder | `SessionStart`（`matcher: compact`） | 一句章程提醒与两行时间 |
 | Qoder | `UserPromptSubmit` | `Never violate the se-governance charter.` 提醒加三行时间 |
 | Qoder | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | 一行时间 |
@@ -16,10 +16,16 @@
 | Qwen | `SessionStart` / `UserPromptSubmit` | 当前时间 |
 | DSH | `systemPrompt.section()` | 章程 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
 
-## 去重与路径
+- 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为
+  `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`。
+  Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接
+  注入该正文。
+- Qoder 章程全文只由插件 Rules 组件承载，hook 不再注入全文；`UserPromptSubmit` 只发提醒。
+  Qoder CLI 1.1.99 的 `plugins validate` 仍把 `rules` 报为未知清单字段并忽略，该版本没有章程全文，
+  需升级或使用 IDE。
 
-- Qoder 注入前把章程与用户配置根、项目目录及其祖先的 `rules/global-user-constraints.md`、`AGENTS.md`、
-  `AGENTS.local.md` 做 sha256 比对，相同即跳过。
+## 路径与去重
+
 - Qwen 不提供插件数据目录，时间 hook 不落盘，turn 恒为 1。
 - DSH 的用户级候选为 `DSH_HOME/AGENTS.md` 与 `DSH_AGENTS_HOME/AGENTS.md`。
 
@@ -27,7 +33,7 @@
 
 - 所有 hook 静默失败：payload 非法或事件不匹配时退出码 0，不阻断宿主会话。
 - hook 超时 10 秒；不写日志、不访问网络、不启动子进程。
-- 章程超过 64 KiB 硬上限时不注入全文，输出读取提示。
+- 章程正文保持 64 KiB 硬上限；DSH section 超限时只输出读取提示。
 
 ## 时间注入
 

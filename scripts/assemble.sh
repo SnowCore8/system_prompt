@@ -17,6 +17,24 @@ EOF
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:-dev}"
 
+write_rules_entry() {
+  local platform="$1" target="$2"
+  cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
+    "$REPO_ROOT/rules/global-user-constraints.md" > "$target"
+}
+
+check_rules_entry() {
+  local platform="$1" file="$2" snippet lines expected actual body
+  snippet="$REPO_ROOT/scripts/rules-front-matter/$platform.yml"
+  lines="$(wc -l < "$snippet" | tr -d '[:space:]')"
+  expected="$(cat "$snippet")"
+  actual="$(head -n "$lines" "$file")"
+  [ "$actual" = "$expected" ] || { echo "$file 缺少 $platform front matter" >&2; exit 1; }
+  expected="$(cat "$REPO_ROOT/rules/global-user-constraints.md")"
+  body="$(tail -n +$((lines + 1)) "$file")"
+  [ "$body" = "$expected" ] || { echo "$file 正文与 rules/global-user-constraints.md 不一致" >&2; exit 1; }
+}
+
 assemble_into() {
   local root="$1"
   rm -rf "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills" \
@@ -26,15 +44,16 @@ assemble_into() {
   cp -a "$REPO_ROOT/skills/." "$root/.dsh/skills/"
   cp -a "$REPO_ROOT/skills/." "$root/.qoder/skills/"
   cp -a "$REPO_ROOT/skills/." "$root/.qwen/skills/"
-  cp -a "$REPO_ROOT/rules/." "$root/.qoder/rules/"
-  cp -a "$REPO_ROOT/rules/." "$root/.qwen/rules/"
+  write_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
+  write_rules_entry qwen "$root/.qwen/rules/global-user-constraints.md"
 }
 
 assemble_qoder_local() {
   local pkg="$REPO_ROOT/plugins/qoder"
   rm -rf "$pkg/skills" "$pkg/rules" "$pkg/commands" "$pkg/scripts"
   cp -a "$REPO_ROOT/skills" "$pkg/skills"
-  cp -a "$REPO_ROOT/rules" "$pkg/rules"
+  mkdir -p "$pkg/rules"
+  write_rules_entry qoder "$pkg/rules/global-user-constraints.md"
   cp -a "$REPO_ROOT/shared/commands" "$pkg/commands"
   cp -a "$REPO_ROOT/shared/scripts" "$pkg/scripts"
 }
@@ -57,6 +76,8 @@ check_assembly() {
   done
   [ -f "$root/.qoder/rules/global-user-constraints.md" ] || { echo "Qoder rules 缺失" >&2; exit 1; }
   [ -f "$root/.qwen/rules/global-user-constraints.md" ] || { echo "Qwen rules 缺失" >&2; exit 1; }
+  check_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
+  check_rules_entry qwen "$root/.qwen/rules/global-user-constraints.md"
   echo "组装校验通过：$actual 个 skill，0 个软链"
 }
 

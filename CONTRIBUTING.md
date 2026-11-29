@@ -16,7 +16,7 @@
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 章程 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/` |
+| 章程 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/`；Qoder/Qwen 项目入口前置表头，Qwen `constraints/` 与 DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、`.qwen/skills`、包内 `skills/` |
 | MCP | `mcp/` | DSH bundle 内置；`@snowcore8/se-mcp` 独立发布 |
 | hooks | `shared/scripts/` | Qoder/Qwen 包的 `scripts/` |

@@ -5,9 +5,14 @@
  * 调用方据此退化为无状态模式（turn 1、elapsed unavailable）。读写失败一律吞掉。
  */
 
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { sha256 } from './paths.js';
+
+/** 计算 session 标识的 sha256 十六进制摘要。 */
+function sha256(data) {
+  return createHash('sha256').update(data).digest('hex');
+}
 
 /**
  * 创建会话状态句柄。

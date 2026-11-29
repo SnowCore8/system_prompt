@@ -12,5 +12,5 @@ export const SECTION_NAME = 'se-governance'
 // 全局用户约束排在计划策略（500）之前。
 export const SECTION_ORDER = 400
 export const CONSTRAINTS_FILENAME = 'global-user-constraints.md'
-// 常驻约束正文的硬上限，与 scripts/check.sh、shared/scripts/inject-constraints.js 保持一致。
+// 常驻约束正文的硬上限，与 scripts/check.sh 保持一致。
 export const CONSTRAINTS_MAX_BYTES = 64 * 1024

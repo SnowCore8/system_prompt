@@ -9,7 +9,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 治理章程 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤64 KiB，随插件注入） |
+| 治理章程 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤64 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 24 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
 | MCP | 8 个工具：条款审查、风险分级、门禁记录、skill 索引、阶段建议、变更评估、发布检查单、复盘模板 | `mcp/`（`@snowcore8/se-mcp`，stdio） |
 | hooks | 会话启动注入章程、提示提交提醒、压缩后恢复、时间注入 | `shared/scripts/` |

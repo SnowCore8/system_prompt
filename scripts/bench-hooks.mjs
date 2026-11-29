@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * hook 冷启动延迟基准：以临时 HOME 运行约束注入脚本，统计 p50/p95 并执行预算。
+ * hook 冷启动延迟基准：以临时 HOME 运行用户提示提醒脚本，统计 p50/p95 并执行预算。
  */
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -12,7 +12,7 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = join(REPO, 'shared', 'scripts', 'inject-constraints.js');
 const BUDGET_MS = 500;
 const ITERATIONS = 20;
-const PAYLOAD = JSON.stringify({ hook_event_name: 'SessionStart', source: 'start' });
+const PAYLOAD = JSON.stringify({ hook_event_name: 'UserPromptSubmit' });
 
 const home = mkdtempSync(join(tmpdir(), 'hook-bench-'));
 const env = { ...process.env, HOME: home, USERPROFILE: home, QODER_PLUGIN_ROOT: REPO };

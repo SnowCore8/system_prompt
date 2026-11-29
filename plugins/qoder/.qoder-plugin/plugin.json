@@ -2,7 +2,7 @@
   "name": "se-governance",
   "displayName": "软件工程治理套件",
   "version": "1.0.0",
-  "description": "Qoder 插件：SessionStart 注入治理章程全文；UserPromptSubmit 提醒与时间；压缩后恢复；二十四个 skill（覆盖需求到退役的 8 阶段全生命周期）与门禁审查命令。",
+  "description": "Qoder 插件：以插件 rules 提供治理章程；UserPromptSubmit 提醒与时间；压缩后恢复；二十四个 skill（覆盖需求到退役的 8 阶段全生命周期）与门禁审查命令。",
   "author": {
     "name": "SnowCore8"
   },
@@ -14,6 +14,7 @@
     "security"
   ],
   "skills": "./skills/",
+  "rules": "./rules/",
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",

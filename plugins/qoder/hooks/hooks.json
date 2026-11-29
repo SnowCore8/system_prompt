@@ -1,20 +1,7 @@
 {
-  "description": "会话启动注入约束全文；提示提交提醒并注入完整 DSH 时间块；工具事件注入一行时间；会话结束清理时间状态。",
+  "description": "章程全文由插件 rules 组件加载；提示提交提醒并注入完整 DSH 时间块；压缩后提醒；工具事件注入一行时间；会话结束清理时间状态。",
   "hooks": {
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node",
-            "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
-            ],
-            "name": "inject-constraints",
-            "timeout": 10
-          }
-        ]
-      },
       {
         "matcher": "compact",
         "hooks": [
