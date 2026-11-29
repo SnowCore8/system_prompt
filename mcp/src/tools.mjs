@@ -125,7 +125,7 @@ export function registerTools(server) {
       description: '生成门禁记录（G0–G7）模板',
       inputSchema: z.object({
         gate: z.string().describe('门禁编号，如 G4'),
-        decision: z.string().describe('Go / Conditional Go / Hold / Recycle / No-Go'),
+        decision: z.string().describe('Go / Conditional Go / Hold / Recycle / No-Go（组合层可加 Defer）'),
         evidence: z.string().describe('可核验证据链接或描述'),
         conditions: z.string().optional().describe('Conditional Go 的条件（可选）'),
         owner: z.string().optional().describe('负责人（可选）'),
