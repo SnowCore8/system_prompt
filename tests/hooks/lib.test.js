@@ -1,26 +1,12 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
-import {
-  configRoots,
-  fileMatches,
-  findRulesFile,
-  projectDirs,
-  resolvePluginRoot,
-  sha256,
-} from '../../shared/scripts/lib/paths.js';
-import {
-  CONFIG_ENVS,
-  dedupeCandidates,
-  HOME_CONFIG_DIRS,
-  PLUGIN_ROOT_ENVS,
-  RULES_DIRS,
-  RULES_FILENAME,
-  SKIP_SOURCES,
-} from '../../shared/scripts/lib/qoder.js';
+import { isMain } from '../../shared/scripts/lib/hook.js';
 import { createClockState } from '../../shared/scripts/lib/state.js';
 import {
   formatCompactText,
@@ -30,6 +16,11 @@ import {
   formatUserTime,
   timezoneName,
 } from '../../shared/scripts/lib/time.js';
+
+/** 计算测试用 sha256 摘要。 */
+function sha256(data) {
+  return createHash('sha256').update(data).digest('hex');
+}
 
 /**
  * 建一个测试用临时目录，并在测试结束时清理。
@@ -42,160 +33,6 @@ function tempDir(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
-
-/**
- * 临时修改环境变量，返回恢复函数。
- *
- * @param {Record<string, string | undefined>} values
- * @returns {() => void}
- */
-function withEnv(values) {
-  const saved = new Map();
-  for (const [name, value] of Object.entries(values)) {
-    saved.set(name, process.env[name]);
-    if (value === undefined) {
-      delete process.env[name];
-    } else {
-      process.env[name] = value;
-    }
-  }
-  return () => {
-    for (const [name, value] of saved) {
-      if (value === undefined) {
-        delete process.env[name];
-      } else {
-        process.env[name] = value;
-      }
-    }
-  };
-}
-
-describe('paths.sha256 / fileMatches', () => {
-  it('摘要稳定，文件命中按内容比较', (t) => {
-    const dir = tempDir(t);
-    const file = join(dir, 'rules.md');
-    writeFileSync(file, '约束正文', 'utf-8');
-
-    assert.equal(sha256('约束正文'), sha256(Buffer.from('约束正文', 'utf-8')));
-    assert.equal(fileMatches(file, sha256('约束正文')), true);
-    assert.equal(fileMatches(file, sha256('别的正文')), false);
-    assert.equal(fileMatches(join(dir, 'missing.md'), sha256('约束正文')), false);
-  });
-});
-
-describe('paths.projectDirs', () => {
-  it('在含 .git 的目录停止，不再向上', (t) => {
-    const root = tempDir(t);
-    mkdirSync(join(root, '.git'));
-    const nested = join(root, 'a', 'b');
-    mkdirSync(nested, { recursive: true });
-
-    assert.deepEqual(projectDirs(nested), [nested, join(root, 'a'), root]);
-  });
-
-  it('没有 .git 时一直收集到根，或提前遇到 .git', (t) => {
-    const root = tempDir(t);
-    const dirs = projectDirs(root);
-
-    assert.equal(dirs[0], root);
-    for (let index = 0; index < dirs.length - 1; index += 1) {
-      assert.equal(dirs[index + 1], dirname(dirs[index]));
-    }
-    const last = dirs.at(-1);
-    assert.ok(dirname(last) === last || existsSync(join(last, '.git')), '应终止于文件系统根或含 .git 的目录');
-  });
-});
-
-describe('paths.resolvePluginRoot', () => {
-  it('argv[2] 优先于环境变量', (t) => {
-    const root = tempDir(t);
-    const restore = withEnv({ HOOKS_TEST_ROOT: '/from-env' });
-    t.after(restore);
-
-    const resolved = resolvePluginRoot({
-      argv: ['node', 'hook.js', '/from-argv'],
-      envNames: ['HOOKS_TEST_ROOT'],
-      startDir: root,
-      rulesDirs: RULES_DIRS,
-      filename: RULES_FILENAME,
-    });
-    assert.equal(resolved, '/from-argv');
-  });
-
-  it('环境变量按顺序取第一个非空值', (t) => {
-    const root = tempDir(t);
-    const restore = withEnv({ HOOKS_TEST_ROOT: '/from-env', HOOKS_TEST_ROOT_ALT: '/from-alt' });
-    t.after(restore);
-
-    const resolved = resolvePluginRoot({
-      argv: ['node', 'hook.js'],
-      envNames: ['HOOKS_TEST_ROOT_MISSING', 'HOOKS_TEST_ROOT', 'HOOKS_TEST_ROOT_ALT'],
-      startDir: root,
-      rulesDirs: RULES_DIRS,
-      filename: RULES_FILENAME,
-    });
-    assert.equal(resolved, '/from-env');
-  });
-
-  it('从 startDir 向上找到规则文件所在目录', (t) => {
-    const root = tempDir(t);
-    mkdirSync(join(root, 'rules'), { recursive: true });
-    writeFileSync(join(root, 'rules', RULES_FILENAME), '正文', 'utf-8');
-    const startDir = join(root, 'shared', 'scripts');
-    mkdirSync(startDir, { recursive: true });
-
-    const resolved = resolvePluginRoot({
-      argv: ['node', 'hook.js'],
-      envNames: [],
-      startDir,
-      rulesDirs: RULES_DIRS,
-      filename: RULES_FILENAME,
-    });
-    assert.equal(resolved, root);
-  });
-
-  it('都未命中时回退到 startDir 的父目录', (t) => {
-    const root = tempDir(t);
-    const startDir = join(root, 'scripts');
-    mkdirSync(startDir, { recursive: true });
-
-    const resolved = resolvePluginRoot({
-      argv: ['node', 'hook.js'],
-      envNames: [],
-      startDir,
-      rulesDirs: RULES_DIRS,
-      filename: 'definitely-missing-rules.md',
-    });
-    assert.equal(resolved, root);
-  });
-});
-
-describe('paths.findRulesFile / configRoots', () => {
-  it('只在 rulesDirs 下查找规则文件', (t) => {
-    const root = tempDir(t);
-    mkdirSync(join(root, 'rules'), { recursive: true });
-    const file = join(root, 'rules', RULES_FILENAME);
-    writeFileSync(file, '正文', 'utf-8');
-
-    assert.equal(findRulesFile(root, RULES_DIRS, RULES_FILENAME), file);
-    assert.equal(findRulesFile(root, ['constraints'], RULES_FILENAME), null);
-    assert.equal(findRulesFile(root, ['constraints'], 'other.md'), null);
-  });
-
-  it('配置根先环境变量后 home 目录', (t) => {
-    const home = tempDir(t);
-    const restore = withEnv({
-      HOME: home,
-      USERPROFILE: home,
-      HOOKS_CFG_A: '/cfg-a',
-      HOOKS_CFG_EMPTY: '',
-    });
-    t.after(restore);
-
-    const roots = configRoots(['HOOKS_CFG_A', 'HOOKS_CFG_EMPTY', 'HOOKS_CFG_MISSING'], HOME_CONFIG_DIRS);
-    assert.deepEqual(roots, ['/cfg-a', join(home, '.qoder-cn'), join(home, '.qoder')]);
-  });
-});
 
 describe('time.formatDuration', () => {
   it('按 d/h/m/s 组合且秒始终存在', () => {
@@ -251,6 +88,51 @@ describe('time 文本格式', () => {
       /^Browser time zone for this request: .+\. Interpret otherwise-unqualified dates and times in this zone\.$/,
     );
   });
+
+  it('无效 TZ 回退到系统时区', () => {
+    const saved = process.env.TZ;
+    process.env.TZ = 'Invalid/Zone';
+    try {
+      assert.ok(timezoneName(now));
+    } finally {
+      if (saved === undefined) {
+        delete process.env.TZ;
+      } else {
+        process.env.TZ = saved;
+      }
+    }
+  });
+});
+
+describe('hook.isMain', () => {
+  const original = process.argv[1];
+
+  it('没有入口参数时为 false', () => {
+    process.argv[1] = '';
+    try {
+      assert.equal(isMain(import.meta.url), false);
+    } finally {
+      process.argv[1] = original;
+    }
+  });
+
+  it('非法 metaUrl 时为 false', () => {
+    process.argv[1] = fileURLToPath(import.meta.url);
+    try {
+      assert.equal(isMain('not a url'), false);
+    } finally {
+      process.argv[1] = original;
+    }
+  });
+
+  it('入口等于当前模块时为 true', () => {
+    process.argv[1] = fileURLToPath(import.meta.url);
+    try {
+      assert.equal(isMain(import.meta.url), true);
+    } finally {
+      process.argv[1] = original;
+    }
+  });
 });
 
 describe('state.createClockState', () => {
@@ -291,78 +173,21 @@ describe('state.createClockState', () => {
     writeFileSync(state.path, JSON.stringify({ turn: 1, last: 'soon' }), 'utf-8');
     assert.equal(state.load(), null);
   });
-});
 
-describe('qoder 常量与去重候选', () => {
-  it('插件根、规则目录与跳过来源收敛为 Qoder-only', () => {
-    assert.deepEqual(PLUGIN_ROOT_ENVS, ['QODER_PLUGIN_ROOT']);
-    assert.deepEqual(CONFIG_ENVS, ['QODERCN_CONFIG_DIR', 'QODER_CONFIG_DIR']);
-    assert.deepEqual(RULES_DIRS, ['rules']);
-    assert.deepEqual(HOME_CONFIG_DIRS, ['.qoder-cn', '.qoder']);
-    assert.equal(SKIP_SOURCES.has('resume'), true);
+  it('写入失败时静默退化', (t) => {
+    const dir = tempDir(t);
+    const blocker = join(dir, 'not-a-dir');
+    writeFileSync(blocker, 'x', 'utf-8');
+    const state = createClockState({ dataDir: blocker, sessionId: 'session-save' });
+    assert.ok(state);
+    assert.doesNotThrow(() => state.save(1, 1_700_000_000_000));
+    assert.equal(state.load(), null);
   });
 
-  it('候选覆盖用户配置根与项目 .qoder/rules、AGENTS，且不含 Qwen/Claude', (t) => {
-    const home = tempDir(t);
-    const project = join(home, 'project');
-    mkdirSync(join(project, '.git'), { recursive: true });
-    mkdirSync(join(project, '.qwen', 'rules'), { recursive: true });
-    const restore = withEnv({
-      HOME: home,
-      USERPROFILE: home,
-      QODER_CONFIG_DIR: join(home, 'cfg'),
-      QODERCN_CONFIG_DIR: undefined,
-    });
-    t.after(restore);
-
-    const files = dedupeCandidates({ cwd: project });
-
-    assert.ok(files.includes(join(project, '.qoder', 'rules', RULES_FILENAME)));
-    assert.ok(files.includes(join(project, 'AGENTS.md')));
-    assert.ok(files.includes(join(project, 'AGENTS.local.md')));
-    assert.ok(files.includes(join(home, 'cfg', 'rules', RULES_FILENAME)));
-    assert.ok(files.includes(join(home, 'cfg', 'AGENTS.md')));
-    assert.ok(files.includes(join(home, '.qoder-cn', 'rules', RULES_FILENAME)));
-    assert.ok(files.includes(join(home, '.qoder', 'rules', RULES_FILENAME)));
-
-    assert.equal(
-      files.some((file) => file.includes('.qwen')),
-      false,
-    );
-    assert.equal(
-      files.some((file) => /QWEN\.md$/.test(file)),
-      false,
-    );
-    assert.equal(
-      files.some((file) => file.includes('CLAUDE')),
-      false,
-    );
-    assert.equal(new Set(files).size, files.length);
-  });
-
-  it('项目目录回退到 QODER_PROJECT_DIR，payload.cwd 优先', (t) => {
-    const home = tempDir(t);
-    const payloadDir = join(home, 'payload');
-    const envDir = join(home, 'envdir');
-    mkdirSync(payloadDir, { recursive: true });
-    mkdirSync(envDir, { recursive: true });
-    const restore = withEnv({
-      HOME: home,
-      USERPROFILE: home,
-      QODER_PROJECT_DIR: envDir,
-      QODER_CONFIG_DIR: undefined,
-      QODERCN_CONFIG_DIR: undefined,
-    });
-    t.after(restore);
-
-    const fromPayload = dedupeCandidates({ cwd: payloadDir });
-    assert.ok(fromPayload.includes(join(payloadDir, 'AGENTS.md')));
-    assert.equal(
-      fromPayload.some((file) => file.startsWith(envDir)),
-      false,
-    );
-
-    const fromEnv = dedupeCandidates({});
-    assert.ok(fromEnv.includes(join(envDir, 'AGENTS.md')));
+  it('清理不存在的状态时静默', (t) => {
+    const dir = tempDir(t);
+    const state = createClockState({ dataDir: dir, sessionId: 'session-clear' });
+    assert.ok(state);
+    assert.doesNotThrow(() => state.clear());
   });
 });

@@ -15,9 +15,9 @@ export const SCRIPTS = join(REPO, 'shared', 'scripts');
 export const CONSTRAINTS_HOOK = join(SCRIPTS, 'inject-constraints.js');
 export const COMPACT_HOOK = join(SCRIPTS, 'inject-compact.js');
 export const CLOCK_HOOK = join(SCRIPTS, 'inject-clock.js');
-export const RULES = join(REPO, 'rules', 'global-user-constraints.md');
 export const HOOKS_QODER = join(REPO, 'plugins', 'qoder', 'hooks', 'hooks.json');
 export const HOOKS_QWEN = join(REPO, 'plugins', 'qwen', 'hooks', 'qwen-hooks.json');
+export const MANIFEST_QODER = join(REPO, 'plugins', 'qoder', '.qoder-plugin', 'plugin.json');
 export const MANIFEST_QWEN = join(REPO, 'plugins', 'qwen', 'qwen-extension.json');
 
 // 子进程环境里必须隔离的宿主变量，避免测试机上的 Qoder/Qwen 配置影响断言

@@ -20,7 +20,9 @@
 - 唯一真源：章程 `rules/global-user-constraints.md`；24 个 skill `skills/<name>/`；MCP 服务器 `mcp/`；
   hooks `shared/scripts/`；三包清单 `plugins/{qoder,qwen,dsh}` 与 `npm/{qoder,qwen}`。
 - 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、
-  `.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。
+  `.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。章程入口由脚本
+  按平台前置表头（`scripts/rules-front-matter/`）：Qoder rules 与 Qwen 项目入口有头，Qwen `constraints/`
+  与 DSH `rules/` 为无头正文；源章程保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
 - `old/` 是旧代归档，只作参考素材，不得修改，不参与构建与分发。
 

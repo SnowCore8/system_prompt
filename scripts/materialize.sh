@@ -26,6 +26,12 @@ TARGET="$2"
 [ -d "$PACKAGE" ] || { echo "包不存在: $PACKAGE" >&2; exit 1; }
 [ ! -e "$TARGET" ] || { echo "目标已存在: $TARGET" >&2; exit 1; }
 
+write_rules_entry() {
+  local platform="$1" target="$2"
+  cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
+    "$REPO_ROOT/rules/global-user-constraints.md" > "$target"
+}
+
 mkdir -p "$TARGET"
 case "$1" in
   dsh)
@@ -35,7 +41,8 @@ case "$1" in
     cp -a "$REPO_ROOT/plugins/dsh/src" "$TARGET/plugins/dsh/src"
     cp "$REPO_ROOT/plugins/dsh/cordis.patch.yml" "$REPO_ROOT/plugins/dsh/README.md" "$TARGET/plugins/dsh/"
     cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    cp -a "$REPO_ROOT/rules" "$TARGET/rules"
+    mkdir -p "$TARGET/rules"
+    cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/rules/global-user-constraints.md"
     mkdir -p "$TARGET/mcp"
     cp -a "$REPO_ROOT/mcp/server.mjs" "$REPO_ROOT/mcp/src" "$TARGET/mcp/"
     cp "$REPO_ROOT/mcp/package.json" "$TARGET/mcp/"
@@ -44,17 +51,19 @@ case "$1" in
   qoder)
     cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
     cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    cp -a "$REPO_ROOT/rules" "$TARGET/rules"
+    mkdir -p "$TARGET/rules"
+    write_rules_entry qoder "$TARGET/rules/global-user-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
     ;;
   qwen)
     cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
     cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    cp -a "$REPO_ROOT/rules" "$TARGET/constraints"
+    mkdir -p "$TARGET/constraints"
+    cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/constraints/global-user-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
-    rm -f "$TARGET/scripts/inject-constraints.js" "$TARGET/scripts/inject-compact.js" "$TARGET/scripts/lib/qoder.js"
+    rm -f "$TARGET/scripts/inject-constraints.js" "$TARGET/scripts/inject-compact.js"
     ;;
 esac
 cp "$REPO_ROOT/LICENSE" "$REPO_ROOT/LICENSE-CC-BY-4.0.txt" "$REPO_ROOT/LICENSE-MIT.txt" "$REPO_ROOT/THIRD-PARTY-NOTICES.md" "$TARGET/"

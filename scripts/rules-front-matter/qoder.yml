@@ -1,0 +1,6 @@
+---
+name: global-user-constraints
+description: 全局治理章程；智能体回答任何问题前必须遵守
+trigger: always_on
+alwaysApply: true
+---
