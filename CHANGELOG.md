@@ -7,8 +7,10 @@
 - 修复 `@snowcore8/se-mcp` 独立发布包缺少 `rules/` 与 `skills/` 资源：新增 `scripts/materialize.sh mcp`
   组装目标，发布工作流改为发布组装后的目录；`scripts/check.sh` 校验包内资源并做加载冒烟。
 - MCP 服务器版本改为读取 `package.json`，`serverInfo.version` 随清单一致并由测试断言。
-- 文档更正：Qoder CN 的 MCP 配置路径为 `~/.qoder-cn/settings.json`；README 的 hooks 描述与 1.1.0 后的
-  实际注入行为一致。
+- 文档更正：Qoder CN 的 MCP 配置路径为 `~/.qoder-cn/settings.json`、国际版 CLI 命令与 Defer 决定说明；
+  README 的 hooks 描述与 1.1.0 后的实际注入行为一致。
+- 提示词台账的排除场景列改为与各 skill description 的「不适用于」逐项同步，并加契约测试；
+  `planning-estimation` 的 description 引用改为反引号格式。
 
 ## 1.1.1（2026-11-30）
 
