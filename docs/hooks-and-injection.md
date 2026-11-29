@@ -13,7 +13,7 @@
 | Qoder | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | 一行时间 |
 | Qoder | `SessionEnd` | 清理本 session 的时间状态 |
 | Qwen | `contextFileName` | 章程全文，包在 `--- Context from: <路径> ---` 标记中 |
-| Qwen | `SessionStart` / `UserPromptSubmit` | 当前时间 |
+| Qwen | `SessionStart` / `UserPromptSubmit` | 当前时间；`UserPromptSubmit` 的上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
 | DSH | `systemPrompt.section()` | 章程 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为
@@ -27,7 +27,8 @@
 ## 路径与去重
 
 - Qwen 不提供插件数据目录，时间 hook 不落盘，turn 恒为 1。
-- DSH 的用户级候选为 `DSH_HOME/AGENTS.md` 与 `DSH_AGENTS_HOME/AGENTS.md`。
+- DSH 的用户级候选为 `DSH_HOME/AGENTS.md` 与 `DSH_AGENTS_HOME/AGENTS.md`，未设置时默认 `~/.dsh/AGENTS.md`
+  与 `~/.agents/AGENTS.md`。
 
 ## 故障语义
 
