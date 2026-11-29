@@ -90,7 +90,14 @@ export function registerTools(server) {
     async ({ text }) => {
       const hits = matchClauses(String(text));
       if (hits.length === 0) {
-        return { content: [{ type: 'text', text: `未匹配到明显条款。\n> ${DISCLAIMER}` }] };
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `未匹配到章程条款索引中的明显条款；本工具只审查章程正文，输出契约 OUT-1 至 OUT-10 由 prompt-engineering skill 承载。\n> ${DISCLAIMER}`,
+            },
+          ],
+        };
       }
       const body = hits.map((clause) => `- ${clause.id} ${clause.title}`).join('\n');
       return { content: [{ type: 'text', text: `可能相关的条款：\n${body}\n\n> ${DISCLAIMER}` }] };

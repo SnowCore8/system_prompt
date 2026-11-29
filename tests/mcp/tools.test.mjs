@@ -9,6 +9,7 @@ import {
   gateTemplate,
   RELEASE_CHECKLIST,
   RETROSPECTIVE,
+  registerTools,
   stageAdvice,
 } from '../../mcp/src/tools.mjs';
 
@@ -102,4 +103,18 @@ test('skill 索引读取', () => {
 
 test('无关键词文本不命中任何条款', () => {
   assert.deepEqual(matchClauses('今天天气不错'), []);
+});
+
+test('constraints_check 无命中时说明审查范围与 OUT 契约归属', async () => {
+  const tools = new Map();
+  registerTools({
+    registerTool(name, definition, handler) {
+      tools.set(name, { definition, handler });
+    },
+  });
+  const handler = tools.get('constraints_check').handler;
+  const result = await handler({ text: '报告的结论' });
+  const text = result.content.map((item) => item.text).join('\n');
+  assert.ok(text.includes('prompt-engineering'));
+  assert.ok(text.includes('OUT-1'));
 });
