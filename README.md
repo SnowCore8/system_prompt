@@ -61,7 +61,7 @@
 
 | 平台 | 方式 |
 |---|---|
-| Qoder | `qoderclicn plugins install <zip URL> --scope user`，或解压后按目录安装 |
+| Qoder | `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
 | Qwen Code | 下载 zip 后 `qwen extensions install se-governance-qwen-<version>.zip` |
 | DSH | `pnpm dsh plugin --profile PROFILE add @snowcore8/se-dsh@<version>` |
 
