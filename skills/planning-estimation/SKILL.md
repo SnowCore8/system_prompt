@@ -1,6 +1,6 @@
 ---
 name: planning-estimation
-description: 拆分任务、估算工作量并建立计划基线：端到端任务切分、带依据的估算、关键路径与排期、风险登记、跨团队依赖登记与基线控制。适用于拆分任务、估算里程碑、登记风险与依赖、固定基线，或在 S3/S7 复盘偏差；不适用于需求收集（见 requirements-engineering）、架构裁定与实现纪律（见 implementation-practices）。
+description: 拆分任务、估算工作量并建立计划基线：端到端任务切分、带依据的估算、关键路径与排期、风险登记、跨团队依赖登记与基线控制。适用于拆分任务、估算里程碑、登记风险与依赖、固定基线，或在 S3/S7 复盘偏差；不适用于需求收集（见 `requirements-engineering`）、架构裁定与实现纪律（见 `implementation-practices`）。
 argument-hint: '[需求、待办或计划]'
 ---
 
