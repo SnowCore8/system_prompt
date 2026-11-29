@@ -298,6 +298,10 @@ else:
         problems.append("MCP 包名不一致")
     if mcp_pkg.get("version") != versions.get("manifest:mcp/package.json"):
         problems.append("MCP 包版本与清单不一致")
+    mcp_files = mcp_pkg.get("files") or []
+    for required in ("server.mjs", "src", "rules", "skills"):
+        if required not in mcp_files:
+            problems.append(f"MCP 包 files 未包含 {required}")
 for relative in ("server.mjs", "src/tools.mjs", "src/root.mjs", "rules/global-user-constraints.md"):
     if not (mdir / relative).is_file():
         problems.append(f"MCP 包缺少 {relative}")
