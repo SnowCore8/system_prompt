@@ -44,7 +44,7 @@ export function emitContext(event, text) {
       additionalContext: text,
     },
   };
-  process.stdout.write(JSON.stringify(output) + '\n');
+  process.stdout.write(`${JSON.stringify(output)}\n`);
 }
 
 /**
