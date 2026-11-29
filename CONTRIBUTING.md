@@ -74,7 +74,8 @@
   重新生成。JS 工具链用 `npm ci` 安装。
 - 全量校验：`scripts/check.sh`，覆盖章程体积（≤64 KiB）、Markdown、24 skill 结构契约、校验器/hooks/MCP
   测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
-  三包一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。
+  三端包、MCP 包的清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要
+  工具时脚本直接退出 2。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、
   `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`、`npm run --silent check:js`、
