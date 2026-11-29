@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、三包清单与校验。
+# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、三端包与 MCP 包清单及资源校验。
 # 故意不加 -e：要累积全部失败项后统一非零退出，而不是首错即停。
 set -uo pipefail
 
@@ -181,10 +181,13 @@ fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "组装 DSH 包"
 fi
+if ! bash scripts/materialize.sh mcp "$staged/mcp" >/dev/null; then
+  fail "组装 MCP 包"
+fi
 check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
 check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
 check_rules_body "$staged/dsh/rules/global-user-constraints.md"
-if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" <<'PY'
+if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/mcp" <<'PY'
 import json, re, sys
 from pathlib import Path
 
@@ -286,6 +289,29 @@ if not (wdir / "scripts").is_dir():
     problems.append("Qwen 包缺少 scripts/")
 if list((wdir / "scripts").glob("test_*")):
     problems.append("Qwen 包包含开发测试")
+mdir = Path(sys.argv[4])
+if not (mdir / "package.json").is_file():
+    problems.append("MCP 包缺少 package.json")
+else:
+    mcp_pkg = json.loads((mdir / "package.json").read_text(encoding="utf-8"))
+    if mcp_pkg.get("name") != "@snowcore8/se-mcp":
+        problems.append("MCP 包名不一致")
+    if mcp_pkg.get("version") != versions.get("manifest:mcp/package.json"):
+        problems.append("MCP 包版本与清单不一致")
+for relative in ("server.mjs", "src/tools.mjs", "src/root.mjs", "rules/global-user-constraints.md"):
+    if not (mdir / relative).is_file():
+        problems.append(f"MCP 包缺少 {relative}")
+charter_copy = mdir / "rules" / "global-user-constraints.md"
+if charter_copy.is_file() and charter_copy.read_text(encoding="utf-8") != (
+    root / "rules/global-user-constraints.md"
+).read_text(encoding="utf-8"):
+    problems.append("MCP 包章程与真源不一致")
+mcp_skills = list((mdir / "skills").glob("*/SKILL.md")) if (mdir / "skills").is_dir() else []
+if len(mcp_skills) != 24:
+    problems.append(f"MCP 包 skill 数量为 {len(mcp_skills)}，应为 24")
+for path in mdir.rglob("*"):
+    if path.is_symlink():
+        problems.append(f"MCP 包包含软链: {path.relative_to(mdir)}")
 bundle = (dsh.get("dsh") or {}).get("bundle") or {}
 patch_path = bundle.get("patch")
 if not patch_path or not (root / patch_path).is_file():
@@ -308,6 +334,23 @@ if problems:
 PY
 then
   fail "插件清单"
+fi
+if ! node --input-type=module -e "
+  import { pathToFileURL } from 'node:url';
+  import { join } from 'node:path';
+  const root = '$staged/mcp';
+  const charter = await import(pathToFileURL(join(root, 'src/charter.mjs')));
+  const skills = await import(pathToFileURL(join(root, 'src/skills.mjs')));
+  if (charter.clauses().length === 0) {
+    console.error('MCP 包未加载章程');
+    process.exit(1);
+  }
+  if (skills.listSkills().length !== 24) {
+    console.error('MCP 包 skill 数量不符');
+    process.exit(1);
+  }
+"; then
+  fail "MCP 包资源加载"
 fi
 echo "== 插件校验 =="
 if command -v qoderclicn >/dev/null 2>&1; then
