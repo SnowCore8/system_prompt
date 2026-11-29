@@ -88,6 +88,14 @@ class SkillsMetaTest(unittest.TestCase):
                 found = [title for title in titles if title in REQUIRED_SECTIONS]
                 self.assertEqual(found, list(REQUIRED_SECTIONS), "必要节缺失或顺序错误")
 
+    def test_lifecycle_reference_present(self) -> None:
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                self.assertTrue(
+                    (path.parent / "references" / "lifecycle.md").is_file(),
+                    "缺少 references/lifecycle.md",
+                )
+
     def test_body_length(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
