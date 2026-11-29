@@ -12,7 +12,7 @@
 | 治理章程 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤64 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 24 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
 | MCP | 8 个工具：条款审查、风险分级、门禁记录、skill 索引、阶段建议、变更评估、发布检查单、复盘模板 | `mcp/`（`@snowcore8/se-mcp`，stdio） |
-| hooks | 会话启动注入章程、提示提交提醒、压缩后恢复、时间注入 | `shared/scripts/` |
+| hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量门禁、版本同步、性能基准、Markdown 校验器 | `scripts/` |
 | workflows | 版本矩阵、Windows、可复现构建、性能预算、CodeQL、provenance 发布 | `.github/workflows/` |
 
@@ -95,8 +95,8 @@ scripts/check.sh             # 全量校验
 
 `scripts/check.sh` 覆盖：章程体积（≤64 KiB）、Markdown 严格校验、24 skill 结构契约、hooks/MCP/校验器
 测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、
-零软链、组装与三包一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程
-带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
+零软链、组装与三端包、MCP 包的清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动
+预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
 ## 目录
 

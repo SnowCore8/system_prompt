@@ -18,7 +18,7 @@
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",
-      "description": "依全局用户约束与生命周期门禁审查当前对话中的请求、建议或待执行命令"
+      "description": "依全局用户约束与生命周期门禁审查当前对话中的请求、方案或待执行命令"
     }
   },
   "hooks": "./hooks/hooks.json",

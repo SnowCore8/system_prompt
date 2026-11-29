@@ -17,9 +17,11 @@
 
 审查类输出是启发式静态匹配，不构成人工审查结论。
 
-## Qoder CLI CN
+## Qoder CLI
 
-在 `~/.qoder/settings.json`（或项目的 `.qoder/settings.json`）注册：
+CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.json`；项目级服务器写入 `.mcp.json`。
+两版也可分别用 `qoderclicn mcp add` 与 `qodercli mcp add` 注册同一命令（`--scope user` 写入用户级配置）。
+手动注册：
 
 ```json
 {
