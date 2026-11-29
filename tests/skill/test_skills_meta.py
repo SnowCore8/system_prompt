@@ -15,6 +15,10 @@ REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 H2 = re.compile(r"^## (.+)$", re.M)
 REQUIRED_SECTIONS = ("适用范围与优先级", "生命周期定位", "门禁与证据", "维度索引", "参考资料")
+ALLOWED_SECTION_SEQUENCES = (
+    REQUIRED_SECTIONS,
+    ("适用范围与优先级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
+)
 MAX_LINES = 250
 MAX_DESCRIPTION_BYTES = 1024
 HINT = re.compile(r"\[[^\]]+\]")
@@ -143,6 +147,12 @@ class SkillsMetaTest(unittest.TestCase):
                 self.assertEqual(titles[-1], REQUIRED_SECTIONS[-1])
                 found = [title for title in titles if title in REQUIRED_SECTIONS]
                 self.assertEqual(found, list(REQUIRED_SECTIONS), "必要节缺失或顺序错误")
+
+    def test_section_sequence_whitelist(self) -> None:
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                titles = tuple(H2.findall(body_of(path)))
+                self.assertIn(titles, ALLOWED_SECTION_SEQUENCES, f"二级标题序列不在白名单: {titles}")
 
     def test_lifecycle_reference_present(self) -> None:
         for path in skill_files():
