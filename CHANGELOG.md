@@ -2,6 +2,15 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 1.1.0（2026-11-30）
+
+- Qoder 插件清单声明 `"rules": "./rules/"`；Qoder IDE 以 Rules 组件加载治理章程，`SessionStart` 不再注入全文。
+- Qoder hook 移除全文注入、sha256 去重与 64 KiB 判断，只保留提醒、时间与压缩后提醒；删除
+  `shared/scripts/lib/qoder.js` 与 `shared/scripts/lib/paths.js`。
+- 三端章程入口按宿主解析能力拆分：Qoder rules 与 Qwen 项目入口前置平台 front matter；Qwen `constraints/`
+  与 DSH `rules/` 使用无头正文。
+- Qoder CLI 1.1.99 忽略 `rules` 清单字段，该版本只有提醒与时间，没有章程全文；需升级 CLI 或使用 IDE。
+
 ## 1.0.0（2026-11-28）
 
 - 全新一代：se-governance（软件工程治理套件）取代旧代 global-user-constraints。
