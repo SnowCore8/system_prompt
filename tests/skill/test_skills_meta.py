@@ -31,6 +31,8 @@ STAGE_RANGE = re.compile(r"S([0-7])\s*[–-]\s*S([0-7])")
 STAGE_TOKEN = re.compile(r"S([0-7])")
 GATE_TOKEN = re.compile(r"G([0-7])")
 SKILL_TOKEN = re.compile(r"`([a-z0-9-]+)`")
+DECISION = re.compile(r"\b(Hold|Recycle|No-Go|Go|Conditional Go)\b")
+GATE_ROW = re.compile(r"^\| (G[0-7][^|]*) \| ([^|]*) \| ([^|]*) \|$", re.M)
 
 
 def skill_files() -> list[Path]:
@@ -281,6 +283,16 @@ class SkillsMetaTest(unittest.TestCase):
                             int(stage), stage_set(rows[name][0]),
                             f"章程 {stages} 行列出 {name}，但其主责阶段不含 S{stage}",
                         )
+
+    def test_gate_failure_actions_name_decisions(self) -> None:
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                section = self._section(body_of(path), "门禁与证据")
+                self.assertIsNotNone(section, "缺少 门禁与证据 节")
+                rows = GATE_ROW.findall(section)
+                self.assertTrue(rows, "门禁证据表没有可解析的行")
+                for gate, _evidence, action in rows:
+                    self.assertRegex(action, DECISION, f"{gate.strip()} 的失败动作未写明门禁决定")
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:
