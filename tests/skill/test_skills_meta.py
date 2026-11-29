@@ -26,6 +26,7 @@ INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
 POINTER = re.compile(r"`([a-z][a-z0-9-]+)`")
 MAPPINGS = REPO / "skills" / "project-lifecycle" / "references" / "mappings.md"
 CONTENT_MAP = REPO / "docs" / "content-map.md"
+CHARTER = REPO / "rules" / "global-user-constraints.md"
 STAGE_RANGE = re.compile(r"S([0-7])\s*[–-]\s*S([0-7])")
 STAGE_TOKEN = re.compile(r"S([0-7])")
 GATE_TOKEN = re.compile(r"G([0-7])")
@@ -265,6 +266,21 @@ class SkillsMetaTest(unittest.TestCase):
                     sorted(GATE_TOKEN.findall(gates)),
                     "门禁与 mappings 不一致",
                 )
+
+    def test_charter_stage_entries_covered_by_mappings(self) -> None:
+        charter = CHARTER.read_text(encoding="utf-8")
+        section = charter.split("### 2.6", 1)[1].split("### 2.7", 1)[0]
+        rows = mapping_rows()
+        entries = re.findall(r"^\| (S[0-7](?:/S[0-7])*)[^|]*\| ([^|]+) \|", section, re.M)
+        self.assertTrue(entries, "未解析到章程 2.6 的 skill 索引表")
+        for stages, skills in entries:
+            for stage in re.findall(r"S([0-7])", stages):
+                for name in SKILL_TOKEN.findall(skills):
+                    with self.subTest(skill=name, stage=stage):
+                        self.assertIn(
+                            int(stage), stage_set(rows[name][0]),
+                            f"章程 {stages} 行列出 {name}，但其主责阶段不含 S{stage}",
+                        )
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:
