@@ -67,11 +67,23 @@ test('门禁记录模板包含全部字段', () => {
   }
 });
 
+test('门禁记录模板在无条件时不输出条件行', () => {
+  const text = gateTemplate({ gate: 'G4', decision: 'Hold', evidence: '测试输出' });
+  assert.ok(!text.includes('条件：'));
+});
+
 test('阶段建议映射', () => {
   const advice = stageAdvice('release');
   assert.equal(advice.stage, 'S5');
   assert.equal(advice.gate, 'G5');
   assert.ok(advice.evidence.includes('回滚'));
+});
+
+test('阶段建议覆盖八种类型并对未知类型回退受理', () => {
+  const kinds = ['question', 'requirement', 'design', 'build', 'verify', 'release', 'operate', 'retire'];
+  const gates = kinds.map((kind) => stageAdvice(kind).gate);
+  assert.deepEqual(gates, ['G0', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']);
+  assert.equal(stageAdvice('unknown').gate, 'G0');
 });
 
 test('变更与收尾模板', () => {
@@ -86,4 +98,8 @@ test('skill 索引读取', () => {
   for (const skill of skills) {
     assert.ok(skill.name && skill.description, '索引项缺少字段');
   }
+});
+
+test('无关键词文本不命中任何条款', () => {
+  assert.deepEqual(matchClauses('今天天气不错'), []);
 });
