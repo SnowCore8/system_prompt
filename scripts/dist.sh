@@ -108,7 +108,8 @@ required = {
               "scripts/inject-clock.js"],
     "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
-            "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/src/tools.mjs"],
+            "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json",
+            "mcp/src/tools.mjs", "mcp/src/charter.mjs", "mcp/src/skills.mjs", "mcp/src/root.mjs"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
 with zipfile.ZipFile(path) as zf:
