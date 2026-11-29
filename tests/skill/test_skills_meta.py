@@ -21,6 +21,9 @@ HINT = re.compile(r"\[[^\]]+\]")
 INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
 NUMBERED_HEADING = re.compile(r"^## (\d+)\.", re.M)
 HISTORY_TERMS = ("来源清单", "取证日期", "版本基线", "历史沿革", "新旧对照", "迁移说明")
+INVENTORY = REPO / "docs" / "prompt-inventory.md"
+INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
+POINTER = re.compile(r"`([a-z][a-z0-9-]+)`")
 
 
 def skill_files() -> list[Path]:
@@ -47,6 +50,10 @@ def frontmatter_of(path: Path) -> dict[str, str]:
 def paragraphs(text: str) -> set[str]:
     blocks = re.split(r"\n\s*\n", text)
     return {block.strip() for block in blocks if len(block.strip()) > 80}
+
+
+def inventory_rows() -> dict[str, str]:
+    return {name: exclusion for name, exclusion in INVENTORY_ROW.findall(INVENTORY.read_text(encoding="utf-8"))}
 
 
 class SkillsMetaTest(unittest.TestCase):
@@ -163,6 +170,23 @@ class SkillsMetaTest(unittest.TestCase):
                 for term in HISTORY_TERMS:
                     for text in texts:
                         self.assertNotIn(term, text, f"出现历史性措辞: {term}")
+
+    def test_inventory_exclusions_match_descriptions(self) -> None:
+        rows = inventory_rows()
+        self.assertEqual(
+            sorted(rows),
+            sorted(path.parent.name for path in skill_files()),
+            "台账行与 skill 目录不一致",
+        )
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                description = frontmatter_of(path).get("description", "")
+                exclusion = description.split("不适用于", 1)[1] if "不适用于" in description else ""
+                self.assertEqual(
+                    sorted(POINTER.findall(exclusion)),
+                    sorted(POINTER.findall(rows[path.parent.name])),
+                    "排除指针与 description 不同步",
+                )
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:
