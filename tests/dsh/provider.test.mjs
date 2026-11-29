@@ -271,7 +271,7 @@ test('constraintsSection returns undefined when the rules file is missing', asyn
 })
 
 test('constraintsSection returns a hint instead of the full text when oversized', async (t) => {
-  const body = '# 测试约束\n\nMARKER-dsh-oversized-6b2e\n' + 'x'.repeat(64 * 1024)
+  const body = `# 测试约束\n\nMARKER-dsh-oversized-6b2e\n${'x'.repeat(64 * 1024)}`
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async () => {
     const section = constraintsSection(root)

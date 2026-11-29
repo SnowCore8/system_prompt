@@ -53,10 +53,10 @@ test('hooks 对畸形输入静默且退出码为 0', () => {
         env: { ...process.env, QODER_PLUGIN_ROOT: REPO },
       });
       assert.equal(result.status, 0, `${hook} 收到畸形输入后退出码非 0`);
-      if (result.stdout && result.stdout.trim()) {
+      if (result.stdout?.trim()) {
         const parsed = JSON.parse(result.stdout);
         assert.equal(typeof parsed, 'object');
-        if (parsed && parsed.hookSpecificOutput) {
+        if (parsed?.hookSpecificOutput) {
           assert.equal(typeof parsed.hookSpecificOutput.hookEventName, 'string');
           assert.equal(typeof parsed.hookSpecificOutput.additionalContext, 'string');
         }
