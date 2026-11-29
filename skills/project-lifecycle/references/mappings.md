@@ -1,7 +1,7 @@
 # 阶段与 skill 映射
 
-本文件把 24 个 skill 放进同一条生命周期。主责阶段表示该 skill 最常被调用的位置；支持阶段表示它仍需在
-门禁前提供证据。门禁编号与 `SKILL.md`、`stages.md` 一致。
+本文件把 24 个 skill 放进同一条生命周期，是跨 skill 映射的唯一归属。第 1 节逐 skill 给出主责阶段
+与门禁证据；第 2 节是第 1 节的倒排。门禁编号与 `SKILL.md`、`stages.md` 一致。
 
 ## 1. skill 归属
 
@@ -25,28 +25,29 @@
 | `security-compliance` | S0–S7 | G0/G1/G2/G4/G5 | 威胁模型、机密与权限、依赖与供应链、许可证、披露；安全结论与例外记录 |
 | `performance` | S1/S2/S4/S6 | G1/G2/G4/G6 | 性能目标、预算、基准与剖析；优化前后数据与回归阈值 |
 | `documentation` | S1–S7 | G1/G4/G5/G6/G7 | 需求与设计文档、运行手册、变更记录、收尾报告；一致性与事实证据 |
-| `release-operations` | S2/S5/S6 | G2/G5/G6 | 版本、变更管理、CI/CD、可观测性、事故响应、备份恢复；发布与运维证据 |
-| `vcs-collaboration` | S2–S5 | G2/G3/G4/G5 | 分支模型、PR/MR、审查、保护规则、工作树协作；审查与合并记录 |
+| `release-operations` | S2/S5/S6/S7 | G2/G5/G6/G7 | 版本、变更管理、CI/CD、可观测性、事故响应、备份恢复；发布与运维证据 |
+| `vcs-collaboration` | S2–S5/S7 | G2/G3/G4/G5/G7 | 分支模型、PR/MR、审查、保护规则、工作树协作；审查与合并记录 |
 | `maintenance-retirement` | S6/S7 | G6/G7 | 运维手册、退役与归档、交接与清理；退役证据 |
 | `prompt-engineering` | S1/S2/S4 | G1/G2/G4 | 运行时提示词、输出契约、评测与回归；评测集与退化结论 |
 | `system-prompt-engineering` | S1/S2/S4 | G1/G2/G4 | 常驻指令文件、最小性与校验；校验输出与结构结论 |
 | `mcp-engineering` | S1/S2/S4 | G1/G2/G4 | MCP 服务器与工具、授权范围与验证；连接与安全证据 |
 
-## 2. 阶段覆盖
+## 2. 阶段覆盖（第 1 节倒排）
 
-| 阶段 | 主责 skill |
-|---|---|
-| S0 受理 | `project-lifecycle`、`requirements-engineering`、`security-compliance`、`project-structure` |
-| S1 需求 | `project-lifecycle`、`requirements-engineering`、`planning-estimation`、`security-compliance` |
-| S2 设计 | `architecture-design`、`planning-estimation`、`project-structure`、`api-data`、`testing-quality`、`release-operations`、`vcs-collaboration` |
-| S3 构建 | `implementation-practices`、`code-style`、`naming`、`comments`、`refactoring`、`api-data`、`testing-quality` |
-| S4 验证 | `testing-quality`、`code-review`、`security-compliance`、`performance`、`documentation`、`project-lifecycle` |
-| S5 发布 | `release-operations`、`vcs-collaboration`、`project-structure`、`project-lifecycle` |
-| S6 运维 | `release-operations`、`maintenance-retirement`、`security-compliance`、`performance`、`debugging`、`documentation` |
-| S7 收尾 | `maintenance-retirement`、`project-lifecycle`、`release-operations`、`vcs-collaboration` |
+- S0 受理：`project-lifecycle`、`requirements-engineering`、`project-structure`、`security-compliance`
+- S1 需求：`project-lifecycle`、`requirements-engineering`、`planning-estimation`、`project-structure`、`security-compliance`、`performance`、`documentation`、`prompt-engineering`、
+  `system-prompt-engineering`、`mcp-engineering`
+- S2 设计：`project-lifecycle`、`planning-estimation`、`architecture-design`、`project-structure`、`api-data`、`implementation-practices`、`code-style`、`naming`、`concurrency`、`testing-quality`、
+  `security-compliance`、`performance`、`documentation`、`release-operations`、`vcs-collaboration`、`prompt-engineering`、`system-prompt-engineering`、`mcp-engineering`
+- S3 构建：`project-lifecycle`、`api-data`、`implementation-practices`、`code-style`、`naming`、`comments`、`refactoring`、`concurrency`、`debugging`、`testing-quality`、`code-review`、
+  `security-compliance`、`documentation`、`vcs-collaboration`
+- S4 验证：`project-lifecycle`、`architecture-design`、`api-data`、`comments`、`refactoring`、`concurrency`、`debugging`、`testing-quality`、`code-review`、`security-compliance`、`performance`、
+  `documentation`、`vcs-collaboration`、`prompt-engineering`、`system-prompt-engineering`、`mcp-engineering`
+- S5 发布：`project-lifecycle`、`project-structure`、`security-compliance`、`documentation`、`release-operations`、`vcs-collaboration`
+- S6 运维：`project-lifecycle`、`debugging`、`security-compliance`、`performance`、`documentation`、`release-operations`、`maintenance-retirement`
+- S7 收尾：`project-lifecycle`、`project-structure`、`security-compliance`、`documentation`、`release-operations`、`vcs-collaboration`、`maintenance-retirement`
 
-支持阶段与证据重点见第 1 节的归属表；支持 skill 在主责阶段之外的证据责任，由各 skill 的
-`references/lifecycle.md` 声明。
+支持 skill 在主责阶段之外的证据责任，由各 skill 的 `references/lifecycle.md` 声明。
 
 ## 3. 工件归属
 

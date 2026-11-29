@@ -24,6 +24,12 @@ HISTORY_TERMS = ("来源清单", "取证日期", "版本基线", "历史沿革",
 INVENTORY = REPO / "docs" / "prompt-inventory.md"
 INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
 POINTER = re.compile(r"`([a-z][a-z0-9-]+)`")
+MAPPINGS = REPO / "skills" / "project-lifecycle" / "references" / "mappings.md"
+CONTENT_MAP = REPO / "docs" / "content-map.md"
+STAGE_RANGE = re.compile(r"S([0-7])\s*[–-]\s*S([0-7])")
+STAGE_TOKEN = re.compile(r"S([0-7])")
+GATE_TOKEN = re.compile(r"G([0-7])")
+SKILL_TOKEN = re.compile(r"`([a-z0-9-]+)`")
 
 
 def skill_files() -> list[Path]:
@@ -54,6 +60,46 @@ def paragraphs(text: str) -> set[str]:
 
 def inventory_rows() -> dict[str, str]:
     return {name: exclusion for name, exclusion in INVENTORY_ROW.findall(INVENTORY.read_text(encoding="utf-8"))}
+
+
+def stage_set(cell: str) -> set[int]:
+    stages = {int(value) for value in STAGE_TOKEN.findall(STAGE_RANGE.sub("", cell))}
+    for low, high in STAGE_RANGE.findall(cell):
+        stages |= set(range(int(low), int(high) + 1))
+    return stages
+
+
+def mapping_rows() -> dict[str, tuple[str, str]]:
+    text = MAPPINGS.read_text(encoding="utf-8")
+    section = text.split("## 1. skill 归属", 1)[1].split("## 2.", 1)[0]
+    rows = re.findall(r"^\| `([a-z0-9-]+)` \| ([^|]+) \| ([^|]+) \| [^|]+ \|$", section, re.M)
+    return {name: (stages, gates) for name, stages, gates in rows}
+
+
+def content_map_rows() -> dict[str, tuple[str, str]]:
+    rows = re.findall(
+        r"^\| `([a-z0-9-]+)` \| ([^|]+) \| ([^|]+) \| [^|]+ \|$",
+        CONTENT_MAP.read_text(encoding="utf-8"),
+        re.M,
+    )
+    return {name: (stages, gates) for name, stages, gates in rows}
+
+
+def stage_coverage() -> dict[int, set[str]]:
+    text = MAPPINGS.read_text(encoding="utf-8")
+    section = text.split("## 2. 阶段覆盖（第 1 节倒排）", 1)[1].split("## 3.", 1)[0]
+    coverage: dict[int, set[str]] = {}
+    current: int | None = None
+    for line in section.splitlines():
+        bullet = re.match(r"^- S([0-7])[^：]*：(.*)$", line)
+        if bullet:
+            current = int(bullet.group(1))
+            coverage[current] = set(SKILL_TOKEN.findall(bullet.group(2)))
+        elif current is not None and line.startswith("  "):
+            coverage[current] |= set(SKILL_TOKEN.findall(line))
+        elif line.strip():
+            current = None
+    return coverage
 
 
 class SkillsMetaTest(unittest.TestCase):
@@ -191,6 +237,33 @@ class SkillsMetaTest(unittest.TestCase):
                     sorted(POINTER.findall(exclusion)),
                     sorted(POINTER.findall(rows[path.parent.name])),
                     "排除指针与 description 不同步",
+                )
+
+    def test_mappings_stage_coverage_is_inversion(self) -> None:
+        rows = mapping_rows()
+        self.assertEqual(
+            sorted(rows),
+            sorted(path.parent.name for path in skill_files()),
+            "mappings 第 1 节行与 skill 目录不一致",
+        )
+        expected = {
+            stage: {name for name, (stages, _gates) in rows.items() if stage in stage_set(stages)}
+            for stage in range(8)
+        }
+        self.assertEqual(stage_coverage(), expected, "mappings 第 2 节不是第 1 节的倒排")
+
+    def test_content_map_mirrors_mappings(self) -> None:
+        mappings = mapping_rows()
+        mirror = content_map_rows()
+        self.assertEqual(sorted(mirror), sorted(mappings), "content-map 的 skill 行与 mappings 不一致")
+        for name, (stages, gates) in mappings.items():
+            with self.subTest(skill=name):
+                mirrored_stages, mirrored_gates = mirror[name]
+                self.assertEqual(stage_set(mirrored_stages), stage_set(stages), "主责阶段与 mappings 不一致")
+                self.assertEqual(
+                    sorted(GATE_TOKEN.findall(mirrored_gates)),
+                    sorted(GATE_TOKEN.findall(gates)),
+                    "门禁与 mappings 不一致",
                 )
 
     @staticmethod
