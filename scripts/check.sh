@@ -204,14 +204,19 @@ versions = {
     "npm-qoder": npmq.get("version"),
     "npm-qwen": npmw.get("version"),
 }
-for relative in json.loads(
+version_files = json.loads(
     (root / "scripts/version-manifests.json").read_text(encoding="utf-8")
-)["versionFiles"]:
+)["versionFiles"]
+if "mcp/package.json" not in version_files:
+    problems.append("版本清单缺少 mcp/package.json")
+for relative in version_files:
     data = json.loads((root / relative).read_text(encoding="utf-8"))
     versions[f"manifest:{relative}"] = data.get("version")
     if relative == "package-lock.json":
         lock_root = (data.get("packages") or {}).get("") or {}
         versions["manifest:package-lock-root"] = lock_root.get("version")
+        lock_mcp = (data.get("packages") or {}).get("mcp") or {}
+        versions["manifest:package-lock-mcp"] = lock_mcp.get("version")
 for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
         problems.append(f"{name} manifest 版本不是 SemVer")

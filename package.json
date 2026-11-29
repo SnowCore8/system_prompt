@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-dsh",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "se-governance DSH bundle：治理章程注入、二十四个覆盖软件工程全生命周期的 skill，以及 se-mcp 工具（经 cordis.patch.yml 挂载）。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
