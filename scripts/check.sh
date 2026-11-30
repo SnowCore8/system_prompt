@@ -190,6 +190,7 @@ fi
 check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
 check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
 check_rules_body "$staged/dsh/rules/global-user-constraints.md"
+[ -s "$staged/dsh/mcp/server.mjs" ] || fail "DSH 包缺少内置 MCP 服务器"
 if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/mcp" <<'PY'
 import json, re, sys
 from pathlib import Path
@@ -240,6 +241,17 @@ if not (qdir / "rules" / "global-user-constraints.md").is_file():
     problems.append("Qoder 包缺少 rules/global-user-constraints.md")
 if qoder.get("rules") != "./rules/":
     problems.append("Qoder 插件未声明 rules 组件")
+if qoder.get("mcpServers") != "./.mcp.json":
+    problems.append("Qoder 插件未声明 mcpServers")
+for relative in (".mcp.json", "mcp/se-mcp.mjs", "mcp/package.json"):
+    if not (qdir / relative).is_file():
+        problems.append(f"Qoder 包缺少 {relative}")
+mcp_config = json.loads((qdir / ".mcp.json").read_text(encoding="utf-8"))
+mcp_server = (mcp_config.get("mcpServers") or {}).get("se-governance") or {}
+if mcp_server.get("command") != "node" or "${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs" not in (
+    mcp_server.get("args") or []
+):
+    problems.append("Qoder 包 .mcp.json 未指向包内服务器")
 
 
 def hook_commands(node):

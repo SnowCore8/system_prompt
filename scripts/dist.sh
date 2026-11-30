@@ -38,7 +38,7 @@ done
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-for tool in git python3 zip; do
+for tool in git python3 node zip; do
   command -v "$tool" >/dev/null 2>&1 || {
     echo "缺少命令: $tool" >&2
     exit 1
@@ -105,11 +105,10 @@ name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
     "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-user-constraints.md",
               "scripts/inject-constraints.js", "scripts/inject-compact.js",
-              "scripts/inject-clock.js"],
+              "scripts/inject-clock.js", ".mcp.json", "mcp/se-mcp.mjs", "mcp/package.json"],
     "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
-            "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json",
-            "mcp/src/tools.mjs", "mcp/src/charter.mjs", "mcp/src/skills.mjs", "mcp/src/root.mjs"],
+            "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
 with zipfile.ZipFile(path) as zf:
@@ -139,7 +138,7 @@ for info in infos:
         problems.append(f"包含 Python 缓存: {info.filename}")
 
 allowed = {
-    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "mcp/", ".mcp.json", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
