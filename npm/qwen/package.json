@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-qwen",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "se-governance Qwen 安装包：承载同版本 se-governance-qwen-*.zip 与校验和。",
   "files": [
     "se-governance-qwen-*.zip",
