@@ -17,11 +17,13 @@
 
 审查类输出是启发式静态匹配，不构成人工审查结论。
 
-## Qoder CLI
+## Qoder
 
-CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.json`；项目级服务器写入 `.mcp.json`。
-两版也可分别用 `qoderclicn mcp add` 与 `qodercli mcp add` 注册同一命令（`--scope user` 写入用户级配置）。
-手动注册：
+插件安装即注册：Qoder 插件包内置单文件服务器 `mcp/se-mcp.mjs`，清单以
+`"mcpServers": "./.mcp.json"` 声明，`.mcp.json` 通过 `${QODER_PLUGIN_ROOT}` 指向包内文件，
+运行时不下载依赖。CN 版与国际版共用同一插件包。
+
+需要独立使用（旧版本插件、其他客户端或自行管理版本）时，可手动注册：
 
 ```json
 {
@@ -34,6 +36,9 @@ CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.js
   }
 }
 ```
+
+CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.json`；项目级服务器写入 `.mcp.json`。
+两版也可分别用 `qoderclicn mcp add` 与 `qodercli mcp add` 注册同一命令（`--scope user` 写入用户级配置）。
 
 ## Qwen Code
 
@@ -55,8 +60,8 @@ CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.js
 
 ## DSH
 
-DSH 经 `dsh-mcp-client` 挂载 MCP 服务器；本套件的 DSH bundle 已内置 `mcp/server.mjs`，在本套件的
-`cordis.patch.yml` 基础上，把服务器挂到 `dsh-mcp-client` 的配置（command 指向包内 `mcp/server.mjs`）。
+DSH 经 `dsh-mcp-client` 挂载 MCP 服务器；本套件的 DSH bundle 内置打包后的单文件 `mcp/server.mjs`
+（含 SDK 与 zod），把服务器挂到 `dsh-mcp-client` 的配置，command 指向包内 `mcp/server.mjs`。
 
 ## 本地冒烟
 

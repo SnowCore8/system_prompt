@@ -47,17 +47,21 @@ case "$1" in
     mkdir -p "$TARGET/rules"
     cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/rules/global-user-constraints.md"
     mkdir -p "$TARGET/mcp"
-    cp -a "$REPO_ROOT/mcp/server.mjs" "$REPO_ROOT/mcp/src" "$TARGET/mcp/"
-    cp "$REPO_ROOT/mcp/package.json" "$TARGET/mcp/"
+    cp "$REPO_ROOT/mcp/package.json" "$TARGET/mcp/package.json"
+    node "$REPO_ROOT/scripts/bundle-mcp.mjs" "$TARGET/mcp/server.mjs"
+    [ -s "$TARGET/mcp/server.mjs" ] || { echo "DSH MCP 打包失败" >&2; exit 1; }
     cp "$REPO_ROOT/plugins/dsh/README.md" "$TARGET/README.md"
     ;;
   qoder)
-    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
+    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$PACKAGE/.mcp.json" "$TARGET/"
     cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    mkdir -p "$TARGET/rules"
+    mkdir -p "$TARGET/rules" "$TARGET/mcp"
     write_rules_entry qoder "$TARGET/rules/global-user-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
+    cp "$REPO_ROOT/mcp/package.json" "$TARGET/mcp/package.json"
+    node "$REPO_ROOT/scripts/bundle-mcp.mjs" "$TARGET/mcp/se-mcp.mjs"
+    [ -s "$TARGET/mcp/se-mcp.mjs" ] || { echo "Qoder MCP 打包失败" >&2; exit 1; }
     ;;
   qwen)
     cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"

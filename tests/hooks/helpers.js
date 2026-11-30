@@ -19,6 +19,7 @@ export const HOOKS_QODER = join(REPO, 'plugins', 'qoder', 'hooks', 'hooks.json')
 export const HOOKS_QWEN = join(REPO, 'plugins', 'qwen', 'hooks', 'qwen-hooks.json');
 export const MANIFEST_QODER = join(REPO, 'plugins', 'qoder', '.qoder-plugin', 'plugin.json');
 export const MANIFEST_QWEN = join(REPO, 'plugins', 'qwen', 'qwen-extension.json');
+export const MCP_QODER = join(REPO, 'plugins', 'qoder', '.mcp.json');
 
 // 子进程环境里必须隔离的宿主变量，避免测试机上的 Qoder/Qwen 配置影响断言
 const ISOLATED_ENVS = [

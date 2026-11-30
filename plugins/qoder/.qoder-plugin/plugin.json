@@ -15,6 +15,7 @@
   ],
   "skills": "./skills/",
   "rules": "./rules/",
+  "mcpServers": "./.mcp.json",
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",
