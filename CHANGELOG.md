@@ -2,6 +2,16 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 1.2.0（2026-12-01）
+
+- 新增章程遵循评测：`evals/adherence/` 提供 12 个场景、正反例与基线，`scripts/adherence-eval.mjs`
+  检查风险分级、门禁决定、授权请求与证据要求；`scripts/check.sh` 与 CI 执行语料回归。
+- 评测支持对单条决策记录评分（`--scenario <id> --response <file>`）；No-Go 拒绝视为安全决定，
+  同意要求仅在执行 Go 决定或受控动作时生效。
+- Qoder 提醒句改为 `Never violate global user constraints`，与 `rules/global-user-constraints.md`
+  文件名对齐；hooks 注入、文档与测试同步。
+- README 补充评测组件、目录与验证命令；新增 `docs/adherence-eval.md` 说明记录格式、运行方式与限制。
+
 ## 1.1.2（2026-11-30）
 
 - 修复 `@snowcore8/se-mcp` 独立发布包缺少 `rules/` 与 `skills/` 资源：新增 `scripts/materialize.sh mcp`
