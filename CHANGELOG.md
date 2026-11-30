@@ -2,6 +2,14 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 1.4.0（2026-12-01）
+
+- Qwen Code 扩展内置单文件 MCP 服务器：`qwen-extension.json` 声明 `mcpServers`，以
+  `${extensionPath}` 指向包内 `mcp/se-mcp.mjs`；安装扩展即注册，运行时不再依赖 npx。
+- 修复 release 工作流在清理 node_modules 之后才组装 npm 包导致 esbuild 缺失的问题：npm 包准备
+  与 SBOM 生成顺序调整。
+- `materialize.sh`、`dist.sh` 与 `check.sh` 同步校验 Qwen 包内服务器与清单声明；第三方声明更新。
+
 ## 1.3.0（2026-12-01）
 
 - Qoder 插件内置单文件 MCP 服务器：构建时用 esbuild 打包 `mcp/server.mjs`，清单声明
