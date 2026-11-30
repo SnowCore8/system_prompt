@@ -58,7 +58,7 @@ test('单文件服务器可独立握手并调用工具', async (t) => {
   assert.equal(init.result.serverInfo.version, VERSION);
 
   const list = await rpcCall(child, { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
-  assert.equal(list.result.tools.length, 8);
+  assert.equal(list.result.tools.length, 9);
 
   const risk = await rpcCall(child, {
     jsonrpc: '2.0',
