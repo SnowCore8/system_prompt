@@ -15,7 +15,7 @@ Qoder 插件：以插件包 `rules/` 提供治理章程（Qoder IDE 作为 Rules
 | 事件 | 注入内容 | 生命周期作用 |
 |---|---|---|
 | `SessionStart`（`matcher: compact`） | 一句章程提醒与两行时间 | 压缩后恢复门禁判断依据 |
-| `UserPromptSubmit` | `Never violate the se-governance charter.` 提醒加三行时间 | 每轮请求重申章程与时间基准 |
+| `UserPromptSubmit` | `Never violate global user constraints` 提醒加三行时间 | 每轮请求重申章程与时间基准 |
 | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | 一行时间 | 记录工具动作的时间基准 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾时不留残留状态 |
 
