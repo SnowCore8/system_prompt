@@ -298,6 +298,15 @@ for key in ("skills", "commands"):
         problems.append(f"Qwen 扩展的 {key} 路径不存在")
 if not (wdir / "constraints/global-user-constraints.md").is_file():
     problems.append("Qwen 包缺少 constraints/global-user-constraints.md")
+qwen_mcp = (qwen.get("mcpServers") or {}).get("se-governance") or {}
+qwen_mcp_args = qwen_mcp.get("args") or []
+if qwen_mcp.get("command") != "node" or not any(
+    arg.endswith("/mcp/se-mcp.mjs") or arg.endswith("${/}mcp${/}se-mcp.mjs") for arg in qwen_mcp_args
+):
+    problems.append("Qwen 扩展未指向包内 MCP 服务器")
+for relative in ("mcp/se-mcp.mjs", "mcp/package.json"):
+    if not (wdir / relative).is_file():
+        problems.append(f"Qwen 包缺少 {relative}")
 if (wdir / "rules").exists():
     problems.append("Qwen 包不应包含 rules/")
 if not (wdir / "scripts").is_dir():

@@ -86,4 +86,12 @@ describe('约束注入配置', () => {
     assert.equal(server.command, 'node');
     assert.deepEqual(server.args, ['$' + '{QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs']);
   });
+
+  it('Qwen 扩展声明并指向内置 MCP 服务器', () => {
+    const manifest = JSON.parse(readFileSync(MANIFEST_QWEN, 'utf-8'));
+    const server = manifest.mcpServers['se-governance'];
+    assert.equal(server.command, 'node');
+    const expected = ['$' + '{extensionPath}', '$' + '{/}mcp', '$' + '{/}se-mcp.mjs'].join('');
+    assert.deepEqual(server.args, [expected]);
+  });
 });

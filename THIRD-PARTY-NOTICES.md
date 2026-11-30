@@ -4,7 +4,7 @@
 
 ## 随制品分发的第三方代码
 
-Qoder 插件与 DSH bundle 内置打包后的 MCP 服务器（`mcp/se-mcp.mjs` 与 `mcp/server.mjs`），
+Qoder 插件、Qwen Code 扩展与 DSH bundle 内置打包后的 MCP 服务器（`mcp/se-mcp.mjs` 与 `mcp/server.mjs`），
 其中包含以下运行时依赖：
 
 | 依赖 | 版本 | 许可证 |

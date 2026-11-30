@@ -66,11 +66,14 @@ case "$1" in
   qwen)
     cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
     cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    mkdir -p "$TARGET/constraints"
+    mkdir -p "$TARGET/constraints" "$TARGET/mcp"
     cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/constraints/global-user-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
     rm -f "$TARGET/scripts/inject-constraints.js" "$TARGET/scripts/inject-compact.js"
+    cp "$REPO_ROOT/mcp/package.json" "$TARGET/mcp/package.json"
+    node "$REPO_ROOT/scripts/bundle-mcp.mjs" "$TARGET/mcp/se-mcp.mjs"
+    [ -s "$TARGET/mcp/se-mcp.mjs" ] || { echo "Qwen MCP 打包失败" >&2; exit 1; }
     ;;
   mcp)
     # 独立 MCP 包：清单与源码来自 mcp/，运行期与仓库同形读取包根 rules/ 与 skills/
