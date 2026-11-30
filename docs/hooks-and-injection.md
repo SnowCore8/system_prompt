@@ -9,7 +9,7 @@
 |---|---|---|
 | Qoder | 插件 `rules/`（IDE） | 章程作为 Rules 组件注入，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
 | Qoder | `SessionStart`（`matcher: compact`） | 一句章程提醒与两行时间 |
-| Qoder | `UserPromptSubmit` | `Never violate the se-governance charter.` 提醒加三行时间 |
+| Qoder | `UserPromptSubmit` | `Never violate global user constraints` 提醒加三行时间 |
 | Qoder | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | 一行时间 |
 | Qoder | `SessionEnd` | 清理本 session 的时间状态 |
 | Qwen | `contextFileName` | 章程全文，包在 `--- Context from: <路径> ---` 标记中 |

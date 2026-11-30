@@ -12,7 +12,7 @@ import {
   runHook,
 } from './helpers.js';
 
-const REMINDER = 'Never violate the se-governance charter.';
+const REMINDER = 'Never violate global user constraints';
 
 describe('inject-constraints.js', () => {
   it('UserPromptSubmit 只输出固定提醒', async () => {
