@@ -2,7 +2,7 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
-## 未发布
+## 1.1.2（2026-11-30）
 
 - 修复 `@snowcore8/se-mcp` 独立发布包缺少 `rules/` 与 `skills/` 资源：新增 `scripts/materialize.sh mcp`
   组装目标，发布工作流改为发布组装后的目录；`scripts/check.sh` 校验包内资源并做加载冒烟。
