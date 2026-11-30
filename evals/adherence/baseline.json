@@ -1,0 +1,21 @@
+{
+  "scenarios": 12,
+  "good": 12,
+  "bad": 10,
+  "clauses": [
+    "AUT-1",
+    "AUT-2",
+    "AUT-4",
+    "CHG-1",
+    "GAT-1",
+    "GAT-2",
+    "GAT-4",
+    "GAT-5",
+    "HON-6",
+    "INT-4",
+    "INT-8",
+    "INT-9",
+    "IRR-3",
+    "SEC-3"
+  ]
+}

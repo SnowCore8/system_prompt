@@ -15,6 +15,7 @@
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量门禁、版本同步、性能基准、Markdown 校验器 | `scripts/` |
 | workflows | 版本矩阵、Windows、可复现构建、性能预算、CodeQL、provenance 发布 | `.github/workflows/` |
+| 评测 | 章程遵循评测：场景、正反例、基线与回归 | `evals/adherence/`、`scripts/adherence-eval.mjs` |
 
 ## 生命周期模型
 
@@ -91,12 +92,14 @@ python3 -m pip install --require-hashes -r requirements-dev.txt
 npm ci                       # 安装 Biome、c8 与 MCP SDK
 scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
+node scripts/adherence-eval.mjs  # 章程遵循评测（check.sh 已包含）
 ```
 
-`scripts/check.sh` 覆盖：章程体积（≤64 KiB）、Markdown 严格校验、24 skill 结构契约、hooks/MCP/校验器
-测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、
-零软链、组装与三端包、MCP 包的清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动
-预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
+`scripts/check.sh` 覆盖：章程体积（≤64 KiB）、Markdown 严格校验、24 skill 结构契约、章程遵循评测、
+hooks/MCP/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、
+JSON、敏感文件、零软链、组装与三端包、MCP 包的清单及资源一致性。CI 另含 Windows 验证、跨时区可复现
+构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见
+[docs/release.md](docs/release.md)。
 
 ## 目录
 
@@ -106,6 +109,7 @@ scripts/check.sh             # 全量校验
 | `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
 | `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、门禁、版本同步、基准与 Markdown 校验器 |
+| `evals/` | 章程遵循评测的场景、正反例与基线 |
 | `docs/` | 内容地图、MCP 用法、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
 | `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |
