@@ -2,6 +2,15 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 1.3.0（2026-12-01）
+
+- Qoder 插件内置单文件 MCP 服务器：构建时用 esbuild 打包 `mcp/server.mjs`，清单声明
+  `"mcpServers": "./.mcp.json"`，`.mcp.json` 以 `${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs` 启动；
+  安装插件即注册，运行时不再通过 npx 拉取 npm 包。DSH bundle 同步改为打包后的 `mcp/server.mjs`。
+- 新增构建依赖 esbuild（0.28.2）与 `scripts/bundle-mcp.mjs`；`materialize.sh`、`dist.sh` 与
+  `check.sh` 校验包内服务器与清单声明；MCP 测试新增单文件握手用例。
+- 第三方声明更新：补充分发制品内置的 MCP 运行时依赖与 esbuild，并对齐 Python 校验依赖版本。
+
 ## 1.2.0（2026-12-01）
 
 - 新增章程遵循评测：`evals/adherence/` 提供 12 个场景、正反例与基线，`scripts/adherence-eval.mjs`
