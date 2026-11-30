@@ -1,6 +1,6 @@
 # MCP 用法
 
-`@snowcore8/se-mcp` 是套件的 MCP 服务器（stdio），提供 8 个工具。安装方式分三端。
+`@snowcore8/se-mcp` 是套件的 MCP 服务器（stdio），提供 9 个工具。安装方式分三端。
 
 ## 工具
 
@@ -9,13 +9,16 @@
 | `constraints_check` | `text` | 命中的章程条款编号与标题，附启发式审查免责声明 |
 | `risk_classify` | `files?`、`shared?`、`production?`、`irreversible?` | R0/R1/R2 与依据 |
 | `gate_record` | `gate`、`decision`、`evidence`、`conditions?`、`owner?`、`nextGate?` | 门禁记录模板 |
+| `gate_check` | `gate`、`decision`、`evidence[]`、`conditions?`、`owner?`、`due?`、`closureEvidence?` | 缺失证据、未知键、条件字段缺失与 `ready_for_go` |
 | `list_skills` | 无 | 24 个 skill 的名称与触发描述 |
 | `lifecycle_stage` | `kind`（question/requirement/design/build/verify/release/operate/retire） | 建议阶段、门禁与最低证据 |
 | `change_assessment` | `baseline`、`change`、`reason` | 变更请求与影响评估模板 |
 | `release_checklist` | 无 | G5 发布检查单 |
 | `retrospective` | 无 | G7 复盘模板 |
 
-审查类输出是启发式静态匹配，不构成人工审查结论。
+审查类输出是启发式静态匹配，不构成人工审查结论。`gate_check` 的证据键按 G0–G7 的最低证据表定义（如 G4
+的 `test_output`、`security_compliance`、`performance_concurrency`、`acceptance_conclusion`、
+`independent_review`），未知键会被单独报告。
 
 ## Qoder
 

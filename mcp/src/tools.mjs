@@ -48,6 +48,104 @@ export function stageAdvice(kind) {
   return { ...entry, note: DISCLAIMER };
 }
 
+export const GATE_EVIDENCE = {
+  G0: {
+    request_restatement: '请求复述',
+    authorization: '授权依据',
+    risk_level: '风险级别',
+    owner: '负责人',
+    stop_conditions: '停止条件',
+  },
+  G1: {
+    requirements: '需求与用户',
+    outcome_metrics: '结果指标',
+    benefit_baseline: '收益基线',
+    options: '选项比较',
+    security_privacy_initial: '初步安全与隐私判断',
+  },
+  G2: {
+    scope: '范围与非范围',
+    acceptance: '验收标准',
+    design: '设计或 ADR',
+    task_breakdown: '任务拆分',
+    test_strategy: '测试策略',
+    risk_register: '风险登记',
+    rollback_plan: '回滚计划',
+  },
+  G3: {
+    runnable_increment: '可运行增量',
+    tests: '相关测试',
+    review: '评审结论',
+    dod: 'DoD 检查',
+    docs: '文档更新',
+  },
+  G4: {
+    test_output: '测试输出',
+    security_compliance: '安全与合规结论',
+    performance_concurrency: '性能与并发证据',
+    acceptance_conclusion: '验收结论',
+    independent_review: '独立审查',
+  },
+  G5: {
+    version_artifacts: '版本与制品',
+    cicd_record: 'CI/CD 记录',
+    rollback_drill: '回滚演练',
+    observability: '可观测性',
+    announcement: '通告',
+    production_authorization: '生产授权',
+  },
+  G6: {
+    monitoring_alerts: '监控告警',
+    oncall_escalation: '值守升级',
+    recovery_drill: '恢复演练',
+    incidents_improvements: '事故记录与改进项',
+  },
+  G7: {
+    benefit_comparison: '收益对照',
+    deviations: '偏差',
+    retrospective_actions: '复盘行动',
+    retirement_archive: '退役与归档',
+    handover: '交接',
+    open_risks: '未关闭风险',
+  },
+};
+
+export const GATE_DECISIONS = ['Go', 'Conditional Go', 'Hold', 'Recycle', 'No-Go'];
+
+export function checkGate({ gate, decision, evidence = [], conditions, owner, due, closureEvidence }) {
+  const required = GATE_EVIDENCE[gate];
+  const problems = [];
+  if (!required) problems.push(`未知门禁: ${gate}`);
+  if (!GATE_DECISIONS.includes(decision)) problems.push(`门禁决定不在六种之内: ${decision}`);
+  const keys = new Set(evidence);
+  const known = required ? Object.keys(required) : [];
+  const unknownEvidence = [...keys].filter((key) => !known.includes(key));
+  const missingEvidence = known.filter((key) => !keys.has(key));
+  const missingConditionalFields = [];
+  if (decision === 'Conditional Go') {
+    if (!conditions) missingConditionalFields.push('conditions');
+    if (!owner) missingConditionalFields.push('owner');
+    if (!due) missingConditionalFields.push('due');
+    if (!closureEvidence) missingConditionalFields.push('closureEvidence');
+  }
+  const readyForGo =
+    problems.length === 0 &&
+    (decision === 'Go' || decision === 'Conditional Go') &&
+    missingEvidence.length === 0 &&
+    missingConditionalFields.length === 0;
+  return {
+    gate,
+    decision,
+    required_evidence: required ? Object.entries(required).map(([key, label]) => ({ key, label })) : [],
+    missing_evidence: missingEvidence,
+    unknown_evidence: unknownEvidence,
+    missing_conditional_fields: missingConditionalFields,
+    ready_for_go: readyForGo,
+    problems,
+    note: DISCLAIMER,
+  };
+}
+
 export function changeTemplate({ baseline, change, reason }) {
   const lines = ['## 变更请求', ''];
   lines.push(`- 原基线：${baseline || '（待补充）'}`);
@@ -144,6 +242,26 @@ export function registerTools(server) {
         content: [{ type: 'text', text: gateTemplate({ gate, decision, evidence, conditions, owner, nextGate }) }],
       };
     },
+  );
+
+  server.registerTool(
+    'gate_check',
+    {
+      description:
+        '校验门禁证据完整性：按 G0–G7 最低证据键检查 Go/Conditional Go 是否成立，返回缺失项、未知键与条件字段缺失',
+      inputSchema: z.object({
+        gate: z.enum(['G0', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']).describe('门禁编号'),
+        decision: z.enum(GATE_DECISIONS).describe('门禁决定；Defer 仅用于组合层'),
+        evidence: z.array(z.string()).describe('已具备的证据键，键表见 docs/mcp-usage.md'),
+        conditions: z.string().optional().describe('Conditional Go 的条件'),
+        owner: z.string().optional().describe('Conditional Go 的负责人'),
+        due: z.string().optional().describe('Conditional Go 的到期日'),
+        closureEvidence: z.string().optional().describe('Conditional Go 的关闭证据'),
+      }),
+    },
+    async (input) => ({
+      content: [{ type: 'text', text: JSON.stringify(checkGate(input), null, 2) }],
+    }),
   );
 
   server.registerTool(

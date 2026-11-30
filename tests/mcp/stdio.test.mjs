@@ -55,6 +55,7 @@ test('stdio 冒烟：initialize → tools/list → tools/call', async (t) => {
     'constraints_check',
     'risk_classify',
     'gate_record',
+    'gate_check',
     'list_skills',
     'lifecycle_stage',
     'change_assessment',
@@ -79,6 +80,20 @@ test('stdio 冒烟：initialize → tools/list → tools/call', async (t) => {
       },
     ],
     ['list_skills', {}],
+    [
+      'gate_check',
+      {
+        gate: 'G4',
+        decision: 'Go',
+        evidence: [
+          'test_output',
+          'security_compliance',
+          'performance_concurrency',
+          'acceptance_conclusion',
+          'independent_review',
+        ],
+      },
+    ],
     ['lifecycle_stage', { kind: 'release' }],
     ['change_assessment', { baseline: 'A', change: 'B', reason: 'C' }],
     ['release_checklist', {}],

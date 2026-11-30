@@ -11,7 +11,7 @@
 |---|---|---|
 | 治理章程 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤64 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 24 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
-| MCP | 8 个工具：条款审查、风险分级、门禁记录、skill 索引、阶段建议、变更评估、发布检查单、复盘模板 | `mcp/`（`@snowcore8/se-mcp`，stdio）；Qoder 插件、Qwen 扩展与 DSH bundle 内置打包后的单文件服务器 |
+| MCP | 9 个工具：条款审查、风险分级、门禁记录、门禁证据校验、skill 索引、阶段建议、变更评估、发布检查单、复盘模板 | `mcp/`（`@snowcore8/se-mcp`，stdio）；Qoder 插件、Qwen 扩展与 DSH bundle 内置打包后的单文件服务器 |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量门禁、版本同步、性能基准、Markdown 校验器 | `scripts/` |
 | workflows | 版本矩阵、Windows、可复现构建、性能预算、CodeQL、provenance 发布 | `.github/workflows/` |
@@ -45,13 +45,14 @@
 
 ## MCP
 
-`@snowcore8/se-mcp` 提供 8 个工具，注册方式见 [docs/mcp-usage.md](docs/mcp-usage.md)：
+`@snowcore8/se-mcp` 提供 9 个工具，注册方式见 [docs/mcp-usage.md](docs/mcp-usage.md)：
 
 | 工具 | 用途 |
 |---|---|
 | `constraints_check` | 对请求/方案/命令做章程条款级静态审查（启发式，不构成人工审查结论） |
 | `risk_classify` | 按文件数、共享、生产与不可逆性判定 R0/R1/R2 |
 | `gate_record` | 生成 G0–G7 门禁记录模板 |
+| `gate_check` | 按门禁最低证据表校验证据完整性，返回缺失项与 `ready_for_go` |
 | `list_skills` | 列出 24 个 skill 与触发描述 |
 | `lifecycle_stage` | 按请求类型建议阶段、门禁与最低证据 |
 | `change_assessment` | 基线变更请求与影响评估模板 |
