@@ -52,6 +52,18 @@ jobs:
       # runner 没有 qoderclicn，插件校验在本地发布前完成；此处用 --no-validate 换取可重复构建
       - name: 构建制品
         run: ./scripts/dist.sh --no-validate --require-tag
+      # 组装需要 npm ci 安装的 esbuild，必须早于清理 node_modules
+      - name: 准备三个 npm 包
+        run: |
+          scripts/materialize.sh dsh /tmp/npm-dsh
+          for p in qoder qwen; do
+            mkdir -p "/tmp/npm-$p"
+            cp "npm/$p/package.json" "npm/$p/README.md" "/tmp/npm-$p/"
+            cp se-governance-$p-*.zip se-governance-$p-*.sha256 "/tmp/npm-$p/"
+            cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md "/tmp/npm-$p/"
+          done
+      - name: 准备 MCP 包
+        run: scripts/materialize.sh mcp /tmp/npm-mcp
       - name: 清理 JS 依赖
         run: rm -rf node_modules
       - name: 生成 SBOM
@@ -74,15 +86,6 @@ jobs:
           for file in se-governance-*.zip sbom.spdx.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
           done
-      - name: 准备三个 npm 包
-        run: |
-          scripts/materialize.sh dsh /tmp/npm-dsh
-          for p in qoder qwen; do
-            mkdir -p "/tmp/npm-$p"
-            cp "npm/$p/package.json" "npm/$p/README.md" "/tmp/npm-$p/"
-            cp se-governance-$p-*.zip se-governance-$p-*.sha256 "/tmp/npm-$p/"
-            cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md "/tmp/npm-$p/"
-          done
       - name: 发布三个 npm 包
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -90,8 +93,6 @@ jobs:
           for p in dsh qoder qwen; do
             npm publish "/tmp/npm-$p" --access public --provenance
           done
-      - name: 准备 MCP 包
-        run: scripts/materialize.sh mcp /tmp/npm-mcp
       - name: 发布 MCP 包
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
