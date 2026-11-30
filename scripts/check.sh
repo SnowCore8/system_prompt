@@ -116,6 +116,9 @@ echo "== JS 测试与覆盖率 =="
 npm run --silent coverage:js || fail "JS 测试与覆盖率"
 rm -rf coverage
 
+echo "== 章程遵循评测 =="
+node scripts/adherence-eval.mjs || fail "章程遵循评测"
+
 echo "== shellcheck =="
 if command -v shellcheck >/dev/null 2>&1; then
   shellcheck scripts/dist.sh scripts/check.sh scripts/assemble.sh scripts/materialize.sh || fail "shellcheck"
