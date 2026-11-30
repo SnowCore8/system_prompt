@@ -106,7 +106,8 @@ required = {
     "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-user-constraints.md",
               "scripts/inject-constraints.js", "scripts/inject-compact.js",
               "scripts/inject-clock.js", ".mcp.json", "mcp/se-mcp.mjs", "mcp/package.json"],
-    "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md"],
+    "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md",
+             "mcp/se-mcp.mjs", "mcp/package.json"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
@@ -139,7 +140,7 @@ for info in infos:
 
 allowed = {
     "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "mcp/", ".mcp.json", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
-    "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
 for entry in names:

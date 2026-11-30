@@ -42,7 +42,10 @@ CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.js
 
 ## Qwen Code
 
-在 `~/.qwen/settings.json` 注册：
+扩展安装即注册：`qwen-extension.json` 以 `"mcpServers"` 声明服务器，`args` 使用
+`${extensionPath}${/}mcp${/}se-mcp.mjs` 指向包内文件，运行时不下载依赖。
+
+需要独立使用（旧版本扩展或其他场景）时，可在 `~/.qwen/settings.json` 注册：
 
 ```json
 {
