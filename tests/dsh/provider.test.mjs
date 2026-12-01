@@ -11,6 +11,8 @@ import {
   NAME,
   PROVIDER,
   RANK,
+  REMINDER,
+  REMINDER_SOURCE,
   SECTION_NAME,
   SECTION_ORDER,
   SOURCE,
@@ -66,6 +68,7 @@ async function withIsolatedUserHomes(t, callback) {
 function createContext() {
   const factories = []
   const sections = []
+  const handlers = {}
   const ctx = {
     skills: {
       registerProvider(factory) {
@@ -77,10 +80,14 @@ function createContext() {
         sections.push(entry)
       },
     },
+    on(event, handler) {
+      handlers[event] ??= []
+      handlers[event].push(handler)
+    },
   }
   apply(ctx)
   assert.equal(factories.length, 1)
-  return { provider: factories[0](), sections }
+  return { provider: factories[0](), sections, handlers }
 }
 
 test('constants keep the bundle identity and injection contract', () => {
@@ -92,6 +99,8 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SECTION_NAME, 'se-governance')
   assert.equal(SECTION_ORDER, 400)
   assert.equal(CONSTRAINTS_MAX_BYTES, 64 * 1024)
+  assert.equal(REMINDER, 'Never violate global user constraints')
+  assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
 })
 
 test('index exports the bundle identity and re-exports legacy helpers', () => {
@@ -295,6 +304,27 @@ test('apply registers only the constraints section', async (t) => {
     assert.equal(sections.length, 1)
     assert.equal(sections[0].order, SECTION_ORDER)
     assert.equal(sections[0].interpolate, false)
+  })
+})
+
+test('apply injects the reminder for every user message', async (t) => {
+  await withIsolatedUserHomes(t, async () => {
+    const { handlers } = createContext()
+    const injected = []
+    const agent = {
+      inject(message) {
+        injected.push(message)
+      },
+    }
+    const handler = handlers['agent/inbox/inserted'][0]
+    handler({ agent, message: { source: { kind: 'user' } } })
+    handler({ agent, message: { source: { kind: 'tool' } } })
+    handler({ agent, message: { source: { kind: REMINDER_SOURCE } } })
+    assert.equal(injected.length, 1)
+    assert.deepEqual(injected[0], {
+      content: [{ type: 'text', text: REMINDER }],
+      source: { kind: REMINDER_SOURCE },
+    })
   })
 })
 

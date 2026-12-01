@@ -15,6 +15,7 @@
 | Qwen | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 |
 | Qwen | `SessionStart` / `UserPromptSubmit` | 当前时间；`UserPromptSubmit` 的上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
 | DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
+| DSH | `agent/inbox/inserted`（`source.kind = user`） | `Never violate global user constraints`；每条用户消息注入一次，作为下一步的用户角色上下文 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为
   `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`。
