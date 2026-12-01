@@ -1,4 +1,4 @@
-/** 加载治理章程并建立条款索引。 */
+/** 加载全局用户约束并建立条款索引。 */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

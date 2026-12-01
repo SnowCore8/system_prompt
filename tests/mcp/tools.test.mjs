@@ -12,7 +12,7 @@ import {
   stageAdvice,
 } from '../../mcp/src/tools.mjs';
 
-test('章程条款索引可解析', () => {
+test('全局用户约束条款索引可解析', () => {
   const all = clauses();
   for (const clause of all) {
     assert.ok(clause.id && clause.title, '条款缺少编号或标题');

@@ -14,7 +14,7 @@ function workspace(t, name) {
 
 function addResources(base) {
   mkdirSync(join(base, 'rules'), { recursive: true });
-  writeFileSync(join(base, 'rules', 'global-user-constraints.md'), '# 测试章程\n');
+  writeFileSync(join(base, 'rules', 'global-user-constraints.md'), '# 测试全局用户约束\n');
   mkdirSync(join(base, 'skills'), { recursive: true });
 }
 

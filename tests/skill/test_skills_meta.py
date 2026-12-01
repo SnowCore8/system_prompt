@@ -268,14 +268,14 @@ class SkillsMetaTest(unittest.TestCase):
         section = charter.split("### 2.6", 1)[1].split("### 2.7", 1)[0]
         rows = mapping_rows()
         entries = re.findall(r"^\| (S[0-7](?:/S[0-7])*)[^|]*\| ([^|]+) \|", section, re.M)
-        self.assertTrue(entries, "未解析到章程 2.6 的 skill 索引表")
+        self.assertTrue(entries, "未解析到全局用户约束 2.6 的 skill 索引表")
         for stages, skills in entries:
             for stage in re.findall(r"S([0-7])", stages):
                 for name in SKILL_TOKEN.findall(skills):
                     with self.subTest(skill=name, stage=stage):
                         self.assertIn(
                             int(stage), stage_set(rows[name][0]),
-                            f"章程 {stages} 行列出 {name}，但其主责阶段不含 S{stage}",
+                            f"全局用户约束 {stages} 行列出 {name}，但其主责阶段不含 S{stage}",
                         )
 
     def test_gate_failure_actions_name_decisions(self) -> None:

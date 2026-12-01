@@ -7,7 +7,7 @@
 
 ## 范围与优先级
 
-- 本文件仅约束本仓库的维护工作；与全局治理章程冲突时，以章程为准。
+- 本文件仅约束本仓库的维护工作；与全局用户约束冲突时，以全局用户约束为准。
 - 只修改被请求的内容；仓库为唯一真源，不另建副本；`old/` 只读归档。
 - 代码注释与文档注释使用中文；第三方引入代码保留其原文注释。
 - 开发入口由 `scripts/assemble.sh` 生成到 `.dsh`、`.qoder`、`.qwen`；生成目录不提交，不依赖软链。
@@ -16,7 +16,7 @@
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 章程 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/`；Qoder/Qwen 项目入口前置表头，Qwen `constraints/` 与 DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
+| 全局用户约束 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/`；Qoder/Qwen 项目入口前置表头，Qwen `constraints/` 与 DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、`.qwen/skills`、包内 `skills/` |
 | MCP | `mcp/` | DSH bundle 内置；随三端分发，不单独发布 |
 | hooks | `shared/scripts/` | Qoder/Qwen 包的 `scripts/` |
@@ -63,7 +63,7 @@
 ## 文档变更
 
 - 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异必须与实际清单一致，不得虚构命令或行为。
-- 文档提到的 skill 数量保持 19；章程上限保持 128 KiB（131,072 字节）。
+- 文档提到的 skill 数量保持 19；全局用户约束上限保持 128 KiB（131,072 字节）。
 - 相对链接必须指向存在的文件；行宽不超过 200 字符，不使用制表符，文件以单个换行结尾。
 
 ## 校验与打包
@@ -72,7 +72,7 @@
 - 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由
   `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12
   重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖章程体积（≤128 KiB）、Markdown、19 skill 结构契约、校验器/hooks/MCP
+- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、19 skill 结构契约、校验器/hooks/MCP
   测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
   三端包、MCP 包的清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要
   工具时脚本直接退出 2。

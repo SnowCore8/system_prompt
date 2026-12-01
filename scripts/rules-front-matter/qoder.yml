@@ -1,6 +1,6 @@
 ---
 name: global-user-constraints
-description: 全局治理章程；智能体回答任何问题前必须遵守
+description: 全局用户约束；智能体回答任何问题前必须遵守
 trigger: always_on
 alwaysApply: true
 ---

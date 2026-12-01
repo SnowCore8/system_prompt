@@ -1,6 +1,6 @@
 # se-governance：软件工程治理套件
 
-面向编码智能体的完整治理套件：一份治理章程 + 19 个 skill + MCP 工具服务器 + hooks + 工程脚本与 CI，
+面向编码智能体的完整治理套件：一份全局用户约束 + 19 个 skill + MCP 工具服务器 + hooks + 工程脚本与 CI，
 覆盖软件产品的全生命周期——从提出需求，经设计、构建、验证、发布、运维，到收尾退役。
 
 维护者：SnowCore8。治理与发布见 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
@@ -9,7 +9,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 治理章程 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
+| 全局用户约束 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 19 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
 | MCP | 8 个工具：风险分级、门禁记录、门禁证据校验、skill 索引、阶段建议、变更评估、发布检查单、复盘模板 | `mcp/`（stdio）；Qoder 插件、Qwen 扩展与 DSH bundle 内置打包后的单文件服务器 |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
@@ -94,7 +94,7 @@ scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
 ```
 
-`scripts/check.sh` 覆盖：章程体积（≤128 KiB）、Markdown 严格校验、19 skill 结构契约、hooks/MCP/校验器
+`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、19 skill 结构契约、hooks/MCP/校验器
 测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、
 零软链、组装与三端包、MCP 包的清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动
 预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见
@@ -104,7 +104,7 @@ scripts/check.sh             # 全量校验
 
 | 路径 | 作用 |
 |---|---|
-| `rules/`、`skills/`、`mcp/`、`shared/` | 唯一真源：章程、19 个 skill、MCP 服务器、hooks |
+| `rules/`、`skills/`、`mcp/`、`shared/` | 唯一真源：全局用户约束、19 个 skill、MCP 服务器、hooks |
 | `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
 | `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、门禁、版本同步、基准与 Markdown 校验器 |

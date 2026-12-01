@@ -7,7 +7,7 @@
 
 | 层 | 内容 | 载体 |
 |---|---|---|
-| 章程 | 8 阶段与 8 门禁的不可跳过判定、五组横向不变量 | `rules/global-user-constraints.md` |
+| 全局用户约束 | 8 阶段与 8 门禁的不可跳过判定、五组横向不变量 | `rules/global-user-constraints.md` |
 | 生命周期层 | 阶段活动、门禁判据、风险分级、角色、工件、度量、组合 | `skills/project-lifecycle/` |
 | 专业 skill 层 | 各阶段的规则、维度与检查表 | 其余 23 个 skill |
 | MCP | 风险分级、门禁与生命周期模板工具 | `mcp/` |

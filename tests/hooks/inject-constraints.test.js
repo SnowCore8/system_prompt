@@ -24,7 +24,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 不再注入章程全文', async () => {
+  it('SessionStart 不再注入全局用户约束全文', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
       hook_event_name: 'SessionStart',
       source: 'startup',

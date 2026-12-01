@@ -1,7 +1,7 @@
 {
   "name": "@snowcore8/se-dsh",
   "version": "2.0.0",
-  "description": "se-governance DSH bundle：治理章程注入、十九个覆盖软件工程全生命周期的 skill，以及内置的 MCP 工具（mcp/）。",
+  "description": "se-governance DSH bundle：全局用户约束注入、十九个覆盖软件工程全生命周期的 skill，以及内置的 MCP 工具（mcp/）。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
   "workspaces": [

@@ -330,7 +330,7 @@ charter_copy = mdir / "rules" / "global-user-constraints.md"
 if charter_copy.is_file() and charter_copy.read_text(encoding="utf-8") != (
     root / "rules/global-user-constraints.md"
 ).read_text(encoding="utf-8"):
-    problems.append("MCP 包章程与真源不一致")
+    problems.append("MCP 包全局用户约束与真源不一致")
 mcp_skills = list((mdir / "skills").glob("*/SKILL.md")) if (mdir / "skills").is_dir() else []
 if len(mcp_skills) != 19:
     problems.append(f"MCP 包 skill 数量为 {len(mcp_skills)}，应为 19")
@@ -367,7 +367,7 @@ if ! node --input-type=module -e "
   const charter = await import(pathToFileURL(join(root, 'src/charter.mjs')));
   const skills = await import(pathToFileURL(join(root, 'src/skills.mjs')));
   if (charter.clauses().length === 0) {
-    console.error('MCP 包未加载章程');
+    console.error('MCP 包未加载全局用户约束');
     process.exit(1);
   }
   if (skills.listSkills().length !== 19) {
