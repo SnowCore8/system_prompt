@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-dsh",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "se-governance DSH bundle：全局用户约束注入与十九个覆盖软件工程全生命周期的 skill。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
