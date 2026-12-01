@@ -2,7 +2,14 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
-## 未发布
+## 2.0.1（2026-12-01）
+
+### 兼容性
+
+- DSH bundle 的 `engines.dsh` 收紧为 `^0.2.3-alpha.3`：DSH 0.2.2 及更早版本会被拒绝。
+  仍在使用旧版 DSH 的安装继续使用 2.0.0，或先升级 DSH 再升级本包。
+
+### 本次变更
 
 - DSH bundle 补齐展示资源：新增 `locale/en.json`、`locale/zh.json`、`icon.svg`、
   `docs/DETAIL.md`、`docs/DETAIL.zh.md` 与 `docs/preview.svg`；`package.json` 增加
