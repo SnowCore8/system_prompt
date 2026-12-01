@@ -18,7 +18,6 @@ Qoder 插件、Qwen Code 扩展与 DSH bundle 内置打包后的 MCP 服务器�
 | fast-uri | 3.1.9 | BSD-3-Clause |
 | json-schema-traverse | 1.0.0 | MIT |
 
-独立发布的 `@snowcore8/se-mcp` 以 package.json 声明同一组依赖，由 npm 安装。
 构建期使用 esbuild（0.28.2，MIT）生成单文件；esbuild 不随制品分发。
 
 ## 开发与 CI 校验依赖

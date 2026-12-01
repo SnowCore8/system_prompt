@@ -8,7 +8,8 @@ usage() {
 
 Qoder/Qwen 从 plugins/<包> 的清单与 hooks，加上顶层 skills/、rules/、shared/ 组装；
 DSH 从仓库根清单与 plugins/dsh，加上顶层 skills/、rules/ 组装；
-MCP 从 mcp/ 清单与源码，加上顶层 skills/、rules/ 组装为独立 npm 包。
+MCP 从 mcp/ 清单与源码，加上顶层 skills/、rules/ 组装为内部包布局，仅用于校验与内置打包，
+不作为独立 npm 包发布。
 目标目录必须是新路径；产物自包含、无软链，供本地校验或打包使用。
 EOF
 }

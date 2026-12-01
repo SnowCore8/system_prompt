@@ -1,6 +1,6 @@
 # MCP 用法
 
-`@snowcore8/se-mcp` 是套件的 MCP 服务器（stdio），提供 8 个工具。安装方式分三端。
+套件的 MCP 服务器（stdio）提供 8 个工具，随 Qoder 插件、Qwen 扩展与 DSH bundle 内置分发。
 
 ## 工具
 
@@ -25,43 +25,14 @@
 `"mcpServers": "./.mcp.json"` 声明，`.mcp.json` 通过 `${QODER_PLUGIN_ROOT}` 指向包内文件，
 运行时不下载依赖。CN 版与国际版共用同一插件包。
 
-需要独立使用（旧版本插件、其他客户端或自行管理版本）时，可手动注册：
-
-```json
-{
-  "mcpServers": {
-    "se-governance": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@snowcore8/se-mcp@<version>"]
-    }
-  }
-}
-```
-
-CN 版配置在 `~/.qoder-cn/settings.json`，国际版在 `~/.qoder/settings.json`；项目级服务器写入 `.mcp.json`。
-两版也可分别用 `qoderclicn mcp add` 与 `qodercli mcp add` 注册同一命令（`--scope user` 写入用户级配置）。
+插件安装即注册，无需单独注册；不单独发布 npm 包。
 
 ## Qwen Code
 
 扩展安装即注册：`qwen-extension.json` 以 `"mcpServers"` 声明服务器，`args` 使用
 `${extensionPath}${/}mcp${/}se-mcp.mjs` 指向包内文件，运行时不下载依赖。
 
-需要独立使用（旧版本扩展或其他场景）时，可在 `~/.qwen/settings.json` 注册：
-
-```json
-{
-  "mcpServers": {
-    "se-governance": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@snowcore8/se-mcp@<version>"]
-    }
-  }
-}
-```
-
-或使用 `qwen mcp add` 添加。
+扩展安装即注册，无需单独注册；不单独发布 npm 包。
 
 ## DSH
 

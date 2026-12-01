@@ -29,5 +29,5 @@ Qwen Code 扩展：`contextFileName` 随每个请求发送治理章程全文，`
 
 扩展内置单文件 MCP 服务器：`qwen-extension.json` 以 `mcpServers` 声明，`args` 使用
 `${extensionPath}${/}mcp${/}se-mcp.mjs` 指向包内文件。服务器由 esbuild 打包，包含 SDK 与 zod，
-安装扩展即注册，运行时不下载依赖。独立 npm 包 `@snowcore8/se-mcp` 仍可用于其他场景，
-见 [docs/mcp-usage.md](../../docs/mcp-usage.md)。
+安装扩展即注册，运行时不下载依赖；不单独发布 npm 包。见
+[docs/mcp-usage.md](../../docs/mcp-usage.md)。
