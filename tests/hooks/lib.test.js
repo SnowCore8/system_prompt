@@ -9,11 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { isMain } from '../../shared/scripts/lib/hook.js';
 import { createClockState } from '../../shared/scripts/lib/state.js';
 import {
-  formatCompactText,
+  formatClockText,
   formatDuration,
   formatTimestamp,
-  formatToolTime,
-  formatUserTime,
+  renderBrowserTimeZone,
   timezoneName,
 } from '../../shared/scripts/lib/time.js';
 
@@ -46,19 +45,37 @@ describe('time.formatDuration', () => {
 });
 
 describe('time 文本格式', () => {
-  const now = new Date(2026, 0, 2, 3, 4, 5, 6);
+  const now = new Date(2026, 0, 2, 3, 4, 5);
+  const stamp = formatTimestamp(now);
 
-  it('formatTimestamp 带数值偏移与时区名', () => {
-    const stamp = formatTimestamp(now);
-    assert.match(stamp, /^2026-01-02T03:04:05\.006[+-]\d{2}:\d{2}\[.+\]$/);
+  it('formatTimestamp 精确到秒并带数值偏移与时区名', () => {
+    assert.match(stamp, /^2026-01-02T03:04:05[+-]\d{2}:\d{2}\[.+\]$/);
     assert.ok(stamp.endsWith(`[${timezoneName(now) || 'UTC'}]`));
   });
 
-  it('formatUserTime 输出三行并计算 elapsed', () => {
-    const text = formatUserTime({ now, turn: 3, last: now.getTime() - 65_000 });
+  it('renderBrowserTimeZone 三种策略与 DSH 措辞一致', () => {
+    assert.equal(
+      renderBrowserTimeZone({ kind: 'resolved', timeZone: 'Asia/Shanghai' }),
+      'Browser time zone for this request: Asia/Shanghai. ' +
+        'Interpret otherwise-unqualified dates and times in this zone.',
+    );
+    assert.equal(
+      renderBrowserTimeZone({ kind: 'mixed', timeZones: ['UTC', 'Asia/Shanghai'] }),
+      'Browser time zone for this request: mixed ["UTC","Asia/Shanghai"]. ' +
+        'Ask the user to clarify otherwise-unqualified dates and times.',
+    );
+    assert.equal(
+      renderBrowserTimeZone({ kind: 'missing' }),
+      'Browser time zone for this request: unavailable. ' +
+        'Ask the user to clarify otherwise-unqualified dates and times.',
+    );
+  });
+
+  it('formatClockText 三行，step 1 的基线是模型可见消息', () => {
+    const text = formatClockText({ now, turn: 3, step: 1, previous: now.getTime() - 65_000 });
     const lines = text.split('\n');
     assert.equal(lines.length, 3);
-    assert.equal(lines[0], `Time sampled while preparing turn 3: ${formatTimestamp(now)}`);
+    assert.equal(lines[0], `Time sampled while preparing turn 3, step 1: ${stamp}`);
     assert.match(
       lines[1],
       /^Browser time zone for this request: .+\. Interpret otherwise-unqualified dates and times in this zone\.$/,
@@ -66,27 +83,15 @@ describe('time 文本格式', () => {
     assert.equal(lines[2], 'Elapsed since the preceding model-visible message: 1m 5s.');
   });
 
-  it('formatUserTime 无上次时间时输出 unavailable', () => {
-    const text = formatUserTime({ now, turn: 1, last: null });
-    assert.match(text, /Elapsed since the preceding model-visible message: unavailable\./);
+  it('formatClockText 后续 step 的基线是本轮上一次读数', () => {
+    const text = formatClockText({ now, turn: 3, step: 2, previous: now.getTime() - 1000 });
+    assert.match(text, /^Time sampled while preparing turn 3, step 2: /m);
+    assert.match(text, /Elapsed since the preceding step context: 1s\.$/);
   });
 
-  it('formatToolTime 只输出一行，可选工具名', () => {
-    const withTool = formatToolTime({ event: 'PreToolUse', tool: 'read', now });
-    const withoutTool = formatToolTime({ event: 'PostToolUse', now });
-    assert.equal(withTool, `Time sampled at PreToolUse (read): ${formatTimestamp(now)}.`);
-    assert.equal(withoutTool, `Time sampled at PostToolUse: ${formatTimestamp(now)}.`);
-    assert.equal(withTool.includes('Browser time zone'), false);
-  });
-
-  it('formatCompactText 保留提醒、空行与两行时间', () => {
-    const lines = formatCompactText(now).split('\n');
-    assert.deepEqual(lines.slice(0, 2), ['Never violate global user constraints', '']);
-    assert.equal(lines[2], `Time sampled after context compaction: ${formatTimestamp(now)}.`);
-    assert.match(
-      lines[3],
-      /^Browser time zone for this request: .+\. Interpret otherwise-unqualified dates and times in this zone\.$/,
-    );
+  it('formatClockText 无基线时报告 unavailable', () => {
+    const text = formatClockText({ now, turn: 1, step: 1, previous: null });
+    assert.match(text, /Elapsed since the preceding model-visible message: unavailable\.$/);
   });
 
   it('无效 TZ 回退到系统时区', () => {
@@ -150,8 +155,13 @@ describe('state.createClockState', () => {
     assert.equal(state.path, join(dir, 'clock', `${sha256('session-1').slice(0, 32)}.json`));
     assert.equal(state.load(), null);
 
-    state.save(2, 1_700_000_000_000);
-    assert.deepEqual(state.load(), { turn: 2, last: 1_700_000_000_000 });
+    state.save({ turn: 2, step: 3, lastInjection: 1_700_000_000_000, lastTurnInjection: null });
+    assert.deepEqual(state.load(), {
+      turn: 2,
+      step: 3,
+      lastInjection: 1_700_000_000_000,
+      lastTurnInjection: null,
+    });
 
     state.clear();
     assert.equal(existsSync(state.path), false);
@@ -167,10 +177,10 @@ describe('state.createClockState', () => {
     writeFileSync(state.path, 'not-json', 'utf-8');
     assert.equal(state.load(), null);
 
-    writeFileSync(state.path, JSON.stringify({ turn: 0, last: 1 }), 'utf-8');
+    writeFileSync(state.path, JSON.stringify({ lastInjection: 1 }), 'utf-8');
     assert.equal(state.load(), null);
 
-    writeFileSync(state.path, JSON.stringify({ turn: 1, last: 'soon' }), 'utf-8');
+    writeFileSync(state.path, JSON.stringify({ turn: 1, step: 1.5 }), 'utf-8');
     assert.equal(state.load(), null);
   });
 
@@ -180,7 +190,9 @@ describe('state.createClockState', () => {
     writeFileSync(blocker, 'x', 'utf-8');
     const state = createClockState({ dataDir: blocker, sessionId: 'session-save' });
     assert.ok(state);
-    assert.doesNotThrow(() => state.save(1, 1_700_000_000_000));
+    assert.doesNotThrow(() =>
+      state.save({ turn: 1, step: 1, lastInjection: 1_700_000_000_000, lastTurnInjection: null }),
+    );
     assert.equal(state.load(), null);
   });
 

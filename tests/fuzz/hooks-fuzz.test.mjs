@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SCRIPTS = join(REPO, 'shared', 'scripts');
-const HOOKS = ['inject-constraints.js', 'inject-clock.js', 'inject-compact.js'];
+const HOOKS = ['inject-constraints.js', 'inject-clock.js'];
 const ITERATIONS = 200;
 
 function mulberry32(seed) {

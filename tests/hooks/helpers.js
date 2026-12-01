@@ -13,7 +13,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = join(HERE, '..', '..');
 export const SCRIPTS = join(REPO, 'shared', 'scripts');
 export const CONSTRAINTS_HOOK = join(SCRIPTS, 'inject-constraints.js');
-export const COMPACT_HOOK = join(SCRIPTS, 'inject-compact.js');
 export const CLOCK_HOOK = join(SCRIPTS, 'inject-clock.js');
 export const HOOKS_QODER = join(REPO, 'plugins', 'qoder', 'hooks', 'hooks.json');
 export const HOOKS_QWEN = join(REPO, 'plugins', 'qwen', 'hooks', 'qwen-hooks.json');
