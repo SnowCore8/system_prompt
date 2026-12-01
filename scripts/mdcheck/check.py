@@ -7,7 +7,7 @@
 
 from markdown_lint.checks import check_anchors, check_format
 from markdown_lint.cli import main, parse_args
-from markdown_lint.constants import ERROR
+from markdown_lint.constants import ERROR, SUGGESTION, WARNING
 from markdown_lint.loader import load_markdown_it
 from markdown_lint.model import Doc, Finding
 from markdown_lint.paths import resolve_reference, safe_exists
@@ -17,6 +17,7 @@ from markdown_lint.text import (
     count_marker,
     count_row_cells,
     github_slug,
+    split_row_cells,
     strip_inline_code,
 )
 
@@ -24,6 +25,8 @@ __all__ = [
     "Doc",
     "ERROR",
     "Finding",
+    "SUGGESTION",
+    "WARNING",
     "check_anchors",
     "check_format",
     "collapse_label",
@@ -36,6 +39,7 @@ __all__ = [
     "parse_args",
     "resolve_reference",
     "safe_exists",
+    "split_row_cells",
     "strip_inline_code",
 ]
 

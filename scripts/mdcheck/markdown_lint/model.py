@@ -29,6 +29,8 @@ class Heading:
     line: int
     level: int
     text: str
+    markup: str = ""
+    depth: int = 0
 
 
 @dataclass
@@ -51,6 +53,7 @@ class Doc:
         self.references: dict[str, dict] = env.get("references", {})
         self.headings: list[Heading] = []
         self.fences: list[tuple[int, int, str]] = []
+        self.indented_code: list[int] = []
         self.code_lines: set[int] = set(self.front_matter)
         self.html_lines: set[int] = set()
         self.tables: list[Table] = []
@@ -175,6 +178,8 @@ class Doc:
                         line=token.map[0] + 1 if token.map else 0,
                         level=int(token.tag[1]),
                         text=self._inline_text(i + 1),
+                        markup=token.markup or "",
+                        depth=token.level,
                     )
                 )
             elif kind == "inline":
@@ -193,6 +198,7 @@ class Doc:
                 if not re.fullmatch(rf"{re.escape(mark)}{{3,}}", last):
                     self.unclosed = (start, token.info.strip(), mark)
             elif kind == "code_block":
+                self.indented_code.append(token.map[0] + 1 if token.map else 0)
                 self.code_lines.update(range(token.map[0] + 1, token.map[1] + 1))
             elif kind == "html_block":
                 self.html_lines.update(range(token.map[0] + 1, token.map[1] + 1))

@@ -28,25 +28,38 @@ def strip_inline_code(line: str) -> str:
     return "".join(out)
 
 
-def count_row_cells(line: str) -> int:
-    """按 GFM 规则数一行的单元格数：只有反斜杠转义的管道不算分隔符。"""
+def split_row_cells(line: str) -> list[str]:
+    """按 GFM 规则拆表格行：只有未转义的管道才是分隔符，行尾管道不算单元格。"""
     text = strip_quote_prefix(line).strip()
     if text.startswith("|"):
         text = text[1:]
-    cells = 1
-    last_pipe = -1
+    cells: list[str] = []
+    current: list[str] = []
     i = 0
+    last_pipe = False
     while i < len(text):
-        if text[i] == "\\" and i + 1 < len(text):
+        if text[i] == chr(92) and i + 1 < len(text):
+            current.append(text[i])
+            current.append(text[i + 1])
+            last_pipe = False
             i += 2
             continue
         if text[i] == "|":
-            cells += 1
-            last_pipe = i
+            cells.append("".join(current))
+            current = []
+            last_pipe = True
+        else:
+            current.append(text[i])
+            last_pipe = False
         i += 1
-    if last_pipe == len(text) - 1:
-        cells -= 1
-    return max(cells, 1)
+    if not last_pipe:
+        cells.append("".join(current))
+    return cells or [""]
+
+
+def count_row_cells(line: str) -> int:
+    """按 GFM 规则数一行的单元格数：只有未转义的管道才算分隔符。"""
+    return max(len(split_row_cells(line)), 1)
 
 
 def count_inline_backticks(line: str) -> int:

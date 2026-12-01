@@ -6,15 +6,27 @@ import re
 from pathlib import Path
 
 from markdown_lint.blocks import (
+    find_atx_closing_hashes,
     find_blocks_without_blank_after,
     find_blocks_without_blank_before,
+    find_emphasis_spacing,
     find_emphasis_style_mismatch,
+    find_fence_info_issues,
     find_fence_style_mismatch,
     find_headings_with_extra_space,
     find_hr_style_mismatch,
+    find_indented_code_blocks,
     find_indented_headings,
+    find_invisible_chars,
+    find_leading_blank,
+    find_list_marker_extra_space,
     find_long_blank_runs,
+    find_multiple_h1,
+    find_ordered_list_mismatch,
     find_quote_marker_space,
+    find_setext_headings,
+    find_table_empty_header,
+    find_task_checkbox_case,
 )
 from markdown_lint.constants import (
     BLOCK_START_RE,
@@ -25,6 +37,7 @@ from markdown_lint.constants import (
 )
 from markdown_lint.links import (
     check_anchors,
+    find_definitions_without_space,
     find_empty_link_definitions,
     find_link_definitions,
     find_unclosed_inline_html,
@@ -63,6 +76,42 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 "混合使用 CRLF、LF 或 CR 换行",
                 "换行不一致会让 diff 噪声变大，部分工具还会按不同行尾处理",
                 "统一为 LF 换行",
+            )
+        )
+
+    leading_blank = find_leading_blank(doc)
+    if leading_blank is not None:
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-LEADING-BLANK",
+                leading_blank,
+                "文件开头有空行",
+                "首个内容块不在第 1 行会让行号与工具输出偏移，阅读与定位都多一层噪音",
+                "删除文件开头的空行",
+            )
+        )
+    for line, names in find_invisible_chars(doc):
+        findings.append(
+            Finding(
+                WARNING,
+                "MD-INVISIBLE",
+                line,
+                "含不可见字符：" + "、".join(names),
+                "不可见字符让搜索、复制与 diff 结果不可预期，肉眼无法定位",
+                "改为普通空格或删除该字符",
+            )
+        )
+
+    for line, label in find_definitions_without_space(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-LINK-DEF-NO-SPACE",
+                line,
+                f"链接定义冒号后缺空格：{label}",
+                "冒号后直接写地址虽然合法，但与同文件的其他定义写法不一致，批量替换与阅读都更易出错",
+                "在冒号后补一个空格",
             )
         )
 
@@ -275,6 +324,29 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
             )
         )
 
+    for line, info in find_fence_info_issues(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-FENCE-INFO",
+                line,
+                f"代码围栏信息串含多个标记：{info}",
+                "信息串只写语言时高亮最稳定，多余参数会被部分渲染器当成语言名",
+                "只保留一个语言标记",
+            )
+        )
+    for line in find_indented_code_blocks(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-CODE-INDENTED",
+                line,
+                "缩进式代码块",
+                "缩进式代码块无法标注语言，渲染器不做高亮，也容易与列表续行的缩进混淆",
+                "改为围栏代码块并标注语言（三个反引号加语言名）",
+            )
+        )
+
     prev: Heading | None = None
     for heading in doc.headings:
         if prev and heading.level > prev.level + 1:
@@ -300,6 +372,41 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 f"首个标题是 h{heading.level}，不是 h1",
                 "整篇没有一级标题时，目录里缺少总的入口，后续层级也随之整体偏移",
                 "把首个标题改为 `#`，其余层级依次上调",
+            )
+        )
+
+    for heading in find_setext_headings(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-HEAD-SETEXT",
+                heading.line,
+                f"下划线式标题：{heading.text}",
+                "下划线式标题与分隔线、front matter 难以区分，改写或移动时容易变成普通文字",
+                "改为 ATX 标题：# 标题",
+            )
+        )
+    for line, text in find_atx_closing_hashes(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-HEAD-CLOSING",
+                line,
+                f"标题末尾带收尾 #：{text}",
+                "收尾 # 不参与渲染却会在复制或改写时残留，与标题文字混淆",
+                "删除标题末尾的 #",
+            )
+        )
+    extra_h1 = find_multiple_h1(doc)
+    if extra_h1:
+        findings.append(
+            Finding(
+                WARNING,
+                "MD-HEAD-MULTI-H1",
+                extra_h1[0].line,
+                f"文件有 {len(extra_h1) + 1} 个一级标题",
+                "多个一级标题让目录与页内锚点无法确定唯一入口，读者也难以判断文档边界",
+                "保留一个一级标题，其余降为二级标题或拆分为多个文件",
             )
         )
 
@@ -345,6 +452,18 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 )
             )
 
+    for line in find_table_empty_header(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-TABLE-HEADER-EMPTY",
+                line,
+                "表头存在空单元格",
+                "空表头渲染为空白列，读者无法判断该列含义，列数校验也难定位",
+                "补上列名，或删掉该列与对应分隔符",
+            )
+        )
+
     for line in doc.unclosed_inline:
         findings.append(
             Finding(
@@ -366,6 +485,18 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 "HTML 注释没有闭合",
                 "未闭合的 <!-- 会一直吃到文件末尾，后面的标题和正文全部不渲染",
                 "在注释结束处补 -->",
+            )
+        )
+
+    for line, marker in find_emphasis_spacing(doc):
+        findings.append(
+            Finding(
+                WARNING,
+                "MD-EMPHASIS-SPACE",
+                line,
+                f"强调标记内侧有空白：{marker}",
+                "标记与文字之间留空格时 CommonMark 不把它解析为强调，星号会原样显示",
+                "删除标记内侧的空格",
             )
         )
 
@@ -454,6 +585,8 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
         )
 
     for heading in doc.headings:
+        if heading.markup in ("=", "-"):
+            continue
         if heading.line >= len(doc.raw):
             continue
         next_line = strip_quote_prefix(doc.raw[heading.line]).strip()
@@ -539,6 +672,40 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     "补上内容，或删掉这一行",
                 )
             )
+
+    for line, previous, number in find_ordered_list_mismatch(doc):
+        findings.append(
+            Finding(
+                WARNING,
+                "MD-LIST-ORDER",
+                line,
+                f"有序列表编号不连续：{previous} 之后是 {number}",
+                "编号跳跃会让读者按编号理解顺序，而渲染器仍按位置显示序号",
+                f"改为 {previous + 1}，或把新列表与上一段用正文或标题隔开",
+            )
+        )
+    for line in find_list_marker_extra_space(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-LIST-SPACE-MULTI",
+                line,
+                "列表标记后用了多个空格",
+                "多个空格会改变列表内容的缩进基准，同级项看起来对齐而实际层级不同",
+                "改为一个空格",
+            )
+        )
+    for line in find_task_checkbox_case(doc):
+        findings.append(
+            Finding(
+                SUGGESTION,
+                "MD-TASK-CHECKBOX",
+                line,
+                "任务列表勾选标记用了大写 X",
+                "多数渲染器只识别小写 [x]，大写 [X] 可能不显示为已完成",
+                "改为小写 [x]",
+            )
+        )
 
     indent_by_depth: dict[int, int] = {}
     prev_depth = 0

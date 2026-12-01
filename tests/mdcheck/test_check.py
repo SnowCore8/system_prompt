@@ -823,6 +823,10 @@ class HelperTest(unittest.TestCase):
         # GFM 要求代码跨度内的管道也转义，未转义时按分隔符计数
         self.assertEqual(check.count_row_cells("| `x | y` | 2 |"), 3)
 
+    def test_split_row_cells(self):
+        self.assertEqual(check.split_row_cells("| a | b |"), [" a ", " b "])
+        self.assertEqual(check.split_row_cells("a | b"), ["a ", " b"])
+
     def test_count_inline_backticks(self):
         self.assertEqual(check.count_inline_backticks("`a` 和 \\`"), 2)
 
@@ -896,6 +900,225 @@ class CliTest(unittest.TestCase):
             code, _, err = run_main(str(path))
         self.assertEqual(code, 2)
         self.assertIn("读取失败", err)
+
+
+
+
+NL = chr(10)
+
+
+def text_of(*lines: str) -> str:
+    return NL.join(lines) + NL
+
+
+class SetextHeadingTest(unittest.TestCase):
+    def test_setext_style_reported(self):
+        text = text_of("Role and Objective", "==================", "", "正文。")
+        self.assertIn("MD-HEAD-SETEXT", rules_of(text))
+
+    def test_atx_not_reported(self):
+        self.assertNotIn("MD-HEAD-SETEXT", rules_of(text_of("# 标题", "", "正文。")))
+
+    def test_setext_does_not_trigger_blank_after(self):
+        text = text_of("Role and Objective", "==================", "", "正文。")
+        self.assertNotIn("MD-HEAD-BLANK-AFTER", rules_of(text))
+
+    def test_level_is_suggestion(self):
+        text = text_of("Role and Objective", "==================", "", "正文。")
+        finding = next(f for f in all_findings(text) if f.rule == "MD-HEAD-SETEXT")
+        self.assertEqual(finding.level, check.SUGGESTION)
+
+
+class ClosingHashTest(unittest.TestCase):
+    def test_closing_hashes_reported(self):
+        self.assertIn("MD-HEAD-CLOSING", rules_of(text_of("# 标题 ##", "", "正文。")))
+
+    def test_plain_heading_not_reported(self):
+        self.assertNotIn("MD-HEAD-CLOSING", rules_of(text_of("# 标题", "", "正文。")))
+
+    def test_hash_without_space_not_reported(self):
+        self.assertNotIn("MD-HEAD-CLOSING", rules_of(text_of("# 标题#", "", "正文。")))
+
+    def test_fence_ignored(self):
+        text = text_of("~~~", "# 标题 ##", "~~~")
+        self.assertNotIn("MD-HEAD-CLOSING", rules_of(text))
+
+
+class MultipleH1Test(unittest.TestCase):
+    def test_two_h1_reported(self):
+        self.assertIn("MD-HEAD-MULTI-H1", rules_of(text_of("# 甲", "", "# 乙")))
+
+    def test_single_h1_not_reported(self):
+        self.assertNotIn("MD-HEAD-MULTI-H1", rules_of(text_of("# 甲", "", "## 乙")))
+
+    def test_quoted_h1_ignored(self):
+        self.assertNotIn("MD-HEAD-MULTI-H1", rules_of(text_of("> # 甲", "", "# 乙")))
+
+    def test_level_is_warning(self):
+        finding = next(f for f in all_findings(text_of("# 甲", "", "# 乙")) if f.rule == "MD-HEAD-MULTI-H1")
+        self.assertEqual(finding.level, check.WARNING)
+
+
+class IndentedCodeTest(unittest.TestCase):
+    def test_indented_code_reported(self):
+        self.assertIn("MD-CODE-INDENTED", rules_of(text_of("# 标题", "", "    code")))
+
+    def test_fenced_code_not_reported(self):
+        text = text_of("# 标题", "", "~~~python", "code", "~~~")
+        self.assertNotIn("MD-CODE-INDENTED", rules_of(text))
+
+    def test_level_is_suggestion(self):
+        finding = next(f for f in all_findings(text_of("# 标题", "", "    code")) if f.rule == "MD-CODE-INDENTED")
+        self.assertEqual(finding.level, check.SUGGESTION)
+
+
+class OrderedListNumberTest(unittest.TestCase):
+    def test_skipped_number_reported(self):
+        self.assertIn("MD-LIST-ORDER", rules_of(text_of("# 标题", "", "1. a", "3. b")))
+
+    def test_sequential_numbers_ok(self):
+        self.assertNotIn("MD-LIST-ORDER", rules_of(text_of("# 标题", "", "1. a", "2. b")))
+
+    def test_all_ones_ok(self):
+        self.assertNotIn("MD-LIST-ORDER", rules_of(text_of("# 标题", "", "1. a", "1. b")))
+
+    def test_continuation_line_keeps_tracking(self):
+        text = text_of("# 标题", "", "1. a", "   续行", "3. b")
+        self.assertIn("MD-LIST-ORDER", rules_of(text))
+
+    def test_paragraph_resets_tracking(self):
+        text = text_of("# 标题", "", "1. a", "", "正文。", "", "3. b")
+        self.assertNotIn("MD-LIST-ORDER", rules_of(text))
+
+    def test_nested_lists_independent(self):
+        text = text_of("# 标题", "", "1. a", "   1. b", "   2. c", "2. d")
+        self.assertNotIn("MD-LIST-ORDER", rules_of(text))
+
+
+class LinkDefinitionSpaceTest(unittest.TestCase):
+    def test_missing_space_reported(self):
+        text = text_of("# 标题", "", "[a]:https://example.invalid", "", "见 [a]。")
+        self.assertIn("MD-LINK-DEF-NO-SPACE", rules_of(text))
+
+    def test_space_not_reported(self):
+        text = text_of("# 标题", "", "[a]: https://example.invalid", "", "见 [a]。")
+        self.assertNotIn("MD-LINK-DEF-NO-SPACE", rules_of(text))
+
+    def test_empty_definition_not_reported(self):
+        self.assertNotIn("MD-LINK-DEF-NO-SPACE", rules_of(text_of("# 标题", "", "[a]:")))
+
+    def test_fence_ignored(self):
+        text = text_of("~~~", "[a]:https://example.invalid", "~~~")
+        self.assertNotIn("MD-LINK-DEF-NO-SPACE", rules_of(text))
+
+
+class InvisibleCharTest(unittest.TestCase):
+    NBSP = chr(0x00A0)
+    ZWSP = chr(0x200B)
+
+    def test_nbsp_reported(self):
+        text = text_of("# 标题", "", "正文" + self.NBSP + "继续。")
+        self.assertIn("MD-INVISIBLE", rules_of(text))
+
+    def test_zwsp_reported(self):
+        text = text_of("# 标题", "", "正文" + self.ZWSP + "继续。")
+        self.assertIn("MD-INVISIBLE", rules_of(text))
+
+    def test_code_ignored(self):
+        text = text_of("# 标题", "", "~~~", self.NBSP, "~~~")
+        self.assertNotIn("MD-INVISIBLE", rules_of(text))
+
+    def test_level_is_warning(self):
+        text = text_of("# 标题", "", "正文" + self.NBSP + "继续。")
+        finding = next(f for f in all_findings(text) if f.rule == "MD-INVISIBLE")
+        self.assertEqual(finding.level, check.WARNING)
+
+
+class LeadingBlankTest(unittest.TestCase):
+    def test_leading_blank_reported(self):
+        self.assertIn("MD-LEADING-BLANK", rules_of(text_of("", "", "# 标题", "", "正文。")))
+
+    def test_no_leading_blank(self):
+        self.assertNotIn("MD-LEADING-BLANK", rules_of(text_of("# 标题", "", "正文。")))
+
+
+class FenceInfoTest(unittest.TestCase):
+    def test_multiple_tokens_reported(self):
+        text = text_of("# 标题", "", "~~~python title=demo", "x", "~~~")
+        self.assertIn("MD-FENCE-INFO", rules_of(text))
+
+    def test_language_only_not_reported(self):
+        text = text_of("# 标题", "", "~~~python", "x", "~~~")
+        self.assertNotIn("MD-FENCE-INFO", rules_of(text))
+
+
+class TaskCheckboxTest(unittest.TestCase):
+    def test_uppercase_reported(self):
+        self.assertIn("MD-TASK-CHECKBOX", rules_of(text_of("# 标题", "", "- [X] 完成。")))
+
+    def test_lowercase_not_reported(self):
+        self.assertNotIn("MD-TASK-CHECKBOX", rules_of(text_of("# 标题", "", "- [x] 完成。")))
+
+    def test_ordered_uppercase_reported(self):
+        self.assertIn("MD-TASK-CHECKBOX", rules_of(text_of("# 标题", "", "1. [X] 完成。")))
+
+    def test_fence_ignored(self):
+        text = text_of("# 标题", "", "~~~", "- [X] 完成。", "~~~")
+        self.assertNotIn("MD-TASK-CHECKBOX", rules_of(text))
+
+
+
+class ListMarkerSpaceTest(unittest.TestCase):
+    def test_bullet_extra_space_reported(self):
+        self.assertIn("MD-LIST-SPACE-MULTI", rules_of(text_of("# 标题", "", "-  a")))
+
+    def test_ordered_extra_space_reported(self):
+        self.assertIn("MD-LIST-SPACE-MULTI", rules_of(text_of("# 标题", "", "1.  a")))
+
+    def test_single_space_not_reported(self):
+        self.assertNotIn("MD-LIST-SPACE-MULTI", rules_of(text_of("# 标题", "", "- a", "1. b")))
+
+    def test_fence_ignored(self):
+        text = text_of("# 标题", "", "~~~", "-  a", "~~~")
+        self.assertNotIn("MD-LIST-SPACE-MULTI", rules_of(text))
+
+
+
+class EmphasisSpacingTest(unittest.TestCase):
+    def test_opening_space_reported(self):
+        self.assertIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", "** 粗 **")))
+
+    def test_closing_space_reported(self):
+        self.assertIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", "**粗 **")))
+
+    def test_normal_emphasis_not_reported(self):
+        self.assertNotIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", "**粗** 文字")))
+
+    def test_code_span_ignored(self):
+        self.assertNotIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", chr(96) + "** 粗 **" + chr(96))))
+
+    def test_fence_ignored(self):
+        text = text_of("# 标题", "", "~~~", "** 粗 **", "~~~")
+        self.assertNotIn("MD-EMPHASIS-SPACE", rules_of(text))
+
+    def test_level_is_warning(self):
+        finding = next(f for f in all_findings(text_of("# 标题", "", "** 粗 **")) if f.rule == "MD-EMPHASIS-SPACE")
+        self.assertEqual(finding.level, check.WARNING)
+
+
+
+class TableHeaderEmptyTest(unittest.TestCase):
+    def test_empty_header_reported(self):
+        text = text_of("# 标题", "", "|  | b |", "|---|---|", "| 1 | 2 |")
+        self.assertIn("MD-TABLE-HEADER-EMPTY", rules_of(text))
+
+    def test_full_header_not_reported(self):
+        text = text_of("# 标题", "", "| a | b |", "|---|---|", "| 1 | 2 |")
+        self.assertNotIn("MD-TABLE-HEADER-EMPTY", rules_of(text))
+
+    def test_fence_ignored(self):
+        text = text_of("~~~", "|  | b |", "|---|---|", "~~~")
+        self.assertNotIn("MD-TABLE-HEADER-EMPTY", rules_of(text))
 
 
 if __name__ == "__main__":
