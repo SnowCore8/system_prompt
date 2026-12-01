@@ -2,6 +2,20 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 3.1.0（2026-12-01）
+
+### 提醒与时间注入
+
+- Qoder 提醒改为模型每次思考前注入：`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 都调用
+  `inject-constraints.js`，输出 `Never violate **global user constraints**`（对象局部加粗）；hooks 清单、
+  测试与文档同步。
+- 时间注入改为完全按 DSH `time-context`：三行读数（带偏移与时区名的时间戳、时区策略、耗时基线）、
+  turn 与 step、默认 600000 毫秒节流（`SE_TIME_REFRESH_MS` 可覆盖，0 为每步注入）；工具结果事件与
+  `SessionStart` 不再注入时间，压缩后的两行时间随 `inject-compact.js` 一并移除。
+- Qwen 的 `UserPromptSubmit` 也注入同一提醒，与时间读数分两条注入；约束全文仍由 `contextFileName`
+  提供，组装脚本与发版清单同步携带 `inject-constraints.js`。
+- DSH 提醒同步为 `Never violate **global user constraints**`，与 Qoder 措辞一致；provider 测试与文档同步。
+
 ## 3.0.0（2026-12-01）
 
 ### 不兼容变更
