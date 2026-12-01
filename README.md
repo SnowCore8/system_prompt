@@ -64,7 +64,7 @@ MCP 服务器提供 8 个工具，随 Qoder 插件、Qwen 扩展与 DSH bundle �
 |---|---|
 | Qoder | `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
 | Qwen Code | 下载 zip 后 `qwen extensions install se-governance-qwen-<version>.zip` |
-| DSH | `pnpm dsh plugin --profile PROFILE add @snowcore8/se-dsh@<version>` |
+| DSH | `dsh plugin --profile PROFILE add @snowcore8/se-dsh@<version>`（要求 `^0.2.3-alpha.3`） |
 
 Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
 

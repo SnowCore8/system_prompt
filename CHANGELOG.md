@@ -2,6 +2,18 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 未发布
+
+- DSH bundle 补齐展示资源：新增 `locale/en.json`、`locale/zh.json`、`icon.svg`、
+  `docs/DETAIL.md`、`docs/DETAIL.zh.md` 与 `docs/preview.svg`；`package.json` 增加
+  `exports` 与 `files` 并让 `engines.dsh` 收敛到 `^0.2.3-alpha.3`。
+- 修复用户消息提醒：注入的 `UserMessage` 补齐 `id` 与 `role`，不再因会话校验拒绝而被静默吞掉。
+- 提醒按用户消息 id 去重，inbox 回插同一条消息时不再重复注入；详情描述补充常驻约束体量、
+`/` 技能入口与随包 MCP 的挂载方式。
+- 全局用户约束 section 与 skill provider 注册纳入插件 effect，bundle 卸载或重载时清理。
+- `materialize.sh` 组装 `locale/`、`docs/` 与 `icon.svg`；`dist.sh` 与 `scripts/check.sh`
+  校验 locale、图标、详情文档、预览图与 `engines.dsh`。
+
 ## 2.0.0（2026-12-01）
 
 ### 破坏性变更

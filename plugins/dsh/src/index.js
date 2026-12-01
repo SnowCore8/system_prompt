@@ -7,6 +7,7 @@
  * 若用户级 AGENTS.md 已加载同内容约束（按 sha256 去重），则跳过注入避免重复。
  * 时间由 DSH 自身注入，本模块不重复。
  */
+import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 
 import { INJECT, NAME, REMINDER, REMINDER_SOURCE } from './constants.js'
@@ -21,22 +22,42 @@ export const inject = INJECT
 
 const PACKAGE_ROOT = findPackageRoot(import.meta.url)
 const SKILLS_ROOT = path.join(PACKAGE_ROOT, 'skills')
+// 每条用户消息只提醒一次；DSH 在 returnClaims/restoreInterrupted 时会重新插入同一条消息。
+const REMINDER_MEMORY = 512
 
 export function apply(ctx) {
   const section = constraintsSection(PACKAGE_ROOT)
-  if (section) ctx.systemPrompt.section(section)
+  if (section) ctx.effect(() => ctx.systemPrompt.section(section))
 
-  ctx.skills.registerProvider(createSkillsProvider(SKILLS_ROOT))
+  ctx.effect(() => ctx.skills.registerProvider(createSkillsProvider(SKILLS_ROOT)))
 
+  const reminded = new Set()
   ctx.on('agent/inbox/inserted', ({ agent, message }) => {
     if (message?.source?.kind !== 'user') return
+    const id = message.id
+    if (typeof id === 'string' && reminded.has(id)) return
     try {
       agent.inject({
+        id: randomUUID(),
+        role: 'user',
         content: [{ type: 'text', text: REMINDER }],
         source: { kind: REMINDER_SOURCE },
       })
+      if (typeof id === 'string') rememberReminder(reminded, id)
     } catch {
       // 注入失败不阻断用户消息；下一次用户消息仍会重试。
     }
   })
+}
+
+/**
+ * 记住已提醒的用户消息 id，并在窗口溢出时淘汰最早的一项。
+ * @param {Set<string>} reminded 已提醒集合
+ * @param {string} id 用户消息 id
+ */
+function rememberReminder(reminded, id) {
+  reminded.add(id)
+  if (reminded.size <= REMINDER_MEMORY) return
+  const [oldest] = reminded
+  reminded.delete(oldest)
 }

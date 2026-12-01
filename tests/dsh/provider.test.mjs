@@ -69,16 +69,31 @@ function createContext() {
   const factories = []
   const sections = []
   const handlers = {}
+  const effects = []
+  const disposals = []
   const ctx = {
     skills: {
       registerProvider(factory) {
         factories.push(factory)
+        return () => disposals.push('skills')
       },
     },
     systemPrompt: {
       section(entry) {
         sections.push(entry)
+        return () => disposals.push('section')
       },
+    },
+    effect(callback) {
+      const dispose = callback()
+      let active = true
+      const effect = () => {
+        if (!active) return
+        active = false
+        dispose()
+      }
+      effects.push(effect)
+      return effect
     },
     on(event, handler) {
       handlers[event] ??= []
@@ -87,7 +102,7 @@ function createContext() {
   }
   apply(ctx)
   assert.equal(factories.length, 1)
-  return { provider: factories[0](), sections, handlers }
+  return { provider: factories[0](), sections, handlers, effects, disposals }
 }
 
 test('constants keep the bundle identity and injection contract', () => {
@@ -111,7 +126,7 @@ test('index exports the bundle identity and re-exports legacy helpers', () => {
   assert.equal(reexportedParseSkill, parseSkill)
 })
 
-test('list returns the twenty-four bundled skills', async () => {
+test('list returns the nineteen bundled skills', async () => {
   const { provider } = createContext()
   const candidates = await provider.list()
   const directories = (await readdir(path.join(PACKAGE_ROOT, 'skills'))).filter((entry) => !entry.startsWith('.'))
@@ -227,6 +242,14 @@ test('userInstructionFiles returns only the two user-level AGENTS.md candidates'
     path.join('/home/tester', '.dsh', 'AGENTS.md'),
     path.join('/home/tester', '.agents', 'AGENTS.md'),
   ])
+  assert.deepEqual(userInstructionFiles({ DSH_HOME: '~/dsh-home', DSH_AGENTS_HOME: '~/agents-home' }, '/home/tester'), [
+    path.resolve('/home/tester/dsh-home/AGENTS.md'),
+    path.resolve('/home/tester/agents-home/AGENTS.md'),
+  ])
+  assert.deepEqual(userInstructionFiles({ DSH_HOME: '   ' }, '/home/tester'), [
+    path.join('/home/tester', '.dsh', 'AGENTS.md'),
+    path.join('/home/tester', '.agents', 'AGENTS.md'),
+  ])
 })
 
 test('findPackageRoot locates the bundle root from the plugin module', () => {
@@ -307,7 +330,7 @@ test('apply registers only the constraints section', async (t) => {
   })
 })
 
-test('apply injects the reminder for every user message', async (t) => {
+test('apply injects one reminder per user message', async (t) => {
   await withIsolatedUserHomes(t, async () => {
     const { handlers } = createContext()
     const injected = []
@@ -317,14 +340,61 @@ test('apply injects the reminder for every user message', async (t) => {
       },
     }
     const handler = handlers['agent/inbox/inserted'][0]
-    handler({ agent, message: { source: { kind: 'user' } } })
-    handler({ agent, message: { source: { kind: 'tool' } } })
-    handler({ agent, message: { source: { kind: REMINDER_SOURCE } } })
+    handler({ agent, message: { id: 'user-1', source: { kind: 'user' } } })
+    handler({ agent, message: { id: 'user-2', source: { kind: 'user' } } })
+    handler({ agent, message: { id: 'tool-1', source: { kind: 'tool' } } })
+    handler({ agent, message: { id: 'reminder-1', source: { kind: REMINDER_SOURCE } } })
+    assert.equal(injected.length, 2)
+    assert.match(injected[0].id, /^[0-9a-f-]{36}$/u)
+    assert.equal(injected[0].role, 'user')
+    assert.deepEqual(injected[0].content, [{ type: 'text', text: REMINDER }])
+    assert.deepEqual(injected[0].source, { kind: REMINDER_SOURCE })
+  })
+})
+
+test('apply dedupes a re-emitted user message', async (t) => {
+  await withIsolatedUserHomes(t, async () => {
+    const { handlers } = createContext()
+    const injected = []
+    const agent = {
+      inject(message) {
+        injected.push(message)
+      },
+    }
+    const handler = handlers['agent/inbox/inserted'][0]
+    const message = { id: 'user-1', source: { kind: 'user' } }
+    handler({ agent, message })
+    handler({ agent, message })
     assert.equal(injected.length, 1)
-    assert.deepEqual(injected[0], {
-      content: [{ type: 'text', text: REMINDER }],
-      source: { kind: REMINDER_SOURCE },
-    })
+  })
+})
+
+test('apply retries a reminder after an injection failure', async (t) => {
+  await withIsolatedUserHomes(t, async () => {
+    const { handlers } = createContext()
+    let attempts = 0
+    const agent = {
+      inject() {
+        attempts += 1
+        if (attempts === 1) throw new Error('inbox closed')
+      },
+    }
+    const handler = handlers['agent/inbox/inserted'][0]
+    const message = { id: 'user-1', source: { kind: 'user' } }
+    handler({ agent, message })
+    handler({ agent, message })
+    assert.equal(attempts, 2)
+  })
+})
+
+test('apply owns both registrations as plugin effects', async (t) => {
+  await withIsolatedUserHomes(t, async () => {
+    const { effects, disposals } = createContext()
+    assert.equal(effects.length, 2)
+    for (const effect of effects) effect()
+    assert.deepEqual(disposals, ['section', 'skills'])
+    for (const effect of effects) effect()
+    assert.deepEqual(disposals, ['section', 'skills'])
   })
 })
 

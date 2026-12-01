@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { readFile, stat } from 'node:fs/promises'
+import path from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const FORBIDDEN_SVG = ['<script', '<text', '<foreignObject', '<style', '<image', ' onload=']
+
+function resolve(relative) {
+  return path.join(ROOT, relative)
+}
+
+async function readJson(relative) {
+  return JSON.parse(await readFile(resolve(relative), 'utf8'))
+}
+
+async function readText(relative) {
+  return readFile(resolve(relative), 'utf8')
+}
+
+test('manifest exports and ships the display resources', async () => {
+  const manifest = await readJson('package.json')
+  assert.equal(manifest.name, '@snowcore8/se-dsh')
+  assert.deepEqual(manifest.dsh, { bundle: { patch: './plugins/dsh/cordis.patch.yml' } })
+  assert.deepEqual(manifest.engines, { dsh: '^0.2.3-alpha.3' })
+  assert.deepEqual(manifest.exports, {
+    '.': './plugins/dsh/src/index.js',
+    './locale/*.json': './locale/*.json',
+    './icon': './icon.svg',
+    './package.json': './package.json',
+  })
+  for (const required of ['plugins/dsh', 'locale', 'docs', 'icon.svg']) {
+    assert.ok(manifest.files.includes(required))
+  }
+  for (const relative of ['plugins/dsh/src/index.js', 'plugins/dsh/cordis.patch.yml', 'icon.svg']) {
+    assert.ok((await stat(resolve(relative))).isFile())
+  }
+})
+
+test('locales declare display text and localized detail documents', async () => {
+  const details = { en: 'docs/DETAIL.md', zh: 'docs/DETAIL.zh.md' }
+  for (const language of Object.keys(details)) {
+    const locale = await readJson(`locale/${language}.json`)
+    assert.ok(locale.meta.title.trim().length > 0)
+    assert.ok(locale.meta.description.trim().length > 0)
+    assert.equal(locale.meta.detail, details[language])
+    const document = (await readText(details[language])).trim()
+    assert.ok(!document.includes('\n'))
+    assert.ok(document.startsWith('!['))
+    assert.ok(document.endsWith('](preview.svg)'))
+    assert.ok((await stat(resolve('docs/preview.svg'))).isFile())
+  }
+})
+
+test('icon is a self-contained 36px SVG within the metadata limit', async () => {
+  const bytes = await readFile(resolve('icon.svg'))
+  assert.ok(bytes.length <= 256 * 1024)
+  const svg = bytes.toString('utf8')
+  assert.match(svg, /^<svg width="36" height="36" viewBox="0 0 36 36"/u)
+  for (const marker of FORBIDDEN_SVG) assert.ok(!svg.includes(marker))
+})
+
+test('preview is a self-contained 640x300 feature image', async () => {
+  const svg = await readText('docs/preview.svg')
+  assert.match(svg, /^<svg width="640" height="300" viewBox="0 0 640 300"/u)
+  for (const marker of FORBIDDEN_SVG) assert.ok(!svg.includes(marker))
+})
