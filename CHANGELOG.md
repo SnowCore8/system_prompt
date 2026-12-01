@@ -2,6 +2,30 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 2.0.0（2026-12-01）
+
+### 破坏性变更
+
+- skill 由 24 个合并为 19 个：`requirements-engineering` 与 `planning-estimation` 合并为 `planning`，
+  `implementation-practices` 与 `refactoring` 合并为 `implementation`，`release-operations` 与
+  `maintenance-retirement` 合并为 `operations`，`code-review` 与 `vcs-collaboration` 合并为
+  `collaboration`，`system-prompt-engineering` 合并为 `prompt-engineering`。依赖旧目录或名称的安装、
+  引用与映射须改用新名称。
+- MCP 移除 `constraints_check` 与关键词匹配，工具数由 9 降为 8；调用方改用 `gate_check`、
+  `gate_record` 与对应 skill 规则。
+- 章程条款改为条—款—项，稳定 ID 保留；按旧章节号定位的引用改按条号。
+- 移除 adherence 评测：`evals/adherence/`、`scripts/adherence-eval.mjs` 与相关文档。
+
+### 新增与变更
+
+- 19 个 skill 的核心规则改为条文；工作流、矩阵、反模式、审查清单与示例迁入
+  `references/practice.md`，维度索引补「实践与审查」。
+- 新增 `docs/prompt-style.md` 与 AGENTS.md「提示词写法」，统一提示词与纯规则的条—款—项体例。
+- Markdown 校验新增 13 条规则：setext 标题、收尾井号、多一级标题、缩进代码块、围栏信息串、
+  有序列表编号与标记空格、任务勾选大小写、链接定义空格、不可见字符、开头空行、空表头与
+  强调标记内侧空白；表格单元格拆分改为共用 `split_row_cells`。
+- 同步 mappings、content-map、prompt-inventory、README 与数量断言到 19 个 skill。
+
 ## 1.5.0（2026-12-01）
 
 - MCP 新增 `gate_check`：按章程 2.2 门禁最低证据表校验证据完整性，返回缺失键、未知键、
