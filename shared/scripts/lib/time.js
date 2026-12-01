@@ -1,5 +1,5 @@
 /**
- * 时间格式化：DSH 三行时间块、工具事件一行时间、压缩后提醒。
+ * 时间格式化：与 DSH `time-context` 同构的三行读数、秒精度时间戳与耗时。
  *
  * 时区依次取 TZ（经 Intl 校验）、Intl 系统时区、/etc/timezone，最后用 UTC 整点偏移兜底。
  */
@@ -88,74 +88,100 @@ export function formatDuration(elapsedMs) {
 }
 
 /**
- * 生成带数值偏移与 IANA 时区的 ISO 风格时间戳。
+ * 创建指定时区的时间戳格式器；时区不可用时退回进程时区。
+ *
+ * @param {string} zone
+ * @returns {Intl.DateTimeFormat}
+ */
+function timestampFormatter(zone) {
+  const base = {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZoneName: 'longOffset',
+  };
+  try {
+    return new Intl.DateTimeFormat('en-US', { ...base, timeZone: zone });
+  } catch {
+    return new Intl.DateTimeFormat('en-US', base);
+  }
+}
+
+/**
+ * 用给定格式器渲染秒精度时间戳，形如 `2026-12-01T10:20:30+08:00[Asia/Shanghai]`。
+ *
+ * @param {Date} now
+ * @param {Intl.DateTimeFormat} formatter
+ * @param {string} zone
+ * @returns {string}
+ */
+function formatTimestampWith(now, formatter, zone) {
+  const parts = Object.fromEntries(formatter.formatToParts(now).map((part) => [part.type, part.value]));
+  const offset = String(parts.timeZoneName ?? 'GMT')
+    .replace(/^GMT$/, 'GMT+00:00')
+    .slice(3);
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}${offset}[${zone}]`;
+}
+
+/**
+ * 生成带数值偏移与 IANA 时区的秒精度时间戳。
  *
  * @param {Date} now
  * @returns {string}
  */
 export function formatTimestamp(now) {
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const hours = String(now.getHours()).padStart(2, '0');
-  const minutes = String(now.getMinutes()).padStart(2, '0');
-  const secs = String(now.getSeconds()).padStart(2, '0');
-  const ms = String(now.getMilliseconds()).padStart(3, '0');
-
-  const offsetMinutes = -now.getTimezoneOffset();
-  const sign = offsetMinutes >= 0 ? '+' : '-';
-  const absOffset = Math.abs(offsetMinutes);
-  const offH = String(Math.floor(absOffset / 60)).padStart(2, '0');
-  const offM = String(absOffset % 60).padStart(2, '0');
-  const offset = `${sign}${offH}:${offM}`;
-
-  const zone = timezoneName(now) || 'UTC';
-  return `${year}-${month}-${day}T${hours}:${minutes}:${secs}.${ms}${offset}[${zone}]`;
+  const formatter = timestampFormatter(timezoneName(now));
+  const zone = formatter.resolvedOptions().timeZone || timezoneName(now) || 'UTC';
+  return formatTimestampWith(now, formatter, zone);
 }
 
 /**
- * 用户提示的三行时间块。
+ * 浏览器时区策略行；措辞与 DSH `time-context` 一致。
  *
- * @param {{ now: Date, turn: number, last: number | null }} options
+ * @param {{ kind: 'resolved', timeZone: string } | { kind: 'mixed', timeZones: string[] } | { kind: 'missing' }} context
  * @returns {string}
  */
-export function formatUserTime({ now, turn, last }) {
-  const zone = timezoneName(now) || 'UTC';
-  const stamp = formatTimestamp(now);
-  const elapsed = typeof last === 'number' ? formatDuration(now.getTime() - last) : 'unavailable';
+export function renderBrowserTimeZone(context) {
+  if (context.kind === 'mixed') {
+    return (
+      `Browser time zone for this request: mixed ${JSON.stringify(context.timeZones)}. ` +
+      'Ask the user to clarify otherwise-unqualified dates and times.'
+    );
+  }
+  if (context.kind === 'missing') {
+    return (
+      'Browser time zone for this request: unavailable. ' +
+      'Ask the user to clarify otherwise-unqualified dates and times.'
+    );
+  }
+  return (
+    `Browser time zone for this request: ${context.timeZone}. ` +
+    'Interpret otherwise-unqualified dates and times in this zone.'
+  );
+}
+
+/**
+ * 生成与 DSH `time-context` 同构的三行读数。
+ *
+ * 第一行带 turn 与 step；耗时基线在 step 1 取上一条模型可见消息，其余 step 取上一次读数。
+ *
+ * @param {{ now: Date, turn: number, step: number, previous: number | null }} options
+ * @returns {string}
+ */
+export function formatClockText({ now, turn, step, previous }) {
+  const formatter = timestampFormatter(timezoneName(now));
+  const zone = formatter.resolvedOptions().timeZone || timezoneName(now) || 'UTC';
+  const stamp = formatTimestampWith(now, formatter, zone);
+  const elapsed = typeof previous === 'number' ? formatDuration(now.getTime() - previous) : 'unavailable';
+  const baseline = step === 1 ? 'model-visible message' : 'step context';
 
   return [
-    `Time sampled while preparing turn ${turn}: ${stamp}`,
-    `Browser time zone for this request: ${zone}. Interpret otherwise-unqualified dates and times in this zone.`,
-    `Elapsed since the preceding model-visible message: ${elapsed}.`,
-  ].join('\n');
-}
-
-/**
- * 工具事件的一行时间。
- *
- * @param {{ event: string, tool?: unknown, now: Date }} options
- * @returns {string}
- */
-export function formatToolTime({ event, tool, now }) {
-  const suffix = typeof tool === 'string' && tool ? ` (${tool})` : '';
-  return `Time sampled at ${event}${suffix}: ${formatTimestamp(now)}.`;
-}
-
-/**
- * 压缩后的提醒与时间。
- *
- * @param {Date} now
- * @returns {string}
- */
-export function formatCompactText(now) {
-  const zone = timezoneName(now) || 'UTC';
-  const stamp = formatTimestamp(now);
-
-  return [
-    'Never violate global user constraints',
-    '',
-    `Time sampled after context compaction: ${stamp}.`,
-    `Browser time zone for this request: ${zone}. Interpret otherwise-unqualified dates and times in this zone.`,
+    `Time sampled while preparing turn ${turn}, step ${step}: ${stamp}`,
+    renderBrowserTimeZone({ kind: 'resolved', timeZone: zone }),
+    `Elapsed since the preceding ${baseline}: ${elapsed}.`,
   ].join('\n');
 }
