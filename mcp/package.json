@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-mcp",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "description": "se-governance 的 MCP 服务器：风险分级、门禁记录与生命周期模板工具。",
   "type": "module",
   "bin": {
