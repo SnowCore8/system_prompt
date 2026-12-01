@@ -12,7 +12,7 @@ import {
   runHook,
 } from './helpers.js';
 
-const REMINDER = 'Never violate global user constraints';
+const REMINDER = 'Never violate **global user constraints**';
 
 describe('inject-constraints.js', () => {
   it('UserPromptSubmit 只输出固定提醒', async () => {
@@ -23,7 +23,44 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 不再注入全局用户约束全文', async () => {
+  it('PreToolUse 在每次工具调用前输出固定提醒', async () => {
+    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+      hook_event_name: 'PreToolUse',
+      tool_name: 'Bash',
+      tool_input: { command: 'ls' },
+    });
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), REMINDER);
+  });
+
+  it('其余事件不注入提醒', async () => {
+    for (const hook_event_name of ['PostToolUse', 'Stop', 'SessionEnd']) {
+      const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, { hook_event_name });
+      assert.equal(code, 0, stderr);
+      assert.equal(stdout, '', `${hook_event_name} 不应注入提醒`);
+    }
+  });
+
+  it('SubagentStart 向子代理会话输出固定提醒', async () => {
+    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+      hook_event_name: 'SubagentStart',
+      agent_id: 'a1b2c3d4',
+      agent_type: 'task',
+    });
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), REMINDER);
+  });
+
+  it('SessionStart source=compact 单独输出提醒', async () => {
+    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+      hook_event_name: 'SessionStart',
+      source: 'compact',
+    });
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), REMINDER);
+  });
+
+  it('SessionStart startup 不注入提醒', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
       hook_event_name: 'SessionStart',
       source: 'startup',
@@ -44,27 +81,26 @@ describe('inject-constraints.js', () => {
 });
 
 describe('约束注入配置', () => {
-  it('Qoder 只在 UserPromptSubmit 调用 inject-constraints.js', () => {
+  it('Qoder 在 UserPromptSubmit、PreToolUse、SubagentStart 与 compact 时调用 inject-constraints.js', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QODER, 'utf-8'));
-    for (const group of hooks.hooks.SessionStart || []) {
-      for (const hook of group.hooks) {
-        assert.equal(
-          (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js')),
-          false,
-          'SessionStart 不应再注入全文',
-        );
-      }
-    }
-    const referenced = hooks.hooks.UserPromptSubmit.some((group) =>
-      group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js'))),
-    );
-    assert.equal(referenced, true, 'UserPromptSubmit 应调用 inject-constraints.js');
+    const references = (groups) =>
+      (groups || []).some((group) =>
+        group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js'))),
+      );
+    assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit 应调用 inject-constraints.js');
+    assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse 应调用 inject-constraints.js');
+    assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart 应调用 inject-constraints.js');
+    const compact = hooks.hooks.SessionStart.filter((group) => group.matcher === 'compact');
+    assert.equal(references(compact), true, 'compact 组应调用 inject-constraints.js');
+    const startup = hooks.hooks.SessionStart.filter((group) => group.matcher !== 'compact');
+    assert.equal(references(startup), false, '非 compact 的 SessionStart 不注入提醒');
   });
 
-  it('Qwen 不再通过 hook 注入约束', () => {
+  it('Qwen 在 UserPromptSubmit 同时调用提醒与时间脚本', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QWEN, 'utf-8'));
-    assert.equal(JSON.stringify(hooks).includes('inject-constraints.js'), false);
-    assert.equal(JSON.stringify(hooks).includes('inject-clock.js'), true);
+    const json = JSON.stringify(hooks);
+    assert.equal(json.includes('inject-constraints.js'), true);
+    assert.equal(json.includes('inject-clock.js'), true);
   });
 
   it('Qwen 清单用 contextFileName 加载约束', () => {

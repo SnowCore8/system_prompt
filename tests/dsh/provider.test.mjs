@@ -114,7 +114,7 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SECTION_NAME, 'se-governance')
   assert.equal(SECTION_ORDER, 400)
   assert.equal(CONSTRAINTS_MAX_BYTES, 64 * 1024)
-  assert.equal(REMINDER, 'Never violate global user constraints')
+  assert.equal(REMINDER, 'Never violate **global user constraints**')
   assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
 })
 

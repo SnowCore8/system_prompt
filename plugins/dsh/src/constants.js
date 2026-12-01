@@ -15,5 +15,5 @@ export const CONSTRAINTS_FILENAME = 'global-user-constraints.md'
 // 常驻约束正文的硬上限，与 scripts/check.sh 保持一致。
 export const CONSTRAINTS_MAX_BYTES = 64 * 1024
 // 每条用户消息进入时追加的固定提醒。
-export const REMINDER = 'Never violate global user constraints'
+export const REMINDER = 'Never violate **global user constraints**'
 export const REMINDER_SOURCE = 'se-governance-reminder'
