@@ -2,6 +2,19 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 未发布
+
+### 不兼容变更
+
+- 移除内置 MCP 服务器：删除 `mcp/` 源码、8 个工具、Qoder/Qwen 的 `mcpServers` 注册与 DSH 打包；
+  MCP 工具不再提供；相应手工检查由 `rules/`、`skills/`、hooks 与 `scripts/check.sh` 承担。已发布版本与 Release 附件不受影响。
+
+### 变更
+
+- 移除 esbuild 构建依赖与 `mcp` workspace；`scripts/materialize.sh`、`dist.sh`、`check.sh` 不再组装或校验
+  MCP 包与服务器，相关文档与第三方声明同步。
+- `mcp-engineering` skill 保留，继续提供 MCP 工程规则；仅移除本仓库内置的 MCP 服务器。
+
 ## 2.0.1（2026-12-01）
 
 ### 兼容性

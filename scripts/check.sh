@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、三端包与 MCP 包清单及资源校验。
+# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、三端包清单及资源校验。
 # 故意不加 -e：要累积全部失败项后统一非零退出，而不是首错即停。
 set -uo pipefail
 
@@ -181,14 +181,10 @@ fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "组装 DSH 包"
 fi
-if ! bash scripts/materialize.sh mcp "$staged/mcp" >/dev/null; then
-  fail "组装 MCP 包"
-fi
 check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
 check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
 check_rules_body "$staged/dsh/rules/global-user-constraints.md"
-[ -s "$staged/dsh/mcp/server.mjs" ] || fail "DSH 包缺少内置 MCP 服务器"
-if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/mcp" "$staged/dsh" <<'PY'
+if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/dsh" <<'PY'
 import json, re, sys
 from xml.etree import ElementTree
 from pathlib import Path
@@ -212,16 +208,12 @@ versions = {
 version_files = json.loads(
     (root / "scripts/version-manifests.json").read_text(encoding="utf-8")
 )["versionFiles"]
-if "mcp/package.json" not in version_files:
-    problems.append("版本清单缺少 mcp/package.json")
 for relative in version_files:
     data = json.loads((root / relative).read_text(encoding="utf-8"))
     versions[f"manifest:{relative}"] = data.get("version")
     if relative == "package-lock.json":
         lock_root = (data.get("packages") or {}).get("") or {}
         versions["manifest:package-lock-root"] = lock_root.get("version")
-        lock_mcp = (data.get("packages") or {}).get("mcp") or {}
-        versions["manifest:package-lock-mcp"] = lock_mcp.get("version")
 for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
         problems.append(f"{name} manifest 版本不是 SemVer")
@@ -239,19 +231,6 @@ if not (qdir / "rules" / "global-user-constraints.md").is_file():
     problems.append("Qoder 包缺少 rules/global-user-constraints.md")
 if qoder.get("rules") != "./rules/":
     problems.append("Qoder 插件未声明 rules 组件")
-if qoder.get("mcpServers") != "./.mcp.json":
-    problems.append("Qoder 插件未声明 mcpServers")
-for relative in (".mcp.json", "mcp/se-mcp.mjs", "mcp/package.json"):
-    if not (qdir / relative).is_file():
-        problems.append(f"Qoder 包缺少 {relative}")
-mcp_config = json.loads((qdir / ".mcp.json").read_text(encoding="utf-8"))
-mcp_server = (mcp_config.get("mcpServers") or {}).get("se-governance") or {}
-if mcp_server.get("command") != "node" or "${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs" not in (
-    mcp_server.get("args") or []
-):
-    problems.append("Qoder 包 .mcp.json 未指向包内服务器")
-
-
 def hook_commands(node):
     if isinstance(node, dict):
         for key, value in node.items():
@@ -296,48 +275,12 @@ for key in ("skills", "commands"):
         problems.append(f"Qwen 扩展的 {key} 路径不存在")
 if not (wdir / "constraints/global-user-constraints.md").is_file():
     problems.append("Qwen 包缺少 constraints/global-user-constraints.md")
-qwen_mcp = (qwen.get("mcpServers") or {}).get("se-governance") or {}
-qwen_mcp_args = qwen_mcp.get("args") or []
-if qwen_mcp.get("command") != "node" or not any(
-    arg.endswith("/mcp/se-mcp.mjs") or arg.endswith("${/}mcp${/}se-mcp.mjs") for arg in qwen_mcp_args
-):
-    problems.append("Qwen 扩展未指向包内 MCP 服务器")
-for relative in ("mcp/se-mcp.mjs", "mcp/package.json"):
-    if not (wdir / relative).is_file():
-        problems.append(f"Qwen 包缺少 {relative}")
 if (wdir / "rules").exists():
     problems.append("Qwen 包不应包含 rules/")
 if not (wdir / "scripts").is_dir():
     problems.append("Qwen 包缺少 scripts/")
 if list((wdir / "scripts").glob("test_*")):
     problems.append("Qwen 包包含开发测试")
-mdir = Path(sys.argv[4])
-if not (mdir / "package.json").is_file():
-    problems.append("MCP 包缺少 package.json")
-else:
-    mcp_pkg = json.loads((mdir / "package.json").read_text(encoding="utf-8"))
-    if mcp_pkg.get("name") != "@snowcore8/se-mcp":
-        problems.append("MCP 包名不一致")
-    if mcp_pkg.get("version") != versions.get("manifest:mcp/package.json"):
-        problems.append("MCP 包版本与清单不一致")
-    mcp_files = mcp_pkg.get("files") or []
-    for required in ("server.mjs", "src", "rules", "skills"):
-        if required not in mcp_files:
-            problems.append(f"MCP 包 files 未包含 {required}")
-for relative in ("server.mjs", "src/tools.mjs", "src/root.mjs", "rules/global-user-constraints.md"):
-    if not (mdir / relative).is_file():
-        problems.append(f"MCP 包缺少 {relative}")
-charter_copy = mdir / "rules" / "global-user-constraints.md"
-if charter_copy.is_file() and charter_copy.read_text(encoding="utf-8") != (
-    root / "rules/global-user-constraints.md"
-).read_text(encoding="utf-8"):
-    problems.append("MCP 包全局用户约束与真源不一致")
-mcp_skills = list((mdir / "skills").glob("*/SKILL.md")) if (mdir / "skills").is_dir() else []
-if len(mcp_skills) != 19:
-    problems.append(f"MCP 包 skill 数量为 {len(mcp_skills)}，应为 19")
-for path in mdir.rglob("*"):
-    if path.is_symlink():
-        problems.append(f"MCP 包包含软链: {path.relative_to(mdir)}")
 bundle = (dsh.get("dsh") or {}).get("bundle") or {}
 patch_path = bundle.get("patch")
 if not patch_path or not (root / patch_path).is_file():
@@ -397,7 +340,7 @@ for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")
     lines = [line for line in detail.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(lines) != 1 or not lines[0].startswith("![") or "](preview.svg)" not in lines[0]:
         problems.append(f"DSH bundle {expected} 必须是单张 preview.svg 图片行")
-dsh_dir = Path(sys.argv[5])
+dsh_dir = Path(sys.argv[4])
 for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
                  "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg"):
     if not (dsh_dir / relative).is_file():
@@ -420,23 +363,6 @@ if problems:
 PY
 then
   fail "插件清单"
-fi
-if ! node --input-type=module -e "
-  import { pathToFileURL } from 'node:url';
-  import { join } from 'node:path';
-  const root = '$staged/mcp';
-  const charter = await import(pathToFileURL(join(root, 'src/charter.mjs')));
-  const skills = await import(pathToFileURL(join(root, 'src/skills.mjs')));
-  if (charter.clauses().length === 0) {
-    console.error('MCP 包未加载全局用户约束');
-    process.exit(1);
-  }
-  if (skills.listSkills().length !== 19) {
-    console.error('MCP 包 skill 数量不符');
-    process.exit(1);
-  }
-"; then
-  fail "MCP 包资源加载"
 fi
 echo "== 插件校验 =="
 if command -v qoderclicn >/dev/null 2>&1; then

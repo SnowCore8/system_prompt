@@ -1,7 +1,7 @@
 # se-governance（Qwen Code 扩展）
 
 Qwen Code 扩展：`contextFileName` 随每个请求发送全局用户约束全文，`UserPromptSubmit` 注入当前时间；随包提供
-19 个 skill、内置单文件 MCP 服务器与门禁审查命令。
+19 个 skill 与门禁审查命令。
 
 ## 事件与注入
 
@@ -24,10 +24,3 @@ Qwen Code 扩展：`contextFileName` 随每个请求发送全局用户约束全�
 
 - 组装：`scripts/materialize.sh qwen /tmp/se-qwen`。
 - 冒烟：`qwen extensions install se-governance-qwen-<version>.zip` 后开新会话确认全局用户约束与时间已注入。
-
-## MCP
-
-扩展内置单文件 MCP 服务器：`qwen-extension.json` 以 `mcpServers` 声明，`args` 使用
-`${extensionPath}${/}mcp${/}se-mcp.mjs` 指向包内文件。服务器由 esbuild 打包，包含 SDK 与 zod，
-安装扩展即注册，运行时不下载依赖；不单独发布 npm 包。见
-[docs/mcp-usage.md](../../docs/mcp-usage.md)。

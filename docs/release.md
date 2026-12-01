@@ -21,9 +21,9 @@
 
 ## 版本规则
 
-七个清单的版本必须一致（`mcp/package.json` 是内部包，不独立发布）：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、
+六个清单的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、
 仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json`、`npm/qwen/package.json`、
-`mcp/package.json` 与 `package-lock.json` 的根版本及 workspace 版本。版本用
+`package-lock.json` 的根版本。版本用
 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验三包版本
 且不推导或改写版本。
 
@@ -54,8 +54,7 @@
 7. 下载三个 zip 与对应的 `.sha256` 后，用
    `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用
    `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
-8. npm 是唯一发布通道；GitHub Packages 不是发布目标。MCP 服务器随 DSH bundle、Qoder 插件与 Qwen 扩展
-   内置分发，不单独发布 npm 包；源码在 `mcp/`，由 `scripts/materialize.sh mcp` 组装校验。
+8. npm 是唯一发布通道；GitHub Packages 不是发布目标。
 
 ## 发布完成判定
 
@@ -93,7 +92,7 @@
   ```
 
 - `npm/qoder` 与 `npm/qwen` 只承载同版本 zip 与 `.sha256`，内容与 Release 附件一致。DSH bundle 为
-  `@snowcore8/se-dsh`；MCP 服务器随三端内置，不单独发布。
+  `@snowcore8/se-dsh`。
 
 ## 观测
 

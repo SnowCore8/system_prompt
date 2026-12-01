@@ -1,7 +1,7 @@
 # 安全策略
 
-本仓库内容是面向编码智能体的治理套件：一份全局用户约束、19 个 skill、一个 MCP 服务器（`mcp/`），以及面向 Qoder、
-Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、MCP 服务器、Markdown
+本仓库内容是面向编码智能体的治理套件：一份全局用户约束、19 个 skill，以及面向 Qoder、
+Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown
 校验器与 `scripts/` 下的发布与校验脚本。安全控制在生命周期各阶段有明确责任与证据；漏洞披露与支持范围见下。
 
 维护者：SnowCore8。阅读时机：报告或处置安全漏洞时。处置中的授权与止损规则由 `rules/global-user-constraints.md`
@@ -52,7 +52,7 @@ Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks
 
 ## 范围
 
-- 在范围内：`plugins/qoder/hooks/`、`plugins/qwen/hooks/`、`shared/scripts/`、`mcp/`、`scripts/` 与
+- 在范围内：`plugins/qoder/hooks/`、`plugins/qwen/hooks/`、`shared/scripts/`、`scripts/` 与
   `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、发布制品。
 - 不在范围内：规范文本的合规性判断、第三方工具（Qoder、Qwen Code、DeepSeek Harness）自身漏洞。
 
@@ -63,7 +63,6 @@ Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks
   配置、数据库转储与宿主本地设置。
 - 注入内容会进入模型上下文，敏感内容不写入全局用户约束与 skill；只安装可信来源的包并核对 SHA256。
 - 依赖新增需核验维护状况、已知漏洞、许可证兼容性与移除路径；缺少结论的依赖不得进入发布。
-- MCP 服务器只经 stdio 运行、不监听网络端口；工具输入按不可信数据处理，输出不含机密与内部地址。
 
 ## 威胁模型
 

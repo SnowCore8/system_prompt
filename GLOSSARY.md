@@ -17,6 +17,6 @@
 | DoR / DoD | 条目进入迭代前必须满足的条件 / 增量完成时必须满足的条件 |
 | 例外 / 豁免 | 对某项规则的具名、限范围、限期的偏离，须有补偿控制、批准人、到期日与复核记录 |
 | skill | `skills/<name>/` 下的规范包：SKILL.md 与 references，按需加载 |
-| MCP | Model Context Protocol；本套件以 stdio 服务器提供审查与模板工具 |
+| MCP | Model Context Protocol；外部工具与资源接入协议，工程规则见 `mcp-engineering` skill |
 | hook | 宿主在会话事件上执行的注入脚本，静默失败、不阻断会话 |
 | 真源 | 唯一权威的源文件；三端入口与发布包均由脚本从真源组装 |

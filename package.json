@@ -1,7 +1,7 @@
 {
   "name": "@snowcore8/se-dsh",
   "version": "2.0.1",
-  "description": "se-governance DSH bundle：全局用户约束注入、十九个覆盖软件工程全生命周期的 skill，以及内置的 MCP 工具（mcp/）。",
+  "description": "se-governance DSH bundle：全局用户约束注入与十九个覆盖软件工程全生命周期的 skill。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
   "exports": {
@@ -10,9 +10,6 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
-  "workspaces": [
-    "mcp"
-  ],
   "files": [
     "plugins/dsh",
     "skills",
@@ -24,8 +21,7 @@
     "LICENSE",
     "LICENSE-CC-BY-4.0.txt",
     "LICENSE-MIT.txt",
-    "THIRD-PARTY-NOTICES.md",
-    "mcp"
+    "THIRD-PARTY-NOTICES.md"
   ],
   "engines": {
     "dsh": "^0.2.3-alpha.3"
@@ -34,12 +30,11 @@
     "check:js": "biome check .",
     "format:js": "biome check --write .",
     "bench:hooks": "node scripts/bench-hooks.mjs",
-    "coverage:js": "c8 --check-coverage --lines 90 --branches 85 --functions 90 node --test \"tests/hooks/*.test.js\" \"tests/dsh/*.test.mjs\" \"tests/mcp/*.test.mjs\" \"tests/fuzz/*.test.mjs\""
+    "coverage:js": "c8 --check-coverage --lines 90 --branches 85 --functions 90 node --test \"tests/hooks/*.test.js\" \"tests/dsh/*.test.mjs\" \"tests/fuzz/*.test.mjs\""
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "c8": "12.0.0",
-    "esbuild": "0.28.2"
+    "c8": "12.0.0"
   },
   "dsh": {
     "bundle": {

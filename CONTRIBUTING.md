@@ -18,7 +18,6 @@
 |---|---|---|
 | 全局用户约束 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/`；Qoder/Qwen 项目入口前置表头，Qwen `constraints/` 与 DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、`.qwen/skills`、包内 `skills/` |
-| MCP | `mcp/` | DSH bundle 内置；随三端分发，不单独发布 |
 | hooks | `shared/scripts/` | Qoder/Qwen 包的 `scripts/` |
 | 包清单 | `plugins/{qoder,qwen,dsh}`、`npm/{qoder,qwen}` | 由 `scripts/materialize.sh` 组装的安装包 |
 
@@ -72,9 +71,9 @@
 - 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由
   `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12
   重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、19 skill 结构契约、校验器/hooks/MCP
+- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、19 skill 结构契约、校验器/hooks
   测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
-  三端包、MCP 包的清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要
+  三端包清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要
   工具时脚本直接退出 2。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、

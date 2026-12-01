@@ -105,13 +105,12 @@ name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
     "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-user-constraints.md",
               "scripts/inject-constraints.js", "scripts/inject-compact.js",
-              "scripts/inject-clock.js", ".mcp.json", "mcp/se-mcp.mjs", "mcp/package.json"],
-    "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md",
-             "mcp/se-mcp.mjs", "mcp/package.json"],
+              "scripts/inject-clock.js"],
+    "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "icon.svg", "locale/en.json", "locale/zh.json",
             "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg",
-            "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json"],
+            "rules/global-user-constraints.md"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
 with zipfile.ZipFile(path) as zf:
@@ -141,9 +140,9 @@ for info in infos:
         problems.append(f"包含 Python 缓存: {info.filename}")
 
 allowed = {
-    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "mcp/", ".mcp.json", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
-    "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
-    "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "locale/", "docs/", "icon.svg", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "locale/", "docs/", "icon.svg", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
 for entry in names:
     permitted = any(entry == prefix or entry.startswith(prefix) for prefix in allowed)

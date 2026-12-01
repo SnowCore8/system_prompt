@@ -9,7 +9,6 @@ import {
   HOOKS_QWEN,
   MANIFEST_QODER,
   MANIFEST_QWEN,
-  MCP_QODER,
   runHook,
 } from './helpers.js';
 
@@ -76,22 +75,5 @@ describe('约束注入配置', () => {
   it('Qoder 清单声明插件 rules 组件', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_QODER, 'utf-8'));
     assert.equal(manifest.rules, './rules/');
-  });
-
-  it('Qoder 清单声明并指向内置 MCP 服务器', () => {
-    const manifest = JSON.parse(readFileSync(MANIFEST_QODER, 'utf-8'));
-    assert.equal(manifest.mcpServers, './.mcp.json');
-    const mcp = JSON.parse(readFileSync(MCP_QODER, 'utf-8'));
-    const server = mcp.mcpServers['se-governance'];
-    assert.equal(server.command, 'node');
-    assert.deepEqual(server.args, ['$' + '{QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs']);
-  });
-
-  it('Qwen 扩展声明并指向内置 MCP 服务器', () => {
-    const manifest = JSON.parse(readFileSync(MANIFEST_QWEN, 'utf-8'));
-    const server = manifest.mcpServers['se-governance'];
-    assert.equal(server.command, 'node');
-    const expected = ['$' + '{extensionPath}', '$' + '{/}mcp', '$' + '{/}se-mcp.mjs'].join('');
-    assert.deepEqual(server.args, [expected]);
   });
 });

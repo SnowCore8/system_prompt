@@ -5,7 +5,6 @@
     "plugins/qwen/qwen-extension.json",
     "npm/qoder/package.json",
     "npm/qwen/package.json",
-    "mcp/package.json",
     "package-lock.json"
   ]
 }

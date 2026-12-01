@@ -1,7 +1,7 @@
 # se-governance（Qoder 插件）
 
 Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为 Rules 组件加载）；提示提交时注入提醒与时间，
-压缩后恢复提醒；随包提供 19 个 skill、内置单文件 MCP 服务器与门禁审查命令。
+压缩后恢复提醒；随包提供 19 个 skill 与门禁审查命令。
 
 ## Rules
 
@@ -30,10 +30,3 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 - 组装：`scripts/materialize.sh qoder /tmp/se-qoder`；校验：`qoderclicn plugins validate /tmp/se-qoder`。
   CLI 1.1.99 会对 `rules` 字段输出 unknown field 警告但仍判定包有效；IDE 侧按 Rules 组件加载。
 - 冒烟：IDE 安装后确认 Rules 组件加载全局用户约束；CLI 1.1.99 仅验证提醒与时间。
-
-## MCP
-
-插件内置单文件 MCP 服务器：清单声明 `"mcpServers": "./.mcp.json"`，`.mcp.json` 以
-`node ${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs` 启动。服务器由 esbuild 打包，包含 SDK 与 zod，
-安装插件即注册，运行时不下载依赖；不单独发布 npm 包。见
-[docs/mcp-usage.md](../../docs/mcp-usage.md)。
