@@ -23,9 +23,6 @@ for (const relative of targets) {
     if (data.packages?.['']) {
       data.packages[''].version = version;
     }
-    if (data.packages?.mcp) {
-      data.packages.mcp.version = version;
-    }
   }
   writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`${relative}: ${version}`);

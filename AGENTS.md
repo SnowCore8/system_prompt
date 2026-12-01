@@ -6,7 +6,7 @@
 
 ## 设计目标
 
-- 本仓库的目标是打造软件工程领域最强大、最全面的治理插件包 **se-governance**：skills + MCP + rules +
+- 本仓库的目标是打造软件工程领域最强大、最全面的治理插件包 **se-governance**：skills + rules +
   hooks + scripts + workflows 一套真源，覆盖从提出需求到发布、运维、退役的产品全生命周期（S0 受理–S7 收尾）。
 - 治理先行：全局用户约束是唯一真源与最高准则，19 个 skill 是其落地细则；一切规则必须可判定、可核验、可追溯，
   以门禁证据为准，不以意图与口头承诺为准。
@@ -17,7 +17,7 @@
 
 ## 真源与入口
 
-- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；19 个 skill `skills/<name>/`；MCP 服务器 `mcp/`；
+- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；19 个 skill `skills/<name>/`；
   hooks `shared/scripts/`；三包清单 `plugins/{qoder,qwen,dsh}` 与 `npm/{qoder,qwen}`。
 - 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、
   `.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。全局用户约束入口由脚本

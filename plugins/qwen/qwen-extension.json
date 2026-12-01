@@ -11,14 +11,6 @@
   "contextFileName": [
     "constraints/global-user-constraints.md"
   ],
-  "mcpServers": {
-    "se-governance": {
-      "command": "node",
-      "args": [
-        "${extensionPath}${/}mcp${/}se-mcp.mjs"
-      ]
-    }
-  },
   "skills": "./skills/",
   "commands": "./commands/",
   "hooks": "./hooks/qwen-hooks.json"

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Se-governance 治理套件",
-    "description": "为每个会话加入 se-governance 治理：全局用户约束作为系统提示的一个 section（约 52 KiB，每次模型请求都会包含）、19 个治理 skill，以及每条用户消息的一句提醒（不额外发起模型请求）。在消息输入框中输入 /，从 Skills（技能）组选择，或直接输入 /planning；模型也可按需加载。约束来自安装包内的 rules/global-user-constraints.md；当 $DSH_HOME/AGENTS.md 或 $DSH_AGENTS_HOME/AGENTS.md 已含相同字节时跳过注入，正文超过 64 KiB 时只注入读取提示。包内另提供 MCP server（mcp/server.mjs，8 个工具），但不会自动挂载，见 docs/mcp-usage.md。插件没有设置页；只读安装包内的文件与上述两个 AGENTS.md 文件，不发起网络请求，也不保存凭据。关闭后 section、skill 与提醒一并移除。",
+    "description": "为每个会话加入 se-governance 治理：全局用户约束作为系统提示的一个 section（约 52 KiB，每次模型请求都会包含）、19 个治理 skill，以及每条用户消息的一句提醒（不额外发起模型请求）。在消息输入框中输入 /，从 Skills（技能）组选择，或直接输入 /planning；模型也可按需加载。约束来自安装包内的 rules/global-user-constraints.md；当 $DSH_HOME/AGENTS.md 或 $DSH_AGENTS_HOME/AGENTS.md 已含相同字节时跳过注入，正文超过 64 KiB 时只注入读取提示。插件没有设置页；只读安装包内的文件与上述两个 AGENTS.md 文件，不发起网络请求，也不保存凭据。关闭后 section、skill 与提醒一并移除。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

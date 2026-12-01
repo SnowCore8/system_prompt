@@ -4,21 +4,7 @@
 
 ## 随制品分发的第三方代码
 
-Qoder 插件、Qwen Code 扩展与 DSH bundle 内置打包后的 MCP 服务器（`mcp/se-mcp.mjs` 与 `mcp/server.mjs`），
-其中包含以下运行时依赖：
-
-| 依赖 | 版本 | 许可证 |
-| --- | --- | --- |
-| @modelcontextprotocol/sdk | 1.32.2 | MIT |
-| zod | 4.6.7 | MIT |
-| zod-to-json-schema | 3.25.2 | ISC |
-| ajv | 8.20.0 | MIT |
-| ajv-formats | 3.0.1 | MIT |
-| fast-deep-equal | 3.1.3 | MIT |
-| fast-uri | 3.1.9 | BSD-3-Clause |
-| json-schema-traverse | 1.0.0 | MIT |
-
-构建期使用 esbuild（0.28.2，MIT）生成单文件；esbuild 不随制品分发。
+制品不包含第三方运行时依赖。
 
 ## 开发与 CI 校验依赖
 
