@@ -4,14 +4,22 @@
   "description": "se-governance DSH bundle：全局用户约束注入、十九个覆盖软件工程全生命周期的 skill，以及内置的 MCP 工具（mcp/）。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
+  "exports": {
+    ".": "./plugins/dsh/src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
   "workspaces": [
     "mcp"
   ],
   "files": [
-    "plugins/dsh/src",
-    "plugins/dsh/cordis.patch.yml",
+    "plugins/dsh",
     "skills",
     "rules",
+    "locale",
+    "docs",
+    "icon.svg",
     "README.md",
     "LICENSE",
     "LICENSE-CC-BY-4.0.txt",
@@ -20,7 +28,7 @@
     "mcp"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": "^0.2.3-alpha.3"
   },
   "scripts": {
     "check:js": "biome check .",

@@ -188,8 +188,9 @@ check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
 check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
 check_rules_body "$staged/dsh/rules/global-user-constraints.md"
 [ -s "$staged/dsh/mcp/server.mjs" ] || fail "DSH 包缺少内置 MCP 服务器"
-if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/mcp" <<'PY'
+if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/mcp" "$staged/dsh" <<'PY'
 import json, re, sys
+from xml.etree import ElementTree
 from pathlib import Path
 
 root = Path(sys.argv[1])
@@ -345,6 +346,66 @@ if not (root / str(dsh.get("main", ""))).is_file():
     problems.append("DSH bundle 的 main 入口不存在")
 if not dsh.get("engines", {}).get("dsh"):
     problems.append("DSH bundle 缺少 engines.dsh")
+exports = dsh.get("exports") or {}
+if exports.get(".") != "./plugins/dsh/src/index.js":
+    problems.append("DSH bundle exports['.'] 未指向入口")
+if exports.get("./icon") != "./icon.svg":
+    problems.append("DSH bundle 缺少 ./icon 导出")
+if exports.get("./locale/*.json") != "./locale/*.json":
+    problems.append("DSH bundle 缺少 ./locale/*.json 导出")
+for required in ("plugins/dsh", "locale", "docs", "icon.svg"):
+    if required not in (dsh.get("files") or []):
+        problems.append(f"DSH bundle files 未包含 {required}")
+svg_limits = {"icon.svg": (36, 256 * 1024), "docs/preview.svg": (640, 5 * 1024 * 1024)}
+for relative, (width, limit) in svg_limits.items():
+    asset = root / relative
+    if not asset.is_file():
+        problems.append(f"DSH bundle 缺少 {relative}")
+        continue
+    if asset.stat().st_size > limit:
+        problems.append(f"DSH bundle {relative} 超过 {limit} 字节")
+    svg = asset.read_text(encoding="utf-8")
+    try:
+        ElementTree.fromstring(svg)
+    except ElementTree.ParseError as error:
+        problems.append(f"DSH bundle {relative} 不是合法 XML: {error}")
+    if not svg.startswith(f'<svg width="{width}" '):
+        problems.append(f"DSH bundle {relative} 的 width 不是 {width}")
+    for marker in ("<script", "<text", "<foreignObject", "<style", "<image", " onload="):
+        if marker in svg:
+            problems.append(f"DSH bundle {relative} 含不允许的 {marker}")
+for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")):
+    locale_file = root / "locale" / f"{language}.json"
+    if not locale_file.is_file():
+        problems.append(f"DSH bundle 缺少 locale/{language}.json")
+        continue
+    try:
+        meta = json.loads(locale_file.read_text(encoding="utf-8")).get("meta") or {}
+    except json.JSONDecodeError as error:
+        problems.append(f"DSH bundle locale/{language}.json 无效: {error}")
+        continue
+    for field in ("title", "description"):
+        value = meta.get(field)
+        if not isinstance(value, str) or not value.strip():
+            problems.append(f"DSH bundle locale/{language}.json 缺少 meta.{field}")
+    if meta.get("detail") != expected:
+        problems.append(f"DSH bundle locale/{language}.json 的 meta.detail 不是 {expected}")
+    detail = root / expected
+    if not detail.is_file():
+        problems.append(f"DSH bundle 缺少 {expected}")
+        continue
+    lines = [line for line in detail.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if len(lines) != 1 or not lines[0].startswith("![") or "](preview.svg)" not in lines[0]:
+        problems.append(f"DSH bundle {expected} 必须是单张 preview.svg 图片行")
+dsh_dir = Path(sys.argv[5])
+for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
+                 "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg"):
+    if not (dsh_dir / relative).is_file():
+        problems.append(f"DSH 包缺少 {relative}")
+if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 19:
+    problems.append("DSH 包 skill 数量不是 19")
+if not (dsh_dir / "rules" / "global-user-constraints.md").is_file():
+    problems.append("DSH 包缺少 rules/global-user-constraints.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq), ("qwen", npmw)):
     if pkg.get("name") != f"@snowcore8/se-{name}":
         problems.append(f"{name} npm 包名不一致")

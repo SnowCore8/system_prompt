@@ -109,6 +109,8 @@ required = {
     "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md",
              "mcp/se-mcp.mjs", "mcp/package.json"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
+            "icon.svg", "locale/en.json", "locale/zh.json",
+            "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg",
             "rules/global-user-constraints.md", "mcp/server.mjs", "mcp/package.json"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
@@ -141,7 +143,7 @@ for info in infos:
 allowed = {
     "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "mcp/", ".mcp.json", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
-    "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "locale/", "docs/", "icon.svg", "mcp/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
 for entry in names:
     permitted = any(entry == prefix or entry.startswith(prefix) for prefix in allowed)

@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="se-governance-icon" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C6FE0" />
+      <stop offset="1" stop-color="#3B5BDB" />
+    </linearGradient>
+  </defs>
+  <path d="M18 4.6 29 8.9v8.5c0 6.6-4.6 11.9-11 14.1C11.6 29.3 7 24 7 17.4V8.9L18 4.6Z" stroke="url(#se-governance-icon)" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M12.6 14.4h4.8M12.6 18.2h7.2M12.6 22h9.6" stroke="url(#se-governance-icon)" stroke-width="2.2" stroke-linecap="round" />
+</svg>

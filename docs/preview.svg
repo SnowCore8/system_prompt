@@ -1,0 +1,29 @@
+<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="se-governance-preview" x1="40" y1="60" x2="600" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4C6FE0" />
+      <stop offset="1" stop-color="#3B5BDB" />
+    </linearGradient>
+  </defs>
+  <rect x="40" y="58" width="172" height="184" rx="18" stroke="url(#se-governance-preview)" stroke-width="2.5" />
+  <path d="M78 92 88 96v7.5c0 5.2-3.9 9.4-9.5 11.2-5.6-1.8-9.5-6-9.5-11.2V96l10.5-4Z" stroke="url(#se-governance-preview)" stroke-width="2.2" stroke-linejoin="round" />
+  <rect x="64" y="138" width="118" height="7" rx="3.5" fill="#4C6FE0" />
+  <rect x="64" y="158" width="92" height="7" rx="3.5" fill="#4169D8" />
+  <rect x="64" y="178" width="106" height="7" rx="3.5" fill="#3B5BDB" />
+  <path d="M212 150c22 0 30-18 52-18M212 168c22 0 30 18 52 18" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
+  <rect x="264" y="84" width="150" height="48" rx="12" stroke="url(#se-governance-preview)" stroke-width="2" />
+  <rect x="264" y="150" width="150" height="48" rx="12" stroke="url(#se-governance-preview)" stroke-width="2" />
+  <rect x="264" y="216" width="150" height="48" rx="12" stroke="url(#se-governance-preview)" stroke-width="2" />
+  <path d="M284 108l5 5 9-9" stroke="url(#se-governance-preview)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="308" y="102" width="82" height="6" rx="3" fill="#4169D8" />
+  <path d="M288 166h-7v16h16v-9" stroke="url(#se-governance-preview)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="308" y="168" width="82" height="6" rx="3" fill="#4169D8" />
+  <path d="M282 240a6 6 0 1 0 6-6M288 234v6h-6" stroke="url(#se-governance-preview)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="308" y="234" width="82" height="6" rx="3" fill="#4169D8" />
+  <path d="M414 108c20 0 26-14 40-14" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
+  <path d="M414 174c20 0 26 14 40 14" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
+  <path d="M468 84h116a14 14 0 0 1 14 14v66a14 14 0 0 1-14 14h-52l-16 16-16-16h-32a14 14 0 0 1-14-14v-66a14 14 0 0 1 14-14Z" stroke="url(#se-governance-preview)" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M494 126l9 9 16-18" stroke="url(#se-governance-preview)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="530" y="122" width="48" height="6" rx="3" fill="#4169D8" />
+  <rect x="530" y="138" width="34" height="6" rx="3" fill="#3B5BDB" />
+</svg>
