@@ -192,3 +192,21 @@ def check_anchors(doc: Doc) -> list[Finding]:
             )
         )
     return findings
+
+def find_definitions_without_space(doc: Doc) -> list[tuple[int, str]]:
+    """找冒号后直接写地址的链接定义。"""
+    out: list[tuple[int, str]] = []
+    skip = doc.code_lines | doc.html_lines
+    for i, line in enumerate(doc.raw, 1):
+        if i in skip:
+            continue
+        text = strip_inline_code(line).strip()
+        if not text.startswith("["):
+            continue
+        end = text.find("]:")
+        if end <= 1 or end + 2 >= len(text):
+            continue
+        if text[end + 2].isspace():
+            continue
+        out.append((i, text[1:end]))
+    return out
