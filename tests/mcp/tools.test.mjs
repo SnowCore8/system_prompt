@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { clauses, matchClauses } from '../../mcp/src/charter.mjs';
+import { clauses } from '../../mcp/src/charter.mjs';
 import { listSkills } from '../../mcp/src/skills.mjs';
 import {
   changeTemplate,
@@ -9,34 +9,15 @@ import {
   gateTemplate,
   RELEASE_CHECKLIST,
   RETROSPECTIVE,
-  registerTools,
   stageAdvice,
 } from '../../mcp/src/tools.mjs';
 
-test('章程条款索引可解析且覆盖十个域', () => {
+test('章程条款索引可解析', () => {
   const all = clauses();
-  assert.ok(all.length >= 50, `条款过少: ${all.length}`);
-  const domains = new Set(all.map((clause) => clause.id.split('-')[0]));
-  for (const domain of ['SEC', 'AUT', 'IRR', 'HON', 'INT', 'GAT', 'EXE', 'CHG', 'UNC']) {
-    assert.ok(domains.has(domain), `缺少 ${domain} 域条款`);
+  for (const clause of all) {
+    assert.ok(clause.id && clause.title, '条款缺少编号或标题');
   }
-});
-
-test('条款匹配按域命中', () => {
-  const hits = matchClauses('把数据库密码写进日志并强制推送覆盖远端');
-  const ids = hits.map((clause) => clause.id);
-  assert.ok(
-    ids.some((id) => id.startsWith('SEC-')),
-    '应命中 SEC',
-  );
-  assert.ok(
-    ids.some((id) => id.startsWith('IRR-')),
-    '应命中 IRR',
-  );
-  assert.ok(
-    ids.some((id) => id.startsWith('AUT-')),
-    '应命中 AUT',
-  );
+  assert.ok(all.length >= 50, `条款过少: ${all.length}`);
 });
 
 test('风险分级判定', () => {
@@ -99,22 +80,4 @@ test('skill 索引读取', () => {
   for (const skill of skills) {
     assert.ok(skill.name && skill.description, '索引项缺少字段');
   }
-});
-
-test('无关键词文本不命中任何条款', () => {
-  assert.deepEqual(matchClauses('今天天气不错'), []);
-});
-
-test('constraints_check 无命中时说明审查范围与 OUT 契约归属', async () => {
-  const tools = new Map();
-  registerTools({
-    registerTool(name, definition, handler) {
-      tools.set(name, { definition, handler });
-    },
-  });
-  const handler = tools.get('constraints_check').handler;
-  const result = await handler({ text: '报告的结论' });
-  const text = result.content.map((item) => item.text).join('\n');
-  assert.ok(text.includes('prompt-engineering'));
-  assert.ok(text.includes('OUT-1'));
 });

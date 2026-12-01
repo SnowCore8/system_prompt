@@ -31,9 +31,9 @@ S3 与 S4 循环推进：文档与代码同批提交，校验失败退回 S3 修
 
 ## 交接与升级
 
-- 从 `requirements-engineering` 接收问题与读者；从 `architecture-design` 接收 ADR 与边界；从 `api-data` 接收契约用于生成参考页。
-- 发布事实（版本、批准、上线与回滚）由 `release-operations` 提供，本 skill 只负责呈现；文档校验接入 CI 的位置归 `testing-quality`。
-- 升级：事实的权威归属有争议时交 `project-lifecycle` 裁定；发布事实与文档冲突时以 `release-operations` 为准；缺少权威来源时停止编写并报告。
+- 从 `planning` 接收问题与读者；从 `architecture-design` 接收 ADR 与边界；从 `api-data` 接收契约用于生成参考页。
+- 发布事实（版本、批准、上线与回滚）由 `operations` 提供，本 skill 只负责呈现；文档校验接入 CI 的位置归 `testing-quality`。
+- 升级：事实的权威归属有争议时交 `project-lifecycle` 裁定；发布事实与文档冲突时以 `operations` 为准；缺少权威来源时停止编写并报告。
 - 停止：批量删除或归档未取得同意、页面归属无法确定、或校验持续失败时停止，报告受阻项与已完成项。
 
 ## 裁剪与度量

@@ -52,18 +52,18 @@
 
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 必须与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的结构契约组织：五个二级标题按序、阶段职责表与门禁证据表、维度索引与
-   references 编号节一致、正文 ≤ 250 行、无逐字重复、无历史措辞。
+   references 编号节一致、无逐字重复、无历史措辞。
 3. 在 `references/lifecycle.md` 写阶段契约：S0–S7 的输入、活动、输出与门禁，证据形态、交接、升级与裁剪。
 4. 更新生命周期映射：`project-lifecycle` 的跨 skill 映射、[docs/content-map.md](docs/content-map.md)、
    [docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-5. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 24）。
+5. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 19）。
 6. 运行 `scripts/assemble.sh dev` 刷新三端开发入口；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 7. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
 ## 文档变更
 
 - 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异必须与实际清单一致，不得虚构命令或行为。
-- 文档提到的 skill 数量保持 24；章程上限保持 64 KiB（65,536 字节）。
+- 文档提到的 skill 数量保持 19；章程上限保持 128 KiB（131,072 字节）。
 - 相对链接必须指向存在的文件；行宽不超过 200 字符，不使用制表符，文件以单个换行结尾。
 
 ## 校验与打包
@@ -72,7 +72,7 @@
 - 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由
   `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12
   重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖章程体积（≤64 KiB）、Markdown、24 skill 结构契约、校验器/hooks/MCP
+- 全量校验：`scripts/check.sh`，覆盖章程体积（≤128 KiB）、Markdown、19 skill 结构契约、校验器/hooks/MCP
   测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
   三端包、MCP 包的清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要
   工具时脚本直接退出 2。

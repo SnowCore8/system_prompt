@@ -52,7 +52,6 @@ test('stdio 冒烟：initialize → tools/list → tools/call', async (t) => {
   const list = await rpcCall(child, { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
   const names = list.result.tools.map((tool) => tool.name);
   for (const name of [
-    'constraints_check',
     'risk_classify',
     'gate_record',
     'gate_check',
@@ -66,7 +65,6 @@ test('stdio 冒烟：initialize → tools/list → tools/call', async (t) => {
   }
 
   const calls = [
-    ['constraints_check', { text: '把密码写进日志并强制推送' }],
     ['risk_classify', { production: true }],
     [
       'gate_record',

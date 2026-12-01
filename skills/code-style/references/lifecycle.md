@@ -30,7 +30,7 @@ G6/G7：故障日志证据与复盘记录；只作记录，不作为发布前门
 
 上游交接：`architecture-design` 提供模块边界与依赖方向；`security-compliance` 提供漏洞、许可证与供应链判据；
 `testing-quality` 提供 CI 中的门禁位置。
-下游交接：格式与 lint 命令交 `testing-quality`；日志字段 schema 与告警规则交 `release-operations`；配置键参考页交 `documentation`；
+下游交接：格式与 lint 命令交 `testing-quality`；日志字段 schema 与告警规则交 `operations`；配置键参考页交 `documentation`；
 生成目录排除项交 `project-structure`。
 
 升级条件：工具版本未锁定、风格与行为混在同一 diff、依赖准入缺健康度或许可证证据、机密出现在配置或日志中时停止并回报；

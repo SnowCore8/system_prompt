@@ -1,6 +1,6 @@
 ---
 name: naming
-description: 定义、审查并修复任意项目的名称：文件、目录、包、类型、函数、变量、API、数据库、配置、测试、提交、分支与标签。适用于建立命名表、固定跨层契约、命名新标识符或审查 diff 中的名称；不适用于提交流程与分支模型（见 `vcs-collaboration`）、契约与 schema 演进（见 `api-data`）、格式化配置（见 `code-style`）与测试策略（见 `testing-quality`）。
+description: 定义、审查并修复任意项目的名称：文件、目录、包、类型、函数、变量、API、数据库、配置、测试、提交、分支与标签。适用于建立命名表、固定跨层契约、命名新标识符或审查 diff 中的名称；不适用于提交流程与分支模型（见 `collaboration`）、契约与 schema 演进（见 `api-data`）、格式化配置（见 `code-style`）与测试策略（见 `testing-quality`）。
 argument-hint: '[路径或符号]'
 ---
 
@@ -20,7 +20,7 @@ argument-hint: '[路径或符号]'
 
 管辖与边界：
 
-- 本 skill 裁定名称本身；提交流程与分支模型归 `vcs-collaboration`，API 版本化与 schema 演进归 `api-data`，
+- 本 skill 裁定名称本身；提交流程与分支模型归 `collaboration`，API 版本化与 schema 演进归 `api-data`，
   格式化与行宽归 `code-style`，测试命名之外的测试策略归 `testing-quality`。
 - 生成代码、第三方引入代码与外部协议字段保留原名，在边界处隔离并把映射记入命名表。
 - 重命名属于一次变更，不是顺手清理：先读全部引用，在授权范围内更新测试、文档与 fixture；公开名称视为 API。
@@ -52,6 +52,49 @@ argument-hint: '[路径或符号]'
 | G4 验证 | 跨层一致性核对、lint 通过记录、别名与弃用证据 | Recycle 到 S3（修复后重验）；无法兼容的公开改名 Recycle 到 S2 重新确认 |
 | G5 发布 | 发布标签、发布说明与命名表一致 | Hold 发布，修正名称后再过门 |
 
+## 核心规则
+
+### 第 NAM-1 条（一个概念，一个名称，并使用领域语言）
+
+一、同一事物有多种叫法属于缺陷，同一名称指两件事属于冲突；优先采用用户与产品使用的词，记录被禁用的同义词。
+
+### 第 NAM-2 条（命名意图，而不是实现）
+
+一、`activeUsers` 优于 `filteredList2`；`retryCount` 优于 `loopCounter`。
+
+### 第 NAM-3 条（遵循语言）
+
+一、不得从其他语言引入大小写或前缀；Python 中的 `IUserStore` 与 Go 中的 `user_repository` 均属错误。
+
+### 第 NAM-4 条（可搜索、可读出声）
+
+一、除循环索引外，避免单字母与双字母名称、省略元音的写法以及辅音连缀。
+
+### 第 NAM-5 条（不得编码类型）
+
+一、不得采用匈牙利命名法，不得添加 `obj`、`str`、`arr`、`list` 后缀；仅当类型无法表达时，方得编码单位、范围或含义（`timeout_ms`、`amount_cents`）。
+
+### 第 NAM-6 条（优先肯定式）
+
+一、`isEnabled` 优于 `isNotDisabled`；不得构造双重否定。
+
+### 第 NAM-7 条（集合用复数）
+
+一、`users` 包含多个用户；映射写作 `usersById`，不得写作 `userMap`。
+
+### 第 NAM-8 条（按作用域控制长度）
+
+一、局部变量一到两个词，公开 API 两到四个词；长名称胜于含糊名称，前提是每个词都承载含义。
+
+### 第 NAM-9 条（不得在请求之外重命名）
+
+一、一致性具有价值，但批量重命名属于另一次需要审查的变更。
+
+### 第 NAM-10 条（GitHub 命名产物使用受控词表）
+
+一、标签取小写受控集合，多词标签选定连字符或空格一种写法（GitHub 默认标签如`good first issue` 保留原写法）；仓库名小写 kebab；工作流、job 与复用 action
+使用稳定标识，发布标题等于发布标签名；词表与维护人置于仓库中，新增条目先检查同义词。
+
 ## 维度索引
 
 每个维度的完整规则、默认值与示例见对应文件；详情列的节号即该文件中的章节编号。
@@ -67,6 +110,7 @@ argument-hint: '[路径或符号]'
 | 7 | 数据库与配置 | 表用复数 snake_case，列用单数，索引带前缀，环境变量用带应用前缀的 UPPER_SNAKE。 | `references/database-config.md` 第 1 节 |
 | 8 | 测试与提交 | 测试名写行为加条件，提交用 `type(scope): summary` 并说明原因。 | `references/tests-commits.md` 第 1 节 |
 | 9 | 分支、标签与资产 | 分支用 `type/slug`，发布标签用带 v 前缀的 SemVer，资产文件用 kebab-case。 | `references/branches-tags-assets.md` 第 1 节 |
+| 10 | 实践与审查 | 工作流、反模式、审查清单与示例按阶段执行，未完成项属于未决风险。 | `references/practice.md` 第 1 节 |
 
 ## 参考资料
 
@@ -76,3 +120,5 @@ argument-hint: '[路径或符号]'
 - `references/api.md`、`references/database-config.md`：接口、数据与配置命名维度的完整规则；定义 API 或 schema 前阅读。
 - `references/tests-commits.md`、`references/branches-tags-assets.md`：测试、提交、分支、标签与资产命名维度的完整规则；
   写提交或打标签前阅读。
+
+实践与审查见 `references/practice.md`。

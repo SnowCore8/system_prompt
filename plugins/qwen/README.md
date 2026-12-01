@@ -1,7 +1,7 @@
 # se-governance（Qwen Code 扩展）
 
 Qwen Code 扩展：`contextFileName` 随每个请求发送治理章程全文，`UserPromptSubmit` 注入当前时间；随包提供
-24 个 skill、内置单文件 MCP 服务器与门禁审查命令。
+19 个 skill、内置单文件 MCP 服务器与门禁审查命令。
 
 ## 事件与注入
 

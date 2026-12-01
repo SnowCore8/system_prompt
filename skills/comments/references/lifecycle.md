@@ -29,7 +29,7 @@ G6/G7：故障中的注释缺陷记录与复盘记录；只作记录，不作为
 ## 交接与升级
 
 上游交接：`api-data` 提供公开契约；`naming` 提供标识符；`code-style` 提供注释的缩进与行宽配置。
-下游交接：生成的 API 文档交 `documentation` 发布；弃用时机与移除窗口交 `release-operations`；机密扫描交 `security-compliance`；
+下游交接：生成的 API 文档交 `documentation` 发布；弃用时机与移除窗口交 `operations`；机密扫描交 `security-compliance`；
 注释 lint 交 `testing-quality` 接入 CI。
 
 升级条件：注释中出现凭据或个人数据时立即停止、保留证据并报告；公开符号的契约变更退回 G2 重新确认。

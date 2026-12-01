@@ -37,7 +37,7 @@ S3 与 S4 的边界是扫描与评定的分界：扫描随提交持续运行，�
 - 从 `project-lifecycle` 接收 G0 风险级别与受保护对象；涉及生产、凭据、个人数据的
   自动升至 R2 流程。
 - 从 `architecture-design` 接收边界与数据流，用于更新威胁模型；从 `api-data` 接收数据模型与删除路径，用于核对 PII 清单。
-- 扫描门禁的位置与阈值交给 `testing-quality`；发布流水线与制品晋级交给 `release-operations`，SBOM、签名与声明的验证结论由本 skill 出具；事故响应与值守交给 `release-operations`，退役与归档交给 `maintenance-retirement`，复盘结论回写本 skill 的威胁模型。
+- 扫描门禁的位置与阈值交给 `testing-quality`；发布流水线与制品晋级交给 `operations`，SBOM、签名与声明的验证结论由本 skill 出具；事故响应与值守交给 `operations`，退役与归档交给 `operations`，复盘结论回写本 skill 的威胁模型。
 - 升级：确认泄露或漏洞被利用时按 AUT-5 先止损、按 SEC-6 保留证据并报告；未知许可证停止引入依赖；新处理者或跨境传输转隐私审查；无法取得 CVE 编号时记录申请状态，不得虚构。
 - 停止：必需审查未完成、许可证未识别或泄露调查未结束时停止受影响步骤，报告证据与受阻项。
 

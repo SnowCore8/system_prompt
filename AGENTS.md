@@ -8,7 +8,7 @@
 
 - 本仓库的目标是打造软件工程领域最强大、最全面的治理插件包 **se-governance**：skills + MCP + rules +
   hooks + scripts + workflows 一套真源，覆盖从提出需求到发布、运维、退役的产品全生命周期（S0 受理–S7 收尾）。
-- 治理先行：全局章程是唯一真源与最高准则，24 个 skill 是其落地细则；一切规则必须可判定、可核验、可追溯，
+- 治理先行：全局章程是唯一真源与最高准则，19 个 skill 是其落地细则；一切规则必须可判定、可核验、可追溯，
   以门禁证据为准，不以意图与口头承诺为准。
 - 多端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发到 Qoder、Qwen 与 DSH 三端，
   以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
@@ -17,7 +17,7 @@
 
 ## 真源与入口
 
-- 唯一真源：章程 `rules/global-user-constraints.md`；24 个 skill `skills/<name>/`；MCP 服务器 `mcp/`；
+- 唯一真源：章程 `rules/global-user-constraints.md`；19 个 skill `skills/<name>/`；MCP 服务器 `mcp/`；
   hooks `shared/scripts/`；三包清单 `plugins/{qoder,qwen,dsh}` 与 `npm/{qoder,qwen}`。
 - 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、
   `.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。章程入口由脚本
@@ -44,19 +44,26 @@
   部分 skill 在门禁与证据之后带「核心规则」节；除该节外不得插入其他二级节。
 - 生命周期定位节含阶段职责表（表头 `| 阶段 | 职责 | 产出与证据 |`）；门禁与证据节含门禁证据表（表头
   `| 门禁 | 必须提供的证据 | 不满足时 |`）；维度索引的行必须与 references 文件的编号节一致。
-- 正文 ≤ 250 行；正文与 references 之间、跨 skill 之间不得有逐字重复段落；不得出现历史性措辞
+- 正文与 references 之间、跨 skill 之间不得有逐字重复段落；不得出现历史性措辞
   （来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明）。
-- 仓库共 24 个 skill。新增或改名 skill 时同步 `project-lifecycle` 的映射、README 分组表、
+- 仓库共 19 个 skill。新增或改名 skill 时同步 `project-lifecycle` 的映射、README 分组表、
   [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)、
   `scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言。
 
+## 提示词写法
+
+- 所有提示词、规则与 skill 正文按 [docs/prompt-style.md](docs/prompt-style.md) 写。
+- 纯规则用条—款—项：`第X条（稳定 ID）`、`一、`、`（一）`、但书；一条一个规范，只写定义、条件、义务、禁止、例外与后果。
+- 提示词的规范部分用条文；理由、背景与示例放 references，不混入条文。
+- 修改后核对条号连续、交叉引用存在、无逐字重复。
+
 ## 约束与文档
 
-- 章程以 UTF-8 字节计硬上限 64 KiB（65,536 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
+- 章程以 UTF-8 字节计硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
 - skill 真源修改后运行 `scripts/assemble.sh dev` 刷新开发入口；生成目录由脚本复制生成，不得手写第二份真源。
 - 说明性文档只写当前状态与事实：不写来源清单、取证日期、版本基线、历史沿革、迁移说明、新旧对照、变更记录
   或未验证自述；上述内容写入 [CHANGELOG.md](CHANGELOG.md)、提交消息或 PR。
-- 文档中的 skill 数量保持 24；相对链接必须指向存在的文件。
+- 文档中的 skill 数量保持 19；相对链接必须指向存在的文件。
 
 ## 校验与交付
 

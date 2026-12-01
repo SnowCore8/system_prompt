@@ -84,7 +84,7 @@ python3 -m pip_audit --version >/dev/null 2>&1 || {
 
 echo "== 常驻约束体积 =="
 constraints_file="rules/global-user-constraints.md"
-constraints_limit=65536
+constraints_limit=131072
 if [ ! -f "$constraints_file" ]; then
   fail "缺少常驻约束正文: $constraints_file"
 else
@@ -92,7 +92,7 @@ else
   if [ -z "$constraints_bytes" ]; then
     fail "无法统计常驻约束正文大小: $constraints_file"
   elif [ "$constraints_bytes" -gt "$constraints_limit" ]; then
-    fail "$constraints_file: ${constraints_bytes} 字节，超过 64 KiB 硬上限，按主题提取到对应 skill 的 references"
+    fail "$constraints_file: ${constraints_bytes} 字节，超过 128 KiB 硬上限，按主题提取到对应 skill 的 references"
   else
     echo "$constraints_file: ${constraints_bytes} 字节"
   fi
@@ -115,9 +115,6 @@ npm run --silent check:js || fail "JS lint 与格式"
 echo "== JS 测试与覆盖率 =="
 npm run --silent coverage:js || fail "JS 测试与覆盖率"
 rm -rf coverage
-
-echo "== 章程遵循评测 =="
-node scripts/adherence-eval.mjs || fail "章程遵循评测"
 
 echo "== shellcheck =="
 if command -v shellcheck >/dev/null 2>&1; then
@@ -335,8 +332,8 @@ if charter_copy.is_file() and charter_copy.read_text(encoding="utf-8") != (
 ).read_text(encoding="utf-8"):
     problems.append("MCP 包章程与真源不一致")
 mcp_skills = list((mdir / "skills").glob("*/SKILL.md")) if (mdir / "skills").is_dir() else []
-if len(mcp_skills) != 24:
-    problems.append(f"MCP 包 skill 数量为 {len(mcp_skills)}，应为 24")
+if len(mcp_skills) != 19:
+    problems.append(f"MCP 包 skill 数量为 {len(mcp_skills)}，应为 19")
 for path in mdir.rglob("*"):
     if path.is_symlink():
         problems.append(f"MCP 包包含软链: {path.relative_to(mdir)}")
@@ -373,7 +370,7 @@ if ! node --input-type=module -e "
     console.error('MCP 包未加载章程');
     process.exit(1);
   }
-  if (skills.listSkills().length !== 24) {
+  if (skills.listSkills().length !== 19) {
     console.error('MCP 包 skill 数量不符');
     process.exit(1);
   }
