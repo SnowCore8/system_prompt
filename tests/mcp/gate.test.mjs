@@ -8,7 +8,7 @@ import { checkGate, GATE_EVIDENCE } from '../../mcp/src/tools.mjs';
 
 const CHARTER = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'rules', 'global-user-constraints.md');
 
-test('证据键与章程 2.2 门禁表逐项一致', () => {
+test('证据键与全局用户约束 2.2 门禁表逐项一致', () => {
   const text = readFileSync(CHARTER, 'utf8');
   const start = text.indexOf('### 2.2 门禁');
   assert.ok(start >= 0, '未找到 2.2 门禁节');
@@ -26,7 +26,7 @@ test('证据键与章程 2.2 门禁表逐项一致', () => {
   }
   assert.deepEqual([...rows.keys()].sort(), Object.keys(GATE_EVIDENCE).sort());
   for (const [gate, labels] of rows) {
-    assert.deepEqual(Object.values(GATE_EVIDENCE[gate]), labels, `${gate} 证据项与章程不一致`);
+    assert.deepEqual(Object.values(GATE_EVIDENCE[gate]), labels, `${gate} 证据项与全局用户约束不一致`);
   }
 });
 

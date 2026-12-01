@@ -20,7 +20,7 @@ when-to-use: 受理新请求、召开门禁、分级风险、规划迭代、设�
    诚实（HON）与意图（INT）条款不得因进度、阶段或迭代节奏而放松。
 2. 管辖：阶段划分与出口条件、门禁判据与六种决定、风险分级与裁剪、角色与决策权、工件与模板、生命周期
    度量、组合与依赖、DoR/DoD 与迭代规则、交接与升级。本 skill 展开 GAT（门禁）与 EXE（执行与迭代）域；
-   CHG（变更）与 UNC（不确定）见章程第 7、8 节；OUT（输出）域的交付契约归 `prompt-engineering`，本
+   CHG（变更）与 UNC（不确定）见全局用户约束第 7、8 节；OUT（输出）域的交付契约归 `prompt-engineering`，本
    skill 提供记录模板。
 3. 不管辖：代码风格（`code-style`）、命名（`naming`）、注释（`comments`）、实现实践（`implementation`）、
    重构（`implementation`）、并发（`concurrency`）、调试（`debugging`）、架构与 ADR 内容（`architecture-design`）、
