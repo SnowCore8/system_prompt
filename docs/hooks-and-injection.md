@@ -8,26 +8,31 @@
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
 | Qoder | 插件 `rules/`（IDE） | 全局用户约束作为 Rules 组件注入，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
-| Qoder | `SessionStart`（`matcher: compact`） | 一句全局用户约束提醒与两行时间 |
-| Qoder | `UserPromptSubmit` | `Never violate global user constraints` 提醒加三行时间 |
-| Qoder | `PreToolUse` / `PostToolUse` / `PostToolUseFailure` | 一行时间 |
+| Qoder | `SessionStart`（`matcher: compact`） | 一句全局用户约束提醒（`inject-constraints.js`） |
+| Qoder | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入 |
+| Qoder | `PreToolUse` | 同一提醒；同一时间读数，分两条注入 |
+| Qoder | `SubagentStart` | 同一提醒，注入子代理会话；不注入时间 |
 | Qoder | `SessionEnd` | 清理本 session 的时间状态 |
 | Qwen | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 |
-| Qwen | `SessionStart` / `UserPromptSubmit` | 当前时间；`UserPromptSubmit` 的上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
+| Qwen | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入；上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
 | DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
-| DSH | `agent/inbox/inserted`（`source.kind = user`） | `Never violate global user constraints`；每条用户消息注入一次，作为下一步的用户角色上下文 |
+| DSH | `agent/inbox/inserted`（`source.kind = user`） | `Never violate **global user constraints**`；每条用户消息注入一次，作为下 一步的用户角色上下文 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为
   `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`。
   Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接
   注入该正文。
-- Qoder 全局用户约束全文只由插件 Rules 组件承载，hook 不再注入全文；`UserPromptSubmit` 只发提醒。
+- Qoder 全局用户约束全文只由插件 Rules 组件承载，hook 不再注入全文；提醒由 `UserPromptSubmit`、
+  `PreToolUse`、`SubagentStart` 与压缩后的 `SessionStart` 输出，时间由 `inject-clock.js` 另行输出，
+  两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
   Qoder CLI 1.1.99 的 `plugins validate` 仍把 `rules` 报为未知清单字段并忽略，该版本没有全局用户约束全文，
   需升级或使用 IDE。
 
 ## 路径与去重
 
-- Qwen 不提供插件数据目录，时间 hook 不落盘，turn 恒为 1。
+- Qwen 的约束全文由 `contextFileName` 每请求提供，提醒由 `UserPromptSubmit` 的 `inject-constraints.js`
+  输出；两者不共用同一段文本。
+- Qwen 不提供插件数据目录，时间 hook 不落盘、不做节流，turn 恒为 1、耗时为 `unavailable`。
 - DSH 的用户级候选为 `DSH_HOME/AGENTS.md` 与 `DSH_AGENTS_HOME/AGENTS.md`，未设置时默认 `~/.dsh/AGENTS.md`
   与 `~/.agents/AGENTS.md`。
 
@@ -39,5 +44,17 @@
 
 ## 时间注入
 
-时间块由 `shared/scripts/lib/time.js` 生成：用户提示用三行块（当前时间、时区、距上次注入的间隔与 turn），
-工具事件用一行时间。`inject-compact.js` 在压缩后的 `SessionStart(source=compact)` 输出提醒与两行时间。
+`inject-clock.js` 按 DSH `time-context` 的读数与调度实现，三行文本与 DSH 一致：
+
+- 第一行 `Time sampled while preparing turn <turn>, step <step>: <时间戳>`；时间戳精确到秒，带数字偏移与
+  IANA 时区。
+- 第二行 `Browser time zone for this request: <zone>.` 后接 `Interpret otherwise-unqualified dates and
+  times in this zone.`；Qoder 与 Qwen 不提供浏览器时区，按本机时区解析为 `resolved`。
+- 第三行 `Elapsed since the preceding model-visible message: <耗时>` 或 `... step context: <耗时>`；
+  step 1 以本轮用户消息（刚提交，即当前时刻）为基线，后续 step 以本轮上一次读数为基线，无基线时报告
+  `unavailable`。
+
+读数只在 `UserPromptSubmit`（新一轮的 step 1）与 `PreToolUse`（下一步）出现；工具结果事件不在注入点内。
+同一会话两次读数默认至少相隔 600000 毫秒，`SE_TIME_REFRESH_MS` 可覆盖，设为 `0` 时每个合格步骤都注入。
+Qoder 用 `QODER_PLUGIN_DATA` 按 session 保存 turn、step 与两次读数时间；无状态宿主不做节流。
+读数正文与 DSH 一致；`<system-reminder>` 外框由 DSH 宿主添加，Qoder 与 Qwen 由 `additionalContext` 承载。

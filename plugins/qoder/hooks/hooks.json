@@ -1,5 +1,5 @@
 {
-  "description": "全局用户约束全文由插件 rules 组件加载；提示提交提醒并注入完整 DSH 时间块；压缩后提醒；工具事件注入一行时间；会话结束清理时间状态。",
+  "description": "全局用户约束全文由插件 rules 组件加载；提醒在用户提交、每次工具调用前、子代理启动与压缩后恢复时注入；时间按 DSH 三行读数在用户提交与每次工具调用前注入，默认 10 分钟节流；会话结束清理时间状态。",
   "hooks": {
     "SessionStart": [
       {
@@ -9,9 +9,9 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-compact.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
             ],
-            "name": "inject-compact-constraints",
+            "name": "inject-constraints-reminder",
             "timeout": 10
           }
         ]
@@ -48,39 +48,33 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-clock.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
             ],
-            "name": "inject-clock-tool",
+            "name": "inject-constraints-reminder",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
+          },
           {
             "type": "command",
             "command": "node",
             "args": [
               "${QODER_PLUGIN_ROOT}/scripts/inject-clock.js"
             ],
-            "name": "inject-clock-tool",
+            "name": "inject-clock",
             "timeout": 10
           }
         ]
       }
     ],
-    "PostToolUseFailure": [
+    "SubagentStart": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-clock.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
             ],
-            "name": "inject-clock-tool",
+            "name": "inject-constraints-reminder",
             "timeout": 10
           }
         ]
