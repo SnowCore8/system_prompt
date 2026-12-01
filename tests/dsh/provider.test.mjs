@@ -106,7 +106,7 @@ test('list returns the twenty-four bundled skills', async () => {
   const { provider } = createContext()
   const candidates = await provider.list()
   const directories = (await readdir(path.join(PACKAGE_ROOT, 'skills'))).filter((entry) => !entry.startsWith('.'))
-  assert.equal(candidates.length, 24)
+  assert.equal(candidates.length, 19)
   assert.equal(candidates.length, directories.length)
   assert.deepEqual(
     candidates.map((item) => item.name),

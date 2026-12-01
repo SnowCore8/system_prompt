@@ -25,7 +25,7 @@ argument-hint: '[文件路径或目录]'
 - 本 skill 管辖模块内的文件与资源放置、格式化、依赖版本、配置、错误与日志；目录与包边界归 `project-structure`，
   模块边界与依赖方向归 `architecture-design`。
 - 标识符命名归 `naming`；注释内容归 `comments`；格式化工具决定注释缩进，注释是否应当存在由 `comments` 裁定。
-- 测试策略与门禁阈值归 `testing-quality`；发布、告警与可观测性字段 schema 归 `release-operations`；漏洞、许可证与供应链证据归 `security-compliance`。
+- 测试策略与门禁阈值归 `testing-quality`；发布、告警与可观测性字段 schema 归 `operations`；漏洞、许可证与供应链证据归 `security-compliance`。
 - 生成代码与第三方引入代码不按本 skill 的编辑要求处理：保留标记、排除于 formatter 与 linter 之外，以重新生成或重新引入替代手工编辑。
 - 机器能裁决的规则必须落在配置或 CI 里；未落进配置的风格规则视为未生效，不用于审查裁决。
   强制规则冲突时报告用户裁决；非强制项目约定冲突时说明冲突并记录选择。
@@ -33,7 +33,7 @@ argument-hint: '[文件路径或目录]'
 ## 生命周期定位
 
 上游输入：S1 需求中记录的现状与约束；S2 设计中 `architecture-design` 的模块边界与 `security-compliance` 的准入判据。
-下游交接：格式与 lint 命令交 `testing-quality` 接入 CI；日志字段与告警交 `release-operations`；配置键参考页交 `documentation`；
+下游交接：格式与 lint 命令交 `testing-quality` 接入 CI；日志字段与告警交 `operations`；配置键参考页交 `documentation`；
 生成目录排除项交 `project-structure`。
 
 升级与停止：工具版本未锁定、风格变更与行为变更混在同一 diff、依赖准入缺少健康度与许可证证据、机密出现在配置或日志中时停止并回报；
@@ -55,6 +55,66 @@ argument-hint: '[文件路径或目录]'
 | G3 构建 | 配置 diff 与仅含 formatter 命令的机械变更、锁文件与 manifest 同步、生成物重生成 | Recycle 到 S3：风格与行为混在同一 diff，或规则未落配置 |
 | G4 验证 | 干净检出上的格式校验、lint、构建与相关测试输出，diff 无构建产物与机密 | Hold：仅本地通过且 CI 未跑；No-Go：机密进入代码、配置或日志 |
 
+## 核心规则
+
+### 第 STY-1 条（空白由 formatter 负责（S3））
+
+一、运行已配置的 formatter，不得手工折行、对齐或重新缩进；手工编辑会被下一次运行撤销，其间只产生审查噪声。
+
+二、例外仅限 formatter 不覆盖的宏体等区段，且按该工具文档手工处理。
+
+### 第 STY-2 条（行宽仅有一个取值，且应当在配置或审查规则中设定（S2））
+
+一、自 formatter 配置或项目审查规则读取行宽，并按其折行；字符串字面量、URL、哈希与数据表不得拆分，因拆分将改变含义。
+
+### 第 STY-3 条（机械变更应当依工具输出审查，不得依肉眼审查（S3））
+
+一、纯格式化变更在其描述中仅应包含 formatter 命令，不得包含其他内容；行为变更不得夹带重排。
+
+### 第 STY-4 条（导入顺序属于审查可读性，不裁定依赖结构（S3））
+
+一、按标准库、第三方、项目分组排列 import，组内排序，并禁止通配符导入；架构判定归 `architecture-design`，物理落点与门禁归 `project-structure`；本
+skill 只配置 import 格式与 lint 执行。
+
+### 第 STY-5 条（仅应使用已声明的依赖（S3））
+
+一、导入某一包，是因为 manifest 已声明该包，不得因为另一依赖安装了该包；应当导入已声明者，声明已导入者。
+
+### 第 STY-6 条（复用优先于手写，新增依赖仍属设计决策（S2））
+
+一、标准库、现有依赖或维护良好的第三方库能够胜任的，不得编写替代实现；准入仍须检查维护状况与移除路径，但费用、安装占用与传递依赖数量不构成拒绝优质库的理由，证据记录于拉取请求中；漏洞、许可证与供应链证
+据由 `security-compliance` 裁定。
+
+### 第 STY-7 条（配置仅应有一套有文档的优先级顺序（S2））
+
+一、按命令行标志优先于环境变量、环境变量优先于配置文件、配置文件优先于编译期默认值的顺序应用，于启动时加载并合并一次，并禁止模块自行读取环境。
+
+### 第 STY-8 条（应当于启动时校验配置一次（S2））
+
+一、按 schema 检查必填键、类型、范围与组合，指出失败的键，并拒绝启动，不得待负载到达后才失败。
+
+### 第 STY-9 条（机密不得进入代码、配置、日志或错误（S2/G4））
+
+一、按名称引用机密，于运行时自安全团队拥有的存储中解析；在所有可能被写入的位置掩码或省略。
+
+### 第 STY-10 条（仅应捕获能够处理的错误（S3））
+
+一、处理失败的，补充上下文并保留原因，或者使其继续传播；空 catch 与记录日志后再抛出，都会破坏下一位响应者所需的证据。
+
+### 第 STY-11 条（仅应记录一次结构化日志，并使用能够说明何人应当行动的级别（S3））
+
+一、于决定结果的边界输出稳定字段；ERROR 意味着必须有人行动，任何日志行均不得包含机密或未脱敏的个人数据。
+
+### 第 STY-12 条（生成代码不得手工编辑（S3））
+
+一、修改生成器、schema 或模板后，重新生成；本地补丁置于生成树之外，附负责人与上游引用，并于上游修复后移除。
+
+### 第 STY-13 条（GitHub 平台文件与代码同等对待（S2/G3））
+
+一、`.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与
+shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按 schema 校验。  二、`.gitattributes` 统一文本换行为
+LF，并把生成树与第三方引入树标为不参与 diff 与语言统计；Dependabot 的格式与分组属于本 skill，更新策略由 `security-compliance` 裁定。
+
 ## 维度索引
 
 每个维度的完整规则、默认值与边界见对应文件；详情列的节号即该文件中的章节编号。
@@ -68,6 +128,7 @@ argument-hint: '[文件路径或目录]'
 | 5 | 配置处理 | 固定一套有文档的优先级顺序，启动时按 schema 校验一次，失败即拒绝启动。 | `references/config.md` 第 1 节 |
 | 6 | 错误处理 | 仅捕获能够处理的错误，补充上下文并保留原因，或让它继续传播。 | `references/errors.md` 第 1 节 |
 | 7 | 日志策略 | 在决定结果的边界记录一次结构化日志，用说明何人应当行动的级别。 | `references/logging.md` 第 1 节 |
+| 8 | 实践与审查 | 工作流、反模式、审查清单与示例按阶段执行，未完成项属于未决风险。 | `references/practice.md` 第 1 节 |
 
 ## 参考资料
 
@@ -75,3 +136,5 @@ argument-hint: '[文件路径或目录]'
 - `references/format.md`、`references/layout.md`、`references/generated.md`：格式化、布局与生成代码维度的完整规则；选型 formatter 或统一布局前阅读。
 - `references/deps.md`、`references/config.md`：依赖与配置维度的完整规则；增删依赖或搭建配置层级前阅读。
 - `references/errors.md`、`references/logging.md`：错误与日志维度的完整规则；审查 catch 语句或日志行前阅读。
+
+实践与审查见 `references/practice.md`。

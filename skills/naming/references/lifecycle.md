@@ -28,8 +28,8 @@ G6/G7：字段命名漂移记录与复盘记录；只作记录，不作为发布
 
 ## 交接与升级
 
-上游交接：`architecture-design` 提供模块边界；`api-data` 提供契约与 schema；`project-structure` 提供目录与包边界；`vcs-collaboration` 提供分支与标签的流程规则。
-下游交接：命名表与跨层清单交 `api-data` 与 `documentation`；命名 lint 规则交 `testing-quality` 接入 CI；发布标签与发布说明的一致性检查交 `release-operations`。
+上游交接：`architecture-design` 提供模块边界；`api-data` 提供契约与 schema；`project-structure` 提供目录与包边界；`collaboration` 提供分支与标签的流程规则。
+下游交接：命名表与跨层清单交 `api-data` 与 `documentation`；命名 lint 规则交 `testing-quality` 接入 CI；发布标签与发布说明的一致性检查交 `operations`。
 
 升级条件：公开名称重命名、跨仓库共享标识符、需要版本化或弃用的名称变更，退回 G2 重新确认并取得授权。
 停止条件：命名表与既有契约冲突且授权范围内无法裁决时停止并报告冲突双方；不得在请求之外批量重命名。

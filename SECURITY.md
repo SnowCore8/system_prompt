@@ -1,6 +1,6 @@
 # 安全策略
 
-本仓库内容是面向编码智能体的治理套件：一份章程、24 个 skill、一个 MCP 服务器（`mcp/`），以及面向 Qoder、
+本仓库内容是面向编码智能体的治理套件：一份章程、19 个 skill、一个 MCP 服务器（`mcp/`），以及面向 Qoder、
 Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、MCP 服务器、Markdown
 校验器与 `scripts/` 下的发布与校验脚本。安全控制在生命周期各阶段有明确责任与证据；漏洞披露与支持范围见下。
 

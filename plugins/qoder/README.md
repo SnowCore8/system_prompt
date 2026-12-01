@@ -1,7 +1,7 @@
 # se-governance（Qoder 插件）
 
 Qoder 插件：以插件包 `rules/` 提供治理章程（Qoder IDE 作为 Rules 组件加载）；提示提交时注入提醒与时间，
-压缩后恢复提醒；随包提供 24 个 skill、内置单文件 MCP 服务器与门禁审查命令。
+压缩后恢复提醒；随包提供 19 个 skill、内置单文件 MCP 服务器与门禁审查命令。
 
 ## Rules
 

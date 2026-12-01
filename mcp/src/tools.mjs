@@ -1,10 +1,9 @@
 /** MCP 工具注册与纯函数实现（纯函数供单元测试直接使用）。 */
 import { z } from 'zod';
 
-import { matchClauses } from './charter.mjs';
 import { listSkills } from './skills.mjs';
 
-export const DISCLAIMER = '本结果为启发式审查，依据治理章程条款静态匹配，不构成人工审查或批准结论。';
+export const DISCLAIMER = '本结果为模板或规则化提示，不构成人工审查或批准结论。';
 
 export function classifyRisk({ files = 1, shared = false, production = false, irreversible = false }) {
   const reasons = [];
@@ -177,31 +176,6 @@ export const RETROSPECTIVE = `## 复盘（G7）
 - 未关闭风险：负责人与复核时间`;
 
 export function registerTools(server) {
-  server.registerTool(
-    'constraints_check',
-    {
-      description: '对请求、方案或命令文本做治理章程条款级静态审查；结果仅供提示，不构成人工审查结论',
-      inputSchema: z.object({
-        text: z.string().describe('待审查的请求、方案或命令文本'),
-      }),
-    },
-    async ({ text }) => {
-      const hits = matchClauses(String(text));
-      if (hits.length === 0) {
-        return {
-          content: [
-            {
-              type: 'text',
-              text: `未匹配到章程条款索引中的明显条款；本工具只审查章程正文，输出契约 OUT-1 至 OUT-10 由 prompt-engineering skill 承载。\n> ${DISCLAIMER}`,
-            },
-          ],
-        };
-      }
-      const body = hits.map((clause) => `- ${clause.id} ${clause.title}`).join('\n');
-      return { content: [{ type: 'text', text: `可能相关的条款：\n${body}\n\n> ${DISCLAIMER}` }] };
-    },
-  );
-
   server.registerTool(
     'risk_classify',
     {

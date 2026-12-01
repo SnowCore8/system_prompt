@@ -38,7 +38,7 @@ S4 只验证 S2 已确定的行为，不在验证阶段重新设计契约；发�
 交接：
 
 - 交 `testing-quality`：契约 diff 基线、契约测试用例与兼容矩阵，作为 CI 门禁运行。
-- 交 `release-operations`：迁移阶段清单、部署顺序、停止条件与回滚触发阈值。
+- 交 `operations`：迁移阶段清单、部署顺序、停止条件与回滚触发阈值。
 - 交 `documentation`：参考页、迁移指南与错误码目录的更新点。
 - 交 `code-style`：生成目录的格式化与 lint 排除项。
 - 交 `performance`：索引与查询的取舍结论。

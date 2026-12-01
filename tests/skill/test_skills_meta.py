@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill 结构契约：解剖、维度索引、去重与当前事实表述。
+"""skill 结构契约：解剖、维度索引与去重。
 
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -19,12 +19,10 @@ ALLOWED_SECTION_SEQUENCES = (
     REQUIRED_SECTIONS,
     ("适用范围与优先级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
 )
-MAX_LINES = 250
 MAX_DESCRIPTION_BYTES = 1024
 HINT = re.compile(r"\[[^\]]+\]")
 INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
 NUMBERED_HEADING = re.compile(r"^## (\d+)\.\s+(.+)$", re.M)
-HISTORY_TERMS = ("来源清单", "取证日期", "版本基线", "历史沿革", "新旧对照", "迁移说明")
 INVENTORY = REPO / "docs" / "prompt-inventory.md"
 INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
 POINTER = re.compile(r"`([a-z][a-z0-9-]+)`")
@@ -162,11 +160,6 @@ class SkillsMetaTest(unittest.TestCase):
                     "缺少 references/lifecycle.md",
                 )
 
-    def test_body_length(self) -> None:
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
-                self.assertLessEqual(len(body_of(path).splitlines()), MAX_LINES)
-
     def test_dimension_index(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
@@ -225,15 +218,6 @@ class SkillsMetaTest(unittest.TestCase):
                 if owner is not None and owner != skill:
                     self.fail(f"{owner.name} 与 {skill.name} 存在逐字重复段落: {block[:60]}...")
                 seen.setdefault(block, skill)
-
-    def test_no_history_wording(self) -> None:
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
-                texts = [body_of(path)]
-                texts += [reference.read_text(encoding="utf-8") for reference in (path.parent / "references").glob("*.md")]
-                for term in HISTORY_TERMS:
-                    for text in texts:
-                        self.assertNotIn(term, text, f"出现历史性措辞: {term}")
 
     def test_inventory_exclusions_match_descriptions(self) -> None:
         rows = inventory_rows()

@@ -22,13 +22,13 @@ when-to-use: 受理新请求、召开门禁、分级风险、规划迭代、设�
    度量、组合与依赖、DoR/DoD 与迭代规则、交接与升级。本 skill 展开 GAT（门禁）与 EXE（执行与迭代）域；
    CHG（变更）与 UNC（不确定）见章程第 7、8 节；OUT（输出）域的交付契约归 `prompt-engineering`，本
    skill 提供记录模板。
-3. 不管辖：代码风格（`code-style`）、命名（`naming`）、注释（`comments`）、实现实践（`implementation-practices`）、
-   重构（`refactoring`）、并发（`concurrency`）、调试（`debugging`）、架构与 ADR 内容（`architecture-design`）、
+3. 不管辖：代码风格（`code-style`）、命名（`naming`）、注释（`comments`）、实现实践（`implementation`）、
+   重构（`implementation`）、并发（`concurrency`）、调试（`debugging`）、架构与 ADR 内容（`architecture-design`）、
    目录与包（`project-structure`）、接口与数据（`api-data`）、测试与质量门禁（`testing-quality`）、代码审查
-   （`code-review`）、安全与合规（`security-compliance`）、性能（`performance`）、文档（`documentation`）、
-   发布与运维操作（`release-operations`）、版本控制与工作树（`vcs-collaboration`）、退役与归档
-   （`maintenance-retirement`）、需求工程（`requirements-engineering`）、计划与估算（`planning-estimation`）、
-   提示词与 skill 包（`prompt-engineering`、`system-prompt-engineering`、`mcp-engineering`）。这些 skill 在
+   （`collaboration`）、安全与合规（`security-compliance`）、性能（`performance`）、文档（`documentation`）、
+   发布与运维操作（`operations`）、版本控制与工作树（`collaboration`）、退役与归档
+   （`operations`）、需求工程（`planning`）、计划与估算（`planning`）、
+   提示词与 skill 包（`prompt-engineering`、`prompt-engineering`、`mcp-engineering`）。这些 skill 在
    本 skill 划定的阶段与门禁内提供证据与结论。
 4. 冲突处理：本 skill 与专业 skill 结论冲突时，依第 1 条层级裁定；安全、授权与不可逆约束优先于进度与
    效率。阶段与门禁编号的解释权归本 skill。
@@ -55,7 +55,7 @@ S3/S4 检查增量与证据，在 S5 组织上线，在 S6 跟踪运行，在 S7
 
 上游：用户与发起人、产品负责人、各专业 skill 的事实与结论。下游：交付团队、质量与安全、运营、审查者
 与组合委员会。停止条件：授权不清、风险级别无法确定、关键依赖未确认、证据缺失或出现安全与不可逆风险
-时，停止推进并报告；不得以“先做一点”绕过门禁。
+时，停止推进并报告；不得以"先做一点"绕过门禁。
 
 ## 门禁与证据
 
@@ -69,14 +69,14 @@ S3/S4 检查增量与证据，在 S5 组织上线，在 S6 跟踪运行，在 S7
 | G0 受理门 | 请求复述、授权依据、风险级别、停止条件、负责人 | Hold（先澄清）；不得先做一点 |
 | G1 立项门 | 需求与用户、结果指标、收益基线、选项比较、初步安全与隐私判断 | Recycle 到需求或 No-Go |
 | G2 计划门 | 范围与非范围、验收标准、设计或 ADR、任务拆分、测试策略、风险登记、回滚计划 | Hold 或 Recycle；不得带缺口构建 |
-| G3 构建门 | 可运行增量、相关测试、评审结论、DoD 检查、文档更新 | Recycle 到 S3（设计缺陷先回 S2）；不得以“后面补测试”通过 |
+| G3 构建门 | 可运行增量、相关测试、评审结论、DoD 检查、文档更新 | Recycle 到 S3（设计缺陷先回 S2）；不得以"后面补测试"通过 |
 | G4 验证门 | 测试输出、安全与合规结论、性能与并发证据、验收结论、独立审查 | Recycle 到构建或 Hold；不得删除测试或弱化断言 |
-| G5 发布门 | 版本与制品、CI/CD 记录、回滚演练、可观测性、通告、生产授权 | Hold；不得以“先上线再看”通过 |
+| G5 发布门 | 版本与制品、CI/CD 记录、回滚演练、可观测性、通告、生产授权 | Hold；不得以"先上线再看"通过 |
 | G6 运维门 | 监控告警、值守升级、恢复演练、事故记录与改进项 | Recycle 到运维；不得无人值守上线 |
 | G7 收尾门 | 收益对照、偏差、复盘行动、退役与归档、交接、未关闭风险 | Recycle（继续整改）或 No-Go（转运维改进） |
 
 证据必须来自实际执行：测试命令与真实输出、审查记录、演练记录、指标查询或明确批准。计划中的工作、口头
-保证与“应该没问题”不构成证据；证据缺失或责任人缺失时，决定为 Hold 或 Recycle。R0 可合并门禁记录但不得
+保证与"应该没问题"不构成证据；证据缺失或责任人缺失时，决定为 Hold 或 Recycle。R0 可合并门禁记录但不得
 跳过验证；R1 不得省略独立审查；R2 不得自批、不得省略回滚演练、不得在证据缺失时 Go。门禁矩阵、决定语义
 与证据标准见 `references/gates.md`；本 skill 自身在各门禁的检查方式见 `references/lifecycle.md`。
 
@@ -93,6 +93,7 @@ S3/S4 检查增量与证据，在 S5 组织上线，在 S6 跟踪运行，在 S7
 | 7 | 生命周期度量 | 指标必须可追溯到原始记录，不得用于个人排名。 | `references/metrics.md` 第 1 节 |
 | 8 | 组合与依赖 | 关键依赖未经提供者书面确认时，相关门禁不得判为 Go。 | `references/portfolio.md` 第 1 节 |
 | 9 | 模板与记录 | 模板字段不得删除授权、风险、验收、回滚与收益字段。 | `references/templates.md` 第 1 节 |
+| 10 | 实践与审查 | 工作流、反模式、审查清单与示例按阶段执行，未完成项属于未决风险。 | `references/practice.md` 第 1 节 |
 
 ## 参考资料
 
@@ -103,4 +104,6 @@ S3/S4 检查增量与证据，在 S5 组织上线，在 S6 跟踪运行，在 S7
 工件清单与证据包见 [references/artifacts.md](references/artifacts.md)；指标口径见
 [references/metrics.md](references/metrics.md)；组合、依赖与容量见
 [references/portfolio.md](references/portfolio.md)；工件模板见 [references/templates.md](references/templates.md)；
-24 个 skill 的阶段归属见 [references/mappings.md](references/mappings.md)。
+19 个 skill 的阶段归属见 [references/mappings.md](references/mappings.md)。
+
+实践与审查见 `references/practice.md`。
