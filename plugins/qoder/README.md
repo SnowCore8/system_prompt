@@ -35,5 +35,5 @@ Qoder 插件：以插件包 `rules/` 提供治理章程（Qoder IDE 作为 Rules
 
 插件内置单文件 MCP 服务器：清单声明 `"mcpServers": "./.mcp.json"`，`.mcp.json` 以
 `node ${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs` 启动。服务器由 esbuild 打包，包含 SDK 与 zod，
-安装插件即注册，运行时不下载依赖。独立 npm 包 `@snowcore8/se-mcp` 仍可用于其他客户端，
-见 [docs/mcp-usage.md](../../docs/mcp-usage.md)。
+安装插件即注册，运行时不下载依赖；不单独发布 npm 包。见
+[docs/mcp-usage.md](../../docs/mcp-usage.md)。

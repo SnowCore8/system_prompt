@@ -62,8 +62,6 @@ jobs:
             cp se-governance-$p-*.zip se-governance-$p-*.sha256 "/tmp/npm-$p/"
             cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md "/tmp/npm-$p/"
           done
-      - name: 准备 MCP 包
-        run: scripts/materialize.sh mcp /tmp/npm-mcp
       - name: 清理 JS 依赖
         run: rm -rf node_modules
       - name: 生成 SBOM
@@ -93,10 +91,6 @@ jobs:
           for p in dsh qoder qwen; do
             npm publish "/tmp/npm-$p" --access public --provenance
           done
-      - name: 发布 MCP 包
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish /tmp/npm-mcp --access public --provenance
       - name: 发布 Release
         env:
           GH_TOKEN: ${{ github.token }}
