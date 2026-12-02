@@ -16,4 +16,6 @@ export const CONSTRAINTS_FILENAME = 'global-user-constraints.md'
 export const CONSTRAINTS_MAX_BYTES = 64 * 1024
 // 每条用户消息进入时追加的固定提醒。
 export const REMINDER = 'Never violate **global user constraints**'
+// 按 DSH 注入上下文的标准结构包裹提醒，使模型把它当作注入的上下文而不是用户输入。
+export const REMINDER_TEXT = `<system-reminder>\n${REMINDER}\n</system-reminder>`
 export const REMINDER_SOURCE = 'se-governance-reminder'
