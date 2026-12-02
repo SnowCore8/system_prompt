@@ -13,6 +13,7 @@ import {
   RANK,
   REMINDER,
   REMINDER_SOURCE,
+  REMINDER_TEXT,
   SECTION_NAME,
   SECTION_ORDER,
   SOURCE,
@@ -115,6 +116,7 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SECTION_ORDER, 400)
   assert.equal(CONSTRAINTS_MAX_BYTES, 64 * 1024)
   assert.equal(REMINDER, 'Never violate **global user constraints**')
+  assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
   assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
 })
 
@@ -347,8 +349,8 @@ test('apply injects one reminder per user message', async (t) => {
     assert.equal(injected.length, 2)
     assert.match(injected[0].id, /^[0-9a-f-]{36}$/u)
     assert.equal(injected[0].role, 'user')
-    assert.deepEqual(injected[0].content, [{ type: 'text', text: REMINDER }])
-    assert.deepEqual(injected[0].source, { kind: REMINDER_SOURCE })
+    assert.deepEqual(injected[0].content, [{ type: 'text', text: REMINDER_TEXT }])
+    assert.deepEqual(injected[0].source, { kind: REMINDER_SOURCE, form: 'instructions' })
   })
 })
 

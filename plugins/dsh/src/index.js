@@ -1,6 +1,6 @@
 /**
  * DSH bundle：把包内 skills/ 注册为 skill 提供者，把全局用户约束注入系统提示，
- * 并在每条用户消息进入时追加固定提醒。
+ * 并在每条用户消息进入时追加包在 <system-reminder> 中的固定提醒。
  *
  * 安装本 bundle 后，十九个软件工程 skill 会出现在会话目录中；约束全文经
  * ctx.systemPrompt.section() 自动注入，无需手动复制 ~/.dsh/AGENTS.md。
@@ -10,7 +10,7 @@
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 
-import { INJECT, NAME, REMINDER, REMINDER_SOURCE } from './constants.js'
+import { INJECT, NAME, REMINDER_SOURCE, REMINDER_TEXT } from './constants.js'
 import { constraintsSection } from './constraints.js'
 import { findPackageRoot } from './paths.js'
 import { createSkillsProvider } from './skills.js'
@@ -40,8 +40,8 @@ export function apply(ctx) {
       agent.inject({
         id: randomUUID(),
         role: 'user',
-        content: [{ type: 'text', text: REMINDER }],
-        source: { kind: REMINDER_SOURCE },
+        content: [{ type: 'text', text: REMINDER_TEXT }],
+        source: { kind: REMINDER_SOURCE, form: 'instructions' },
       })
       if (typeof id === 'string') rememberReminder(reminded, id)
     } catch {

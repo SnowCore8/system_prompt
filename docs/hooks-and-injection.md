@@ -16,12 +16,14 @@
 | Qwen | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 |
 | Qwen | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入；上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
 | DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
-| DSH | `agent/inbox/inserted`（`source.kind = user`） | `Never violate **global user constraints**`；每条用户消息注入一次，作为下 一步的用户角色上下文 |
+| DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Never violate **global user constraints**`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为
   `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`。
   Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接
   注入该正文。
+- DSH 的用户消息提醒按宿主注入上下文的标准结构包在 `<system-reminder>` 中，并声明
+  `source.form = instructions`；section 注入保持无头原文，不额外加外框。
 - Qoder 全局用户约束全文只由插件 Rules 组件承载，hook 不再注入全文；提醒由 `UserPromptSubmit`、
   `PreToolUse`、`SubagentStart` 与压缩后的 `SessionStart` 输出，时间由 `inject-clock.js` 另行输出，
   两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
