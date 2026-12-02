@@ -77,3 +77,4 @@
 - 提交按事项拆分，信息使用 `type(scope): short description`，空行后写明修改原因；不提交生成目录、缓存、
   构建产物或调试残留。
 - 发布、打 tag 与出包按 [docs/release.md](docs/release.md)，不得自行发布。
+- 发布完成以 `release` 工作流成功为准；不得人工轮询 npm registry，索引传播延迟不属于失败。
