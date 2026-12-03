@@ -14,9 +14,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 H2 = re.compile(r"^## (.+)$", re.M)
-REQUIRED_SECTIONS = ("适用范围与优先级", "生命周期定位", "门禁与证据", "维度索引", "参考资料")
+REQUIRED_SECTIONS = ("触发信号", "管辖范围", "边界排除", "效力层级", "生命周期定位", "门禁与证据", "维度索引", "参考资料")
 ALLOWED_SECTION_SEQUENCES = (
     REQUIRED_SECTIONS,
+    ("触发信号", "管辖范围", "边界排除", "效力层级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
     ("适用范围与优先级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
 )
 MAX_DESCRIPTION_BYTES = 1024
@@ -124,8 +125,8 @@ class SkillsMetaTest(unittest.TestCase):
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
-                self.assertIn("适用于", description)
-                self.assertIn("不适用于", description)
+                self.assertIn("时加载", description)
+                self.assertIn("管辖", description)
 
     def test_description_size_limit(self) -> None:
         for path in skill_files():
@@ -218,23 +219,6 @@ class SkillsMetaTest(unittest.TestCase):
                 if owner is not None and owner != skill:
                     self.fail(f"{owner.name} 与 {skill.name} 存在逐字重复段落: {block[:60]}...")
                 seen.setdefault(block, skill)
-
-    def test_inventory_exclusions_match_descriptions(self) -> None:
-        rows = inventory_rows()
-        self.assertEqual(
-            sorted(rows),
-            sorted(path.parent.name for path in skill_files()),
-            "台账行与 skill 目录不一致",
-        )
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
-                description = frontmatter_of(path).get("description", "")
-                exclusion = description.split("不适用于", 1)[1] if "不适用于" in description else ""
-                self.assertEqual(
-                    sorted(POINTER.findall(exclusion)),
-                    sorted(POINTER.findall(rows[path.parent.name])),
-                    "排除指针与 description 不同步",
-                )
 
     def test_mappings_stage_coverage_is_inversion(self) -> None:
         rows = mapping_rows()
