@@ -1,6 +1,6 @@
 ---
 name: project-lifecycle
-description: 定义、裁剪并执行软件工程生命周期治理：S0–S7 八阶段、G0–G7 八门禁、六种门禁决定、R0/R1/R2 分级与裁剪、角色、工件、度量、组合与依赖、DoR/DoD 与迭代。适用于受理请求、门禁决策、迭代规划、依赖登记与复盘收尾；不适用于代码风格、架构细节、测试实现、发布操作与安全控制。
+description: 当项目需要规划阶段与门禁、执行门禁决策、判定风险分级与裁剪、登记依赖、复盘收尾，或需要理解 S0–S7、G0–G7、R0/R1/R2 时加载。管辖 S0–S7 八阶段、G0–G7 八门禁、R0/R1/R2 风险分级、角色与工件、度量与组合管理。
 argument-hint: '[阶段号、门禁号或风险级别]'
 when-to-use: 受理新请求、召开门禁、分级风险、规划迭代、设计工件模板、登记依赖或组织复盘时加载。
 ---
@@ -13,26 +13,25 @@ when-to-use: 受理新请求、召开门禁、分级风险、规划迭代、设�
 决策，两者互补而不互相替代。本 skill 裁定阶段、门禁、风险分级、角色、工件、度量与组合规则；各阶段内
 的技术标准由对应专业 skill 规定。
 
-## 适用范围与优先级
+## 触发信号
 
-1. 效力顺序：宿主系统消息、法律法规与 `rules/global-user-constraints.md` 的强制要求最高，其次本 skill
-   的生命周期规则，再次各专业 skill 的技术规则，最后是项目约定。授权（AUT）、保密（SEC）、不可逆（IRR）、
-   诚实（HON）与意图（INT）条款不得因进度、阶段或迭代节奏而放松。
-2. 管辖：阶段划分与出口条件、门禁判据与六种决定、风险分级与裁剪、角色与决策权、工件与模板、生命周期
-   度量、组合与依赖、DoR/DoD 与迭代规则、交接与升级。本 skill 展开 GAT（门禁）与 EXE（执行与迭代）域；
-   CHG（变更）与 UNC（不确定）见全局用户约束第 7、8 节；OUT（输出）域的交付契约归 `prompt-engineering`，本
-   skill 提供记录模板。
-3. 不管辖：代码风格（`code-style`）、命名（`naming`）、注释（`comments`）、实现实践（`implementation`）、
-   重构（`implementation`）、并发（`concurrency`）、调试（`debugging`）、架构与 ADR 内容（`architecture-design`）、
-   目录与包（`project-structure`）、接口与数据（`api-data`）、测试与质量门禁（`testing-quality`）、代码审查
-   （`collaboration`）、安全与合规（`security-compliance`）、性能（`performance`）、文档（`documentation`）、
-   发布与运维操作（`operations`）、版本控制与工作树（`collaboration`）、退役与归档
-   （`operations`）、需求工程（`planning`）、计划与估算（`planning`）、
-   提示词与 skill 包（`prompt-engineering`、`prompt-engineering`、`mcp-engineering`）。这些 skill 在
-   本 skill 划定的阶段与门禁内提供证据与结论。
-4. 冲突处理：本 skill 与专业 skill 结论冲突时，依第 1 条层级裁定；安全、授权与不可逆约束优先于进度与
-   效率。阶段与门禁编号的解释权归本 skill。
+当项目需要规划阶段与门禁、执行门禁决策、判定风险分级与裁剪、登记依赖、复盘收尾，或需要理解 S0–S7、G0–G7、R0/R1/R2 时加载。
 
+## 管辖范围
+
+本 skill 管辖 S0–S7 八阶段、G0–G7 八门禁、R0/R1/R2 风险分级、角色与工件、度量与组合管理。
+
+## 边界排除
+
+代码风格归 `code-style`；命名归 `naming`；注释归 `comments`；实现实践与重构归 `implementation`；并发归 `concurrency`；调试归 `debugging`；架构与 ADR 内容归 `architecture-design`；目录与包归 `project-structure`；接口与数据归 `api-data`；测试与质量门禁归 `testing-quality`；代码审查归 `collaboration`；安全与合规归 `security-compliance`；性能归 `performance`；文档归 `documentation`；发布与运维操作归 `operations`；版本控制与工作树归 `collaboration`；退役与归档归 `operations`；需求工程归 `planning`；计划与估算归 `planning`；提示词与 skill 包归 `prompt-engineering` 与 `mcp-engineering`。
+
+这些 skill 在本 skill 划定的阶段与门禁内提供证据与结论。
+
+## 效力层级
+
+效力顺序：宿主系统消息、法律法规与 `rules/global-user-constraints.md` 的强制要求最高，其次本 skill 的生命周期规则，再次各专业 skill 的技术规则，最后是项目约定。授权（AUT）、保密（SEC）、不可逆（IRR）、诚实（HON）与意图（INT）条款不得因进度、阶段或迭代节奏而放松。
+
+冲突处理：本 skill 与专业 skill 结论冲突时，依层级裁定；安全、授权与不可逆约束优先于进度与效率。阶段与门禁编号的解释权归本 skill。
 ## 生命周期定位
 
 本 skill 是生命周期的主持者，不代替专业判断：它在 S0 固定请求与风险，在 S1/S2 组织需求与设计承诺，在
