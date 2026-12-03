@@ -23,7 +23,10 @@ when-to-use: 受理新请求、召开门禁、分级风险、规划迭代、设�
 
 ## 边界排除
 
-代码风格归 `code-style`；命名归 `naming`；注释归 `comments`；实现实践与重构归 `implementation`；并发归 `concurrency`；调试归 `debugging`；架构与 ADR 内容归 `architecture-design`；目录与包归 `project-structure`；接口与数据归 `api-data`；测试与质量门禁归 `testing-quality`；代码审查归 `collaboration`；安全与合规归 `security-compliance`；性能归 `performance`；文档归 `documentation`；发布与运维操作归 `operations`；版本控制与工作树归 `collaboration`；退役与归档归 `operations`；需求工程归 `planning`；计划与估算归 `planning`；提示词与 skill 包归 `prompt-engineering` 与 `mcp-engineering`。
+代码风格归 `code-style`；命名归 `naming`；注释归 `comments`；实现实践与重构归 `implementation`；并发归 `concurrency`；调试归 `debugging`；
+架构与 ADR 内容归 `architecture-design`；目录与包归 `project-structure`；接口与数据归 `api-data`；测试与质量门禁归 `testing-quality`；
+代码审查归 `collaboration`；安全与合规归 `security-compliance`；性能归 `performance`；文档归 `documentation`；发布与运维操作归 `operations`；
+版本控制与工作树归 `collaboration`；退役与归档归 `operations`；需求工程归 `planning`；计划与估算归 `planning`；提示词与 skill 包归 `prompt-engineering` 与 `mcp-engineering`。
 
 这些 skill 在本 skill 划定的阶段与门禁内提供证据与结论。
 

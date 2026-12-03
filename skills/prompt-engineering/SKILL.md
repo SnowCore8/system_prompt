@@ -26,7 +26,8 @@ argument-hint: '[提示词文件、常驻指令文件或模型]'
 
 ## 边界排除
 
-工具的服务端契约（命名、schema、错误语义）由 `mcp-engineering` 管辖；API 契约字段由 `api-data` 管辖；用户可见文档的写法由 `documentation` 管辖；代码注释由 `comments` 管辖；注入、越权、隐私与拒答的风险面由 `security-compliance` 管辖；提示词版本的发布与评测门禁按项目流程执行，规则由 `operations` 与 `testing-quality` 提供。
+工具的服务端契约（命名、schema、错误语义）由 `mcp-engineering` 管辖；API 契约字段由 `api-data` 管辖；用户可见文档的写法由 `documentation` 管辖；代码注释由 `comments` 管辖；
+注入、越权、隐私与拒答的风险面由 `security-compliance` 管辖；提示词版本的发布与评测门禁按项目流程执行，规则由 `operations` 与 `testing-quality` 提供。
 
 ## 效力层级
 
