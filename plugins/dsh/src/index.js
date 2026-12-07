@@ -2,7 +2,7 @@
  * DSH bundle：把包内 skills/ 注册为 skill 提供者，把全局用户约束注入系统提示，
  * 并在每条用户消息进入时追加包在 <system-reminder> 中的固定提醒。
  *
- * 安装本 bundle 后，十九个软件工程 skill 会出现在会话目录中；约束全文经
+ * 安装本 bundle 后，十五个编码 skill 会出现在会话目录中；约束全文经
  * ctx.systemPrompt.section() 自动注入，无需手动复制 ~/.dsh/AGENTS.md。
  * 若用户级 AGENTS.md 已加载同内容约束（按 sha256 去重），则跳过注入避免重复。
  * 时间由 DSH 自身注入，本模块不重复。
