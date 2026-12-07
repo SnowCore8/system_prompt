@@ -1,8 +1,6 @@
 # se-governance：软件工程编码约束套件
 
-面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及 hooks、组装/出包/校验脚本与 CI。
-全局用户约束管授权、保密、不可逆、诚实与意图；
-编码 skill 管代码、接口、数据、测试、构建制品与文档。
+面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及 hooks、组装/出包/校验脚本与 CI。全局用户约束管授权、保密、不可逆、诚实与意图；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
 维护者：SnowCore8。维护与发布见 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
@@ -66,9 +64,7 @@ scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
 ```
 
-`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 结构契约、hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。
-CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；
-发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
+`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 结构契约、hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
 ## 目录
 
@@ -84,7 +80,6 @@ CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 Co
 
 ## 安全、许可与变更
 
-- 漏洞报告与安全责任见 [SECURITY.md](SECURITY.md)；
-  威胁模型见 [docs/threat-model.md](docs/threat-model.md)。
+- 漏洞报告与安全责任见 [SECURITY.md](SECURITY.md)；威胁模型见 [docs/threat-model.md](docs/threat-model.md)。
 - 文档与规范正文采用 [CC BY 4.0](LICENSE-CC-BY-4.0.txt)，代码与配置采用 [MIT](LICENSE-MIT.txt)。
 - 可观察变更记录在 [CHANGELOG.md](CHANGELOG.md)。
