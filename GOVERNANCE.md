@@ -1,4 +1,4 @@
-# 治理
+# 维护与决策
 
 本文件说明本仓库的决策、审查与发布规则。日常流程与校验要求见 [CONTRIBUTING.md](CONTRIBUTING.md)；
 全局用户约束与编码 skill 的规则由 `rules/` 与 `skills/` 裁定，本文件只落到本仓库的维护动作。
