@@ -45,7 +45,7 @@ def main() -> int:
         return 2
 
     try:
-        text = path.read_text(encoding="utf-8")
+        text = path.read_bytes().decode("utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         print(f"读取失败: {path}: {exc}", file=sys.stderr)
         return 2

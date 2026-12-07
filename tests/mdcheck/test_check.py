@@ -373,6 +373,18 @@ class LinkTargetTest(unittest.TestCase):
     def test_resolve_reference_empty(self):
         self.assertTrue(check.resolve_reference("", self.root))
 
+    def test_relative_reference_does_not_climb_parents(self):
+        (self.root / "SKILL.md").write_text("# skill\n", encoding="utf-8")
+        (self.root / "references").mkdir()
+        self.assertFalse(check.resolve_reference("SKILL.md", self.root / "references"))
+
+    def test_absolute_existing_reference_rejected(self):
+        self.assertFalse(check.resolve_reference(str(self.root / "docs" / "real.md"), self.root))
+
+    def test_parent_relative_reference_resolves(self):
+        (self.root / "CHANGELOG.md").write_text("# log\n", encoding="utf-8")
+        self.assertTrue(check.resolve_reference("../CHANGELOG.md", self.root / "docs"))
+
 
 class AnchorTest(unittest.TestCase):
     def _anchors(self, text: str) -> list[str]:
@@ -845,6 +857,14 @@ class CliTest(unittest.TestCase):
             code, out, _ = run_main(str(path))
         self.assertEqual(code, 0)
         self.assertIn("结果: 通过", out)
+
+    def test_mixed_eol_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "doc.md"
+            path.write_bytes("# 标题\r\n\r\n正文。\n".encode("utf-8"))
+            code, out, _ = run_main("--strict", str(path))
+        self.assertEqual(code, 1)
+        self.assertIn("MD-EOL", out)
 
     def test_warning_only_returns_0(self):
         with tempfile.TemporaryDirectory() as tmp:

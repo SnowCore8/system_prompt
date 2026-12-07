@@ -3,7 +3,16 @@
 # 故意不加 -e：要累积全部失败项后统一非零退出，而不是首错即停。
 set -uo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SCRIPT_SOURCE" ]; do
+  SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" >/dev/null 2>&1 && pwd)"
+  SCRIPT_SOURCE="$(readlink "$SCRIPT_SOURCE")"
+  case "$SCRIPT_SOURCE" in
+    /*) ;;
+    *) SCRIPT_SOURCE="$SCRIPT_DIR/$SCRIPT_SOURCE" ;;
+  esac
+done
+REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 cd "$REPO_ROOT" || exit 2
 
 MDCHECK_DIR="scripts/mdcheck"
@@ -146,12 +155,18 @@ while IFS= read -r -d '' file; do
 done < <(git ls-files --cached --others --exclude-standard -z '*.json')
 
 echo "== 敏感文件 =="
-for ignored in .env .qwen/.env .qwen/settings.local.json .qwen/tmp/ .qoder/settings.local.json; do
+for ignored in .env .env.local .env.production .env.development .env.test \
+  .qwen/.env .qwen/settings.local.json .qwen/tmp/ .qoder/settings.local.json; do
   git check-ignore -q --no-index "$ignored" || fail "未忽略敏感路径: $ignored"
 done
 if git grep -n -I -E '-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----' -- \
-  '*.py' '*.sh' '*.json' '*.yml' '*.yaml' >/dev/null 2>&1; then
+  '*.py' '*.sh' '*.json' '*.yml' '*.yaml' '*.mjs' '*.js' '*.md' '*.txt' >/dev/null 2>&1; then
   fail "疑似私钥内容已入库"
+fi
+sensitive_tracked="$(git ls-files | grep -E '(^|/)\.env($|\.)|(^|/)(credentials|secret)\.[^/]+$|\.(pem|key|p12|pfx|sql|sqlite|sqlite3|db|dump)$' | grep -vE '(^|/)\.env\.example$' || true)"
+if [ -n "$sensitive_tracked" ]; then
+  printf '%s\n' "$sensitive_tracked" >&2
+  fail "版本库跟踪了敏感文件"
 fi
 
 echo "== 软链 =="
@@ -296,7 +311,7 @@ if exports.get("./icon") != "./icon.svg":
     problems.append("DSH bundle 缺少 ./icon 导出")
 if exports.get("./locale/*.json") != "./locale/*.json":
     problems.append("DSH bundle 缺少 ./locale/*.json 导出")
-for required in ("plugins/dsh", "locale", "docs", "icon.svg"):
+for required in ("plugins/dsh", "locale", "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg", "icon.svg"):
     if required not in (dsh.get("files") or []):
         problems.append(f"DSH bundle files 未包含 {required}")
 svg_limits = {"icon.svg": (36, 256 * 1024), "docs/preview.svg": (640, 5 * 1024 * 1024)}

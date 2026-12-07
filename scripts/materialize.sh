@@ -19,7 +19,20 @@ case "${1:-}" in
 esac
 [ -n "${2:-}" ] || { usage >&2; exit 2; }
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SCRIPT_SOURCE" ]; do
+  SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" >/dev/null 2>&1 && pwd)"
+  SCRIPT_SOURCE="$(readlink "$SCRIPT_SOURCE")"
+  case "$SCRIPT_SOURCE" in
+    /*) ;;
+    *) SCRIPT_SOURCE="$SCRIPT_DIR/$SCRIPT_SOURCE" ;;
+  esac
+done
+REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
+[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+  echo "仓库根目录无效: $REPO_ROOT" >&2
+  exit 1
+}
 PACKAGE="$REPO_ROOT/plugins/$1"
 TARGET="$2"
 
@@ -27,6 +40,10 @@ if [ "$1" = qoder ] || [ "$1" = qwen ]; then
   [ -d "$PACKAGE" ] || { echo "包不存在: $PACKAGE" >&2; exit 1; }
 fi
 [ ! -e "$TARGET" ] || { echo "目标已存在: $TARGET" >&2; exit 1; }
+mkdir -p "$(dirname "$TARGET")"
+BUILD="$(mktemp -d "${TARGET}.tmp.XXXXXX")"
+cleanup() { rm -rf "$BUILD"; }
+trap cleanup EXIT
 
 write_rules_entry() {
   local platform="$1" target="$2"
@@ -34,38 +51,39 @@ write_rules_entry() {
     "$REPO_ROOT/rules/global-user-constraints.md" > "$target"
 }
 
-mkdir -p "$TARGET"
 case "$1" in
   dsh)
     # DSH bundle 的清单在仓库根，源码与 patch 在 plugins/dsh，skill/规则在根级目录
-    mkdir -p "$TARGET/plugins/dsh"
-    cp "$REPO_ROOT/package.json" "$TARGET/package.json"
-    cp -a "$REPO_ROOT/plugins/dsh/src" "$TARGET/plugins/dsh/src"
-    cp "$REPO_ROOT/plugins/dsh/cordis.patch.yml" "$REPO_ROOT/plugins/dsh/README.md" "$TARGET/plugins/dsh/"
-    cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    cp -a "$REPO_ROOT/locale" "$TARGET/locale"
-    cp -a "$REPO_ROOT/docs" "$TARGET/docs"
-    cp "$REPO_ROOT/icon.svg" "$TARGET/icon.svg"
-    mkdir -p "$TARGET/rules"
-    cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/rules/global-user-constraints.md"
-    cp "$REPO_ROOT/plugins/dsh/README.md" "$TARGET/README.md"
+    mkdir -p "$BUILD/plugins/dsh"
+    cp "$REPO_ROOT/package.json" "$BUILD/package.json"
+    cp -a "$REPO_ROOT/plugins/dsh/src" "$BUILD/plugins/dsh/src"
+    cp "$REPO_ROOT/plugins/dsh/cordis.patch.yml" "$REPO_ROOT/plugins/dsh/README.md" "$BUILD/plugins/dsh/"
+    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
+    cp -a "$REPO_ROOT/locale" "$BUILD/locale"
+    cp -a "$REPO_ROOT/docs" "$BUILD/docs"
+    cp "$REPO_ROOT/icon.svg" "$BUILD/icon.svg"
+    mkdir -p "$BUILD/rules"
+    cp "$REPO_ROOT/rules/global-user-constraints.md" "$BUILD/rules/global-user-constraints.md"
+    cp "$REPO_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
     ;;
   qoder)
-    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
-    cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    mkdir -p "$TARGET/rules"
-    write_rules_entry qoder "$TARGET/rules/global-user-constraints.md"
-    cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
-    cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
+    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
+    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
+    mkdir -p "$BUILD/rules"
+    write_rules_entry qoder "$BUILD/rules/global-user-constraints.md"
+    cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
+    cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
     ;;
   qwen)
-    cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$TARGET/"
-    cp -a "$REPO_ROOT/skills" "$TARGET/skills"
-    mkdir -p "$TARGET/constraints"
-    cp "$REPO_ROOT/rules/global-user-constraints.md" "$TARGET/constraints/global-user-constraints.md"
-    cp -a "$REPO_ROOT/shared/commands" "$TARGET/commands"
-    cp -a "$REPO_ROOT/shared/scripts" "$TARGET/scripts"
+    cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
+    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
+    mkdir -p "$BUILD/constraints"
+    cp "$REPO_ROOT/rules/global-user-constraints.md" "$BUILD/constraints/global-user-constraints.md"
+    cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
+    cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
     ;;
 esac
-cp "$REPO_ROOT/LICENSE" "$REPO_ROOT/LICENSE-CC-BY-4.0.txt" "$REPO_ROOT/LICENSE-MIT.txt" "$REPO_ROOT/THIRD-PARTY-NOTICES.md" "$TARGET/"
+cp "$REPO_ROOT/LICENSE" "$REPO_ROOT/LICENSE-CC-BY-4.0.txt" "$REPO_ROOT/LICENSE-MIT.txt" "$REPO_ROOT/THIRD-PARTY-NOTICES.md" "$BUILD/"
+mv "$BUILD" "$TARGET"
+trap - EXIT
 echo "已组装: $1 -> $TARGET"

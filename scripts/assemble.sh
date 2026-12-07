@@ -14,8 +14,22 @@ qoder   生成 plugins/qoder 的 skills/rules/commands/scripts，供 Qoder 本�
 EOF
 }
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SCRIPT_SOURCE" ]; do
+  SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" >/dev/null 2>&1 && pwd)"
+  SCRIPT_SOURCE="$(readlink "$SCRIPT_SOURCE")"
+  case "$SCRIPT_SOURCE" in
+    /*) ;;
+    *) SCRIPT_SOURCE="$SCRIPT_DIR/$SCRIPT_SOURCE" ;;
+  esac
+done
+REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 MODE="${1:-dev}"
+
+[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+  echo "仓库根目录无效: $REPO_ROOT" >&2
+  exit 1
+}
 
 write_rules_entry() {
   local platform="$1" target="$2"

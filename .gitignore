@@ -12,6 +12,7 @@ coverage/
 .qwen/settings.local.json
 .qwen/tmp/
 .env
+.env.*
 !.env.example
 *.pem
 *.key
