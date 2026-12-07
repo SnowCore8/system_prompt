@@ -61,7 +61,9 @@ argument-hint: '[项目目录或包边界]'
 
 ### 第 PST-6 条（共享代码必须有归属与稳定契约）
 
-一、`shared`、`common` 或 kernel 仅承载稳定契约与通用机制；被两个模块使用的代码应当按 architecture 的裁定明确依赖方向，而不是把两边逻辑堆进共享目录。
+一、共享包必须有所有者、名称表达领域，仅承载稳定契约与通用机制；不得保留 `common`、`utils`、`misc` 等无边界目录。
+
+二、被两个模块使用的代码应当按 architecture 的裁定明确依赖方向，而不是把两边逻辑堆进共享目录。
 
 ### 第 PST-7 条（生成与第三方引入目录只读）
 
@@ -69,7 +71,7 @@ argument-hint: '[项目目录或包边界]'
 
 ### 第 PST-8 条（GitHub 平台目录是保留层，不是业务模块）
 
-一、`.github/` 由托管平台读取，承载 `workflows/`、`actions/`、`ISSUE_TEMPLATE/`、`dependabot.yml`、`release.yml` 与 PR 模板；`CODEOWNERS` 按 `project-structure` 的路径表放置。
+一、`.github/` 由托管平台读取，承载 `workflows/`、`actions/`、`ISSUE_TEMPLATE/`、`dependabot.yml`、`release.yml` 与 PR 模板；`CODEOWNERS` 置于 `.github/CODEOWNERS`（或仓库根 `CODEOWNERS`），按目录所有者映射维护。
 
 二、该目录不得存放产品代码，所有者应当是平台团队，其变动按流水线变更审查。
 

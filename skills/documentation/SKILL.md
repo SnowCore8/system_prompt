@@ -18,7 +18,7 @@ argument-hint: '[文档类型或页面路径]'
 
 ## 边界排除
 
-源码注释与 docstring 归 `comments`；API 契约内容归 `api-data`；披露与隐私政策的内容归 `security-compliance`；哪些文件必须存在、置于何处由 `project-structure` 管辖。
+源码注释与 docstring 归 `comments`；API 契约内容归 `api-data`；披露与隐私政策的内容归 `security-compliance`；哪些文件必须存在、置于何处由 `project-structure` 管辖，`SECURITY.md` 的根目录要求由 `security-compliance` 裁定。
 
 ## 效力层级
 
@@ -91,7 +91,7 @@ argument-hint: '[文档类型或页面路径]'
 
 ### 第 DOC-14 条（GitHub 社区文件按平台路径与模板交付）
 
-一、README、CONTRIBUTING、SECURITY、SUPPORT 与行为准则置于根目录、`.github/` 或 `docs/`；issue 表单置于 `.github/ISSUE_TEMPLATE/` 并关闭空白 issue，PR 模板置于认可路径。
+一、README、CONTRIBUTING、SECURITY、SUPPORT 与行为准则按对应模板交付内容；文件位置由 `project-structure` 与 `security-compliance` 裁定，issue 表单与 PR 模板置于平台认可路径。
 二、变更日志按 Keep a Changelog 分组，发布说明由 `.github/release.yml` 分类生成并补迁移步骤；链接、锚点与示例在 CI 校验。
 
 ## 维度索引
