@@ -1,6 +1,6 @@
 ---
 name: testing-quality
-description: 当项目缺少测试策略、质量阈值、覆盖率基线，或本地与 CI 不一致、存在不稳定测试时加载。
+description: 当项目缺少测试策略、质量阈值、覆盖率基线，或本地与 CI 不一致、存在不稳定测试时，必须加载本 skill。
 argument-hint: '[变更、路径或范围]'
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: documentation
-description: 当项目需要编写或重构 README、ADR、教程、操作指南、运行手册、变更记录与文档站，或需要同步文档事实与校验链接时加载。
+description: 当项目需要编写或重构 README、ADR、教程、操作指南、运行手册、变更记录与文档站，或需要同步文档事实与校验链接时，必须加载本 skill。
 argument-hint: '[文档类型或页面路径]'
 ---
 

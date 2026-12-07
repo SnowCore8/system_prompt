@@ -1,6 +1,6 @@
 ---
 name: mcp-engineering
-description: 当项目需要新建或重构 MCP 服务器、设计工具契约、排查工具调用失败，或规划工具版本与弃用时加载。
+description: 当项目需要新建或重构 MCP 服务器、设计工具契约、排查工具调用失败，或规划工具版本与弃用时，必须加载本 skill。
 argument-hint: '[服务器、工具或传输]'
 ---
 

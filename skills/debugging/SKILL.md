@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: 当程序崩溃、结果错误、超时、行为不符预期，或需要复现、定位与验证缺陷时加载。
+description: 当程序崩溃、结果错误、超时、行为不符预期，或需要复现、定位与验证缺陷时，必须加载本 skill。
 argument-hint: '[缺陷描述或代码路径]'
 ---
 
