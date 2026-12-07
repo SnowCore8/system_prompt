@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
 import {
@@ -75,6 +77,16 @@ describe('inject-constraints.js', () => {
       { hook_event_name: 'UserPromptSubmit' },
       { env: { ...process.env, QODER_PLUGIN_ROOT: '/nonexistent' } },
     );
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), REMINDER);
+  });
+
+  it('经软链路径调用时仍输出提醒', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-symlink-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const link = join(dir, 'inject-constraints-link.js');
+    symlinkSync(CONSTRAINTS_HOOK, link);
+    const { code, stdout, stderr } = await runHook(link, { hook_event_name: 'UserPromptSubmit' });
     assert.equal(code, 0, stderr);
     assert.equal(contextOf(stdout), REMINDER);
   });

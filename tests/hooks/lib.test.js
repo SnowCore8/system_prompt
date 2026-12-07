@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { isMain } from '../../shared/scripts/lib/hook.js';
 import { createClockState } from '../../shared/scripts/lib/state.js';
@@ -134,6 +134,21 @@ describe('hook.isMain', () => {
     process.argv[1] = fileURLToPath(import.meta.url);
     try {
       assert.equal(isMain(import.meta.url), true);
+    } finally {
+      process.argv[1] = original;
+    }
+  });
+
+  it('经软链路径调用时仍判定为入口', (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-ismain-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const real = join(dir, 'entry.js');
+    writeFileSync(real, 'export const marker = 1\n', 'utf-8');
+    const link = join(dir, 'entry-link.js');
+    symlinkSync(real, link);
+    process.argv[1] = link;
+    try {
+      assert.equal(isMain(pathToFileURL(real).href), true);
     } finally {
       process.argv[1] = original;
     }

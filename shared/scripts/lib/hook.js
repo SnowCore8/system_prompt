@@ -5,6 +5,7 @@
  * 不阻断宿主会话。这里不使用 process.exit，避免截断尚未刷出的 stdout。
  */
 
+import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -80,7 +81,9 @@ export function isMain(metaUrl) {
     return false;
   }
   try {
-    return resolve(entry) === fileURLToPath(metaUrl);
+    // 宿主可能经软链路径调用本脚本：Node 的 ESM 加载器会把 import.meta.url
+    // 解析为真实路径，而 argv[1] 保留软链路径，故两侧都取真实路径再比较。
+    return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(metaUrl));
   } catch {
     return false;
   }
