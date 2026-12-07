@@ -8,7 +8,6 @@ ERROR = "错误"
 WARNING = "警告"
 SUGGESTION = "建议"
 
-LONG_LINE_LIMIT = 200
 LINK_DEF_RE = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*\S", re.MULTILINE)
 LINK_USE_RE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
 URL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")

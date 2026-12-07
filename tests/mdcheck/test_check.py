@@ -524,30 +524,6 @@ class HtmlBlockTest(unittest.TestCase):
 
 
 class FormatTest(unittest.TestCase):
-    def test_long_prose_line(self):
-        self.assertIn("MD-LINE-LEN", rules_of("# 标题\n\n" + "字" * 201 + "\n"))
-
-    def test_exactly_limit(self):
-        self.assertNotIn("MD-LINE-LEN", rules_of("# 标题\n\n" + "字" * 200 + "\n"))
-
-    def test_long_table_row_ignored(self):
-        self.assertNotIn("MD-LINE-LEN", rules_of("# 标题\n\n| " + "字" * 220 + " |\n"))
-
-    def test_long_fence_line_ignored(self):
-        self.assertNotIn("MD-LINE-LEN", rules_of("# 标题\n\n```\n" + "字" * 220 + "\n```\n"))
-
-    def test_long_url_ignored(self):
-        text = "# 标题\n\n参见 https://example.invalid/" + "a" * 220 + "\n"
-        self.assertNotIn("MD-LINE-LEN", rules_of(text))
-
-    def test_long_front_matter_ignored(self):
-        text = "---\ndescription: " + "字" * 220 + "\n---\n\n# 标题\n"
-        self.assertNotIn("MD-LINE-LEN", rules_of(text))
-
-    def test_long_html_block_ignored(self):
-        text = "# 标题\n\n<div>\n" + "字" * 220 + "\n</div>\n"
-        self.assertNotIn("MD-LINE-LEN", rules_of(text))
-
     def test_two_blank_lines(self):
         self.assertIn("MD-BLANK-RUN", rules_of("# 标题\n\n\n正文\n"))
 
