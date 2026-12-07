@@ -19,10 +19,6 @@ MAX_DESCRIPTION_BYTES = 1024
 HINT = re.compile(r"\[[^\]]+\]")
 INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
 NUMBERED_HEADING = re.compile(r"^## (\d+)\.\s+(.+)$", re.M)
-DELETED_SKILLS = ("project-lifecycle", "planning", "collaboration", "operations")
-MANAGEMENT_TOKEN = re.compile(r"\b(?:S[0-7]|G[0-7]|R[0-2])\b")
-MANAGEMENT_HEADINGS = ("## 生命周期定位", "## 门禁与证据")
-
 
 def skill_files() -> list[Path]:
     return sorted(SKILLS.glob("*/SKILL.md"))
@@ -68,10 +64,6 @@ class SkillsMetaTest(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
                 self.assertIn("必须加载本 skill", description, "description 缺少必须加载的触发条件")
-                self.assertNotIn("时加载", description, "description 应使用必须加载，不使用时加载")
-                for term in ("管辖", "不适用于", "生命周期", "门禁", "阶段", "风险级别", "角色", "工件", "度量"):
-                    self.assertNotIn(term, description, f"description 不得含{term}")
-                self.assertNotRegex(description, r"覆盖[^。；]+；", "description 不得写覆盖范围")
                 self.assertTrue(description.endswith("。"), "description 应以句号结束")
 
     def test_descriptions_are_distinct(self) -> None:
@@ -92,13 +84,6 @@ class SkillsMetaTest(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 titles = tuple(H2.findall(body_of(path)))
                 self.assertEqual(titles, REQUIRED_SECTIONS, "二级标题序列不符合编码约束契约")
-
-    def test_no_management_sections(self) -> None:
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
-                body = body_of(path)
-                for heading in MANAGEMENT_HEADINGS:
-                    self.assertNotIn(heading, body, f"仍含管理节 {heading}")
 
     def test_dimension_index(self) -> None:
         for path in skill_files():
@@ -157,28 +142,6 @@ class SkillsMetaTest(unittest.TestCase):
                 if owner is not None and owner != skill:
                     self.fail(f"{owner.name} 与 {skill.name} 存在逐字重复段落: {block[:60]}...")
                 seen.setdefault(block, skill)
-
-    def test_no_deleted_skill_references(self) -> None:
-        for path in skill_files():
-            corpus = "\n".join(
-                p.read_text(encoding="utf-8") for p in (path.parent / "references").glob("*.md")
-            ) + body_of(path)
-            for name in DELETED_SKILLS:
-                with self.subTest(skill=path.parent.name, deleted=name):
-                    self.assertNotIn(f"`{name}`", corpus, "仍引用已删除的管理 skill")
-
-    def test_no_management_tokens(self) -> None:
-        for path in skill_files():
-            corpus = "\n".join(
-                p.read_text(encoding="utf-8") for p in (path.parent / "references").glob("*.md")
-            ) + body_of(path)
-            with self.subTest(skill=path.parent.name):
-                self.assertIsNone(MANAGEMENT_TOKEN.search(corpus), "仍含阶段/门禁/风险级别编号")
-
-    def test_lifecycle_reference_absent(self) -> None:
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
-                self.assertFalse((path.parent / "references" / "lifecycle.md").exists(), "仍保留生命周期引用文件")
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:

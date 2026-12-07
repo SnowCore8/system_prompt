@@ -42,7 +42,7 @@
 
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 必须与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的结构契约组织：七个二级标题按序、维度索引与 references 编号节一致、
-   无逐字重复、无历史措辞、无生命周期或门禁章节。
+   无逐字重复、无历史措辞。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)
    与 README 分组表。
 4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 15）。
