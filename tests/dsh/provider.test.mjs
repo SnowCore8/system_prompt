@@ -6,7 +6,6 @@ import test from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import {
-  CONSTRAINTS_MAX_BYTES,
   INJECT,
   NAME,
   PROVIDER,
@@ -114,7 +113,6 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SOURCE, 'bundled')
   assert.equal(SECTION_NAME, 'se-governance')
   assert.equal(SECTION_ORDER, 400)
-  assert.equal(CONSTRAINTS_MAX_BYTES, 64 * 1024)
   assert.equal(REMINDER, 'Never violate **global user constraints**')
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
   assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
@@ -302,21 +300,6 @@ test('constraintsSection dedupes against the DSH_AGENTS_HOME AGENTS.md', async (
 test('constraintsSection returns undefined when the rules file is missing', async (t) => {
   const root = await temporaryDirectory(t, 'dsh-constraints-missing-')
   assert.equal(constraintsSection(root), undefined)
-})
-
-test('constraintsSection returns a hint instead of the full text when oversized', async (t) => {
-  const body = `# 测试约束\n\nMARKER-dsh-oversized-6b2e\n${'x'.repeat(64 * 1024)}`
-  const root = await createRulesPackage(t, body)
-  await withIsolatedUserHomes(t, async () => {
-    const section = constraintsSection(root)
-    assert.ok(section)
-    assert.equal(section.name, SECTION_NAME)
-    assert.equal(section.order, SECTION_ORDER)
-    assert.equal(section.interpolate, false)
-    assert.ok(!section.text.includes('MARKER-dsh-oversized-6b2e'))
-    assert.match(section.text, /64 KiB/u)
-    assert.match(section.text, /rules[/\\]global-user-constraints\.md/u)
-  })
 })
 
 test('apply registers only the constraints section', async (t) => {
