@@ -35,8 +35,21 @@ for arg in "$@"; do
   esac
 done
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPT_SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SCRIPT_SOURCE" ]; do
+  SCRIPT_DIR="$(cd -P "$(dirname "$SCRIPT_SOURCE")" >/dev/null 2>&1 && pwd)"
+  SCRIPT_SOURCE="$(readlink "$SCRIPT_SOURCE")"
+  case "$SCRIPT_SOURCE" in
+    /*) ;;
+    *) SCRIPT_SOURCE="$SCRIPT_DIR/$SCRIPT_SOURCE" ;;
+  esac
+done
+REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 cd "$REPO_ROOT"
+[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+  echo "仓库根目录无效: $REPO_ROOT" >&2
+  exit 1
+}
 
 for tool in git python3 node zip; do
   command -v "$tool" >/dev/null 2>&1 || {
@@ -81,6 +94,10 @@ if [ "$REQUIRE_TAG" -eq 1 ]; then
   TAG="$(git describe --exact-match --tags HEAD 2>/dev/null || true)"
   if [ "$TAG" != "v$VERSION" ]; then
     echo "--require-tag: HEAD 的 tag 为 '${TAG:-无}'，期望 v$VERSION" >&2
+    exit 1
+  fi
+  if [ "$(git cat-file -t "refs/tags/$TAG" 2>/dev/null || true)" != "tag" ]; then
+    echo "--require-tag: $TAG 不是注释 tag；按 docs/release.md 使用 git tag -a" >&2
     exit 1
   fi
 fi
@@ -159,14 +176,16 @@ PY
 }
 
 retain() {
-  local name="$1" old
-  mapfile -t zips < <(ls -1t "$REPO_ROOT"/se-governance-"$name"-*.zip 2>/dev/null || true)
-  if [ "${#zips[@]}" -gt 1 ]; then
-    for old in "${zips[@]:1}"; do
-      rm -f "$old" "${old%.zip}.sha256"
-      echo "已删除较旧制品: $(basename "$old")" >&2
-    done
-  fi
+  local name="$1" old first=1
+  while IFS= read -r old; do
+    [ -n "$old" ] || continue
+    if [ "$first" -eq 1 ]; then
+      first=0
+      continue
+    fi
+    rm -f "$old" "${old%.zip}.sha256"
+    echo "已删除较旧制品: $(basename "$old")" >&2
+  done < <(ls -1t "$REPO_ROOT"/se-governance-"$name"-*.zip 2>/dev/null || true)
 }
 
 # 自检失败时 EXIT trap 不在函数作用域内运行，局部变量那时已消失；用全局变量承载临时目录。
@@ -194,7 +213,7 @@ build_one() {
     cd "$STAGE_DIR/pkg"
     find . -mindepth 1 -type f \
       ! -name '.DS_Store' ! -path '*/__pycache__/*' ! -name '*.pyc' \
-      -printf '%P\n' | LC_ALL=C sort | zip -X -q "$zip" -@
+      -print | sed 's|^\./||' | LC_ALL=C sort | zip -X -q "$zip" -@
   )
 
   verify_zip "$name" "$zip"

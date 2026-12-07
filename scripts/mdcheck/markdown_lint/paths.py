@@ -23,8 +23,5 @@ def resolve_reference(ref: str, base: Path) -> bool:
     except (ValueError, OSError):
         return False
     if candidate.is_absolute():
-        return safe_exists(candidate)
-    for parent in [base, *list(base.parents)[:5]]:
-        if safe_exists(parent / candidate):
-            return True
-    return False
+        return False
+    return safe_exists(base / candidate)
