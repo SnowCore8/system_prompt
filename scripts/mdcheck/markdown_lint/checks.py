@@ -31,7 +31,6 @@ from markdown_lint.blocks import (
 from markdown_lint.constants import (
     BLOCK_START_RE,
     ERROR,
-    LONG_LINE_LIMIT,
     SUGGESTION,
     WARNING,
 )
@@ -750,26 +749,6 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 "缩进减到 2–4 空格，或与前一项对齐",
             )
         )
-
-    for i, line in enumerate(doc.raw, 1):
-        if i in skip:
-            continue
-        stripped_line = strip_quote_prefix(line).strip()
-        if not stripped_line or stripped_line.startswith("|"):
-            continue
-        if "http://" in line or "https://" in line:
-            continue
-        if len(line) > LONG_LINE_LIMIT:
-            findings.append(
-                Finding(
-                    WARNING,
-                    "MD-LINE-LEN",
-                    i,
-                    f"单行超过 {LONG_LINE_LIMIT} 字",
-                    "过长单行不利于 diff 审查与定位，窄窗口还会横向滚动",
-                    f"按句子拆行，每行不超过 {LONG_LINE_LIMIT} 字；表格、代码、URL 与 front matter 除外",
-                )
-            )
 
     for i, line in enumerate(doc.raw, 1):
         if i in skip:
