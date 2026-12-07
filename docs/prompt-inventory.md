@@ -1,28 +1,24 @@
 # 提示词台账
 
-本文件登记 19 个 skill 的触发面与排除面，供核对触发冲突与覆盖缺口。排除场景列与各 `SKILL.md`
-description 的「不适用于」逐项同步，并由契约测试守护；触发场景列为摘要。
+本文件登记 15 个编码 skill 的触发面与排除面，供核对触发冲突与覆盖缺口。触发与排除以各 `SKILL.md`
+的 frontmatter 与「管辖范围」「边界排除」为准；本表是派生索引。
 
-| skill | 触发场景 | 排除场景（与 description 同步） |
-|---|---|---|
-| `project-lifecycle` | 见 description | 代码风格、架构细节、测试实现、发布操作与安全控制。 |
-| `planning` | 见 description | 架构裁定（见 `architecture-design`）与实现纪律（见 `implementation`）。 |
-| `architecture-design` | 见 description | 需求收集（见 `planning`）、任务拆分与估算（见 `planning`）与实现纪律（见 `implementation`）。 |
-| `project-structure` | 见 description | 逻辑分层与依赖方向的架构裁定（见 `architecture-design`）、模块内部布局与格式（见 `code-style`）与命名（见 `naming`）。 |
-| `api-data` | 见 description | 命名（见 `naming`）、代码风格（见 `code-style`）、索引调优（见 `performance`）、隐私策略（见 `security-compliance`）。 |
-| `implementation` | 见 description | 需求收集（见 `planning`）、架构裁定（见 `architecture-design`）、命名（见 `naming`）、代码风格（见 `code-style`）与任务拆分估算（见 `planning`）。 |
-| `code-style` | 见 description | 命名（见 `naming`）、注释内容（见 `comments`）、目录与包边界（见 `project-structure`）与架构分层（见 `architecture-design`）。 |
-| `naming` | 见 description | 提交流程与分支模型（见 `collaboration`）、契约与 schema 演进（见 `api-data`）、格式化配置（见 `code-style`）与测试策略（见 `testing-quality`）。 |
-| `comments` | 见 description | 独立文档（见 `documentation`）、命名（见 `naming`）、格式化配置（见 `code-style`）与测试豁免程序（见 `testing-quality`）。 |
-| `concurrency` | 见 description | 并发性能调优（见 `performance`）、通用测试策略（见 `testing-quality`）、跨服务重试与幂等（见 `api-data`）。 |
-| `debugging` | 见 description | 测试策略规划（见 `testing-quality`）、性能剖析（见 `performance`）、并发竞态推理（见 `concurrency`）与门禁判定（见 `project-lifecycle`）。 |
-| `testing-quality` | 见 description | 性能优化（见 `performance`）、并发正确性（见 `concurrency`）、缺陷诊断（见 `debugging`）、发布与回滚（见 `operations`）与门禁判定（见 `project-lifecycle`）。 |
-| `collaboration` | 见 description | 测试门禁（见 `testing-quality`）、发布与回滚（见 `operations`）与阶段门禁判定（见 `project-lifecycle`）。 |
-| `security-compliance` | 见 description | 发布流水线与制品晋级（见 `operations`）、门禁位置与阈值（见 `testing-quality`）、仓库目录与包边界（见 `project-structure`）与阶段门禁判定（见 `project-lifecycle`）。 |
-| `performance` | 见 description | 并发正确性（见 `concurrency`）、通用测试策略（见 `testing-quality`）、生产可观测性（见 `operations`）。 |
-| `documentation` | 见 description | 源码注释（见 `comments`）、API 契约内容（见 `api-data`）、仓库必需文件与目录（见 `project-structure`）、披露与隐私政策内容（见 `security-compliance`）。 |
-| `operations` | 见 description | 测试门禁（见 `testing-quality`）、代码审查（见 `collaboration`）及凭据与披露策略（见 `security-compliance`）。 |
-| `prompt-engineering` | 见 description | MCP 服务器与工具契约（见 `mcp-engineering`）、项目文档（见 `documentation`）与代码注释（见 `comments`）。 |
-| `mcp-engineering` | 见 description | 调用方的工具使用指令（见 `prompt-engineering`）、API 契约与数据（见 `api-data`）、凭据策略（见 `security-compliance`）与发布流程（见 `operations`）。 |
+| skill | 触发与排除摘要 |
+|---|---|
+| `api-data` | 触发：API 契约、错误、分页、幂等、授权边界、schema 迁移与数据保留；排除：命名、代码风格、索引调优、隐私策略。 |
+| `architecture-design` | 触发：模块边界、分层、依赖方向、数据流、框架选择与可测试性；排除：需求收集、任务拆分、实现纪律。 |
+| `code-style` | 触发：formatter/linter、代码风格、依赖版本、配置层级、错误与日志；排除：命名、注释内容、目录与包边界、架构分层。 |
+| `comments` | 触发：行内注释、文档注释、文件头、标记、弃用、工具指令、法律头与死代码；排除：独立文档、命名、格式化、测试豁免。 |
+| `concurrency` | 触发：共享状态、同步原语、死锁、异步模型、并发测试与不可变性；排除：并发性能调优、通用测试策略、跨服务幂等。 |
+| `debugging` | 触发：缺陷报告、复现、二分定位、根因、最小修复与工具纪律；排除：测试策略、性能剖析、并发竞态推理。 |
+| `documentation` | 触发：README、ADR、教程、操作指南、运行手册、变更记录与文档站；排除：源码注释、API 契约、仓库必需文件、披露政策。 |
+| `implementation` | 触发：提交拆分、增量、重构、安全手法、异味与调试纪律；排除：需求收集、架构裁定、命名、代码风格。 |
+| `mcp-engineering` | 触发：MCP 传输、工具命名、参数 schema、错误、注册安全与契约测试；排除：提示词指令、API 契约、凭据策略、发布流程。 |
+| `naming` | 触发：文件、包、类型、函数、变量、API、数据库、配置、测试、提交、分支与标签命名；排除：分支模型、契约演进、格式化配置、测试策略。 |
+| `performance` | 触发：性能目标、瓶颈、测量、缓存与复杂度；排除：并发正确性、通用测试策略、生产可观测性。 |
+| `project-structure` | 触发：目录、包、导入图、公开入口、生成与第三方目录；排除：逻辑分层、模块内部布局、命名。 |
+| `prompt-engineering` | 触发：输出契约、结构、示例、工具指令、评测、常驻指令与注入防线；排除：MCP 工具契约、项目文档、代码注释。 |
+| `security-compliance` | 触发：威胁模型、机密、供应链、许可证、PII、披露、平台安全与扫描；排除：发布流水线、测试阈值、仓库目录、凭据策略以外的发布流程。 |
+| `testing-quality` | 触发：测试层级、质量阈值、覆盖率、静态分析、环境对齐与不稳定测试；排除：性能优化、并发正确性、缺陷诊断、发布与回滚。 |
 
-触发描述以各 `SKILL.md` 的 frontmatter 为准；本表为派生索引。
+新增或改名 skill 时同步本表与 [content-map.md](content-map.md)。

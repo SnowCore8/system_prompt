@@ -1,31 +1,24 @@
 # 发布手册
 
-发布属于生命周期中的 G5 发布门与 G7 收尾门。G4 验证证据齐备后才能准备发布；发布准备、生产授权、执行、
-观测、通告与复盘各留下记录。版本、tag、制品与 npm 包的事实以本文件为准。
+发布通过 `release` 工作流完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release
+在同一次运行中完成。版本、tag、制品与 npm 包的事实以本文件为准。
 
 维护者：SnowCore8；何时阅读：切版本、打 tag、出包或回滚发布时。
 
-## 发布在生命周期中的位置
+## 发布原则
 
-| 环节 | 门禁 | 本仓库要做的事 | 证据 |
-|---|---|---|---|
-| 发布准备 | G4 → G5 | 确认 G4 验证证据、版本位、变更记录与回滚方案 | 校验输出、变更日志、回滚说明 |
-| 生产授权 | G5 | 对打 tag、推送、npm publish 与创建 Release 取得逐次明确同意 | 批准记录 |
-| 执行 | G5 | `scripts/check.sh`、`scripts/dist.sh --require-tag`、推送 tag、`release` 工作流 | CI/CD 记录、制品与校验和、provenance 与 attestation |
-| 观测 | G5 | 核对工作流步骤、Release 附件与 npm 包内容 | 工作流结果、附件清单 |
-| 通告 | G5 → G7 | Release 说明、CHANGELOG 版本节、弃用与迁移说明 | Release 页面 |
-| 复盘 | G7 | 对照发布目标核对偏差，行动项进入后续变更 | 复盘记录 |
-
-发布到 npm 公共仓库、创建 Release 与推送 tag 都是不可逆操作：已发布的版本不能覆盖，已分发制品无法收回，
-只能靠弃用与新版本替代。
+- 发布前 `scripts/check.sh` 必须通过；未运行的验证写「未运行」。
+- 发布到 npm 公共仓库、创建 Release 与推送 tag 都是不可逆操作：已发布的版本不能覆盖，已分发制品无法
+  收回，只能靠弃用与新版本替代。
+- 打 tag、推送、npm publish 与创建 Release 前，必须取得维护者或用户的逐次明确同意。
+- 发布说明写明版本、变更范围、破坏性变更的迁移路径与受影响的使用者。
 
 ## 版本规则
 
 六个清单的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、
 仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json`、`npm/qwen/package.json`、
-`package-lock.json` 的根版本。版本用
-`node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验三包版本
-且不推导或改写版本。
+`package-lock.json` 的根版本。版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh`
+校验一致，`scripts/dist.sh` 校验三包版本且不推导或改写版本。
 
 | 变更 | 版本位 |
 |---|---|
@@ -35,10 +28,10 @@
 
 ## 发布准备
 
-1. 确认 G4 证据：`scripts/check.sh` 通过，插件校验在装有 `qoderclicn` 的机器上完成。
+1. 运行 `scripts/check.sh`，确认「全部通过」；插件校验在装有 `qoderclicn` 的机器上完成。
 2. 确定版本位，运行 `node scripts/bump-version.mjs <version>`，在 [CHANGELOG.md](../CHANGELOG.md) 顶部
    加对应版本节。
-3. 写明本次发布的变更范围、受影响的使用者、回滚方式与停止条件；R2 变更附独立结论或例外记录。
+3. 写明本次发布的变更范围、受影响的使用者与回滚方式。
 4. 确认工作区干净，生成目录未提交，`.gitignore` 覆盖本地配置与制品。
 
 ## 发布步骤
@@ -112,24 +105,17 @@
 
 - 发布内容有误：先发新的 patch 版本修复，不要复用已发布的版本号或重打同一个 tag。
 - 已发布的 tag 与 Release 不可变：禁止删除或移动它们。确需撤回时，发新的 patch 版本弃用旧版本。
-- 发布门禁失败时，在发布前删除尚未对外引用的 tag，重新走门禁；已发布后不再删除。
+- 发布失败时，在发布前删除尚未对外引用的 tag，修复后重新发布；已发布后不再删除。
 - 安全问题的撤回与披露节奏按 [SECURITY.md](../SECURITY.md) 处理。
-
-## 收益复盘
-
-- 对照发布前写下的目标核对偏差：版本是否按计划发布、变更是否被使用、是否出现安装或升级问题。
-- 复盘结论与行动项写入后续变更请求或提交说明，行动项有负责人与到期日。
-- 发布过程本身的缺陷进入下一次发布准备，不靠临时记忆。
 
 ## 发布检查单
 
-- [ ] G4 证据齐备，`scripts/check.sh` 通过
+- [ ] `scripts/check.sh` 通过
 - [ ] 版本清单与 tag 一致（`node scripts/bump-version.mjs <version>`）
 - [ ] CHANGELOG 已加版本节，破坏性变更写明迁移路径
 - [ ] 工作区干净，`scripts/dist.sh --require-tag` 通过
-- [ ] 生产授权已取得：打 tag、推送、npm publish 与创建 Release
+- [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
 - [ ] `release` 工作流成功（含 npm publish 与 GitHub Release）
 - [ ] Release 附件包含 zip、`.sha256` 与 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
-- [ ] 复盘结论与行动项已记录

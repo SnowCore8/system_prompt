@@ -1,6 +1,6 @@
 # se-governance（DSH bundle）
 
-DSH bundle：以 skill 提供者注册 19 个 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级
+DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级
 `AGENTS.md` 已含同内容时按 sha256 去重。每条用户消息进入时追加包在 `<system-reminder>` 中的
 `Never violate **global user constraints**` 提醒。
 
@@ -14,7 +14,7 @@ DSH bundle：以 skill 提供者注册 19 个 skill，通过 `systemPrompt.secti
 |---|---|
 | 全局用户约束 section | `rules/global-user-constraints.md` |
 | 用户消息提醒 | 监听 `agent/inbox/inserted`；每条 `source.kind = user` 的消息注入一次固定提醒，文本包在 `<system-reminder>` 中并声明 `source.form = instructions` |
-| skill 提供者 | 19 个 skill 的索引与按需读取 |
+| skill 提供者 | 15 个编码 skill 的索引与按需读取 |
 | 展示资源 | 中英 locale、`icon.svg`、单图详情文档 `docs/DETAIL*.md`（`docs/preview.svg`） |
 
 ## 安装
@@ -29,5 +29,5 @@ dsh plugin --profile PROFILE add @snowcore8/se-dsh@<version>
 ## 验证
 
 - 测试：`npm run --silent coverage:js`（含 `tests/dsh/provider.test.mjs` 与 `tests/dsh/metadata.test.mjs`）。
-- 组装：`scripts/materialize.sh dsh /tmp/se-dsh`，核对 19 个 skill、全局用户约束与
+- 组装：`scripts/materialize.sh dsh /tmp/se-dsh`，核对 15 个编码 skill、全局用户约束与
   `locale/`、`docs/`、`icon.svg` 齐全。

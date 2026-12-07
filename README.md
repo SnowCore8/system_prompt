@@ -1,7 +1,7 @@
-# se-governance：软件工程治理套件
+# se-governance：软件工程编码约束套件
 
-面向编码智能体的完整治理套件：一份全局用户约束 + 19 个 skill + hooks + 工程脚本与 CI，
-覆盖软件产品的全生命周期——从提出需求，经设计、构建、验证、发布、运维，到收尾退役。
+面向编码智能体的治理套件：一份全局用户约束 + 15 个编码 skill + hooks + 工程脚本与 CI。
+全局用户约束管授权、保密、不可逆、诚实与意图；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
 维护者：SnowCore8。治理与发布见 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
@@ -9,37 +9,26 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、六大规则族（SEC/AUT/IRR/HON/INT/GAT） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
-| skill | 19 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
+| 全局用户约束 | 五组用户不变量（SEC/AUT/IRR/HON/INT）与编码约束总则（COD-1–COD-4） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
+| skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
-| scripts | 组装、出包、全量门禁、版本同步、性能基准、Markdown 校验器 | `scripts/` |
+| scripts | 组装、出包、全量校验、版本同步、性能基准、Markdown 校验器 | `scripts/` |
 | workflows | 版本矩阵、Windows、可复现构建、性能预算、CodeQL、provenance 发布 | `.github/workflows/` |
 
-## 生命周期模型
+## 编码约束
 
-| 阶段 | 目的 | 出口门 |
-|---|---|---|
-| S0 受理 | 确认请求、授权、风险与停止条件 | G0 受理门 |
-| S1 需求 | 确认需求真实、值得做、成功标准清楚 | G1 立项门 |
-| S2 设计 | 固定范围、方案、验收、依赖与回滚 | G2 计划门 |
-| S3 构建 | 以可运行增量实现并持续验证 | G3 构建门 |
-| S4 验证 | 证明满足验收、质量与合规要求 | G4 验证门 |
-| S5 发布 | 安全上线并具备回滚与观测能力 | G5 发布门 |
-| S6 运维 | 维持服务可用并持续改进 | G6 运维门 |
-| S7 收尾 | 对照收益、处理偏差、留下教训并退役 | G7 收尾门 |
-
-门禁决定只有六种：Go、Conditional Go、Hold、Recycle、No-Go，组合层另用 Defer。阶段与门禁的判据、证据
-标准与模板见 `project-lifecycle` 的 `references/`。
-
-## 19 个 skill
+全局用户约束只保留不可跳过的判定与证据要求；编码细节由 15 个 skill 唯一管辖，其他位置只引用，不复制。
 
 | 分组 | skill |
 |---|---|
-| 生命周期主链 | `project-lifecycle`、`planning`、`architecture-design`、`implementation`、`testing-quality`、`operations` |
-| 编码维度 | `code-style`、`naming`、`comments`、`concurrency`、`performance`、`debugging`、`api-data`、`security-compliance`、`documentation`、`project-structure`、`collaboration` |
+| 结构与契约 | `architecture-design`、`project-structure`、`api-data` |
+| 代码质量 | `code-style`、`naming`、`comments`、`implementation` |
+| 质量属性 | `concurrency`、`performance`、`security-compliance`、`testing-quality`、`debugging` |
+| 交付文档 | `documentation` |
 | 智能体工程 | `prompt-engineering`、`mcp-engineering` |
 
-每个 skill 的主责阶段、门禁证据与交接见 [docs/content-map.md](docs/content-map.md)。
+每个 skill 的职责边界见其 `SKILL.md` 的「管辖范围」与「边界排除」；跨 skill 分工见
+[docs/content-map.md](docs/content-map.md)。
 
 ## 安装
 
@@ -77,20 +66,19 @@ scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
 ```
 
-`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、19 skill 结构契约、hooks/校验器
+`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 skill 结构契约、hooks/校验器
 测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、
-零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动
-预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见
-[docs/release.md](docs/release.md)。
+零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；
+发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
 ## 目录
 
 | 路径 | 作用 |
 |---|---|
-| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、19 个 skill、hooks |
+| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、15 个编码 skill、hooks |
 | `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
 | `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
-| `scripts/` | 组装、出包、门禁、版本同步、基准与 Markdown 校验器 |
+| `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
 | `docs/` | 内容地图、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
 | `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |

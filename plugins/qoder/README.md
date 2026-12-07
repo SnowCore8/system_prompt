@@ -1,8 +1,8 @@
 # se-governance（Qoder 插件）
 
 Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为 Rules 组件加载）；在模型每次思考前（用户
-提交与每次工具调用前）注入提醒与时间读数，子代理启动与压缩后恢复时注入提醒；随包提供 19 个 skill 与
-门禁审查命令。
+提交与每次工具调用前）注入提醒与时间读数，子代理启动与压缩后恢复时注入提醒；随包提供 15 个编码 skill 与
+编码约束审查命令。
 
 ## Rules
 
@@ -12,7 +12,7 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 
 ## 事件与注入
 
-| 事件 | 注入内容 | 生命周期作用 |
+| 事件 | 注入内容 | 作用 |
 |---|---|---|
 | `SessionStart`（`matcher: compact`） | 一句全局用户约束提醒（`inject-constraints.js`） | 压缩后恢复提醒 |
 | `UserPromptSubmit` | `Never violate **global user constraints**` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局用户约束与时间基准 |
