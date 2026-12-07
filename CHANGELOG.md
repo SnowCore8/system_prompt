@@ -2,6 +2,13 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 4.0.1（2026-12-08）
+
+### 修复
+
+- 修复 `scripts/assemble.sh`、`scripts/materialize.sh`、`scripts/dist.sh` 的根目录校验写法，避免 shellcheck SC2015 阻断发布工作流。
+- 4.0.0 tag 的 `release` 工作流在“全量校验”失败，未发布 npm 包或 GitHub Release；4.0.1 重新发布。
+
 ## 4.0.0（2026-12-08）
 
 ### 4.0.0 破坏性变更

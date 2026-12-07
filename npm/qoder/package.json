@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-qoder",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "se-governance Qoder 安装包：承载同版本 se-governance-qoder-*.zip 与校验和。",
   "files": [
     "se-governance-qoder-*.zip",

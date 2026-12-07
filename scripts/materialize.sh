@@ -29,10 +29,10 @@ while [ -L "$SCRIPT_SOURCE" ]; do
   esac
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
-[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
   echo "仓库根目录无效: $REPO_ROOT" >&2
   exit 1
-}
+fi
 PACKAGE="$REPO_ROOT/plugins/$1"
 TARGET="$2"
 
