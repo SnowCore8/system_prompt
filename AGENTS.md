@@ -12,7 +12,7 @@
 
 ## 真源与入口
 
-- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；15 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；三包清单 `plugins/{qoder,qwen,dsh}` 与 `npm/{qoder,qwen}`。
+- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；15 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；三包清单 `plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、根 `package.json` 与 `npm/{qoder,qwen}/package.json`。
 - 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。全局用户约束入口由脚本按平台前置表头（`scripts/rules-front-matter/`）：Qoder rules 与 Qwen 项目入口有头，Qwen `constraints/` 与 DSH `rules/` 为无头正文；源全局用户约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
 - 插件包内容（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`）与项目内容（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）分开修改、分开提交；不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
@@ -22,6 +22,7 @@
 - 每个变更先固定对象、范围与验收，再修改；涉及代码时保留基线提交、复现步骤与验证命令。
 - 编码规则以对应 skill 为准；跨 skill 冲突按「效力层级」与全局用户约束裁定。
 - 修改代码、配置、脚本或 skill 后，必须运行相关构建、测试、静态检查与安全扫描；未运行的验证写「未运行」。
+- 超过四步的多步操作必须使用待办清单工具，逐项更新状态；未建立或未更新状态的，任务按失败处理。
 - 未取得用户明确同意，不得推送、打 tag、发布、写生产数据、轮换凭据或执行其他不可逆操作。
 
 ## skill 结构契约
@@ -31,13 +32,13 @@
 - frontmatter `description` 必须包含“必须加载本 skill”，不超过 1024 字节；15 条描述互不相同。
 - 维度索引的行必须与 references 文件的编号节一致；详情列只指向本 skill 的 `references/`。
 - 正文与 references 之间、跨 skill 之间不得有逐字重复段落；不得出现历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明）。
-- 编码规则只用条—款—项：`### 第 XXX-n 条（短标题）`、`一、`、`（一）`；一条一个规范。
+- 编码规则只用条—款—项：`### 第 XXX-n 条（短标题）` 或 `#### 第 XXX-n 条（短标题）`（无节用 `###`，有节用 `####`）、`一、`、`（一）`；一条一个规范。
 - 仓库共 15 个编码 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)、`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言。
 
 ## 提示词写法
 
 - 所有提示词、规则与 skill 正文按 [docs/prompt-style.md](docs/prompt-style.md) 写。
-- 纯规则用条—款—项：`第X条（稳定 ID）`、`一、`、`（一）`、但书；一条一个规范，只写定义、条件、义务、禁止、例外与后果。
+- 纯规则用条—款—项：`第 <域>-<序号> 条（短标题）`、`一、`、`（一）`、但书；一条一个规范，只写定义、条件、义务、禁止、例外与后果。
 - 提示词的规范部分用条文；理由、背景与示例放 references，不混入条文。
 - 每个段落、列表项、条文款与引用块各占一行，段内不手工换行；不设单行字数限制，不按字数折行，不拆断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原结构。
 - 修改后核对条号连续、交叉引用存在、无逐字重复。

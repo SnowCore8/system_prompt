@@ -8,7 +8,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 五组用户不变量（SEC/AUT/IRR/HON/INT）与编码约束总则（COD-1–COD-4） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
+| 全局用户约束 | 五组用户不变量（SEC/AUT/IRR/HON/INT）与编码约束总则（COD-1–COD-5） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量校验、版本同步、性能基准、Markdown 校验器 | `scripts/` |
@@ -43,6 +43,8 @@ qoderclicn plugins install \
   https://cdn.jsdelivr.net/npm/@snowcore8/se-qoder@<version>/se-governance-qoder-<version>.zip \
   --scope user
 ```
+
+Qoder CLI 1.1.99 忽略插件清单的 `rules` 字段：该版本只获得提醒与时间，不获得约束全文；需要完整约束请使用 Qoder IDE 或升级 CLI。
 
 Qwen 的 zip 从同前缀 npm 包下载后安装：
 
