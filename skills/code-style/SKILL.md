@@ -6,7 +6,8 @@ argument-hint: '[文件路径或目录]'
 
 # 代码风格
 
-风格争议消耗审查注意力，配置漂移制造环境差异，未锁定的依赖让构建不可复现，被吞掉的错误与无上下文的日志把故障拖成猜测。本 skill 把机器能裁决的格式、依赖与配置交给工具，把错误处理与日志留给可判定的规则。
+风格争议消耗审查注意力，配置漂移制造环境差异，未锁定的依赖让构建不可复现，被吞掉的错误与无上下文的日志把故障拖成猜测。
+本 skill 把机器能裁决的格式、依赖与配置交给工具，把错误处理与日志留给可判定的规则。
 
 ## 触发信号
 
@@ -18,16 +19,19 @@ argument-hint: '[文件路径或目录]'
 
 ## 边界排除
 
-目录与包边界归 `project-structure`；模块边界与依赖方向归 `architecture-design`；标识符命名归 `naming`；注释内容归 `comments`；测试策略与质量阈值归 `testing-quality`；漏洞、许可证与供应链证据归 `security-compliance`。
+目录与包边界归 `project-structure`；模块边界与依赖方向归 `architecture-design`；标识符命名归 `naming`；注释内容归 `comments`；
+测试策略与质量阈值归 `testing-quality`；漏洞、许可证与供应链证据归 `security-compliance`。
 
-生成代码与第三方引入代码不按本 skill 的编辑要求处理：保留标记、排除于 formatter 与 linter 之外，以重新生成或重新引入替代手工编辑。机器能裁决的规则必须落在配置或 CI 里；未落进配置的风格规则视为未生效，不用于审查裁决。
+生成代码与第三方引入代码不按本 skill 的编辑要求处理：保留标记、排除于 formatter 与 linter 之外，以重新生成或重新引入替代手工编辑。机器能裁决的规则必须落在配置或 CI 里；
+未落进配置的风格规则视为未生效，不用于审查裁决。
 
 ## 效力层级
 
 效力按下列层级判定，高层覆盖低层，低层只在高层未规定时补充。
 
 1. 平台、语言与宿主约束：语法要求、编译器开关与全局用户约束中关于机密、不可逆与诚实的规定，不存在豁免。
-2. 本 skill 的规则：格式化、布局、依赖、配置、错误与日志的规则以本文件与 `references/` 为准；已配置的 formatter、linter 与 `.editorconfig` 属于项目事实，按规则使用。
+2. 本 skill 的规则：格式化、布局、依赖、配置、错误与日志的规则以本文件与 `references/` 为准；
+   已配置的 formatter、linter 与 `.editorconfig` 属于项目事实，按规则使用。
 3. 项目约定与事实：现有配置、构建脚本与有文档的风格指南是输入；项目约定只在本 skill 未规定处补充，不得覆盖本 skill。
 4. 个人偏好，不得覆盖以上三层。
 
@@ -51,7 +55,8 @@ argument-hint: '[文件路径或目录]'
 
 ### 第 STY-4 条（导入顺序属于审查可读性，不裁定依赖结构）
 
-一、按标准库、第三方、项目分组排列 import，组内排序，并禁止通配符导入；架构判定归 `architecture-design`，物理落点归 `project-structure`；本 skill 只配置 import 格式与 lint 执行。
+一、按标准库、第三方、项目分组排列 import，组内排序，并禁止通配符导入；架构判定归 `architecture-design`，物理落点归 `project-structure`；
+本 skill 只配置 import 格式与 lint 执行。
 
 ### 第 STY-5 条（仅应使用已声明的依赖）
 
@@ -59,8 +64,8 @@ argument-hint: '[文件路径或目录]'
 
 ### 第 STY-6 条（复用优先于手写，新增依赖仍属设计决策）
 
-一、标准库、现有依赖或维护良好的第三方库能够胜任的，不得编写替代实现；准入仍须检查维护状况与移除路径，但费用、安装占用与传递依赖数量不构成拒绝优质库的理由，证据记录于拉取请求中；漏洞、许可证与供应链证
-据由 `security-compliance` 裁定。
+一、标准库、现有依赖或维护良好的第三方库能够胜任的，不得编写替代实现；准入仍须检查维护状况与移除路径，但费用、安装占用与传递依赖数量不构成拒绝优质库的理由，证据记录于拉取请求中；
+漏洞、许可证与供应链证据由 `security-compliance` 裁定。
 
 ### 第 STY-7 条（配置仅应有一套有文档的优先级顺序）
 
@@ -88,9 +93,10 @@ argument-hint: '[文件路径或目录]'
 
 ### 第 STY-13 条（GitHub 平台文件与代码同等对待）
 
-一、`.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与
-shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按 schema 校验。  二、`.gitattributes` 统一文本换行为
-LF，并把生成树与第三方引入树标为不参与 diff 与语言统计；Dependabot 的格式与分组属于本 skill，更新策略由 `security-compliance` 裁定。
+一、`.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、
+`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按 schema 校验。
+二、`.gitattributes` 统一文本换行为 LF，并把生成树与第三方引入树标为不参与 diff 与语言统计；
+Dependabot 的格式与分组属于本 skill，更新策略由 `security-compliance` 裁定。
 
 ## 维度索引
 

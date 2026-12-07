@@ -1,13 +1,12 @@
 # se-governance（Qoder 插件）
 
-Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为 Rules 组件加载）；在模型每次思考前（用户
-提交与每次工具调用前）注入提醒与时间读数，子代理启动与压缩后恢复时注入提醒；随包提供 15 个编码 skill 与
-编码约束审查命令。
+Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为 Rules 组件加载）；
+在模型每次思考前（用户提交与每次工具调用前）注入提醒与时间读数，子代理启动与压缩后恢复时注入提醒；随包提供 15 个编码 skill 与编码约束审查命令。
 
 ## Rules
 
-- 清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-user-constraints.md` 作为 Rules 组件
-  注入，front matter 的 `trigger: always_on` 使其始终生效。
+- 清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-user-constraints.md` 作为 Rules 组件注入，
+  front matter 的 `trigger: always_on` 使其始终生效。
 - 全局用户约束全文由插件 Rules 组件承载，hook 不再注入全文。
 
 ## 事件与注入
@@ -22,8 +21,8 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 
 - hook 用 `node`（CI 覆盖 Node 22/24），超时 10 秒；payload 非法或事件不支持时静默退出 0。
 - 约束提醒与时间注入相互独立：提醒脚本不输出时间，时间脚本不输出提醒。
-- 时间读数与 DSH `time-context` 一致：三行文本、turn 与 step、两种耗时基线；同一会话默认 10 分钟节流，
-  `SE_TIME_REFRESH_MS=0` 时每个合格步骤都注入。
+- 时间读数与 DSH `time-context` 一致：三行文本、turn 与 step、两种耗时基线；
+  同一会话默认 10 分钟节流，`SE_TIME_REFRESH_MS=0` 时每个合格步骤都注入。
 
 ## 命令
 

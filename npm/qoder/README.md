@@ -1,7 +1,7 @@
 # @snowcore8/se-qoder
 
-本包只承载 `se-governance` 的 Qoder 插件 zip 与 `.sha256`，供 `qoderclicn`（CN）与 `qodercli`
-（国际版）的 `plugins install` HTTPS 直链使用（URL 必须以 `.zip` 结尾）：
+本包只承载 `se-governance` 的 Qoder 插件 zip 与 `.sha256`，
+供 `qoderclicn`（CN）与 `qodercli`（国际版）的 `plugins install` HTTPS 直链使用（URL 必须以 `.zip` 结尾）：
 
 ```bash
 qoderclicn plugins install \
