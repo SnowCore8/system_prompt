@@ -2,7 +2,7 @@
 
 ## 1. 数据库与配置
 
-- 表名用复数 snake_case：`order_items`；列名用单数 snake_case：`created_at`、`customer_id`。
+- **表名用复数 snake_case**：`order_items`；列名用单数 snake_case：`created_at`、`customer_id`。
 - 主键用 `id`，外键用 `<表名单数>_id`；索引与约束带前缀：`idx_orders_customer_id`、`uq_users_email`。
 - 环境变量用带应用前缀的 UPPER_SNAKE_CASE：`APP_DATABASE_URL`；名称不包含机密值。
 - CLI 标志用 kebab-case：`--dry-run`、`--output-format`；短标志与长标志一一对应并保持一致。

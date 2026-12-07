@@ -2,7 +2,7 @@
 
 ## 1. API 与序列化
 
-- HTTP 资源用复数名词，路径用 kebab-case：`/v1/order-items`；查询参数用 snake_case：`created_after`。
+- **HTTP 资源用复数名词**，路径用 kebab-case：`/v1/order-items`；查询参数用 snake_case：`created_after`。
 - 每个 schema 只选一种 JSON 键大小写，约定 camelCase 或 snake_case 之一；在边界处映射为代码的大小写，不在一个 schema 中混用。
 - RPC 方法与 GraphQL 字段遵循各协议的命名习惯：方法名用动词，字段名用 camelCase。
 - 标识符在代码中写作 `<Entity>Id`；HTTP JSON 资源按 schema 选定的大小写映射：snake_case 用 `<entity>_id`、`<event>_at`、`<quantity>_ms`、`<thing>_count`，camelCase 用 `entityId`、`eventAt`、`quantityMs`、`thingCount`。
