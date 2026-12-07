@@ -128,8 +128,9 @@ test('index exports the bundle identity and re-exports legacy helpers', () => {
 
 test('list returns the fifteen bundled skills', async () => {
   const { provider } = createContext()
-  const candidates = await provider.list()
+  const { candidates, complete } = await provider.list()
   const directories = (await readdir(path.join(PACKAGE_ROOT, 'skills'))).filter((entry) => !entry.startsWith('.'))
+  assert.equal(complete, true)
   assert.equal(candidates.length, 15)
   assert.equal(candidates.length, directories.length)
   assert.deepEqual(
@@ -148,7 +149,8 @@ test('list returns the fifteen bundled skills', async () => {
 
 test('get loads the markdown body without frontmatter', async () => {
   const { provider } = createContext()
-  const [candidate] = await provider.list()
+  const { candidates } = await provider.list()
+  const [candidate] = candidates
   const definition = await provider.get(candidate)
   assert.ok(definition)
   assert.ok(definition.content.length > 100)
@@ -188,7 +190,8 @@ test('createSkillsProvider lists and loads skill definitions', async (t) => {
   await writeFile(skillFile, raw, 'utf8')
   const provider = createSkillsProvider(skillsRoot)()
   assert.equal(provider.name, PROVIDER)
-  const candidates = await provider.list()
+  const { candidates, complete } = await provider.list()
+  assert.equal(complete, true)
   assert.equal(candidates.length, 1)
   const [candidate] = candidates
   assert.equal(candidate.name, 'demo-skill')
@@ -208,10 +211,29 @@ test('createSkillsProvider lists and loads skill definitions', async (t) => {
   assert.equal(await provider.get({ locator: { file: path.join(skillDirectory, 'missing.md') } }), undefined)
 })
 
+test('list marks discovery incomplete when a SKILL.md is malformed', async (t) => {
+  const skillsRoot = await temporaryDirectory(t, 'dsh-skills-malformed-')
+  await mkdir(path.join(skillsRoot, 'valid-skill'))
+  await writeFile(
+    path.join(skillsRoot, 'valid-skill', 'SKILL.md'),
+    '---\nname: valid-skill\ndescription: 有效 skill\n---\n\n# 有效\n',
+    'utf8',
+  )
+  await mkdir(path.join(skillsRoot, 'broken-skill'))
+  await writeFile(path.join(skillsRoot, 'broken-skill', 'SKILL.md'), '没有 frontmatter', 'utf8')
+  const provider = createSkillsProvider(skillsRoot)()
+  const { candidates, complete } = await provider.list()
+  assert.equal(complete, false)
+  assert.deepEqual(
+    candidates.map((candidate) => candidate.name),
+    ['valid-skill'],
+  )
+})
+
 test('list returns an empty array when the skills root is missing', async (t) => {
   const root = path.join(await temporaryDirectory(t, 'dsh-skills-missing-'), 'missing')
   const provider = createSkillsProvider(root)()
-  assert.deepEqual(await provider.list(), [])
+  assert.deepEqual(await provider.list(), { candidates: [], complete: false })
 })
 
 test('parseSkill keeps frontmatter and invocation parsing', () => {
@@ -226,6 +248,7 @@ test('parseSkill keeps frontmatter and invocation parsing', () => {
   assert.equal(parsed.content, '# 演示')
   assert.equal(parseSkill('没有 frontmatter'), undefined)
   assert.equal(parseSkill('---\nname: Bad_Name\ndescription: x\n---\n'), undefined)
+  assert.equal(parseSkill('---\nname: demo-skill\ndescription: x\nuser-invocable: maybe\n---\n'), undefined)
   assert.equal(parseSkill('---\nname: demo-skill\ndescription:\n---\n'), undefined)
 })
 
@@ -284,6 +307,15 @@ test('constraintsSection dedupes against a matching user AGENTS.md', async (t) =
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), body, 'utf8')
+    assert.equal(constraintsSection(root), undefined)
+  })
+})
+
+test('constraintsSection dedupes across CRLF and trailing whitespace', async (t) => {
+  const body = '# 测试约束\n\nMARKER-dsh-dedupe-crlf-6b1f\n'
+  const root = await createRulesPackage(t, body)
+  await withIsolatedUserHomes(t, async ({ dshHome }) => {
+    await writeFile(path.join(dshHome, 'AGENTS.md'), `${body}\n`.replace(/\n/g, '\r\n'), 'utf8')
     assert.equal(constraintsSection(root), undefined)
   })
 })

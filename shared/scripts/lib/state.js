@@ -7,7 +7,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 /** 计算 session 标识的 sha256 十六进制摘要。 */
@@ -80,20 +80,27 @@ export function createClockState({ dataDir, sessionId, namespace = 'clock' }) {
     },
 
     save(state) {
+      const temp = `${path}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`;
       try {
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(
-          path,
+          temp,
           JSON.stringify({
             turn: state.turn,
             step: state.step,
             lastInjection: state.lastInjection,
             lastTurnInjection: state.lastTurnInjection,
           }),
-          'utf-8',
+          { encoding: 'utf-8', mode: 0o600 },
         );
+        renameSync(temp, path);
       } catch {
         // 忽略：无法写状态时退化为无状态
+        try {
+          unlinkSync(temp);
+        } catch {
+          // 临时文件可能尚未创建
+        }
       }
     },
 

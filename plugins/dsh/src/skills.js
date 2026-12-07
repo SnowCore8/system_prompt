@@ -21,7 +21,7 @@ function parseBoolean(value) {
   const text = unquote(value).toLowerCase()
   if (['true', 'yes', 'on', '1'].includes(text)) return true
   if (['false', 'no', 'off', '0'].includes(text)) return false
-  return undefined
+  return null
 }
 
 /**
@@ -41,14 +41,17 @@ export function parseSkill(raw) {
   const skillName = unquote(fields.name ?? '')
   const description = unquote(fields.description ?? '')
   if (!NAME_PATTERN.test(skillName) || description.length === 0) return undefined
+  const modelFlag = parseBoolean(fields['disable-model-invocation'])
+  const userFlag = parseBoolean(fields['user-invocable'])
+  if (modelFlag === null || userFlag === null) return undefined
   const whenToUse = unquote(fields.whenToUse ?? '')
   return {
     name: skillName,
     description,
     ...(whenToUse ? { whenToUse } : {}),
     invocation: {
-      modelInvocable: parseBoolean(fields['disable-model-invocation']) !== true,
-      userInvocable: parseBoolean(fields['user-invocable']) !== false,
+      modelInvocable: modelFlag !== true,
+      userInvocable: userFlag !== false,
     },
     content: match[2].trim(),
   }
@@ -80,16 +83,20 @@ export function createSkillsProvider(skillsRoot) {
       try {
         entries = await readdir(skillsRoot, { withFileTypes: true })
       } catch (error) {
-        if (error?.code === 'ENOENT') return []
+        if (error?.code === 'ENOENT') return { candidates: [], complete: false }
         throw error
       }
       const candidates = []
+      let complete = true
       for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
         if (!entry.isDirectory()) continue
         const directory = path.join(skillsRoot, entry.name)
         const file = path.join(directory, 'SKILL.md')
         const parsed = await readSkill(file)
-        if (!parsed) continue
+        if (!parsed) {
+          complete = false
+          continue
+        }
         candidates.push({
           name: parsed.name,
           description: parsed.description,
@@ -103,7 +110,7 @@ export function createSkillsProvider(skillsRoot) {
           path: file,
         })
       }
-      return candidates
+      return { candidates, complete }
     },
     async get(candidate) {
       const locator = candidate?.locator

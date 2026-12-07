@@ -18,6 +18,15 @@ export function sha256(data) {
   return createHash('sha256').update(data).digest('hex')
 }
 
+/** 规范化文本：去 BOM、统一换行、去首尾空白；用于跨平台去重比较。 */
+function canonicalText(data) {
+  return data
+    .toString('utf8')
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
+    .trim()
+}
+
 /**
  * 从包内 rules/ 读取一个提示词 section；文件缺失或用户级 AGENTS.md 已含同内容时返回 undefined。
  * @param {string} pkgRoot 包根目录（含 rules/ 与 package.json）
@@ -34,10 +43,10 @@ export function sectionFromFile(pkgRoot, filename, sectionName, order) {
   } catch {
     return undefined
   }
-  const digest = sha256(data)
+  const digest = sha256(canonicalText(data))
   for (const file of userInstructionFiles(process.env, os.homedir())) {
     try {
-      if (sha256(readFileSync(file)) === digest) return undefined
+      if (sha256(canonicalText(readFileSync(file))) === digest) return undefined
     } catch {
       // 候选文件缺失或不可读时继续检查下一个，不阻断注入。
     }
