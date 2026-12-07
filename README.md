@@ -3,7 +3,7 @@
 面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及 hooks、组装/出包/校验脚本与 CI。
 全局用户约束管授权、保密、不可逆、诚实与意图；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
-维护者：SnowCore8。治理与发布见 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
+维护者：SnowCore8。维护与发布见 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
 ## 组成
 

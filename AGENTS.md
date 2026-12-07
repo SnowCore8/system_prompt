@@ -1,7 +1,7 @@
 # 智能体项目指令
 
 本文件是智能体在本仓库的项目指令。全局用户约束由宿主加载，两者冲突时以全局用户约束为准。本文件只说明仓库的
-设计目标、仓库事实与本仓库的执行要求；人类贡献、治理与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、
+设计目标、仓库事实与本仓库的执行要求；人类贡献、维护与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、
 [GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
 ## 设计目标
@@ -9,7 +9,7 @@
 - 本仓库是软件工程编码约束插件包 **se-governance**：一份全局用户约束 + 15 个编码 skill + hooks +
   scripts + workflows，一套真源，分发到 Qoder、Qwen 与 DSH 三端。
 - 全局用户约束是唯一最高准则，只保留保密、授权、不可逆、诚实与意图五组不变量，以及编码约束总则。
-- 编码规则由 15 个 skill 唯一管辖；不设生命周期、阶段门禁、角色、工件、度量与组合管理层。
+- 编码规则由 15 个 skill 唯一管辖；仓库只维护编码约束与工程工具。
 - 多端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带
   provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：契约测试与全量校验先行；未经验证不得宣称完成；安全、授权与不可逆约束优先于进度。
