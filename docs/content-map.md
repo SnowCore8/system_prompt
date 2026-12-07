@@ -1,6 +1,6 @@
 # 内容地图
 
-本文件记录套件的内容层级与 15 个编码 skill 的职责。唯一真源见 [AGENTS.md](../AGENTS.md)。
+本文件登记 15 个编码 skill 的职责边界与 references，作为跨 skill 分工的派生索引；唯一真源见 [AGENTS.md](../AGENTS.md)。
 
 ## 内容层级
 
@@ -14,20 +14,20 @@
 
 | skill | 编码约束范围 |
 |---|---|
-| `api-data` | API 契约、错误、分页、幂等、授权边界、schema 迁移与数据保留 |
-| `architecture-design` | 模块边界、分层、依赖方向、数据流、框架选择与可测试性 |
+| `api-data` | API 契约、资源与错误、分页与幂等、授权边界、schema 演进、数据保留 |
+| `architecture-design` | 模块边界、分层与依赖、数据流、框架选择、可测试性接缝、ADR |
 | `code-style` | 文件布局、格式化、依赖、配置、错误与日志 |
-| `comments` | 行内注释、文档注释、文件头、标记、弃用、工具指令、法律头与死代码 |
-| `concurrency` | 共享状态、同步原语、死锁、异步模型、并发测试与不可变性 |
-| `debugging` | 缺陷报告、复现、二分定位、根因、最小修复与工具纪律 |
-| `documentation` | README、ADR、教程、操作指南、运行手册、变更记录与文档站 |
-| `implementation` | 提交拆分、增量、重构、安全手法、异味与调试纪律 |
-| `mcp-engineering` | 传输、工具命名、参数 schema、错误、注册安全与契约测试 |
-| `naming` | 文件、包、类型、函数、变量、API、数据库、配置、测试、提交、分支与标签命名 |
-| `performance` | 性能目标、瓶颈、测量、缓存与复杂度 |
-| `project-structure` | 目录、包、导入图、公开入口、生成与第三方目录 |
-| `prompt-engineering` | 输出契约、结构、示例、工具指令、评测、常驻指令与注入防线 |
-| `security-compliance` | 威胁模型、机密、供应链、许可证、PII、披露、平台安全与扫描 |
-| `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐与不稳定测试 |
+| `comments` | 行内注释、文档注释、文件头、标记、弃用、法律头、工具指令、被注释代码 |
+| `concurrency` | 共享状态、同步原语、死锁与活锁、异步模型、并发测试、不可变性、消息传递 |
+| `debugging` | 缺陷报告、复现、二分定位、根因分析、最小修复、回归验证 |
+| `documentation` | README、ADR、教程、操作指南、运行手册、变更记录、文档站、同步校验 |
+| `implementation` | 小步提交、增量可运行、重构判定、安全手法、异味处理、完成检查 |
+| `mcp-engineering` | 传输、工具命名与描述、参数 schema、错误语义、注册安全、契约测试、版本 |
+| `naming` | 文件、包、类型、函数、变量、API、数据库、配置、测试、提交、分支、标签命名 |
+| `performance` | 性能目标、基准与剖析、常见瓶颈、优化纪律、缓存与索引取舍、复杂度分析 |
+| `project-structure` | 目录与包边界、导入图、公开入口、生成与第三方目录、结构检查 |
+| `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
+| `security-compliance` | 威胁模型、机密、供应链与 SBOM、许可证、隐私、披露、安全扫描 |
+| `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
 每个 skill 的完整规则见其 `SKILL.md`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。

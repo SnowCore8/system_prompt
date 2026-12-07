@@ -1,7 +1,7 @@
 # 发布手册
 
-发布通过 `release` 工作流完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release
-在同一次运行中完成。版本、tag、制品与 npm 包的事实以本文件为准。
+发布通过 `release` 工作流一次完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release；
+版本、tag、制品与 npm 包的事实以本文件为准。
 
 维护者：SnowCore8；何时阅读：切版本、打 tag、出包或回滚发布时。
 
