@@ -26,6 +26,7 @@
 - 运行时：DSH skill provider 在 SKILL.md 缺失或 frontmatter 非法时报告 discovery 不完整；拒绝非法调用布尔值；约束去重先规范化 BOM/CRLF/首尾空白；时间状态原子写入，输出成功后再记录注入时间。
 - 全项目审查新增 COD-5：超过三步的操作必须使用待办清单，按四态逐项更新；工具无阻塞态时用进行中加“[阻塞]”标注；禁止只在开始或结束时批量更新。
 - 全仓 Markdown 按需加粗：关键结论、禁止项、失败后果与风险各标一处；不整段、不连续加粗，图片型 DETAIL 行保持原样。
+- 提醒句补充：`Never violate **global user constraints**. Any violation is a task failure.`；Qoder/Qwen/DSH hooks、文档与测试同步。
 - 全局用户约束改为违反任何条款即任务失败，不再只限“必须、禁止、不得”条款；红线覆盖全部条款与明确例外。
 
 ### Hook 修复
