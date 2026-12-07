@@ -13,6 +13,21 @@ def strip_quote_prefix(line: str) -> str:
             current = current[1:]
 
 
+def mask_inline_code(line: str) -> str:
+    """把行内代码替换为等长占位字符，用于强调边界判断。"""
+    out: list[str] = []
+    fence = False
+    for ch in line:
+        if ch == "`":
+            fence = not fence
+            out.append("x")
+        elif fence:
+            out.append("x")
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
 def strip_inline_code(line: str) -> str:
     """把行内代码替换成等长空白，保留列位置。"""
     out: list[str] = []
