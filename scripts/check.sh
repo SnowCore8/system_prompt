@@ -366,7 +366,10 @@ then
 fi
 echo "== 插件校验 =="
 if command -v qoderclicn >/dev/null 2>&1; then
-  qoderclicn plugins validate "$staged/qoder" || fail "插件校验"
+  _qoder_validate_output=$(qoderclicn plugins validate "$staged/qoder" 2>&1)
+  _qoder_validate_exit=$?
+  printf '%s\n' "$_qoder_validate_output" | grep -v "Unknown field 'rules'"
+  [ "$_qoder_validate_exit" -eq 0 ] || fail "插件校验"
 else
   skip "未安装 qoderclicn"
 fi

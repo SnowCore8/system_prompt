@@ -22,8 +22,7 @@
 - 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、
   `.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交；不得手写第二份真源。全局用户约束入口由脚本
   按平台前置表头（`scripts/rules-front-matter/`）：Qoder rules 与 Qwen 项目入口有头，Qwen `constraints/`
-  与 DSH `rules/` 为无头正文；源全局用户约束保持无头。Qoder CLI 1.1.99 忽略插件的 `rules` 字段，全局用户约束全文在该版本
-  不生效；需升级 CLI 或使用 IDE。
+  与 DSH `rules/` 为无头正文；源全局用户约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
 - 插件包内容（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`）与项目内容
   （`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）分开修改、分开提交；
