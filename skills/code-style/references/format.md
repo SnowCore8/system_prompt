@@ -2,7 +2,7 @@
 
 ## 1. 格式化与行宽
 
-本文件是维度 1 的完整规则：默认值、边界情况与实施纪律。已配置的 formatter 与 `.editorconfig` 属于项目事实，按本文件处理。
+**本文件是维度 1 的完整规则**：默认值、边界情况与实施纪律。已配置的 formatter 与 `.editorconfig` 属于项目事实，按本文件处理。
 
 - 每类文件只配置一个 formatter，配置保存在仓库中，工具版本在 pre-commit 与 CI 中锁定；两个 formatter 重写同一文件会产生无休止的变更循环。
 - 行宽只设置一次，从 formatter 配置或项目审查规则读取：Black 与 Ruff format 为 88，Prettier 为 80，rustfmt 为 100；项目配置为实际取值，不得按文件或按作者设置。

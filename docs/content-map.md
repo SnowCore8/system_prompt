@@ -1,6 +1,6 @@
 # 内容地图
 
-本文件登记 15 个编码 skill 的职责边界与 references，作为跨 skill 分工的派生索引；唯一真源见 [AGENTS.md](../AGENTS.md)。
+**本文件登记 15 个编码 skill 的职责边界与 references**，作为跨 skill 分工的派生索引；唯一真源见 [AGENTS.md](../AGENTS.md)。
 
 ## 内容层级
 

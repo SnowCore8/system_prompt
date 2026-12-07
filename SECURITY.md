@@ -1,6 +1,6 @@
 # 安全策略
 
-本仓库是面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及面向 Qoder、Qwen Code 与 DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。漏洞披露与支持范围见下。
+**本仓库是面向编码智能体的编码约束套件**：一份全局用户约束、15 个编码 skill，以及面向 Qoder、Qwen Code 与 DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。漏洞披露与支持范围见下。
 
 维护者：SnowCore8。阅读时机：报告或处置安全漏洞时。处置中的授权与止损规则由 `rules/global-user-constraints.md` 与 `security-compliance` 裁定，本文件不复制其条款。
 
