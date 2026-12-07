@@ -62,5 +62,5 @@
 
 ## 不提供的文件
 
-- 不提供 `CODE_OF_CONDUCT.md` 与 issue 模板：仓库是单人维护的规范仓库，没有外部贡献流程。
+- 不提供 `CODE_OF_CONDUCT.md` 与 issue 模板：仓库单人维护，外部贡献按 [CONTRIBUTING.md](CONTRIBUTING.md) 与 PR 模板受理，不承诺响应时限。
 - 不提供独立的安全响应团队：安全响应由维护者承担，流程见 [SECURITY.md](SECURITY.md)。

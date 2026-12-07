@@ -6,6 +6,7 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 
 - 清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-user-constraints.md` 作为 Rules 组件注入，front matter 的 `trigger: always_on` 使其始终生效。
 - 全局用户约束全文由插件 Rules 组件承载，hook 不再注入全文。
+- 已知限制：Qoder CLI 1.1.99 忽略清单的 `rules` 字段，该版本只获得提醒与时间，不获得全文；需使用 Qoder IDE 或升级 CLI。
 
 ## 事件与注入
 

@@ -13,12 +13,16 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-FILES = [REPO / "rules" / "global-user-constraints.md"] + sorted((REPO / "skills").glob("*/SKILL.md"))
+REFERENCES = sorted((REPO / "skills").glob("*/references/*.md"))
+FILES = [REPO / "rules" / "global-user-constraints.md"] + sorted((REPO / "skills").glob("*/SKILL.md")) + REFERENCES
+ALL = FILES
 HEAD = re.compile(r"^(#{3,4}) 第 ([A-Z]+)-(\d+) 条（(.+)）$", re.M)
 CLAUSE = re.compile(r"^([一二三四五六七八九十]+)、", re.M)
 ITEM = re.compile(r"^（([一二三四五六七八九十]+)）", re.M)
 ID_TOKEN = re.compile(r"`([A-Z]{2,5}-\d+)`")
 ID_REF = re.compile(r"第 ([A-Z]{2,5}-\d+) 条")
+ID_ANY = re.compile(r"(?<![\w-])([A-Z]{2,5}-\d+)(?![\w-])")
+EXTERNAL_PREFIXES = {"UTF", "SHA", "TLS", "CVE", "HTTP", "HTTPS", "ISO", "RFC", "SPDX", "OWASP", "CWE", "PEP", "ECMA", "IEEE", "IANA", "JSON", "YAML", "URL", "DNS", "TCP", "UDP", "AES", "RSA", "HMAC", "JWT"}
 NUMERALS = "一二三四五六七八九十"
 
 
@@ -64,12 +68,13 @@ class RuleNumberingTest(unittest.TestCase):
         defined = set()
         for path in FILES:
             defined |= set(re.findall(r"^#{3,4} 第 ([A-Z]+-\d+) 条", path.read_text(encoding="utf-8"), re.M))
-        families = {rid.split("-")[0] for rid in defined}
-        for path in FILES:
+        for path in ALL:
             text = path.read_text(encoding="utf-8")
-            for rid in ID_TOKEN.findall(text) + ID_REF.findall(text):
-                if rid.split("-")[0] in families:
-                    self.assertIn(rid, defined, f"{path}: 引用未定义的规则 {rid}")
+            for rid in set(ID_TOKEN.findall(text) + ID_REF.findall(text) + ID_ANY.findall(text)):
+                prefix = rid.split("-")[0]
+                if prefix in EXTERNAL_PREFIXES:
+                    continue
+                self.assertIn(rid, defined, f"{path}: 引用未定义的规则 {rid}")
 
 
 if __name__ == "__main__":

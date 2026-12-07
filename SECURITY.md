@@ -42,7 +42,7 @@
 
 ## 范围
 
-- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/assemble.sh` 复制到各插件包的 `hooks/`）、`scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、发布制品。
+- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/assemble.sh` 复制到各插件包的 `scripts/`）、`scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、`plugins/{qoder,qwen}/hooks/` 的 hook 清单、`.github/workflows/` 的发布与校验流水线、发布制品。
 - 不在范围内：规范文本的合规性判断、第三方工具（Qoder、Qwen Code、DeepSeek Harness）自身漏洞。
 
 ## 仓库自身的安全约束
