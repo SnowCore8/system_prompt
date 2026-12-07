@@ -52,7 +52,7 @@ Qwen Code、DeepSeek Harness 的三个插件包。可执行部分为插件 hooks
 
 ## 范围
 
-- 在范围内：`plugins/qoder/hooks/`、`plugins/qwen/hooks/`、`shared/scripts/`、`scripts/` 与
+- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/assemble.sh` 复制到各插件包的 `hooks/`）、`scripts/` 与
   `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、发布制品。
 - 不在范围内：规范文本的合规性判断、第三方工具（Qoder、Qwen Code、DeepSeek Harness）自身漏洞。
 
