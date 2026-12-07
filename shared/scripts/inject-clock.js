@@ -93,8 +93,8 @@ async function handle(payload) {
   // step 1 的基线是本轮用户消息（刚提交，即当前时刻）；后续 step 取本轮上一次读数。
   // 无状态宿主没有可知的用户消息时间，报告 unavailable。
   const previous = step === 1 ? (state === null ? null : stamp) : lastTurnInjection;
-  state?.save({ turn, step, lastInjection: stamp, lastTurnInjection: stamp });
   emitContext(event, formatClockText({ now, turn, step, previous }));
+  state?.save({ turn, step, lastInjection: stamp, lastTurnInjection: stamp });
 }
 
 if (isMain(import.meta.url)) {
