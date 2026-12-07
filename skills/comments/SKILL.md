@@ -20,7 +20,7 @@ argument-hint: '[文件路径或符号]'
 
 ## 边界排除
 
-独立文档、ADR 与变更日志归 `documentation`；弃用时机、移除窗口与公告位置归 `operations`；格式化、行宽与注释 linter 的配置归 `code-style`；机密扫描与泄露响应归 `security-compliance`；审查深度与合并门禁归 `collaboration`。
+独立文档、ADR 与变更日志归 `documentation`；格式化、行宽与注释 linter 的配置归 `code-style`；机密扫描与泄露响应归 `security-compliance`。
 
 生成代码与第三方引入代码保留生成标记与上游注释，重新生成或重新引入，不手工编辑。每个仓库只声明一种自然语言用于注释；标识符、API 术语与引用的上游文本保持原样。代码是事实来源：与当前代码矛盾的注释是缺陷，在同一次变更中修复或删除；无注释胜于错误注释。
 
@@ -32,33 +32,8 @@ argument-hint: '[文件路径或符号]'
 2. 本 skill 的规则：注释内容、位置、标记、弃用声明与工具指令以本文件与 `references/` 为准。
 3. 项目约定与事实：现有代码、文档工具配置、注释 linter 与仓库声明的自然语言是输入；项目约定只在本 skill 未规定处补充，不得覆盖本 skill。
 4. 个人偏好，不得覆盖以上三层。
-## 生命周期定位
 
-上游输入：S2 设计中的公开契约、文档生成器、注释 linter 与仓库声明的语言。
-下游交接：S3 构建中的增量实现、S4 验证中的文档构建与 doctest、S5 发布中的弃用声明与发布说明衔接。
-
-升级与停止：注释中出现凭据或个人数据时立即停止、保留证据并报告，按 `security-compliance` 的泄露响应处理；
-公开符号的契约变更退回 G2 重新确认；调查结束前不清理。
-
-| 阶段 | 职责 | 产出与证据 |
-|---|---|---|
-| S2 设计 | 确定公开契约的文档注释要求、自然语言、标记与工具指令策略 | 注释策略、文档工具配置、语言声明 |
-| S3 构建 | 按类型写注释，契约随签名同步；标记带负责人与触发条件 | diff 中的注释、标记清单、弃用声明 |
-| S4 验证 | 核对注释与代码一致，运行文档构建、doctest 与注释 lint | 构建输出、doctest 结果、过时注释清单 |
-| S5 发布 | 核对弃用声明、生成标记与发布说明的衔接 | 弃用与移除窗口记录、发布说明 |
-
-## 门禁与证据
-
-证据必须可复核：构建命令与输出、diff 行号、issue 链接；口头说明与计划不构成证据。
-
-| 门禁 | 必须提供的证据 | 不满足时 |
-|---|---|---|
-| G2 设计 | 注释策略、文档工具配置、仓库语言声明、公开契约清单 | 策略缺失时 Hold，补齐后再过门 |
-| G3 构建 | 注释 diff、标记的负责人与触发条件、弃用声明与替代项 | Recycle 到 S3；裸标记与被注释掉的代码阻断合并 |
-| G4 验证 | 文档构建与 doctest 输出、注释 lint 结果、过时注释清单 | 修复后重验；行为变更未同步注释时 Recycle |
-| G5 发布 | 弃用与移除窗口记录、生成标记完整、发布说明衔接 | Hold 发布，补齐替代指引后再过门 |
-
-## 核心规则
+## 编码约束
 
 ### 第 CMT-1 条（解释原因，不得复述行为）
 
@@ -136,14 +111,11 @@ argument-hint: '[文件路径或符号]'
 | 6 | 工具指令 | 使用能起作用的最窄范围，每条指令附理由，文件级抑制附清理工单。 | `references/tool-directives.md` 第 1 节 |
 | 7 | 法律声明头 | 在许可证工具要求的位置放精确的 SPDX 与版权行，保持字节级一致。 | `references/legal-headers.md` 第 1 节 |
 | 8 | 被注释掉的代码 | 删除它，历史由版本控制保留；临时禁用须带负责人、工单与到期时间。 | `references/dead-code.md` 第 1 节 |
-| 9 | 实践与审查 | 工作流、反模式、审查清单与示例按阶段执行，未完成项属于未决风险。 | `references/practice.md` 第 1 节 |
 
 ## 参考资料
 
-- `references/lifecycle.md`：本 skill 在 S2–S5 的职责、G2–G5 的证据形态、与其他 skill 的交接、裁剪与度量。
-- `references/inline.md`、`references/markers.md`：行内、块注释与标记的完整规则；写或审查行内注释前阅读。
-- `references/api-doc.md`、`references/file-headers.md`、`references/deprecation.md`、`references/tool-directives.md`：
-  文档注释、文件头、弃用声明与工具指令的完整规则；约定公开契约前阅读。
-- `references/legal-headers.md`、`references/dead-code.md`：法律声明头与被注释掉的代码的完整规则；处理许可证义务或清理死代码前阅读。
+编码规则的完整说明见以下文件；在执行对应编码活动前阅读。
 
-实践与审查见 `references/practice.md`。
+- `references/inline.md`、`references/markers.md`、`references/api-doc.md`
+- `references/file-headers.md`、`references/deprecation.md`、`references/tool-directives.md`
+- `references/legal-headers.md`、`references/dead-code.md`

@@ -19,7 +19,7 @@ argument-hint: '[路径或符号]'
 
 ## 边界排除
 
-提交流程与分支模型归 `collaboration`；API 版本化与 schema 演进归 `api-data`；格式化与行宽归 `code-style`；测试命名之外的测试策略归 `testing-quality`。
+API 版本化与 schema 演进归 `api-data`；格式化与行宽归 `code-style`；测试命名之外的测试策略归 `testing-quality`。
 
 生成代码、第三方引入代码与外部协议字段保留原名，在边界处隔离并把映射记入命名表。重命名属于一次变更，不是顺手清理：先读全部引用，在授权范围内更新测试、文档与 fixture；公开名称视为 API。同一概念只允许一个名称，同一名称不得指两件事；新增术语在第二处使用前登记进命名表。
 
@@ -31,33 +31,8 @@ argument-hint: '[路径或符号]'
 2. 本 skill 的规则：名称的术语、大小写、语法形式、禁用同义词与命名表以本文件与 `references/` 为准。
 3. 项目约定与事实：现有代码、命名表、lint 配置与语言版本是输入；项目约定只在本 skill 未规定处补充，不得覆盖本 skill。
 4. 个人偏好，不得覆盖以上三层。
-## 生命周期定位
 
-上游输入：S2 设计中的接口契约、数据模型、目录与包边界、发布与分支方案，它们决定需要哪些名称与跨层映射。
-下游交接：S3 构建中的实现与审查、S4 验证中的命名 lint 与一致性核对、S5 发布中的标签与发布说明。
-
-升级与停止：公开名称重命名、跨仓库共享标识符、需要版本化或弃用的名称变更，退回 G2 重新确认并取得授权；
-命名表与既有契约冲突且授权范围内无法裁决时，停止并报告冲突双方。
-
-| 阶段 | 职责 | 产出与证据 |
-|---|---|---|
-| S2 设计 | 把接口、数据、配置、目录与发布产物名称纳入设计，确定禁用同义词与命名 lint 规则 | 命名表、跨层名称清单、lint 规则 |
-| S3 构建 | 按各维度规则命名新增标识符；重命名按引用清单与回滚点执行 | diff 中的名称、命名表更新、引用清单 |
-| S4 验证 | 核对跨层一致性与命名 lint 结果，检查公开名称的别名或弃用路径 | lint 输出、跨层映射、别名或弃用证据 |
-| S5 发布 | 核对发布标签、发布说明与变更记录中的名称与命名表一致 | 标签与说明的一致性检查 |
-
-## 门禁与证据
-
-证据必须可复核：lint 命令与输出、diff 行号、命名表条目；计划与口头承诺不构成证据。
-
-| 门禁 | 必须提供的证据 | 不满足时 |
-|---|---|---|
-| G2 设计 | 命名表、跨层名称清单、命名 lint 规则、重命名影响与回滚说明 | 缺命名表或公开名称未定时 Hold |
-| G3 构建 | 命名 lint 输出、diff 与大小写矩阵一致、重命名引用清单 | Recycle 到 S3；公开改名无别名或弃用路径的先补齐再验证 |
-| G4 验证 | 跨层一致性核对、lint 通过记录、别名与弃用证据 | Recycle 到 S3（修复后重验）；无法兼容的公开改名 Recycle 到 S2 重新确认 |
-| G5 发布 | 发布标签、发布说明与命名表一致 | Hold 发布，修正名称后再过门 |
-
-## 核心规则
+## 编码约束
 
 ### 第 NAM-1 条（一个概念，一个名称，并使用领域语言）
 
@@ -115,15 +90,11 @@ argument-hint: '[路径或符号]'
 | 7 | 数据库与配置 | 表用复数 snake_case，列用单数，索引带前缀，环境变量用带应用前缀的 UPPER_SNAKE。 | `references/database-config.md` 第 1 节 |
 | 8 | 测试与提交 | 测试名写行为加条件，提交用 `type(scope): summary` 并说明原因。 | `references/tests-commits.md` 第 1 节 |
 | 9 | 分支、标签与资产 | 分支用 `type/slug`，发布标签用带 v 前缀的 SemVer，资产文件用 kebab-case。 | `references/branches-tags-assets.md` 第 1 节 |
-| 10 | 实践与审查 | 工作流、反模式、审查清单与示例按阶段执行，未完成项属于未决风险。 | `references/practice.md` 第 1 节 |
 
 ## 参考资料
 
-- `references/lifecycle.md`：本 skill 在 S2–S5 的职责、G2–G5 的证据形态、与其他 skill 的交接、裁剪与度量。
-- `references/files.md`、`references/packages.md`、`references/types.md`、`references/functions.md`、`references/variables.md`：
-  代码侧命名维度的完整规则；命名标识符或审查 diff 中的名称前阅读。
-- `references/api.md`、`references/database-config.md`：接口、数据与配置命名维度的完整规则；定义 API 或 schema 前阅读。
-- `references/tests-commits.md`、`references/branches-tags-assets.md`：测试、提交、分支、标签与资产命名维度的完整规则；
-  写提交或打标签前阅读。
+编码规则的完整说明见以下文件；在执行对应编码活动前阅读。
 
-实践与审查见 `references/practice.md`。
+- `references/files.md`、`references/packages.md`、`references/types.md`
+- `references/functions.md`、`references/variables.md`、`references/api.md`
+- `references/database-config.md`、`references/tests-commits.md`、`references/branches-tags-assets.md`
