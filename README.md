@@ -66,7 +66,7 @@ scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
 ```
 
-`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 skill 结构契约、hooks/校验器
+`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 结构契约、hooks/校验器
 测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、
 零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；
 发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
@@ -79,7 +79,7 @@ scripts/check.sh             # 全量校验
 | `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
 | `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
-| `docs/` | 内容地图、hook 与注入、威胁模型、发布手册 |
+| `docs/` | 内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
 | `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |
 

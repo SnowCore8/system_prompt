@@ -29,7 +29,7 @@
 | 计划 | 固定范围与验收标准，写明受影响的 skill、文档与回滚方式 | 计划或任务清单、验收句 |
 | 实施 | 只改真源，小步提交；生成目录由脚本重建 | 源文件 diff、组装结果 |
 | 验证 | 运行相关用例，再跑 `scripts/check.sh`，人工核对规则语义 | 校验输出、退出码、核对结论 |
-| 提交 | 按事项拆分提交，粘贴真实输出 | 提交消息、PR 记录 |
+| 提交 | 按主题拆分提交，粘贴真实输出 | 提交消息、PR 记录 |
 | 发布 | 按 [docs/release.md](docs/release.md) 走发布流程 | 发布记录、校验和 |
 
 - 不得跳过验证；未运行的验证写“未运行”，不得粘贴未曾见到的输出。
@@ -61,7 +61,7 @@
 - 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由
   `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12
   重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 skill 结构契约、校验器/
+- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 个 skill 结构契约、校验器/
   hooks 测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
   三端包清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本
   直接退出 2。
