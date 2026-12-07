@@ -1,6 +1,6 @@
 ---
 name: security-compliance
-description: 当项目需要识别威胁、处理凭据、引入依赖、响应漏洞，或处理许可证、PII 与披露时加载。管辖威胁模型、机密、供应链与 SBOM、许可证、隐私、披露与安全扫描。
+description: 当项目需要识别威胁、处理凭据、引入依赖、响应漏洞，或处理许可证、PII 与披露时加载。
 argument-hint: '[路径或功能范围]'
 ---
 

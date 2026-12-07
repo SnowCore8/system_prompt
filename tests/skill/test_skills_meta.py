@@ -63,12 +63,13 @@ class SkillsMetaTest(unittest.TestCase):
                 self.assertTrue(hint, "缺少 argument-hint")
                 self.assertRegex(hint, HINT)
 
-    def test_description_states_scope_and_exclusion(self) -> None:
+    def test_description_states_trigger(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
                 self.assertIn("时加载", description)
-                self.assertIn("管辖", description)
+                self.assertNotIn("管辖", description, "description 只写触发条件，不写管辖范围")
+                self.assertTrue(description.endswith("。"), "description 应以句号结束")
 
     def test_description_size_limit(self) -> None:
         for path in skill_files():
