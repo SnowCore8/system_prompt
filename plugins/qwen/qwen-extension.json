@@ -1,6 +1,6 @@
 {
   "name": "se-governance",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "displayName": "软件工程编码约束套件",
   "description": "Qwen Code 扩展：contextFileName 随每个请求发送全局用户约束、UserPromptSubmit 注入当前时间；十五个编码 skill 与编码约束审查命令。",
   "author": {

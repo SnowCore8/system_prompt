@@ -96,9 +96,18 @@ if [ "$REQUIRE_TAG" -eq 1 ]; then
     echo "--require-tag: HEAD 的 tag 为 '${TAG:-无}'，期望 v$VERSION" >&2
     exit 1
   fi
-  if [ "$(git cat-file -t "refs/tags/$TAG" 2>/dev/null || true)" != "tag" ]; then
-    echo "--require-tag: $TAG 不是注释 tag；按 docs/release.md 使用 git tag -a" >&2
-    exit 1
+  TAG_TYPE="$(git cat-file -t "refs/tags/$TAG" 2>/dev/null || true)"
+  if [ "$TAG_TYPE" != "tag" ]; then
+    # actions/checkout 按 tag ref 检出时会把注释 tag 改写为轻量 tag；回查远端 tag 对象。
+    REMOTE_TAG_ID="$(git ls-remote origin "refs/tags/$TAG" 2>/dev/null | awk '{print $1}')"
+    REMOTE_TAG_TYPE=""
+    if [ -n "$REMOTE_TAG_ID" ]; then
+      REMOTE_TAG_TYPE="$(git cat-file -t "$REMOTE_TAG_ID" 2>/dev/null || true)"
+    fi
+    if [ "$REMOTE_TAG_TYPE" != "tag" ]; then
+      echo "--require-tag: $TAG 不是注释 tag；按 docs/release.md 使用 git tag -a" >&2
+      exit 1
+    fi
   fi
 fi
 
