@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill 结构契约：解剖、维度索引与去重。
+"""skill 结构契约：解剖、维度索引、去重与编码约束边界。
 
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -14,28 +14,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 H2 = re.compile(r"^## (.+)$", re.M)
-REQUIRED_SECTIONS = ("触发信号", "管辖范围", "边界排除", "效力层级", "生命周期定位", "门禁与证据", "维度索引", "参考资料")
-ALLOWED_SECTION_SEQUENCES = (
-    REQUIRED_SECTIONS,
-    ("触发信号", "管辖范围", "边界排除", "效力层级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
-    ("适用范围与优先级", "生命周期定位", "门禁与证据", "核心规则", "维度索引", "参考资料"),
-)
+REQUIRED_SECTIONS = ("触发信号", "管辖范围", "边界排除", "效力层级", "编码约束", "维度索引", "参考资料")
 MAX_DESCRIPTION_BYTES = 1024
 HINT = re.compile(r"\[[^\]]+\]")
 INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
 NUMBERED_HEADING = re.compile(r"^## (\d+)\.\s+(.+)$", re.M)
-INVENTORY = REPO / "docs" / "prompt-inventory.md"
-INVENTORY_ROW = re.compile(r"^\| `([a-z0-9-]+)` \| [^|]+ \| ([^|]*) \|$", re.M)
-POINTER = re.compile(r"`([a-z][a-z0-9-]+)`")
-MAPPINGS = REPO / "skills" / "project-lifecycle" / "references" / "mappings.md"
-CONTENT_MAP = REPO / "docs" / "content-map.md"
-CHARTER = REPO / "rules" / "global-user-constraints.md"
-STAGE_RANGE = re.compile(r"S([0-7])\s*[–-]\s*S([0-7])")
-STAGE_TOKEN = re.compile(r"S([0-7])")
-GATE_TOKEN = re.compile(r"G([0-7])")
-SKILL_TOKEN = re.compile(r"`([a-z0-9-]+)`")
-DECISION = re.compile(r"\b(Hold|Recycle|No-Go|Go|Conditional Go)\b")
-GATE_ROW = re.compile(r"^\| (G[0-7][^|]*) \| ([^|]*) \| ([^|]*) \|$", re.M)
+DELETED_SKILLS = ("project-lifecycle", "planning", "collaboration", "operations")
+MANAGEMENT_TOKEN = re.compile(r"\b(?:S[0-7]|G[0-7]|R[0-2])\b")
+MANAGEMENT_HEADINGS = ("## 生命周期定位", "## 门禁与证据")
 
 
 def skill_files() -> list[Path]:
@@ -62,50 +48,6 @@ def frontmatter_of(path: Path) -> dict[str, str]:
 def paragraphs(text: str) -> set[str]:
     blocks = re.split(r"\n\s*\n", text)
     return {block.strip() for block in blocks if len(block.strip()) > 80}
-
-
-def inventory_rows() -> dict[str, str]:
-    return {name: exclusion for name, exclusion in INVENTORY_ROW.findall(INVENTORY.read_text(encoding="utf-8"))}
-
-
-def stage_set(cell: str) -> set[int]:
-    stages = {int(value) for value in STAGE_TOKEN.findall(STAGE_RANGE.sub("", cell))}
-    for low, high in STAGE_RANGE.findall(cell):
-        stages |= set(range(int(low), int(high) + 1))
-    return stages
-
-
-def mapping_rows() -> dict[str, tuple[str, str]]:
-    text = MAPPINGS.read_text(encoding="utf-8")
-    section = text.split("## 1. skill 归属", 1)[1].split("## 2.", 1)[0]
-    rows = re.findall(r"^\| `([a-z0-9-]+)` \| ([^|]+) \| ([^|]+) \| [^|]+ \|$", section, re.M)
-    return {name: (stages, gates) for name, stages, gates in rows}
-
-
-def content_map_rows() -> dict[str, tuple[str, str]]:
-    rows = re.findall(
-        r"^\| `([a-z0-9-]+)` \| ([^|]+) \| ([^|]+) \| [^|]+ \|$",
-        CONTENT_MAP.read_text(encoding="utf-8"),
-        re.M,
-    )
-    return {name: (stages, gates) for name, stages, gates in rows}
-
-
-def stage_coverage() -> dict[int, set[str]]:
-    text = MAPPINGS.read_text(encoding="utf-8")
-    section = text.split("## 2. 阶段覆盖（第 1 节倒排）", 1)[1].split("## 3.", 1)[0]
-    coverage: dict[int, set[str]] = {}
-    current: int | None = None
-    for line in section.splitlines():
-        bullet = re.match(r"^- S([0-7])[^：]*：(.*)$", line)
-        if bullet:
-            current = int(bullet.group(1))
-            coverage[current] = set(SKILL_TOKEN.findall(bullet.group(2)))
-        elif current is not None and line.startswith("  "):
-            coverage[current] |= set(SKILL_TOKEN.findall(line))
-        elif line.strip():
-            current = None
-    return coverage
 
 
 class SkillsMetaTest(unittest.TestCase):
@@ -140,26 +82,15 @@ class SkillsMetaTest(unittest.TestCase):
     def test_required_sections_in_order(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                titles = H2.findall(body_of(path))
-                self.assertTrue(titles, "缺少二级标题")
-                self.assertEqual(titles[0], REQUIRED_SECTIONS[0])
-                self.assertEqual(titles[-1], REQUIRED_SECTIONS[-1])
-                found = [title for title in titles if title in REQUIRED_SECTIONS]
-                self.assertEqual(found, list(REQUIRED_SECTIONS), "必要节缺失或顺序错误")
-
-    def test_section_sequence_whitelist(self) -> None:
-        for path in skill_files():
-            with self.subTest(skill=path.parent.name):
                 titles = tuple(H2.findall(body_of(path)))
-                self.assertIn(titles, ALLOWED_SECTION_SEQUENCES, f"二级标题序列不在白名单: {titles}")
+                self.assertEqual(titles, REQUIRED_SECTIONS, "二级标题序列不符合编码约束契约")
 
-    def test_lifecycle_reference_present(self) -> None:
+    def test_no_management_sections(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                self.assertTrue(
-                    (path.parent / "references" / "lifecycle.md").is_file(),
-                    "缺少 references/lifecycle.md",
-                )
+                body = body_of(path)
+                for heading in MANAGEMENT_HEADINGS:
+                    self.assertNotIn(heading, body, f"仍含管理节 {heading}")
 
     def test_dimension_index(self) -> None:
         for path in skill_files():
@@ -193,8 +124,7 @@ class SkillsMetaTest(unittest.TestCase):
         pattern = re.compile(r"`[a-z0-9-]+/references/[^`]+`")
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                body = body_of(path)
-                self.assertIsNone(pattern.search(body), "references 应使用同目录相对名")
+                self.assertIsNone(pattern.search(body_of(path)), "references 应使用同目录相对名")
 
     def test_no_verbatim_duplication(self) -> None:
         for path in skill_files():
@@ -220,57 +150,27 @@ class SkillsMetaTest(unittest.TestCase):
                     self.fail(f"{owner.name} 与 {skill.name} 存在逐字重复段落: {block[:60]}...")
                 seen.setdefault(block, skill)
 
-    def test_mappings_stage_coverage_is_inversion(self) -> None:
-        rows = mapping_rows()
-        self.assertEqual(
-            sorted(rows),
-            sorted(path.parent.name for path in skill_files()),
-            "mappings 第 1 节行与 skill 目录不一致",
-        )
-        expected = {
-            stage: {name for name, (stages, _gates) in rows.items() if stage in stage_set(stages)}
-            for stage in range(8)
-        }
-        self.assertEqual(stage_coverage(), expected, "mappings 第 2 节不是第 1 节的倒排")
+    def test_no_deleted_skill_references(self) -> None:
+        for path in skill_files():
+            corpus = "\n".join(
+                p.read_text(encoding="utf-8") for p in (path.parent / "references").glob("*.md")
+            ) + body_of(path)
+            for name in DELETED_SKILLS:
+                with self.subTest(skill=path.parent.name, deleted=name):
+                    self.assertNotIn(f"`{name}`", corpus, "仍引用已删除的管理 skill")
 
-    def test_content_map_mirrors_mappings(self) -> None:
-        mappings = mapping_rows()
-        mirror = content_map_rows()
-        self.assertEqual(sorted(mirror), sorted(mappings), "content-map 的 skill 行与 mappings 不一致")
-        for name, (stages, gates) in mappings.items():
-            with self.subTest(skill=name):
-                mirrored_stages, mirrored_gates = mirror[name]
-                self.assertEqual(stage_set(mirrored_stages), stage_set(stages), "主责阶段与 mappings 不一致")
-                self.assertEqual(
-                    sorted(GATE_TOKEN.findall(mirrored_gates)),
-                    sorted(GATE_TOKEN.findall(gates)),
-                    "门禁与 mappings 不一致",
-                )
+    def test_no_management_tokens(self) -> None:
+        for path in skill_files():
+            corpus = "\n".join(
+                p.read_text(encoding="utf-8") for p in (path.parent / "references").glob("*.md")
+            ) + body_of(path)
+            with self.subTest(skill=path.parent.name):
+                self.assertIsNone(MANAGEMENT_TOKEN.search(corpus), "仍含阶段/门禁/风险级别编号")
 
-    def test_charter_stage_entries_covered_by_mappings(self) -> None:
-        charter = CHARTER.read_text(encoding="utf-8")
-        section = charter.split("### 2.6", 1)[1].split("### 2.7", 1)[0]
-        rows = mapping_rows()
-        entries = re.findall(r"^\| (S[0-7](?:/S[0-7])*)[^|]*\| ([^|]+) \|", section, re.M)
-        self.assertTrue(entries, "未解析到全局用户约束 2.6 的 skill 索引表")
-        for stages, skills in entries:
-            for stage in re.findall(r"S([0-7])", stages):
-                for name in SKILL_TOKEN.findall(skills):
-                    with self.subTest(skill=name, stage=stage):
-                        self.assertIn(
-                            int(stage), stage_set(rows[name][0]),
-                            f"全局用户约束 {stages} 行列出 {name}，但其主责阶段不含 S{stage}",
-                        )
-
-    def test_gate_failure_actions_name_decisions(self) -> None:
+    def test_lifecycle_reference_absent(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                section = self._section(body_of(path), "门禁与证据")
-                self.assertIsNotNone(section, "缺少 门禁与证据 节")
-                rows = GATE_ROW.findall(section)
-                self.assertTrue(rows, "门禁证据表没有可解析的行")
-                for gate, _evidence, action in rows:
-                    self.assertRegex(action, DECISION, f"{gate.strip()} 的失败动作未写明门禁决定")
+                self.assertFalse((path.parent / "references" / "lifecycle.md").exists(), "仍保留生命周期引用文件")
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:
