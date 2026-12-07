@@ -100,9 +100,7 @@ jobs:
               npm publish "/tmp/npm-$p" --access public --provenance
             fi
           done
-          for p in dsh qoder qwen; do
-            npm view "@snowcore8/se-$p@$version" version >/dev/null
-          done
+          # npm registry 索引有传播延迟；发布成功以 npm publish 退出码为准，不做发布后即时 npm view 校验。
       - name: 发布 Release
         env:
           GH_TOKEN: ${{ github.token }}
