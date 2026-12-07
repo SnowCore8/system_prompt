@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   release:
+    environment: release
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -87,8 +88,17 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          version="$(node -p "require('./package.json').version")"
           for p in dsh qoder qwen; do
-            npm publish "/tmp/npm-$p" --access public --provenance
+            pkg="@snowcore8/se-$p"
+            if npm view "$pkg@$version" version >/dev/null 2>&1; then
+              echo "$pkg@$version 已发布，跳过"
+            else
+              npm publish "/tmp/npm-$p" --access public --provenance
+            fi
+          done
+          for p in dsh qoder qwen; do
+            npm view "@snowcore8/se-$p@$version" version >/dev/null
           done
       - name: 发布 Release
         env:
