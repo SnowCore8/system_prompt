@@ -46,10 +46,10 @@ while [ -L "$SCRIPT_SOURCE" ]; do
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 cd "$REPO_ROOT"
-[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
   echo "仓库根目录无效: $REPO_ROOT" >&2
   exit 1
-}
+fi
 
 for tool in git python3 node zip; do
   command -v "$tool" >/dev/null 2>&1 || {

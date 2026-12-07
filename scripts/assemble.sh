@@ -26,10 +26,10 @@ done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 MODE="${1:-dev}"
 
-[ -d "$REPO_ROOT/skills" ] && [ -d "$REPO_ROOT/rules" ] || {
+if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
   echo "仓库根目录无效: $REPO_ROOT" >&2
   exit 1
-}
+fi
 
 write_rules_entry() {
   local platform="$1" target="$2"
