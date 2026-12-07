@@ -67,9 +67,15 @@ class SkillsMetaTest(unittest.TestCase):
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
-                self.assertIn("时加载", description)
-                self.assertNotIn("管辖", description, "description 只写触发条件，不写管辖范围")
+                self.assertIn("时加载", description, "description 缺少触发条件")
+                for term in ("管辖", "不适用于", "生命周期", "门禁", "阶段", "风险级别", "角色", "工件", "度量"):
+                    self.assertNotIn(term, description, f"description 不得含{term}")
+                self.assertNotRegex(description, r"覆盖[^。；]+；", "description 不得写覆盖范围")
                 self.assertTrue(description.endswith("。"), "description 应以句号结束")
+
+    def test_descriptions_are_distinct(self) -> None:
+        descriptions = [frontmatter_of(path).get("description", "") for path in skill_files()]
+        self.assertEqual(len(descriptions), len(set(descriptions)), "description 不得重复")
 
     def test_description_size_limit(self) -> None:
         for path in skill_files():
