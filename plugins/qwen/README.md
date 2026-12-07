@@ -1,15 +1,15 @@
 # se-governance（Qwen Code 扩展）
 
 Qwen Code 扩展：`contextFileName` 随每个请求发送全局用户约束全文，`UserPromptSubmit` 注入提醒与当前时间；
-随包提供 19 个 skill 与门禁审查命令。
+随包提供 15 个编码 skill 与编码约束命令。
 
 ## 事件与注入
 
-| 事件或机制 | 注入内容 | 生命周期作用 |
+| 事件或机制 | 注入内容 | 作用 |
 |---|---|---|
 | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 | 每个请求都可用的规则依据 |
 | `UserPromptSubmit` | `Never violate **global user constraints**` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入；包进 `<qwen:user-prompt-submit-context>` 标签 | 每轮请求的约束与时间基准 |
-| skills 注册 | `name` 与 `description` 索引 | S0–S7 按阶段加载对应规范 |
+| skills 注册 | `name` 与 `description` 索引 | 按请求加载对应编码规范 |
 
 - 项目 `.qwen/rules` 与扩展 `contextFileName` 同时启用时宿主不去重，会重复；二选一。
 - Qwen 不提供插件数据目录，时间 hook 不落盘、不做节流：turn 与 step 恒为 1，耗时报告 `unavailable`。

@@ -2,7 +2,7 @@
   "name": "se-governance",
   "version": "3.3.2",
   "displayName": "软件工程治理套件",
-  "description": "Qwen Code 扩展：contextFileName 随每个请求发送全局用户约束、UserPromptSubmit 注入当前时间；十九个 skill（覆盖需求到退役的 8 阶段全生命周期）与门禁审查命令。",
+  "description": "Qwen Code 扩展：contextFileName 随每个请求发送全局用户约束、UserPromptSubmit 注入当前时间；十五个编码 skill 与编码约束审查命令。",
   "author": {
     "name": "SnowCore8"
   },

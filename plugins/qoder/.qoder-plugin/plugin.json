@@ -1,8 +1,8 @@
 {
   "name": "se-governance",
-  "displayName": "软件工程治理套件",
+  "displayName": "软件工程编码约束套件",
   "version": "3.3.2",
-  "description": "Qoder 插件：以插件 rules 提供全局用户约束；UserPromptSubmit 提醒与时间；压缩后恢复；十九个 skill（覆盖需求到退役的 8 阶段全生命周期）与门禁审查命令。",
+  "description": "Qoder 插件：以插件 rules 提供全局用户约束；UserPromptSubmit 提醒与时间；压缩后恢复；十五个编码 skill 与编码约束审查命令。",
   "author": {
     "name": "SnowCore8"
   },
@@ -18,7 +18,7 @@
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",
-      "description": "依全局用户约束与生命周期门禁审查当前对话中的请求、方案或待执行命令"
+      "description": "依全局用户约束与编码 skill 审查当前对话中的请求、方案或待执行命令"
     }
   },
   "hooks": "./hooks/hooks.json",
