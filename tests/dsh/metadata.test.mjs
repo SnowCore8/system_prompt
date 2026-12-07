@@ -30,7 +30,14 @@ test('manifest exports and ships the display resources', async () => {
     './icon': './icon.svg',
     './package.json': './package.json',
   })
-  for (const required of ['plugins/dsh', 'locale', 'docs', 'icon.svg']) {
+  for (const required of [
+    'plugins/dsh',
+    'locale',
+    'docs/DETAIL.md',
+    'docs/DETAIL.zh.md',
+    'docs/preview.svg',
+    'icon.svg',
+  ]) {
     assert.ok(manifest.files.includes(required))
   }
   for (const relative of ['plugins/dsh/src/index.js', 'plugins/dsh/cordis.patch.yml', 'icon.svg']) {
