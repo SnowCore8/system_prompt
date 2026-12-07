@@ -6,7 +6,8 @@ argument-hint: '[项目目录或包边界]'
 
 # 项目结构
 
-目录与包是依赖关系的物理形态：目录放错让逻辑边界消失，包边界不清让循环依赖穿过工作区，公开入口失控把内部改动变成跨团队变更。本 skill 把已裁定的边界落到目录、导入图、公开入口、生成目录与结构检查。
+目录与包是依赖关系的物理形态：目录放错让逻辑边界消失，包边界不清让循环依赖穿过工作区，公开入口失控把内部改动变成跨团队变更。
+本 skill 把已裁定的边界落到目录、导入图、公开入口、生成目录与结构检查。
 
 ## 触发信号
 
@@ -18,7 +19,8 @@ argument-hint: '[项目目录或包边界]'
 
 ## 边界排除
 
-逻辑边界、分层与依赖方向的裁定归 `architecture-design`；模块内部的文件与资源布局、格式化与依赖版本归 `code-style`；目录与包的名称归 `naming`；结构检查接入 CI 的位置与阈值归 `testing-quality`。
+逻辑边界、分层与依赖方向的裁定归 `architecture-design`；模块内部的文件与资源布局、格式化与依赖版本归 `code-style`；目录与包的名称归 `naming`；
+结构检查接入 CI 的位置与阈值归 `testing-quality`。
 
 强制规则冲突时报告用户裁决，不得自行选定。
 
@@ -69,22 +71,22 @@ argument-hint: '[项目目录或包边界]'
 
 ### 第 PST-8 条（GitHub 平台目录是保留层，不是业务模块）
 
-一、`.github/` 由托管平台读取，承载 `workflows/`、`actions/`、`ISSUE_TEMPLATE/`、`dependabot.yml`、`release.yml` 与
-PR 模板；`CODEOWNERS` 按 `project-structure` 的路径表放置。
+一、`.github/` 由托管平台读取，承载 `workflows/`、`actions/`、`ISSUE_TEMPLATE/`、`dependabot.yml`、
+`release.yml` 与 PR 模板；`CODEOWNERS` 按 `project-structure` 的路径表放置。
 
 二、该目录不得存放产品代码，所有者应当是平台团队，其变动按流水线变更审查。
 
 ### 第 PST-9 条（流水线与本地 action 按可复用单元放置）
 
-一、可复用工作流置于 `.github/workflows/` 并以 `workflow_call` 触发；本地复合 action 置于
-`.github/actions/<name>/action.yml`，由仓库内路径引用；第三方 action 不复制进源码树，按固定版本引用。
+一、可复用工作流置于 `.github/workflows/` 并以 `workflow_call` 触发；
+本地复合 action 置于 `.github/actions/<name>/action.yml`，由仓库内路径引用；第三方 action 不复制进源码树，按固定版本引用。
 
 二、工作流命名归 `naming`，阈值与扫描内容归 `testing-quality`。
 
 ### 第 PST-10 条（结构边界先于平台投影）
 
-一、CODEOWNERS 的所有者映射、工作流的路径过滤与发布分类都是目录结构的投影；monorepo
-新增或移动包时，应当在同一次变更中更新所有者映射与相关工作流，但包边界仍由导入检查与构建图阻断，不得以路径过滤或所有者文件替代结构检查。
+一、CODEOWNERS 的所有者映射、工作流的路径过滤与发布分类都是目录结构的投影；
+monorepo 新增或移动包时，应当在同一次变更中更新所有者映射与相关工作流，但包边界仍由导入检查与构建图阻断，不得以路径过滤或所有者文件替代结构检查。
 
 ### 第 PST-11 条（测试与文档位置固定）
 

@@ -1,7 +1,7 @@
 # 贡献与维护约定
 
-本文件是人类贡献者与维护者的约定。每次变更先固定对象与验收，再修改、验证、提交与发布，并留下可核验证据。
-本文件不进入模型上下文；智能体项目指令见 [AGENTS.md](AGENTS.md)，两者分离。
+本文件是人类贡献者与维护者的约定。每次变更先固定对象与验收，再修改、验证、提交与发布，并留下可核验证据。本文件不进入模型上下文；
+智能体项目指令见 [AGENTS.md](AGENTS.md)，两者分离。
 
 维护者：SnowCore8（仓库所有者）。审查与发布授权见 [GOVERNANCE.md](GOVERNANCE.md)。
 
@@ -34,17 +34,15 @@
 
 - 不得跳过验证；未运行的验证写“未运行”，不得粘贴未曾见到的输出。
 - 交付时先给结论与状态，再给证据。
-- 提交默认按主题拆分：一个提交只承载一个主题；同一主题的源码、测试与必要文档同批提交；跨主题改动
-  分开提交。
+- 提交默认按主题拆分：一个提交只承载一个主题；同一主题的源码、测试与必要文档同批提交；跨主题改动分开提交。
 - 同一问题连续两次返工未解决时升级：重新评估范围、方案或目标。
 
 ## 新增或改名 skill
 
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 必须与目录名一致。
-2. 按 [AGENTS.md](AGENTS.md) 的结构契约组织：七个二级标题按序、维度索引与 references 编号节一致、
-   无逐字重复、无历史措辞。
-3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)
-   与 README 分组表。
+2. 按 [AGENTS.md](AGENTS.md) 的结构契约组织：七个二级标题按序、维度索引与 references 编号节一致、无逐字重复、无历史措辞。
+3. 更新 [docs/content-map.md](docs/content-map.md)、
+   [docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
 4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 15）。
 5. 运行 `scripts/assemble.sh dev` 刷新三端开发入口；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
@@ -53,22 +51,19 @@
 
 - 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异必须与实际清单一致，不得虚构命令或行为。
 - 文档提到的 skill 数量保持 15；全局用户约束上限保持 128 KiB（131,072 字节）。
-- 重写规则、skill 或文档时，必须删除被替代的旧条款、旧路径、旧计数与旧示例；不得让新旧内容并存，
-  历史信息写入 CHANGELOG 或提交消息。
-- 段落按语义断行：优先在句号、分号、逗号或并列成分之间换行，目标每行 80–100 字；不拆断行内代码、
-  链接、URL、表格与标识符，不设硬上限。
+- 重写规则、skill 或文档时，必须删除被替代的旧条款、旧路径、旧计数与旧示例；不得让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
+- 段落按语义断行：优先在句号、分号、逗号或并列成分之间换行，目标每行 80–100 字；不拆断行内代码、链接、URL、表格与标识符，不设硬上限。
 - 相对链接必须指向存在的文件；不使用制表符，文件以单个换行结尾。
 
 ## 校验与打包
 
 - 环境：`python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 22/24 的组合上运行校验。
-- 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由
-  `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12
-  重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 个 skill 结构契约、校验器/
-  hooks 测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与
-  三端包清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本
-  直接退出 2。
+- 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；
+  `requirements-dev.txt` 由 `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in`
+  生成，用最低支持的 Python 3.12 重新生成。JS 工具链用 `npm ci` 安装。
+- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 个 skill 结构契约、校验器/hooks 测试、JS lint 与覆盖率、
+  shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。
+  缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、
   `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`、`npm run --silent check:js`、
@@ -80,5 +75,4 @@
 
 - 分支模型为 trunk-based：单人维护，直接提交 `master`，不强制 PR。
 - `.github/CODEOWNERS` 将全部路径指派给仓库所有者；PR 模板要求粘贴 `scripts/check.sh` 的真实输出与退出码。
-- 安全、凭据、不可逆操作与发布变更必须取得独立审查；审查结论不得由执行者自批。分支保护与发布授权见
-  [GOVERNANCE.md](GOVERNANCE.md)。
+- 安全、凭据、不可逆操作与发布变更必须取得独立审查；审查结论不得由执行者自批。分支保护与发布授权见 [GOVERNANCE.md](GOVERNANCE.md)。

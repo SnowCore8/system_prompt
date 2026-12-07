@@ -1,7 +1,7 @@
 # 威胁模型
 
-本文件描述本仓库及发布制品的资产、信任边界、威胁与控制，作为编码变更与发布的安全依据；维护者 SnowCore8，
-修改 hook、注入路径、依赖或供应链以及准备发布时阅读。处置流程与报告渠道见 [SECURITY.md](../SECURITY.md)。
+本文件描述本仓库及发布制品的资产、信任边界、威胁与控制，作为编码变更与发布的安全依据；维护者 SnowCore8，修改 hook、注入路径、依赖或供应链以及准备发布时阅读。
+处置流程与报告渠道见 [SECURITY.md](../SECURITY.md)。
 
 ## 在编码变更中的位置
 
@@ -48,8 +48,7 @@
 
 - 宿主 CLI 与 Node 运行时可信；本仓库不防御宿主自身漏洞或已失陷的用户环境。
 - 用户安装的是本仓库发布的包，并自行核对 SHA256；npm 与 GitHub 的传输层可信。
-- `QODER_PLUGIN_ROOT`、`QODER_PLUGIN_DATA`、`DSH_HOME`、`DSH_AGENTS_HOME` 等环境变量视为用户可控输入，
-  只影响读取与写入路径。
+- `QODER_PLUGIN_ROOT`、`QODER_PLUGIN_DATA`、`DSH_HOME`、`DSH_AGENTS_HOME` 等环境变量视为用户可控输入，只影响读取与写入路径。
 - 注入内容只来自包内文件与用户自己的规则文件。
 
 ## 复核与更新

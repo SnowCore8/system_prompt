@@ -1,11 +1,10 @@
 # 安全策略
 
-本仓库是面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及面向 Qoder、Qwen Code 与
-DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的
-发布与校验脚本。漏洞披露与支持范围见下。
+本仓库是面向编码智能体的编码约束套件：一份全局用户约束、15 个编码 skill，以及面向 Qoder、Qwen Code 与 DeepSeek Harness 的三个插件包。
+可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。漏洞披露与支持范围见下。
 
-维护者：SnowCore8。阅读时机：报告或处置安全漏洞时。处置中的授权与止损规则由
-`rules/global-user-constraints.md` 与 `security-compliance` 裁定，本文件不复制其条款。
+维护者：SnowCore8。阅读时机：报告或处置安全漏洞时。
+处置中的授权与止损规则由 `rules/global-user-constraints.md` 与 `security-compliance` 裁定，本文件不复制其条款。
 
 ## 安全责任
 
@@ -22,15 +21,14 @@ DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提�
 
 ## 支持的版本
 
-安全修复只进入 `master` 最新提交，并按 SemVer 发布新的 patch 版本（版本规则与发布流程见
-[docs/release.md](docs/release.md)）。
+安全修复只进入 `master` 最新提交，并按 SemVer 发布新的 patch 版本（版本规则与发布流程见 [docs/release.md](docs/release.md)）。
 仓库不维护其他版本分支；已发布版本的问题通过新版本修复，不复用已发布的版本号或重打同一个 tag。
 旧代包（`@snowcore8/*-global-user-constraints`）已弃用，不再提供安全修复。
 
 ## 报告漏洞
 
-首选 GitHub 的私下漏洞报告：仓库页 Security → Report a vulnerability（仓库已启用该入口）。入口不可用时
-直接邮件联系维护者 snowcore8@gmail.com，不要开公开 issue，也不要在其他公开渠道披露细节。报告请包含：
+首选 GitHub 的私下漏洞报告：仓库页 Security → Report a vulnerability（仓库已启用该入口）。
+入口不可用时直接邮件联系维护者 snowcore8@gmail.com，不要开公开 issue，也不要在其他公开渠道披露细节。报告请包含：
 
 - 受影响的文件或路径；
 - 复现步骤与所需环境；
@@ -41,8 +39,7 @@ DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提�
 
 ## 处理流程
 
-- 目标时限：2 个工作日内确认收到，5 个工作日内给出初步评估，严重问题 7 个自然日内修复。单人维护，时限为
-  尽力而为，不构成 SLA。
+- 目标时限：2 个工作日内确认收到，5 个工作日内给出初步评估，严重问题 7 个自然日内修复。单人维护，时限为尽力而为，不构成 SLA。
 - 修复在私有分支完成，发布后再公开细节；默认协调披露期限为 90 天。
 - 修复本身按编码约束执行：记录影响与停止条件，保留验证证据，发布修复版本，完成复盘与行动项。
 - 处置期间不删除日志或证据；需要清理时先完成影响范围确认。
@@ -50,19 +47,17 @@ DeepSeek Harness 的三个插件包。可执行部分为插件 hooks、DSH 提�
 
 ## 范围
 
-- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/assemble.sh` 复制到各插件包的 `hooks/`）、`scripts/` 与
-  `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、发布制品。
+- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/assemble.sh` 复制到各插件包的 `hooks/`）、
+  `scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、发布制品。
 - 不在范围内：规范文本的合规性判断、第三方工具（Qoder、Qwen Code、DeepSeek Harness）自身漏洞。
 
 ## 仓库自身的安全约束
 
 - 不保存密码、私钥、机密 API key、会话令牌或含凭据的连接串；示例与测试使用虚假值。
-- 受保护文件（`*.pem`、`*.key`、`.env`、`*.secret`、`credentials.*`）不纳入版本库；`.gitignore` 覆盖本地
-  配置、数据库转储与宿主本地设置。
+- 受保护文件（`*.pem`、`*.key`、`.env`、`*.secret`、`credentials.*`）不纳入版本库；`.gitignore` 覆盖本地配置、数据库转储与宿主本地设置。
 - 注入内容会进入模型上下文，敏感内容不写入全局用户约束与 skill；只安装可信来源的包并核对 SHA256。
 - 依赖新增需核验维护状况、已知漏洞、许可证兼容性与移除路径；缺少结论的依赖不得进入发布。
 
 ## 威胁模型
 
-资产、信任边界、威胁、控制与残余风险见 [docs/threat-model.md](docs/threat-model.md)；每个安全相关变更与每次
-发布前复核，复核结论随验证证据保留。
+资产、信任边界、威胁、控制与残余风险见 [docs/threat-model.md](docs/threat-model.md)；每个安全相关变更与每次发布前复核，复核结论随验证证据保留。

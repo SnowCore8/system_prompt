@@ -18,14 +18,14 @@
 
 ### Hook 修复
 
-- 修复 `shared/scripts/lib/hook.js` 的 `isMain`：宿主经软链路径调用 hook 脚本时，Node 的 ESM 加载器把
-  `import.meta.url` 解析为真实路径而 `argv[1]` 保留软链路径，入口判定恒为 false，hook 静默失效（无提醒、
-  无时间注入）。改为两侧均按真实路径比较；新增软链调用的单元与端到端回归测试。
+- 修复 `shared/scripts/lib/hook.js` 的 `isMain`：宿主经软链路径调用 hook 脚本时，
+  Node 的 ESM 加载器把 `import.meta.url` 解析为真实路径而 `argv[1]` 保留软链路径，入口判定恒为 false，hook 静默失效（无提醒、无时间注入）。
+  改为两侧均按真实路径比较；新增软链调用的单元与端到端回归测试。
 
 ### DSH 注入上限移除
 
-- 移除 DSH 插件对全局用户约束注入的 64 KiB 上限：约束正文始终全文注入，正文规模只受全局用户约束的
-  128 KiB 硬上限约束（由 `scripts/check.sh` 门禁）。同步清理 README、locale 描述与威胁模型中的旧上限表述。
+- 移除 DSH 插件对全局用户约束注入的 64 KiB 上限：约束正文始终全文注入，正文规模只受全局用户约束的 128 KiB 硬上限约束（由 `scripts/check.sh` 门禁）。
+  同步清理 README、locale 描述与威胁模型中的旧上限表述。
 
 ## 3.3.2（2026-12-03）
 
@@ -52,34 +52,33 @@
 ### 规则与注入
 
 - 全局用户约束新增第 HON-8 条（动作前说明）：调用单个或批量工具前，先用一句话说明要做什么，再发起调用。
-- DSH 的用户消息提醒按宿主注入上下文的标准结构改为 `<system-reminder>` 外框，并声明
-  `source.form = instructions`，使模型把提醒当作注入上下文而不是用户输入；provider 测试与文档同步。
+- DSH 的用户消息提醒按宿主注入上下文的标准结构改为 `<system-reminder>` 外框，并声明 `source.form = instructions`，
+  使模型把提醒当作注入上下文而不是用户输入；provider 测试与文档同步。
 
 ## 3.1.0（2026-12-01）
 
 ### 提醒与时间注入
 
-- Qoder 提醒改为模型每次思考前注入：`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 都调用
-  `inject-constraints.js`，输出 `Never violate **global user constraints**`（对象局部加粗）；hooks 清单、
-  测试与文档同步。
-- 时间注入改为完全按 DSH `time-context`：三行读数（带偏移与时区名的时间戳、时区策略、耗时基线）、
-  turn 与 step、默认 600000 毫秒节流（`SE_TIME_REFRESH_MS` 可覆盖，0 为每步注入）；工具结果事件与
-  `SessionStart` 不再注入时间，压缩后的两行时间随 `inject-compact.js` 一并移除。
-- Qwen 的 `UserPromptSubmit` 也注入同一提醒，与时间读数分两条注入；约束全文仍由 `contextFileName`
-  提供，组装脚本与发版清单同步携带 `inject-constraints.js`。
+- Qoder 提醒改为模型每次思考前注入：`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 都调用 `inject-constraints.js`，
+  输出 `Never violate **global user constraints**`（对象局部加粗）；hooks 清单、测试与文档同步。
+- 时间注入改为完全按 DSH `time-context`：三行读数（带偏移与时区名的时间戳、时区策略、耗时基线）、turn 与 step、
+  默认 600000 毫秒节流（`SE_TIME_REFRESH_MS` 可覆盖，0 为每步注入）；
+  工具结果事件与 `SessionStart` 不再注入时间，压缩后的两行时间随 `inject-compact.js` 一并移除。
+- Qwen 的 `UserPromptSubmit` 也注入同一提醒，与时间读数分两条注入；
+  约束全文仍由 `contextFileName` 提供，组装脚本与发版清单同步携带 `inject-constraints.js`。
 - DSH 提醒同步为 `Never violate **global user constraints**`，与 Qoder 措辞一致；provider 测试与文档同步。
 
 ## 3.0.0（2026-12-01）
 
 ### 不兼容变更
 
-- 移除内置 MCP 服务器：删除 `mcp/` 源码、8 个工具、Qoder/Qwen 的 `mcpServers` 注册与 DSH 打包；
-  MCP 工具不再提供；相应手工检查由 `rules/`、`skills/`、hooks 与 `scripts/check.sh` 承担。已发布版本与 Release 附件不受影响。
+- 移除内置 MCP 服务器：删除 `mcp/` 源码、8 个工具、Qoder/Qwen 的 `mcpServers` 注册与 DSH 打包；MCP 工具不再提供；
+  相应手工检查由 `rules/`、`skills/`、hooks 与 `scripts/check.sh` 承担。已发布版本与 Release 附件不受影响。
 
 ### 变更
 
-- 移除 esbuild 构建依赖与 `mcp` workspace；`scripts/materialize.sh`、`dist.sh`、`check.sh` 不再组装或校验
-  MCP 包与服务器，相关文档与第三方声明同步。
+- 移除 esbuild 构建依赖与 `mcp` workspace；
+  `scripts/materialize.sh`、`dist.sh`、`check.sh` 不再组装或校验 MCP 包与服务器，相关文档与第三方声明同步。
 - `mcp-engineering` skill 保留，继续提供 MCP 工程规则；仅移除本仓库内置的 MCP 服务器。
 
 ## 2.0.1（2026-12-01）
@@ -91,124 +90,109 @@
 
 ### 本次变更
 
-- DSH bundle 补齐展示资源：新增 `locale/en.json`、`locale/zh.json`、`icon.svg`、
-  `docs/DETAIL.md`、`docs/DETAIL.zh.md` 与 `docs/preview.svg`；`package.json` 增加
-  `exports` 与 `files` 并让 `engines.dsh` 收敛到 `^0.2.3-alpha.3`。
+- DSH bundle 补齐展示资源：新增 `locale/en.json`、`locale/zh.json`、`icon.svg`、`docs/DETAIL.md`、
+  `docs/DETAIL.zh.md` 与 `docs/preview.svg`；
+  `package.json` 增加 `exports` 与 `files` 并让 `engines.dsh` 收敛到 `^0.2.3-alpha.3`。
 - 修复用户消息提醒：注入的 `UserMessage` 补齐 `id` 与 `role`，不再因会话校验拒绝而被静默吞掉。
-- 提醒按用户消息 id 去重，inbox 回插同一条消息时不再重复注入；详情描述补充常驻约束体量、
-`/` 技能入口与随包 MCP 的挂载方式。
+- 提醒按用户消息 id 去重，inbox 回插同一条消息时不再重复注入；详情描述补充常驻约束体量、`/` 技能入口与随包 MCP 的挂载方式。
 - 全局用户约束 section 与 skill provider 注册纳入插件 effect，bundle 卸载或重载时清理。
-- `materialize.sh` 组装 `locale/`、`docs/` 与 `icon.svg`；`dist.sh` 与 `scripts/check.sh`
-  校验 locale、图标、详情文档、预览图与 `engines.dsh`。
+- `materialize.sh` 组装 `locale/`、`docs/` 与 `icon.svg`；
+  `dist.sh` 与 `scripts/check.sh` 校验 locale、图标、详情文档、预览图与 `engines.dsh`。
 
 ## 2.0.0（2026-12-01）
 
 ### 破坏性变更
 
 - skill 由 24 个合并为 19 个：`requirements-engineering` 与 `planning-estimation` 合并为 `planning`，
-  `implementation-practices` 与 `refactoring` 合并为 `implementation`，`release-operations` 与
-  `maintenance-retirement` 合并为 `operations`，`code-review` 与 `vcs-collaboration` 合并为
-  `collaboration`，`system-prompt-engineering` 合并为 `prompt-engineering`。依赖旧目录或名称的安装、
-  引用与映射须改用新名称。
-- MCP 移除 `constraints_check` 与关键词匹配，工具数由 9 降为 8；调用方改用 `gate_check`、
-  `gate_record` 与对应 skill 规则。
+  `implementation-practices` 与 `refactoring` 合并为 `implementation`，
+  `release-operations` 与 `maintenance-retirement` 合并为 `operations`，
+  `code-review` 与 `vcs-collaboration` 合并为 `collaboration`，
+  `system-prompt-engineering` 合并为 `prompt-engineering`。依赖旧目录或名称的安装、引用与映射须改用新名称。
+- MCP 移除 `constraints_check` 与关键词匹配，工具数由 9 降为 8；调用方改用 `gate_check`、`gate_record` 与对应 skill 规则。
 - 章程条款改为条—款—项，稳定 ID 保留；按旧章节号定位的引用改按条号。
 - 移除 adherence 评测：`evals/adherence/`、`scripts/adherence-eval.mjs` 与相关文档。
 
 ### 新增与变更
 
-- 19 个 skill 的核心规则改为条文；工作流、矩阵、反模式、审查清单与示例迁入
-  `references/practice.md`，维度索引补「实践与审查」。
+- 19 个 skill 的核心规则改为条文；工作流、矩阵、反模式、审查清单与示例迁入 `references/practice.md`，维度索引补「实践与审查」。
 - 新增 `docs/prompt-style.md` 与 AGENTS.md「提示词写法」，统一提示词与纯规则的条—款—项体例。
-- Markdown 校验新增 13 条规则：setext 标题、收尾井号、多一级标题、缩进代码块、围栏信息串、
-  有序列表编号与标记空格、任务勾选大小写、链接定义空格、不可见字符、开头空行、空表头与
-  强调标记内侧空白；表格单元格拆分改为共用 `split_row_cells`。
+- Markdown 校验新增 13 条规则：setext 标题、收尾井号、多一级标题、缩进代码块、围栏信息串、有序列表编号与标记空格、任务勾选大小写、链接定义空格、不可见字符、开头空行、
+  空表头与强调标记内侧空白；表格单元格拆分改为共用 `split_row_cells`。
 - 同步 mappings、content-map、prompt-inventory、README 与数量断言到 19 个 skill。
 
 ## 1.5.0（2026-12-01）
 
-- MCP 新增 `gate_check`：按章程 2.2 门禁最低证据表校验证据完整性，返回缺失键、未知键、
-  Conditional Go 条件字段与 `ready_for_go`；证据键标签与章程表由契约测试逐项比对，防止第二真源漂移。
+- MCP 新增 `gate_check`：按章程 2.2 门禁最低证据表校验证据完整性，返回缺失键、未知键、Conditional Go 条件字段与 `ready_for_go`；
+  证据键标签与章程表由契约测试逐项比对，防止第二真源漂移。
 - `gate_check` 只报告证据完整性，不构成批准结论；`Defer` 仅用于组合层，不在项目门禁决定内。
 - 文档与工具计数同步为 9 个工具。
 
 ## 1.4.0（2026-12-01）
 
-- Qwen Code 扩展内置单文件 MCP 服务器：`qwen-extension.json` 声明 `mcpServers`，以
-  `${extensionPath}` 指向包内 `mcp/se-mcp.mjs`；安装扩展即注册，运行时不再依赖 npx。
-- 修复 release 工作流在清理 node_modules 之后才组装 npm 包导致 esbuild 缺失的问题：npm 包准备
-  与 SBOM 生成顺序调整。
+- Qwen Code 扩展内置单文件 MCP 服务器：`qwen-extension.json` 声明 `mcpServers`，
+  以 `${extensionPath}` 指向包内 `mcp/se-mcp.mjs`；安装扩展即注册，运行时不再依赖 npx。
+- 修复 release 工作流在清理 node_modules 之后才组装 npm 包导致 esbuild 缺失的问题：npm 包准备与 SBOM 生成顺序调整。
 - `materialize.sh`、`dist.sh` 与 `check.sh` 同步校验 Qwen 包内服务器与清单声明；第三方声明更新。
 
 ## 1.3.0（2026-12-01）
 
-- Qoder 插件内置单文件 MCP 服务器：构建时用 esbuild 打包 `mcp/server.mjs`，清单声明
-  `"mcpServers": "./.mcp.json"`，`.mcp.json` 以 `${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs` 启动；
-  安装插件即注册，运行时不再通过 npx 拉取 npm 包。DSH bundle 同步改为打包后的 `mcp/server.mjs`。
-- 新增构建依赖 esbuild（0.28.2）与 `scripts/bundle-mcp.mjs`；`materialize.sh`、`dist.sh` 与
-  `check.sh` 校验包内服务器与清单声明；MCP 测试新增单文件握手用例。
+- Qoder 插件内置单文件 MCP 服务器：构建时用 esbuild 打包 `mcp/server.mjs`，清单声明 `"mcpServers": "./.mcp.json"`，
+  `.mcp.json` 以 `${QODER_PLUGIN_ROOT}/mcp/se-mcp.mjs` 启动；安装插件即注册，运行时不再通过 npx 拉取 npm 包。
+  DSH bundle 同步改为打包后的 `mcp/server.mjs`。
+- 新增构建依赖 esbuild（0.28.2）与 `scripts/bundle-mcp.mjs`；
+  `materialize.sh`、`dist.sh` 与 `check.sh` 校验包内服务器与清单声明；MCP 测试新增单文件握手用例。
 - 第三方声明更新：补充分发制品内置的 MCP 运行时依赖与 esbuild，并对齐 Python 校验依赖版本。
 
 ## 1.2.0（2026-12-01）
 
-- 新增章程遵循评测：`evals/adherence/` 提供 12 个场景、正反例与基线，`scripts/adherence-eval.mjs`
-  检查风险分级、门禁决定、授权请求与证据要求；`scripts/check.sh` 与 CI 执行语料回归。
-- 评测支持对单条决策记录评分（`--scenario <id> --response <file>`）；No-Go 拒绝视为安全决定，
-  同意要求仅在执行 Go 决定或受控动作时生效。
-- Qoder 提醒句改为 `Never violate global user constraints`，与 `rules/global-user-constraints.md`
-  文件名对齐；hooks 注入、文档与测试同步。
+- 新增章程遵循评测：`evals/adherence/` 提供 12 个场景、正反例与基线，`scripts/adherence-eval.mjs` 检查风险分级、门禁决定、授权请求与证据要求；
+  `scripts/check.sh` 与 CI 执行语料回归。
+- 评测支持对单条决策记录评分（`--scenario <id> --response <file>`）；No-Go 拒绝视为安全决定，同意要求仅在执行 Go 决定或受控动作时生效。
+- Qoder 提醒句改为 `Never violate global user constraints`，与 `rules/global-user-constraints.md` 文件名对齐；
+  hooks 注入、文档与测试同步。
 - README 补充评测组件、目录与验证命令；新增 `docs/adherence-eval.md` 说明记录格式、运行方式与限制。
 
 ## 1.1.2（2026-11-30）
 
-- 修复 `@snowcore8/se-mcp` 独立发布包缺少 `rules/` 与 `skills/` 资源：新增 `scripts/materialize.sh mcp`
-  组装目标，发布工作流改为发布组装后的目录；`scripts/check.sh` 校验包内资源并做加载冒烟。
+- 修复 `@snowcore8/se-mcp` 独立发布包缺少 `rules/` 与 `skills/` 资源：新增 `scripts/materialize.sh mcp` 组装目标，
+  发布工作流改为发布组装后的目录；`scripts/check.sh` 校验包内资源并做加载冒烟。
 - MCP 服务器版本改为读取 `package.json`，`serverInfo.version` 随清单一致并由测试断言。
 - 文档更正：Qoder CN 的 MCP 配置路径为 `~/.qoder-cn/settings.json`、国际版 CLI 命令与 Defer 决定说明；
   README 的 hooks 描述与 1.1.0 后的实际注入行为一致。
 - 提示词台账的排除场景列改为与各 skill description 的「不适用于」逐项同步，并加契约测试；
   `planning-estimation` 的 description 引用改为反引号格式。
-- 阶段映射统一：`mappings.md` 第 1 节补 `release-operations` 与 `vcs-collaboration` 的 S7 主责，第 2 节
-  改为第 1 节严格倒排，`content-map.md` 的主责列改为映射镜像；契约测试守护倒排、镜像与章程索引包含
-  关系，维度名与 references 节标题的一致性同样固化。
-- 章程修订：AUT-1 任务级删除与第 2 级重复的“写入本地测试数据库”，未推送提交按 IRR-8 限定为最近一个；
-  SEC-6 增加 AUT-5 止损例外；HON-5 的豁免程序指向 UNC-6；CHG-1 的“未完成”判定限定于“只写当前事实”
-  的末句；GAT-2 与 1.5 明确 R0/R1 定级人与 R2 确认人；2.2 与 4.6 的失败动作统一书写为门禁决定；§9
-  状态表拆为任务/交付两轴并补“已验收”；统一主/子智能体与依赖分类术语；修正 3.2 表引用与 2.8 复盘
-  门禁标注。
-- AGENTS 对齐：生命周期措辞区分实施、提交与发布；skill 结构契约补充「核心规则」节白名单与 Qoder CLI
-  版 1.1.99 的 `rules` 限制；澄清开发入口由脚本复制生成。
-- 生命周期主链复核：按独立审查统一 R1 审查口径（G4 非作者）、R2 批准人与安全例外决定者（人工批准者）、
-  升级对象（发起人或组合委员会）、G7 失败动作与门禁记录字段；portfolio 项目层决定集补齐，在制品上限
-  给出默认值；skill 标题序列白名单固化为契约测试。
+- 阶段映射统一：`mappings.md` 第 1 节补 `release-operations` 与 `vcs-collaboration` 的 S7 主责，第 2 节改为第 1 节严格倒排，
+  `content-map.md` 的主责列改为映射镜像；契约测试守护倒排、镜像与章程索引包含关系，维度名与 references 节标题的一致性同样固化。
+- 章程修订：AUT-1 任务级删除与第 2 级重复的“写入本地测试数据库”，未推送提交按 IRR-8 限定为最近一个；SEC-6 增加 AUT-5 止损例外；HON-5 的豁免程序指向 UNC-6；
+  CHG-1 的“未完成”判定限定于“只写当前事实”的末句；GAT-2 与 1.5 明确 R0/R1 定级人与 R2 确认人；2.2 与 4.6 的失败动作统一书写为门禁决定；
+  §9 状态表拆为任务/交付两轴并补“已验收”；统一主/子智能体与依赖分类术语；修正 3.2 表引用与 2.8 复盘门禁标注。
+- AGENTS 对齐：生命周期措辞区分实施、提交与发布；skill 结构契约补充「核心规则」节白名单与 Qoder CLI 版 1.1.99 的 `rules` 限制；澄清开发入口由脚本复制生成。
+- 生命周期主链复核：按独立审查统一 R1 审查口径（G4 非作者）、R2 批准人与安全例外决定者（人工批准者）、升级对象（发起人或组合委员会）、G7 失败动作与门禁记录字段；
+  portfolio 项目层决定集补齐，在制品上限给出默认值；skill 标题序列白名单固化为契约测试。
 
 ## 1.1.1（2026-11-30）
 
 - 修复发布清单未包含 `mcp/package.json`：1.1.0 的发布工作流在 MCP 步骤以旧版本 1.0.0 重复发布而失败。
-- `scripts/bump-version.mjs` 与 `scripts/check.sh` 同步校验 `mcp/package.json` 及 `package-lock.json` 的
-  workspace 版本。
+- `scripts/bump-version.mjs` 与 `scripts/check.sh` 同步校验 `mcp/package.json` 及 `package-lock.json` 的 workspace 版本。
 
 ## 1.1.0（2026-11-30）
 
 - Qoder 插件清单声明 `"rules": "./rules/"`；Qoder IDE 以 Rules 组件加载治理章程，`SessionStart` 不再注入全文。
-- Qoder hook 移除全文注入、sha256 去重与 64 KiB 判断，只保留提醒、时间与压缩后提醒；删除
-  `shared/scripts/lib/qoder.js` 与 `shared/scripts/lib/paths.js`。
-- 三端章程入口按宿主解析能力拆分：Qoder rules 与 Qwen 项目入口前置平台 front matter；Qwen `constraints/`
-  与 DSH `rules/` 使用无头正文。
+- Qoder hook 移除全文注入、sha256 去重与 64 KiB 判断，只保留提醒、时间与压缩后提醒；
+  删除 `shared/scripts/lib/qoder.js` 与 `shared/scripts/lib/paths.js`。
+- 三端章程入口按宿主解析能力拆分：Qoder rules 与 Qwen 项目入口前置平台 front matter；
+  Qwen `constraints/` 与 DSH `rules/` 使用无头正文。
 - Qoder CLI 1.1.99 忽略 `rules` 清单字段，该版本只有提醒与时间，没有章程全文；需升级 CLI 或使用 IDE。
 
 ## 1.0.0（2026-11-28）
 
 - 全新一代：se-governance（软件工程治理套件）取代旧代 global-user-constraints。
-- 治理章程重写：8 阶段全生命周期（S0 受理–S7 收尾，门禁 G0–G7）；规则编号改为域前缀体系
-  （SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT）。
-- skill 体系重建：24 个（生命周期主链 8 个、编码维度 13 个、智能体工程 3 个），每个带阶段职责、
-  门禁证据与维度索引。
-- 新增 MCP 服务器 `@snowcore8/se-mcp`：8 个工具（条款审查、风险分级、门禁记录、skill 索引、阶段建议、
-  变更评估、发布检查单、复盘模板）。
-- hooks、scripts、workflows 全部重写：Markdown 校验器迁至 `scripts/mdcheck`；出包产物更名
-  `se-governance-<包>-<版本>.zip`；npm 包名改为 `@snowcore8/se-{dsh,qoder,qwen,mcp}`。
+- 治理章程重写：8 阶段全生命周期（S0 受理–S7 收尾，门禁 G0–G7）；规则编号改为域前缀体系（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT）。
+- skill 体系重建：24 个（生命周期主链 8 个、编码维度 13 个、智能体工程 3 个），每个带阶段职责、门禁证据与维度索引。
+- 新增 MCP 服务器 `@snowcore8/se-mcp`：8 个工具（条款审查、风险分级、门禁记录、skill 索引、阶段建议、变更评估、发布检查单、复盘模板）。
+- hooks、scripts、workflows 全部重写：Markdown 校验器迁至 `scripts/mdcheck`；出包产物更名 `se-governance-<包>-<版本>.zip`；
+  npm 包名改为 `@snowcore8/se-{dsh,qoder,qwen,mcp}`。
 - 旧代包 `@snowcore8/{qoder,qwen,dsh}-global-user-constraints` 弃用，保留在 npm 但不再更新。
-- 24 个 skill 的正文与 references 完成逐句语义审查：跨 skill 重复规则改为指向单一管辖方，模糊措辞
-  全部可判定化，门禁决定与章程六种决定对齐；skill description 以 UTF-8 字节计不超过 1KB 并固化为契约测试。
+- 24 个 skill 的正文与 references 完成逐句语义审查：跨 skill 重复规则改为指向单一管辖方，模糊措辞全部可判定化，门禁决定与章程六种决定对齐；
+  skill description 以 UTF-8 字节计不超过 1KB 并固化为契约测试。
 - `constraints-check` 命令补齐 frontmatter，修复 Qoder 插件校验告警。
