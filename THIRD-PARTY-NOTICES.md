@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | markdown-it-py | 4.3.0 | MIT | `scripts/mdcheck/check.py` 的 Markdown 格式校验 |
 | ruff | 0.17.6 | MIT | `scripts/check.sh` 的 Python lint 与格式校验 |
-| coverage | 7.17.5 | Apache-2.0 | `scripts/check.sh` 的分支覆盖率门禁 |
+| coverage | 7.17.5 | Apache-2.0 | `scripts/check.sh` 的分支覆盖率检查 |
 | pip-audit | 2.10.1 | Apache-2.0 | `scripts/check.sh` 的 Python 依赖漏洞审计 |
 
 这些依赖不随插件包分发，也不进入任何制品。其余涉及的外部工具（Qoder、Qwen Code、
