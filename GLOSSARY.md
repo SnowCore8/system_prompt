@@ -9,7 +9,7 @@
 | 门禁（G0–G7） | 阶段出口的决策点，只判断证据是否足以进入下一阶段 |
 | 风险级别（R0/R1/R2） | 轻量 / 标准 / 关键三级，决定门禁裁剪、工件厚度与批准权限 |
 | 门禁决定 | Go、Conditional Go、Hold、Recycle、No-Go；组合层另用 Defer |
-| 规则域 | 全局用户约束条款的十个域：SEC 保密、AUT 授权、IRR 不可逆、HON 诚实、INT 意图、GAT 门禁、EXE 执行、CHG 变更、UNC 不确定、OUT 输出 |
+| 规则域 | 全局用户约束条款的六个族：SEC 保密、AUT 授权、IRR 不可逆、HON 诚实、INT 意图、GAT 门禁。OUT 输出契约在 `prompt-engineering` 的 `references/output-contract.md`，PLC 生命周期规则在 `project-lifecycle` 的核心规则节。 |
 | 证据 | 可被复核的测试输出、审查结论、演练记录、指标或明确批准 |
 | 工件 | 阶段产生的记录、计划、设计、证据或报告，有唯一权威归属与负责人 |
 | 度量 | 判断结果、流动、质量、运维、治理或能力的可复核数据 |

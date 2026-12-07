@@ -9,7 +9,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、十大规则域（SEC/AUT/IRR/HON/INT/GAT/EXE/CHG/UNC/OUT） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
+| 全局用户约束 | 8 阶段（S0–S7）与 8 门禁（G0–G7）、风险三级（R0/R1/R2）、六大规则族（SEC/AUT/IRR/HON/INT/GAT） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 19 个，覆盖生命周期主链、编码维度与智能体工程 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量门禁、版本同步、性能基准、Markdown 校验器 | `scripts/` |
