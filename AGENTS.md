@@ -28,7 +28,6 @@
 - 插件包内容（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`）与项目内容
   （`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）分开修改、分开提交；
   不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
-- `old/` 是旧代归档，只作参考素材，不得修改，不参与构建与分发。
 
 ## 生命周期
 
