@@ -16,7 +16,6 @@ coverage/
 *.pem
 *.key
 se-governance-*.sha256
-/global-user-constraints-*/
 /dist/
 *.tgz
 .ruff_cache/
