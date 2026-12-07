@@ -94,7 +94,6 @@ scripts/check.sh             # 全量校验
 | `docs/` | 内容地图、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
 | `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |
-| `old/` | 旧代内容归档（仅参考，不参与构建与分发） |
 
 ## 安全、许可与变更
 
