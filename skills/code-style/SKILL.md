@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: 当项目缺少 formatter/linter 配置、代码风格不一致、依赖版本失控、配置层级不清，或错误与日志策略缺失时加载。
+description: 当项目缺少 formatter/linter 配置、代码风格不一致、依赖版本失控、配置层级不清，或错误与日志策略缺失时，必须加载本 skill。
 argument-hint: '[文件路径或目录]'
 ---
 

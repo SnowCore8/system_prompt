@@ -1,6 +1,6 @@
 ---
 name: implementation
-description: 当需要拆分提交、保持增量可运行、判断修复与重构边界，或选择安全重构手法时加载。
+description: 当需要拆分提交、保持增量可运行、判断修复与重构边界，或选择安全重构手法时，必须加载本 skill。
 argument-hint: '[改动、提交、重构或范围]'
 ---
 

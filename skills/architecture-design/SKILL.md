@@ -1,6 +1,6 @@
 ---
 name: architecture-design
-description: 当项目需要划定模块边界、确定分层与依赖方向、设计数据流、选择或更换框架，或编写 ADR 时加载。
+description: 当项目需要划定模块边界、确定分层与依赖方向、设计数据流、选择或更换框架，或编写 ADR 时，必须加载本 skill。
 argument-hint: '[模块、分层或架构决策]'
 ---
 

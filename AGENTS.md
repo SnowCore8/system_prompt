@@ -40,7 +40,7 @@
 - skill 真源为 `skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 必须一致。
 - `SKILL.md` 二级标题按序：触发信号 → 管辖范围 → 边界排除 → 效力层级 → 编码约束 → 维度索引 → 参考资料。
   除这七节外不得插入其他二级节；不得出现生命周期定位、门禁证据、阶段、风险级别、角色或工件章节。
-- frontmatter `description` 只写触发条件，必须包含“时加载”，不得写覆盖范围、排除边界或管理术语；
+- frontmatter `description` 只写触发条件，必须包含“必须加载本 skill”，不得写覆盖范围、排除边界或管理术语；
   不得超过 1024 字节，且不得互相重复。
 - 维度索引的行必须与 references 文件的编号节一致；详情列只指向本 skill 的 `references/`。
 - 正文与 references 之间、跨 skill 之间不得有逐字重复段落；不得出现历史性措辞

@@ -1,6 +1,6 @@
 ---
 name: comments
-description: 当项目需要约定注释写法、清理误导性或过时注释，或配置注释工具与 lint 时加载。
+description: 当项目需要约定注释写法、清理误导性或过时注释，或配置注释工具与 lint 时，必须加载本 skill。
 argument-hint: '[文件路径或符号]'
 ---
 

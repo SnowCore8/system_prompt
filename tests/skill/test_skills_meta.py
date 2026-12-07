@@ -63,11 +63,12 @@ class SkillsMetaTest(unittest.TestCase):
                 self.assertTrue(hint, "缺少 argument-hint")
                 self.assertRegex(hint, HINT)
 
-    def test_description_states_trigger(self) -> None:
+    def test_description_states_mandatory_trigger(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
-                self.assertIn("时加载", description, "description 缺少触发条件")
+                self.assertIn("必须加载本 skill", description, "description 缺少必须加载的触发条件")
+                self.assertNotIn("时加载", description, "description 应使用必须加载，不使用时加载")
                 for term in ("管辖", "不适用于", "生命周期", "门禁", "阶段", "风险级别", "角色", "工件", "度量"):
                     self.assertNotIn(term, description, f"description 不得含{term}")
                 self.assertNotRegex(description, r"覆盖[^。；]+；", "description 不得写覆盖范围")

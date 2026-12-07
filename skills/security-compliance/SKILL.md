@@ -1,6 +1,6 @@
 ---
 name: security-compliance
-description: 当项目需要识别威胁、处理凭据、引入依赖、响应漏洞，或处理许可证、PII 与披露时加载。
+description: 当项目需要识别威胁、处理凭据、引入依赖、响应漏洞，或处理许可证、PII 与披露时，必须加载本 skill。
 argument-hint: '[路径或功能范围]'
 ---
 

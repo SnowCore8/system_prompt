@@ -1,6 +1,6 @@
 ---
 name: api-data
-description: 当项目需要定义或变更 API 契约、资源结构、错误码、分页、幂等、授权边界、schema 迁移或数据保留时加载。
+description: 当项目需要定义或变更 API 契约、资源结构、错误码、分页、幂等、授权边界、schema 迁移或数据保留时，必须加载本 skill。
 argument-hint: '[契约、端点、表或删除路径]'
 ---
 
