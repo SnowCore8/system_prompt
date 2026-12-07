@@ -27,8 +27,6 @@
 - Qoder 全局用户约束全文只由插件 Rules 组件承载，hook 不再注入全文；提醒由 `UserPromptSubmit`、
   `PreToolUse`、`SubagentStart` 与压缩后的 `SessionStart` 输出，时间由 `inject-clock.js` 另行输出，
   两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
-  Qoder CLI 1.1.99 的 `plugins validate` 仍把 `rules` 报为未知清单字段并忽略，该版本没有全局用户约束全文，
-  需升级或使用 IDE。
 
 ## 路径与去重
 
