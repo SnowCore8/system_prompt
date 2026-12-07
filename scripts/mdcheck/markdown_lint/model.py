@@ -301,6 +301,8 @@ class Doc:
             body = line.lstrip()
             if re.match(r"^(?:-{3,}|\*{3,}|_{3,})$", body):
                 continue
+            if body.startswith("**"):
+                continue
             if re.match(r"^[-+]\d", body) or re.match(r"^--?[A-Za-z]", body):
                 continue
             if re.match(r"^[*_]\S.*[*_]$", body):

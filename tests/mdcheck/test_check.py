@@ -160,6 +160,9 @@ class ListTest(unittest.TestCase):
             "MD-LIST-SPACE", rules_of("# 标题\n\n- 上一条。\n\n---\n\n- 下一条。\n")
         )
 
+    def test_bold_paragraph_at_line_start_is_not_a_list(self):
+        self.assertNotIn("MD-LIST-SPACE", rules_of("# 标题\n\n**关键结论**：正文。\n"))
+
     def test_mixed_marker_same_run(self):
         self.assertIn("MD-LIST-MARKER", rules_of("# 标题\n\n- a\n* b\n"))
 
@@ -1089,6 +1092,11 @@ class EmphasisSpacingTest(unittest.TestCase):
 
     def test_normal_emphasis_not_reported(self):
         self.assertNotIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", "**粗** 文字")))
+
+    def test_inline_code_adjacent_not_reported(self):
+        self.assertNotIn(
+            "MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", "- **`TODO` 表示有负责人**，带 issue。"))
+        )
 
     def test_code_span_ignored(self):
         self.assertNotIn("MD-EMPHASIS-SPACE", rules_of(text_of("# 标题", "", chr(96) + "** 粗 **" + chr(96))))

@@ -6,7 +6,11 @@ import re
 
 from markdown_lint.constants import BLOCK_START_RE
 from markdown_lint.model import Doc, Heading
-from markdown_lint.text import split_row_cells, strip_inline_code, strip_quote_prefix
+from markdown_lint.text import (
+    mask_inline_code,
+    split_row_cells,
+    strip_quote_prefix,
+)
 
 BLOCK_BEFORE_LABELS = {
     "heading_open": "标题",
@@ -187,7 +191,7 @@ def find_emphasis_spacing(doc: Doc) -> list[tuple[int, str]]:
     for i, line in enumerate(doc.raw, 1):
         if i in skip:
             continue
-        text = strip_inline_code(line)
+        text = mask_inline_code(line)
         for marker in ("**", "__", "~~"):
             positions: list[int] = []
             index = 0
