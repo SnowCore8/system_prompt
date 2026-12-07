@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill 结构契约：解剖、维度索引、去重与编码约束边界。
+"""skill 结构契约：解剖、维度索引、去重与摘要要求。
 
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
