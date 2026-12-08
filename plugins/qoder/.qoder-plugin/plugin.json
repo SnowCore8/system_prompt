@@ -1,7 +1,7 @@
 {
   "name": "se-governance",
   "displayName": "软件工程编码约束套件",
-  "version": "4.0.3",
+  "version": "4.0.4",
   "description": "Qoder 插件：以插件 rules 提供全局用户约束；UserPromptSubmit 提醒与时间；压缩后恢复；十五个编码 skill 与编码约束审查命令。",
   "author": {
     "name": "SnowCore8"
