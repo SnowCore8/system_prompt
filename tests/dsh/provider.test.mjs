@@ -257,21 +257,22 @@ test('sha256 returns a stable hex digest', () => {
 })
 
 test('userInstructionFiles returns only the two user-level AGENTS.md candidates', () => {
+  // 期望值与实现同样经 path.resolve：win32 下解析根相对路径会补当前盘符，join 不会。
   assert.deepEqual(userInstructionFiles({ DSH_HOME: '/dsh-home', DSH_AGENTS_HOME: '/agents-home' }, '/home/tester'), [
-    path.join('/dsh-home', 'AGENTS.md'),
-    path.join('/agents-home', 'AGENTS.md'),
+    path.join(path.resolve('/dsh-home'), 'AGENTS.md'),
+    path.join(path.resolve('/agents-home'), 'AGENTS.md'),
   ])
   assert.deepEqual(userInstructionFiles({}, '/home/tester'), [
-    path.join('/home/tester', '.dsh', 'AGENTS.md'),
-    path.join('/home/tester', '.agents', 'AGENTS.md'),
+    path.join(path.resolve('/home/tester/.dsh'), 'AGENTS.md'),
+    path.join(path.resolve('/home/tester/.agents'), 'AGENTS.md'),
   ])
   assert.deepEqual(userInstructionFiles({ DSH_HOME: '~/dsh-home', DSH_AGENTS_HOME: '~/agents-home' }, '/home/tester'), [
     path.resolve('/home/tester/dsh-home/AGENTS.md'),
     path.resolve('/home/tester/agents-home/AGENTS.md'),
   ])
   assert.deepEqual(userInstructionFiles({ DSH_HOME: '   ' }, '/home/tester'), [
-    path.join('/home/tester', '.dsh', 'AGENTS.md'),
-    path.join('/home/tester', '.agents', 'AGENTS.md'),
+    path.join(path.resolve('/home/tester/.dsh'), 'AGENTS.md'),
+    path.join(path.resolve('/home/tester/.agents'), 'AGENTS.md'),
   ])
 })
 
