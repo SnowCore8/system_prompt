@@ -57,7 +57,7 @@ qwen extensions install se-governance-qwen-<version>.zip
 
 ## 开发与验证
 
-开发与校验需要 `python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 22/24 的组合上运行校验。
+开发与校验需要 `python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 24 的组合上运行校验。
 
 ```bash
 python3 -m pip install --require-hashes -r requirements-dev.txt
