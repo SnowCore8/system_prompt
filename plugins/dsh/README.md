@@ -15,18 +15,23 @@ DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt
 
 ## 安装
 
-在 DSH 左侧栏打开 **Plugins**（插件管理）页，搜索 `@snowcore8/se-dsh` 并点击安装；或在智能体会话中使用 `plugin_manager` 工具：
+通过 pnpm 安装到 `web` profile：
 
-```
-plugin_manager install_bundle
-  target: "@snowcore8/se-dsh@<version>"
+```bash
+pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>
 ```
 
 本地目录安装：
 
+```bash
+pnpm dsh plugin --profile web add ./se-dsh
+```
+
+安装后，bundle 需要被选中才能生效：在 DSH 左侧栏打开 **Plugins** 页，找到 `@snowcore8/se-dsh` 并点击启用；或在智能体会话中使用 `plugin_manager install_bundle` 工具：
+
 ```
 plugin_manager install_bundle
-  target: "./se-dsh"
+  target: "@snowcore8/se-dsh@<version>"
 ```
 
 运行版 DSH 必须满足 `engines.dsh`（`^0.2.3-alpha.3`）。
