@@ -9,6 +9,12 @@
 - 移除 npm 发布后的即时 `npm view` 校验：registry 索引传播延迟会让已成功的发布被判失败；发布成功以 `npm publish` 退出码为准。
 - 4.0.2 的 npm 发布与 GitHub Release 状态以 registry 为准；4.0.3 重新发布。
 
+## 4.0.4（2026-12-08）
+
+### 4.0.4 修复
+
+- 修正 DSH 安装文档：`dsh plugin add` 只把包拉进 profile 的 node_modules，不会注册 bundle。正确的安装方式是在 DSH 的 **Plugins** 页搜索并安装，或使用 `plugin_manager install_bundle` 工具。
+
 ## 4.0.2（2026-12-08）
 
 ### 4.0.2 修复
