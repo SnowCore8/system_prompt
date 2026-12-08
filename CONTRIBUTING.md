@@ -55,7 +55,7 @@
 
 ## 校验与打包
 
-- 环境：`python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 22/24 的组合上运行校验。
+- 环境：`python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 24 的组合上运行校验。
 - 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由 `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12 重新生成。JS 工具链用 `npm ci` 安装。
 - 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 个 skill 结构契约、校验器/hooks 测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。

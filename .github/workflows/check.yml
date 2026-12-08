@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ['3.12', '3.14']
-        node: ['22', '24']
+        node: ['24']
     name: check (Python ${{ matrix.python }}, Node ${{ matrix.node }})
     steps:
       # fetch-depth 0：gitleaks 需要完整历史做历史机密扫描。
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - name: 安装 JS 开发依赖
         run: npm ci
