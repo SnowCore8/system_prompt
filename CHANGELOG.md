@@ -15,6 +15,12 @@
 
 - 修正 DSH 安装文档：`dsh plugin add` 只把包拉进 profile 的 node_modules，不会注册 bundle。正确的安装方式是在 DSH 的 **Plugins** 页搜索并安装，或使用 `plugin_manager install_bundle` 工具。
 
+## 4.0.5（2026-12-08）
+
+### 4.0.5 修复
+
+- 修正 DSH 安装命令格式：正确命令是 `pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>`，不是 `dsh plugin --profile PROFILE add ...`。
+
 ## 4.0.2（2026-12-08）
 
 ### 4.0.2 修复
