@@ -18,7 +18,7 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 | `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；时间读数不进入子代理 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾时不留残留状态 |
 
-- hook 用 `node`（CI 覆盖 Node 22/24），超时 10 秒；payload 非法或事件不支持时静默退出 0。
+- hook 用 `node`（CI 覆盖 Node 24），超时 10 秒；payload 非法或事件不支持时静默退出 0。
 - 约束提醒与时间注入相互独立：提醒脚本不输出时间，时间脚本不输出提醒。
 - 时间读数与 DSH `time-context` 一致：三行文本、turn 与 step、两种耗时基线；同一会话默认 10 分钟节流，`SE_TIME_REFRESH_MS=0` 时每个合格步骤都注入。
 

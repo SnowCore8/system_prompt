@@ -12,7 +12,7 @@ Qwen Code 扩展：`contextFileName` 随每个请求发送全局用户约束全�
 
 - 项目 `.qwen/rules` 与扩展 `contextFileName` 同时启用时宿主不去重，会重复；二选一。
 - Qwen 不提供插件数据目录，时间 hook 不落盘、不做节流：turn 与 step 恒为 1，耗时报告 `unavailable`。
-- hook 用 `node`（CI 覆盖 Node 22/24），超时 10 秒；payload 非法或事件不在范围内时静默退出 0。
+- hook 用 `node`（CI 覆盖 Node 24），超时 10 秒；payload 非法或事件不在范围内时静默退出 0。
 
 ## 命令
 
