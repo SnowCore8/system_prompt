@@ -211,3 +211,9 @@
 - 旧代包 `@snowcore8/{qoder,qwen,dsh}-global-user-constraints` 弃用，保留在 npm 但不再更新。
 - 24 个 skill 的正文与 references 完成逐句语义审查：跨 skill 重复规则改为指向单一管辖方，模糊措辞全部可判定化，门禁决定与章程六种决定对齐；skill description 以 UTF-8 字节计不超过 1KB 并固化为契约测试。
 - `constraints-check` 命令补齐 frontmatter，修复 Qoder 插件校验告警。
+
+## 4.0.6（2026-12-08）
+
+### 4.0.6 修复
+
+- 移除 workflow 中的 `environment: release` 以避免审批阻塞导致工作流长期卡在 queued。
