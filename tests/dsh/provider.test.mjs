@@ -113,7 +113,10 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SOURCE, 'bundled')
   assert.equal(SECTION_NAME, 'se-governance')
   assert.equal(SECTION_ORDER, 400)
-  assert.equal(REMINDER, 'Never violate **global user constraints**. Any violation is a task failure.')
+  assert.equal(
+    REMINDER,
+    'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.',
+  )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
   assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
 })

@@ -13,7 +13,7 @@ Qoder 插件：以插件包 `rules/` 提供全局用户约束（Qoder IDE 作为
 | 事件 | 注入内容 | 作用 |
 |---|---|---|
 | `SessionStart`（`matcher: compact`） | 一句全局用户约束提醒（`inject-constraints.js`） | 压缩后恢复提醒 |
-| `UserPromptSubmit` | `Never violate **global user constraints**. Any violation is a task failure.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局用户约束与时间基准 |
+| `UserPromptSubmit` | `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局用户约束与时间基准 |
 | `PreToolUse` | 同一提醒；同一三行读数，分两条注入 | 每次工具调用前重申，覆盖工具结果返回后的下一次思考 |
 | `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；时间读数不进入子代理 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾时不留残留状态 |

@@ -9,7 +9,8 @@
 
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
-const REMINDER = 'Never violate **global user constraints**. Any violation is a task failure.';
+const REMINDER =
+  'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.';
 
 // 宿主在模型思考前触发且支持 additionalContext 的事件。
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);

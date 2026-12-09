@@ -7,7 +7,7 @@ Qwen Code 扩展：`contextFileName` 随每个请求发送全局用户约束全�
 | 事件或机制 | 注入内容 | 作用 |
 |---|---|---|
 | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 | 每个请求都可用的规则依据 |
-| `UserPromptSubmit` | `Never violate **global user constraints**. Any violation is a task failure.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入；包进 `<qwen:user-prompt-submit-context>` 标签 | 每轮请求的约束与时间基准 |
+| `UserPromptSubmit` | `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入；包进 `<qwen:user-prompt-submit-context>` 标签 | 每轮请求的约束与时间基准 |
 | skills 注册 | `name` 与 `description` 索引 | 按请求加载对应编码规范 |
 
 - 项目 `.qwen/rules` 与扩展 `contextFileName` 同时启用时宿主不去重，会重复；二选一。

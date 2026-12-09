@@ -14,7 +14,8 @@ import {
   runHook,
 } from './helpers.js';
 
-const REMINDER = 'Never violate **global user constraints**. Any violation is a task failure.';
+const REMINDER =
+  'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.';
 
 describe('inject-constraints.js', () => {
   it('UserPromptSubmit 只输出固定提醒', async () => {
