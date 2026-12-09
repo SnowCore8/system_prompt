@@ -19,7 +19,7 @@
 
 ## 支持的版本
 
-安全修复只进入 `master` 最新提交，并按 SemVer 发布新的 patch 版本（版本规则与发布流程见 [docs/release.md](docs/release.md)）。仓库不维护其他版本分支；已发布版本的问题通过新版本修复，不复用已发布的版本号或重打同一个 tag。旧代包（`@snowcore8/*-global-user-constraints`）已弃用，不再提供安全修复。
+安全修复只进入 `master` 最新提交，并按 SemVer 发布新的 patch 版本（版本规则与发布流程见 [docs/release.md](docs/release.md)）。仓库不维护其他版本分支；已发布版本的问题通过新版本修复，不复用已发布的版本号或重打同一个 tag。
 
 ## 报告漏洞
 

@@ -8,7 +8,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 五组用户不变量（SEC/AUT/IRR/HON/INT）与编码约束总则（COD-1–COD-5） | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；随插件注入） |
 | skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量校验、版本同步、性能基准、Markdown 校验器 | `scripts/` |
@@ -26,7 +26,7 @@
 | 交付文档 | `documentation` |
 | 智能体工程 | `prompt-engineering`、`mcp-engineering` |
 
-每个 skill 的职责边界见其 `SKILL.md` 的「管辖范围」与「边界排除」；跨 skill 分工见 [docs/content-map.md](docs/content-map.md)。
+每个 skill 的职责边界见其 `SKILL.md` 的「概述」与「何时使用」；跨 skill 分工见 [docs/content-map.md](docs/content-map.md)。
 
 ## 安装
 
@@ -34,7 +34,7 @@
 |---|---|
 | Qoder | `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
 | Qwen Code | 下载 zip 后 `qwen extensions install se-governance-qwen-<version>.zip` |
-| DSH | `pnpm dsh plugin --profile web add @snowcore8/se-dsh@4.0.5`（要求 `^0.2.3-alpha.3`）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
+| DSH | `pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>`（要求 `^0.2.3-alpha.3`）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
 
 Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
 
@@ -53,8 +53,6 @@ curl -fLO https://cdn.jsdelivr.net/npm/@snowcore8/se-qwen@<version>/se-governanc
 qwen extensions install se-governance-qwen-<version>.zip
 ```
 
-旧包（`@snowcore8/{qoder,qwen,dsh}-global-user-constraints`）已弃用，保留在 npm 但不再更新。
-
 ## 开发与验证
 
 开发与校验需要 `python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 24 的组合上运行校验。
@@ -66,7 +64,7 @@ scripts/assemble.sh dev      # 生成三端开发入口（不提交）
 scripts/check.sh             # 全量校验
 ```
 
-`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 结构契约、hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
+`scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 写法契约、hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
 ## 目录
 
