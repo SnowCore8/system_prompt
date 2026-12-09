@@ -42,6 +42,7 @@ description: 约定缺陷报告、复现、二分定位、根因分析、最小�
 - 针对同一问题的第二个补丁仍然失败时停止打补丁，回到根因定位。
 - 二分缩小范围：用 git bisect、日志、断点或插桩把范围减半，每步记录已排除事项；收敛到单个函数或语句后方可修改，并把证据写入修复说明。
 - 最小修复：只改根因所需的最小代码；提交拆分依 `implementation`。
+- 修复方案按代价维度清单评估（安全、正确性、稳定性、性能、内存、功耗、启动、磁盘与网络、可维护性、可观测性、依赖面、可回滚性），任一维度显著恶化的，换方案或如实报告；清单见 `references/cost-dimensions.md`。
 - 审查者发现修复 diff 混有无关改动的，驳回并要求拆分。
 
 ### 工具纪律
@@ -64,4 +65,5 @@ description: 约定缺陷报告、复现、二分定位、根因分析、最小�
 - `references/bisection.md`：二分定位缺陷范围时阅读。
 - `references/root-cause.md`：区分根因与触发条件时阅读。
 - `references/minimal-fix.md`：实施最小修复与回归验证时阅读。
+- `references/cost-dimensions.md`：评估修复方案的代价维度时阅读。
 - `references/tools.md`：使用日志、调试器与 profiler 时阅读。
