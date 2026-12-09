@@ -62,7 +62,7 @@ class SkillsMetaTest(unittest.TestCase):
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
-                self.assertIn("使用本 skill", description, "description 缺少「使用本 skill」触发条件")
+                self.assertIn("必须加载本 skill", description, "description 缺少「必须加载本 skill」触发条件")
                 self.assertTrue(description.endswith("。"), "description 应以句号结束")
 
     def test_descriptions_are_distinct(self) -> None:

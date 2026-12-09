@@ -6,7 +6,7 @@
 
 - 本仓库是软件工程编码约束插件包 **se-governance**：一份全局用户约束 + 15 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder、Qwen 与 DSH 三端。
 - 全局用户约束是唯一最高准则，见 [rules/global-user-constraints.md](rules/global-user-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引。
-- 编码规则由 15 个 skill 唯一管辖；仓库只维护编码约束与工程工具。
+- 编码规则由 15 个 skill 唯一管辖；对应需求触发时必须强制加载对应 skill，不得跳过——skill 是快速迭代开发的刚需约束。仓库只维护编码约束与工程工具。
 - 多端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；安全、授权与不可逆约束优先于进度。
 - **skill 与 rules 一律使用社区公认 Claude Code skill/rules 写法**：frontmatter 只留 `name` 与 `description`、祈使句要点、无条文编号、references 渐进披露；不得引入项目私有编号、七节结构或其他变体。
@@ -30,7 +30,7 @@
 
 - 始终使用社区公认 Claude Code skill 写法，本节即该写法的落地约定；新写或改写 skill 与 rules 均不得改用其他体例。
 - skill 真源为 `skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 必须一致。
-- frontmatter 只保留 `name` 与 `description`；`description` 写明管辖范围与触发条件，含「当……时使用本 skill」，不超过 1024 字符；15 条互不相同。
+- frontmatter 只保留 `name` 与 `description`；`description` 写明管辖范围与触发条件，含「当……时必须加载本 skill」，不超过 1024 字符；15 条互不相同。
 - `SKILL.md` 正文按序：`# 标题` → 概述 → `## 何时使用` → `## 核心规则`（`###` 主题小节）→ `## 工作流程`（可选）→ `## 参考资料`。
 - 规则一行一条祈使句要点，禁止项与失败后果用粗体；不编条文号。
 - `references/` 文件自包含、无深链；正文与 references 之间、跨 skill 之间不得有逐字重复段落。
