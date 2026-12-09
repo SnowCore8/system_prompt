@@ -143,8 +143,8 @@ describe('约束注入配置', () => {
     assert.deepEqual(manifest.contextFileName, ['constraints/global-user-constraints.md']);
   });
 
-  it('Qoder 清单不再声明插件 rules 组件', () => {
+  it('Qoder 清单声明插件 rules 组件', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_QODER, 'utf-8'));
-    assert.equal('rules' in manifest, false);
+    assert.equal(manifest.rules, './rules/');
   });
 });

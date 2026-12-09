@@ -8,7 +8,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；Qoder 由 `SessionStart` hook 注入，Qwen 由 `contextFileName` 注入） |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入，Qwen 由 `contextFileName` 注入） |
 | skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | scripts | 组装、出包、全量校验、版本同步、性能基准、Markdown 校验器 | `scripts/` |
@@ -44,7 +44,7 @@ qoderclicn plugins install \
   --scope user
 ```
 
-Qoder 的全局用户约束全文由 `SessionStart` hook 注入会话上下文；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
+Qoder 的全局用户约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）双路注入；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
 
 Qwen 的 zip 从同前缀 npm 包下载后安装：
 

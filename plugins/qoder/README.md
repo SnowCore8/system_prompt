@@ -1,10 +1,11 @@
 # se-governance（Qoder 插件）
 
-Qoder 插件：以 `SessionStart` hook 从包内 `rules/global-user-constraints.md` 读取全局用户约束全文并注入；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 15 个编码 skill 与编码约束审查命令。
+Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder CLI）双路提供全局用户约束全文；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 15 个编码 skill 与编码约束审查命令。
 
 ## Rules
 
-- Qoder CLI 不加载插件 rules 组件（清单 `rules` 字段被忽略），全文改由 `SessionStart` hook 读取包内 `rules/global-user-constraints.md` 并注入，`inject-constraints.js` 去掉 front matter 后输出正文。
+- 清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-user-constraints.md` 作为 Rules 组件注入系统提示词，front matter 的 `trigger: always_on` 使其始终生效。
+- Qoder CLI 不加载插件 rules 组件，全文改由 `SessionStart` hook 读取同一文件并注入会话上下文，`inject-constraints.js` 去掉 front matter 后输出正文；两路并存。
 - hook 注入进的是会话上下文，优先级低于系统提示词；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
 - 包内 rules 文件读取失败时退回固定提醒，不阻断会话。
 
@@ -29,4 +30,4 @@ Qoder 插件：以 `SessionStart` hook 从包内 `rules/global-user-constraints.
 ## 验证
 
 - 组装：`scripts/materialize.sh qoder /tmp/se-qoder`；校验：`qoderclicn plugins validate /tmp/se-qoder`。
-- 冒烟：安装后确认 `SessionStart` hook 注入全局用户约束全文。
+- 冒烟：安装后确认 Qoder IDE 加载 Rules 组件、Qoder CLI 由 `SessionStart` hook 注入全局用户约束全文。

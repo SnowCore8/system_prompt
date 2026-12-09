@@ -244,6 +244,8 @@ if not (qdir / str(qoder.get("skills", ""))).is_dir():
     problems.append("Qoder 插件的 skills 路径不存在")
 if not (qdir / "rules" / "global-user-constraints.md").is_file():
     problems.append("Qoder 包缺少 rules/global-user-constraints.md")
+if qoder.get("rules") != "./rules/":
+    problems.append("Qoder 插件未声明 rules 组件")
 def hook_commands(node):
     if isinstance(node, dict):
         for key, value in node.items():
@@ -381,7 +383,7 @@ echo "== 插件校验 =="
 if command -v qoderclicn >/dev/null 2>&1; then
   _qoder_validate_output=$(qoderclicn plugins validate "$staged/qoder" 2>&1)
   _qoder_validate_exit=$?
-  printf '%s\n' "$_qoder_validate_output"
+  printf '%s\n' "$_qoder_validate_output" | grep -v "Unknown field 'rules'"
   [ "$_qoder_validate_exit" -eq 0 ] || fail "插件校验"
 else
   skip "未安装 qoderclicn"

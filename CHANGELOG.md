@@ -6,7 +6,7 @@
 
 ### 未发布 修复
 
-- Qoder 插件不再依赖不被 Qoder CLI 加载的插件 rules 组件：清单移除 `rules` 字段，全局用户约束全文改由 `SessionStart` hook 读取包内 `rules/global-user-constraints.md` 并注入（会话上下文），`UserPromptSubmit`、`PreToolUse`、`SubagentStart` 继续注入固定提醒。
+- Qoder 插件保留插件 rules 组件（Qoder IDE 作为 Rules 组件加载）；Qoder CLI 不加载该组件，全局用户约束全文改由 `SessionStart` hook 读取包内 `rules/global-user-constraints.md` 并注入（会话上下文），`UserPromptSubmit`、`PreToolUse`、`SubagentStart` 继续注入固定提醒。
 
 ## 5.0.0（2026-12-09）
 
