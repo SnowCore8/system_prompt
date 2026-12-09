@@ -2,9 +2,9 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
-## 未发布
+## 5.0.1（2026-12-09）
 
-### 未发布 修复
+### 5.0.1 修复
 
 - Qoder 插件保留插件 rules 组件（Qoder IDE 作为 Rules 组件加载）；Qoder CLI 不加载该组件，全局用户约束全文改由 `SessionStart` hook 读取包内 `rules/global-user-constraints.md` 并注入（会话上下文，仅 CLI 环境即 `QODER_CLI`/`QODERCN_CLI` 标记存在时，IDE 不重复注入），`UserPromptSubmit`、`PreToolUse`、`SubagentStart` 继续注入固定提醒。
 
