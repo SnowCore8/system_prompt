@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill 结构契约：解剖、维度索引、去重与摘要要求。
+"""skill 写法契约：frontmatter、正文节序、参考资料链接与去重。
 
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -14,11 +14,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 H2 = re.compile(r"^## (.+)$", re.M)
-REQUIRED_SECTIONS = ("触发信号", "管辖范围", "边界排除", "效力层级", "编码约束", "维度索引", "参考资料")
+H3 = re.compile(r"^### (.+)$", re.M)
 MAX_DESCRIPTION_BYTES = 1024
-HINT = re.compile(r"\[[^\]]+\]")
-INDEX_HEADER = "| 编号 | 维度名 | 首条规则 | 详情 |"
-NUMBERED_HEADING = re.compile(r"^## (\d+)\.\s+(.+)$", re.M)
+ARTICLE = re.compile(r"第 [A-Z]{2,5}-\d+ 条")
+CLAUSE = re.compile(r"^[一二三四五六七八九十]+、", re.M)
+ITEM = re.compile(r"^（[一二三四五六七八九十]+）", re.M)
+
 
 def skill_files() -> list[Path]:
     return sorted(SKILLS.glob("*/SKILL.md"))
@@ -52,18 +53,16 @@ class SkillsMetaTest(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 self.assertEqual(frontmatter_of(path).get("name"), path.parent.name)
 
-    def test_argument_hint_uses_brackets(self) -> None:
+    def test_frontmatter_only_name_and_description(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                hint = frontmatter_of(path).get("argument-hint", "")
-                self.assertTrue(hint, "缺少 argument-hint")
-                self.assertRegex(hint, HINT)
+                self.assertEqual(set(frontmatter_of(path)), {"name", "description"}, "frontmatter 应只保留 name 与 description")
 
-    def test_description_states_mandatory_trigger(self) -> None:
+    def test_description_states_trigger(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 description = frontmatter_of(path).get("description", "")
-                self.assertIn("必须加载本 skill", description, "description 缺少必须加载的触发条件")
+                self.assertIn("使用本 skill", description, "description 缺少「使用本 skill」触发条件")
                 self.assertTrue(description.endswith("。"), "description 应以句号结束")
 
     def test_descriptions_are_distinct(self) -> None:
@@ -82,42 +81,39 @@ class SkillsMetaTest(unittest.TestCase):
     def test_required_sections_in_order(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                titles = tuple(H2.findall(body_of(path)))
-                self.assertEqual(titles, REQUIRED_SECTIONS, "二级标题序列不符合编码约束契约")
+                titles = H2.findall(body_of(path))
+                expected = ["何时使用", "核心规则", "参考资料"]
+                optional = ["何时使用", "核心规则", "工作流程", "参考资料"]
+                self.assertIn(titles, (expected, optional), "二级标题应为 何时使用 → 核心规则 → 参考资料，或其间插入 工作流程")
 
-    def test_dimension_index(self) -> None:
+    def test_core_rules_have_topic_subsections(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
                 body = body_of(path)
-                section = self._section(body, "维度索引")
-                self.assertIsNotNone(section, "缺少 维度索引 节")
-                self.assertIn(INDEX_HEADER, section, "维度索引表头不符")
-                rows = re.findall(r"^\|\s*(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|", section, re.M)
-                self.assertTrue(rows, "维度索引没有可解析的行")
-                numbers = [int(row[0]) for row in rows]
-                self.assertEqual(numbers, list(range(1, len(rows) + 1)), "维度编号不连续")
-                for number, name, rule, detail in rows:
-                    self.assertTrue(rule.strip().endswith("。"), "首条规则列应是一句规则")
-                    match = re.fullmatch(r"\s*`?references/([\w./-]+)`?\s+第\s+(\d+)\s+节\s*", detail.strip())
-                    self.assertTrue(match, f"详情列格式不符: {detail}")
-                    reference = path.parent / "references" / match.group(1)
-                    self.assertTrue(reference.is_file(), f"缺少 {match.group(1)}")
-                    headings = NUMBERED_HEADING.findall(reference.read_text(encoding="utf-8"))
-                    self.assertGreaterEqual(
-                        len(headings), int(match.group(2)),
-                        f"{match.group(1)} 的编号节不足",
-                    )
-                    titles = {int(index): title.strip() for index, title in headings}
-                    self.assertEqual(
-                        titles.get(int(match.group(2))), name.strip(),
-                        f"维度名与 {match.group(1)} 第 {match.group(2)} 节标题不一致",
-                    )
+                section = self._section(body, "核心规则")
+                self.assertIsNotNone(section, "缺少 核心规则 节")
+                self.assertTrue(H3.findall(section), "核心规则 节内应有主题小节")
 
-    def test_no_prefix_self_reference(self) -> None:
-        pattern = re.compile(r"`[a-z0-9-]+/references/[^`]+`")
+    def test_no_article_numbering(self) -> None:
         for path in skill_files():
             with self.subTest(skill=path.parent.name):
-                self.assertIsNone(pattern.search(body_of(path)), "references 应使用同目录相对名")
+                body = body_of(path)
+                self.assertIsNone(ARTICLE.search(body), "正文不得出现条文编号")
+                self.assertIsNone(CLAUSE.search(body), "正文不得出现款编号")
+                self.assertIsNone(ITEM.search(body), "正文不得出现项编号")
+                for reference in (path.parent / "references").glob("*.md"):
+                    text = reference.read_text(encoding="utf-8")
+                    self.assertIsNone(ARTICLE.search(text), f"{reference.name} 不得出现条文编号")
+
+    def test_reference_links_exist(self) -> None:
+        pattern = re.compile(r"`?(references/[\w./-]+)`?")
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                section = self._section(body_of(path), "参考资料")
+                self.assertIsNotNone(section, "缺少 参考资料 节")
+                for match in pattern.finditer(section):
+                    target = path.parent / match.group(1)
+                    self.assertTrue(target.is_file(), f"缺少引用文件 {match.group(1)}")
 
     def test_no_verbatim_duplication(self) -> None:
         for path in skill_files():
