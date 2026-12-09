@@ -44,7 +44,7 @@ qoderclicn plugins install \
   --scope user
 ```
 
-Qoder 的全局用户约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）双路注入；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
+Qoder 的全局用户约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）注入，两路互斥；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
 
 Qwen 的 zip 从同前缀 npm 包下载后安装：
 

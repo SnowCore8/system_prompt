@@ -7,7 +7,7 @@
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
 | Qoder | 插件 `rules/`（IDE） | 全局用户约束作为 Rules 组件注入系统提示词，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
-| Qoder | `SessionStart` | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-user-constraints.md`（去掉 front matter）注入 |
+| Qoder | `SessionStart`（仅 CLI） | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-user-constraints.md`（去掉 front matter）注入；宿主带 `QODER_CLI`/`QODERCN_CLI` 标记才注入，IDE 由 rules 组件加载不重复 |
 | Qoder | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入 |
 | Qoder | `PreToolUse` | 同一提醒；同一时间读数，分两条注入 |
 | Qoder | `SubagentStart` | 同一提醒，注入子代理会话；不注入时间 |
@@ -19,7 +19,7 @@
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `.qoder/rules` 与包内 `rules/` 为 `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`；包内 `rules/` 由 `inject-constraints.js` 读取时去掉表头。Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接注入该正文。
 - DSH 的用户消息提醒按宿主注入上下文的标准结构包在 `<system-reminder>` 中，并声明 `source.form = instructions`；section 注入保持无头原文，不额外加外框。
-- Qoder 全局用户约束全文：IDE 由插件 Rules 组件注入系统提示词，CLI 由 `SessionStart` hook 注入会话上下文（CLI 不加载插件 rules 组件），两路并存；提醒由 `UserPromptSubmit`、`PreToolUse`、`SubagentStart` 输出，时间由 `inject-clock.js` 另行输出，两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
+- Qoder 全局用户约束全文：IDE 由插件 Rules 组件注入系统提示词，CLI 由 `SessionStart` hook 注入会话上下文（CLI 不加载插件 rules 组件；hook 仅在 `QODER_CLI`/`QODERCN_CLI` 标记存在时注入），两路互斥；提醒由 `UserPromptSubmit`、`PreToolUse`、`SubagentStart` 输出，时间由 `inject-clock.js` 另行输出，两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
 
 ## 路径与去重
 

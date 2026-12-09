@@ -17,6 +17,13 @@ import {
 const REMINDER =
   'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.';
 
+const withoutCliMarkers = () => {
+  const env = { ...process.env };
+  delete env.QODER_CLI;
+  delete env.QODERCN_CLI;
+  return env;
+};
+
 describe('inject-constraints.js', () => {
   it('UserPromptSubmit 只输出固定提醒', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
@@ -54,7 +61,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 注入约束全文（去掉 front matter）', async (t) => {
+  it('SessionStart 在 CLI 环境注入约束全文（去掉 front matter）', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
@@ -64,20 +71,50 @@ describe('inject-constraints.js', () => {
       const { code, stdout, stderr } = await runHook(
         CONSTRAINTS_HOOK,
         { hook_event_name: 'SessionStart', source },
-        { env: { ...process.env, QODER_PLUGIN_ROOT: dir } },
+        { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
       );
       assert.equal(code, 0, stderr);
       assert.equal(contextOf(stdout), '# 正文', `${source} 应注入约束全文`);
     }
   });
 
+  it('SessionStart 以 QODERCN_CLI 标记同样注入全文', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-cn-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const rulesDir = join(dir, 'rules');
+    mkdirSync(rulesDir, { recursive: true });
+    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '# 正文\n');
+    const { code, stdout, stderr } = await runHook(
+      CONSTRAINTS_HOOK,
+      { hook_event_name: 'SessionStart', source: 'startup' },
+      { env: { ...withoutCliMarkers(), QODERCN_CLI: '1', QODER_PLUGIN_ROOT: dir } },
+    );
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), '# 正文');
+  });
+
+  it('SessionStart 非 CLI 环境不注入全文', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-ide-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const rulesDir = join(dir, 'rules');
+    mkdirSync(rulesDir, { recursive: true });
+    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '# 正文\n');
+    const { code, stdout, stderr } = await runHook(
+      CONSTRAINTS_HOOK,
+      { hook_event_name: 'SessionStart', source: 'startup' },
+      { env: { ...withoutCliMarkers(), QODER_PLUGIN_ROOT: dir } },
+    );
+    assert.equal(code, 0, stderr);
+    assert.equal(stdout, '', '桌面版由插件 rules 组件加载，不应重复注入');
+  });
+
   it('SessionStart 无插件根时退回固定提醒', async () => {
-    const env = { ...process.env };
+    const env = withoutCliMarkers();
     delete env.QODER_PLUGIN_ROOT;
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
-      { env },
+      { env: { ...env, QODER_CLI: '1' } },
     );
     assert.equal(code, 0, stderr);
     assert.equal(contextOf(stdout), REMINDER);
@@ -89,7 +126,22 @@ describe('inject-constraints.js', () => {
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
-      { env: { ...process.env, QODER_PLUGIN_ROOT: dir } },
+      { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
+    );
+    assert.equal(code, 0, stderr);
+    assert.equal(contextOf(stdout), REMINDER);
+  });
+
+  it('SessionStart 约束正文为空时退回固定提醒', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-empty-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const rulesDir = join(dir, 'rules');
+    mkdirSync(rulesDir, { recursive: true });
+    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '\n');
+    const { code, stdout, stderr } = await runHook(
+      CONSTRAINTS_HOOK,
+      { hook_event_name: 'SessionStart', source: 'startup' },
+      { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
     );
     assert.equal(code, 0, stderr);
     assert.equal(contextOf(stdout), REMINDER);
