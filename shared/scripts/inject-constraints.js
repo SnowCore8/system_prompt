@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Qoder 约束提醒钩子：全局用户约束全文由插件 rules 组件承载，本脚本在模型每次思考前输出固定提醒
- * ——用户提交后（首轮思考前）与每次工具调用前（工具结果返回后的下一次思考前）——
- * 并在压缩后恢复与子代理启动时单独注入一句提醒。时间由 inject-clock.js 另行注入。
+ * Qoder 约束注入钩子：Qoder CLI 不加载插件 rules 组件，全文改由本脚本在会话启动（含压缩后恢复）时
+ * 从包内 rules/global-user-constraints.md 读取并注入；用户提交后（首轮思考前）、每次工具调用前
+ * （工具结果返回后的下一次思考前）与子代理启动时输出固定提醒。时间由 inject-clock.js 另行注入。
  *
  * 任何异常静默退出 0，不阻断宿主会话。
  */
+
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
@@ -16,17 +19,43 @@ const REMINDER =
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
 
 /**
- * 处理一次提醒 hook 调用。
+ * 去掉 front matter，返回正文；无 front matter 时原样返回。
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+function stripFrontmatter(text) {
+  const match = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(text);
+  return match ? text.slice(match[0].length) : text;
+}
+
+/**
+ * 读取包内全局用户约束全文；插件根缺失、读取失败或正文为空时退回固定提醒。
+ *
+ * @returns {Promise<string>}
+ */
+async function constraintsText() {
+  const root = process.env.QODER_PLUGIN_ROOT;
+  if (!root) {
+    return REMINDER;
+  }
+  try {
+    const body = stripFrontmatter(await readFile(join(root, 'rules', 'global-user-constraints.md'), 'utf-8')).trim();
+    return body === '' ? REMINDER : body;
+  } catch {
+    return REMINDER;
+  }
+}
+
+/**
+ * 处理一次约束注入 hook 调用。
  *
  * @param {Record<string, unknown>} payload
  */
 async function handle(payload) {
   const event = payload.hook_event_name;
   if (event === 'SessionStart') {
-    // 仅压缩后恢复时提醒；其他 SessionStart 由 rules 与时间注入负责。
-    if (payload.source === 'compact') {
-      emitContext('SessionStart', REMINDER);
-    }
+    emitContext('SessionStart', await constraintsText());
     return;
   }
   if (typeof event === 'string' && EVENTS.has(event)) {

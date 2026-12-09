@@ -6,8 +6,7 @@
 
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
-| Qoder | 插件 `rules/`（IDE） | 全局用户约束作为 Rules 组件注入，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
-| Qoder | `SessionStart`（`matcher: compact`） | 一句全局用户约束提醒（`inject-constraints.js`） |
+| Qoder | `SessionStart` | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-user-constraints.md`（去掉 front matter）注入 |
 | Qoder | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入 |
 | Qoder | `PreToolUse` | 同一提醒；同一时间读数，分两条注入 |
 | Qoder | `SubagentStart` | 同一提醒，注入子代理会话；不注入时间 |
@@ -17,9 +16,9 @@
 | DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
 | DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
 
-- 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `rules/` 为 `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`。Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接注入该正文。
+- 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：Qoder `.qoder/rules` 为 `trigger: always_on` 与 `alwaysApply: true`，Qwen `.qwen/rules` 为 `description`；Qoder 包内 `rules/` 同样前置该表头，由 `inject-constraints.js` 读取时去掉。Qwen 包内 `constraints/` 与 DSH 包内 `rules/` 为无头正文；Qwen `contextFileName` 与 DSH section 直接注入该正文。
 - DSH 的用户消息提醒按宿主注入上下文的标准结构包在 `<system-reminder>` 中，并声明 `source.form = instructions`；section 注入保持无头原文，不额外加外框。
-- Qoder 全局用户约束全文只由插件 Rules 组件承载，hook 不再注入全文；提醒由 `UserPromptSubmit`、`PreToolUse`、`SubagentStart` 与压缩后的 `SessionStart` 输出，时间由 `inject-clock.js` 另行输出，两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
+- Qoder 全局用户约束全文由 `SessionStart` hook 注入（Qoder CLI 不加载插件 rules 组件）；提醒由 `UserPromptSubmit`、`PreToolUse`、`SubagentStart` 输出，时间由 `inject-clock.js` 另行输出，两者不共用同一段文本。`Stop` 不支持 `additionalContext`，不能作为提醒注入点。
 
 ## 路径与去重
 

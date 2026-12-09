@@ -2,7 +2,7 @@
   "name": "se-governance",
   "displayName": "软件工程编码约束套件",
   "version": "5.0.0",
-  "description": "Qoder 插件：以插件 rules 提供全局用户约束；UserPromptSubmit 提醒与时间；压缩后恢复；十五个编码 skill 与编码约束审查命令。",
+  "description": "Qoder 插件：以 SessionStart hook 注入全局用户约束全文；UserPromptSubmit/PreToolUse 提醒与时间；十五个编码 skill 与编码约束审查命令。",
   "author": {
     "name": "SnowCore8"
   },
@@ -10,11 +10,9 @@
     "qoder-plugin",
     "rules",
     "constraints",
-    "system-prompt",
     "security"
   ],
   "skills": "./skills/",
-  "rules": "./rules/",
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",

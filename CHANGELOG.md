@@ -2,6 +2,12 @@
 
 本文件只记录可观察变更；来源、取证与新旧对照不写入说明性文档。
 
+## 未发布
+
+### 未发布 修复
+
+- Qoder 插件不再依赖不被 Qoder CLI 加载的插件 rules 组件：清单移除 `rules` 字段，全局用户约束全文改由 `SessionStart` hook 读取包内 `rules/global-user-constraints.md` 并注入（会话上下文），`UserPromptSubmit`、`PreToolUse`、`SubagentStart` 继续注入固定提醒。
+
 ## 5.0.0（2026-12-09）
 
 ### 5.0.0 破坏性变更

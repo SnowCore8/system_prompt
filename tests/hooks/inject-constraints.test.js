@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
@@ -54,22 +54,45 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart source=compact 单独输出提醒', async () => {
-    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
-      hook_event_name: 'SessionStart',
-      source: 'compact',
-    });
+  it('SessionStart 注入约束全文（去掉 front matter）', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const rulesDir = join(dir, 'rules');
+    mkdirSync(rulesDir, { recursive: true });
+    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '---\ntrigger: always_on\n---\n# 正文\n');
+    for (const source of ['startup', 'compact']) {
+      const { code, stdout, stderr } = await runHook(
+        CONSTRAINTS_HOOK,
+        { hook_event_name: 'SessionStart', source },
+        { env: { ...process.env, QODER_PLUGIN_ROOT: dir } },
+      );
+      assert.equal(code, 0, stderr);
+      assert.equal(contextOf(stdout), '# 正文', `${source} 应注入约束全文`);
+    }
+  });
+
+  it('SessionStart 无插件根时退回固定提醒', async () => {
+    const env = { ...process.env };
+    delete env.QODER_PLUGIN_ROOT;
+    const { code, stdout, stderr } = await runHook(
+      CONSTRAINTS_HOOK,
+      { hook_event_name: 'SessionStart', source: 'startup' },
+      { env },
+    );
     assert.equal(code, 0, stderr);
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart startup 不注入提醒', async () => {
-    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
-      hook_event_name: 'SessionStart',
-      source: 'startup',
-    });
+  it('SessionStart 插件根缺 rules 文件时退回固定提醒', async (t) => {
+    const dir = mkdtempSync(join(tmpdir(), 'hooks-norules-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const { code, stdout, stderr } = await runHook(
+      CONSTRAINTS_HOOK,
+      { hook_event_name: 'SessionStart', source: 'startup' },
+      { env: { ...process.env, QODER_PLUGIN_ROOT: dir } },
+    );
     assert.equal(code, 0, stderr);
-    assert.equal(stdout, '');
+    assert.equal(contextOf(stdout), REMINDER);
   });
 
   it('缺少插件根时提醒不受影响', async () => {
@@ -94,19 +117,18 @@ describe('inject-constraints.js', () => {
 });
 
 describe('约束注入配置', () => {
-  it('Qoder 在 UserPromptSubmit、PreToolUse、SubagentStart 与 compact 时调用 inject-constraints.js', () => {
+  it('Qoder 在 SessionStart、UserPromptSubmit、PreToolUse、SubagentStart 调用 inject-constraints.js', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QODER, 'utf-8'));
     const references = (groups) =>
       (groups || []).some((group) =>
         group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js'))),
       );
+    assert.equal(references(hooks.hooks.SessionStart), true, 'SessionStart 应调用 inject-constraints.js');
     assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit 应调用 inject-constraints.js');
     assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse 应调用 inject-constraints.js');
     assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart 应调用 inject-constraints.js');
-    const compact = hooks.hooks.SessionStart.filter((group) => group.matcher === 'compact');
-    assert.equal(references(compact), true, 'compact 组应调用 inject-constraints.js');
-    const startup = hooks.hooks.SessionStart.filter((group) => group.matcher !== 'compact');
-    assert.equal(references(startup), false, '非 compact 的 SessionStart 不注入提醒');
+    const compactOnly = (hooks.hooks.SessionStart || []).filter((group) => group.matcher === 'compact');
+    assert.equal(compactOnly.length, 0, 'SessionStart 不应以 matcher 限定在 compact');
   });
 
   it('Qwen 在 UserPromptSubmit 同时调用提醒与时间脚本', () => {
@@ -121,8 +143,8 @@ describe('约束注入配置', () => {
     assert.deepEqual(manifest.contextFileName, ['constraints/global-user-constraints.md']);
   });
 
-  it('Qoder 清单声明插件 rules 组件', () => {
+  it('Qoder 清单不再声明插件 rules 组件', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_QODER, 'utf-8'));
-    assert.equal(manifest.rules, './rules/');
+    assert.equal('rules' in manifest, false);
   });
 });
