@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/se-dsh",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "se-governance DSH bundle：全局用户约束注入与十五个编码约束 skill。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",

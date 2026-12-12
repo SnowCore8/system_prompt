@@ -2,15 +2,21 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
-## [未发布]
+## [6.0.0] - 2026-12-13
 
-### 破坏性变更（未发布）
+### 破坏性变更（6.0.0）
 
 - `api-data` 的 HTTP 错误信封改为 RFC 9457 Problem Details（`application/problem+json`）：错误码与 `details` 作为扩展成员，`title` 与 `detail` 承担安全说明；消费方需按新信封解析。
 - 发布 SBOM 由 SPDX 2.3 升级为 SPDX 3.0.1 JSON-LD；读取 SBOM 的下游工具需支持 3.0。
 - `mcp-engineering` 迁移到 MCP specification 2026-07-28：Streamable HTTP 改为无状态，移除会话标识与协议级初始化握手；请求在 `_meta` 中携带协议版本与客户端能力，跨调用状态使用显式句柄。
 
-### 变更（未发布）
+### 迁移与回滚（6.0.0）
+
+- 迁移：按破坏性变更逐项更新调用方；`api-data` 错误信封改用 RFC 9457，SBOM 读取方支持 SPDX 3.0.1，MCP 服务器改用无状态 Streamable HTTP。
+- 回滚：回退到 5.0.1；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
+### 变更（6.0.0）
 
 - 15 个编码 skill 的规则改为点名稳定外部标准并锁定版本，覆盖 SemVer 2.0.0、Conventional Commits 1.0.0、Keep a Changelog 1.1.0、RFC 9110/7386/6902、RFC 9745/8594、JSON Schema 2020-12、SARIF 2.1.0、OWASP Top 10:2025、SLSA 1.1、SPDX 3.0.1、CycloneDX 1.7、CSAF 2.0、ISO/IEC 29147:2018/30111:2019、STRIDE、Diátaxis、MADR 4.0.0、Fowler《重构》第 2 版与各语言官方风格指南；触发条件、例外与证据要求保持显式。
 - 受控提交类型补齐 `build`、`ci`、`style`、`revert` 与 `release`，与仓库历史及发布流程一致。
