@@ -259,7 +259,9 @@ list_cache_versions() {
   [ -d "$root" ] || die "缓存路径不是目录: $root"
   for dir in "$root"/*; do
     [ -e "$dir" ] || continue
-    [ -d "$dir" ] && [ ! -L "$dir" ] || die "缓存条目不是普通目录: $dir"
+    if [ ! -d "$dir" ] || [ -L "$dir" ]; then
+      die "缓存条目不是普通目录: $dir"
+    fi
     name="$(basename "$dir")"
     [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "缓存目录名不是版本: $dir"
     if version_gt "$name" "$VERSION"; then
@@ -315,7 +317,9 @@ assert_installed() {
   local home="$1" label="$2" root dir count
   root="$(cache_root "$home")"
   dir="$root/$VERSION"
-  [ -d "$dir" ] && [ ! -L "$dir" ] || die "[$label] 缺少缓存目录: $dir"
+  if [ ! -d "$dir" ] || [ -L "$dir" ]; then
+    die "[$label] 缺少缓存目录: $dir"
+  fi
   [ -f "$dir/.qoder-plugin/plugin.json" ] || die "[$label] 缓存缺少插件清单"
   PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$dir/.qoder-plugin/plugin.json")"
   [ "$PKG_VERSION" = "$VERSION" ] || die "[$label] 缓存版本 $PKG_VERSION 与目标不一致"
@@ -335,7 +339,9 @@ assert_only_version() {
     [ -e "$dir" ] || continue
     name="$(basename "$dir")"
     [ "$name" = "$VERSION" ] || die "[$label] 清理后仍有旧版本: $name"
-    [ -d "$dir" ] && [ ! -L "$dir" ] || die "[$label] 缓存条目不是普通目录: $dir"
+    if [ ! -d "$dir" ] || [ -L "$dir" ]; then
+      die "[$label] 缓存条目不是普通目录: $dir"
+    fi
     found=1
   done
   [ "$found" -eq 1 ] || die "[$label] 缓存中没有 $VERSION"
