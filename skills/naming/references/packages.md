@@ -4,8 +4,8 @@
 
 ## 语言形态
 
-- Java 与 Kotlin 用反向域名，全小写，不用下划线：`com.example.billing`；Python 包名简短小写，不用连字符；Go 包名简短小写，不用下划线或混合大小写。
-- npm 包小写，公开时加 scope：`@example/billing`；Rust 模块与 crate 用 snake_case，同一路径中避免 crate 与模块同名。
+- 包名遵循宿主生态的官方风格指南：Java 按 Google Java Style，Kotlin 按 Kotlin Coding Conventions，Python 按 PEP 8，Go 按 Go Code Review Comments；Rust 模块与 crate 用 snake_case。
+- npm 包小写，公开时加 scope：`@example/billing`；同一路径中避免 crate 与模块同名。
 
 ## 命名原则
 
