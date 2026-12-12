@@ -34,7 +34,7 @@
 |---|---|
 | Qoder | `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
 | Qwen Code | 下载 zip 后 `qwen extensions install se-governance-qwen-<version>.zip` |
-| DSH | `pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>`（要求 `^0.2.3-alpha.3`）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
+| DSH | `pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>`（兼容 `^0.2.3-alpha.3` 与 `^0.3.0-alpha.1`，支持 DSH 0.3）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
 
 Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
 

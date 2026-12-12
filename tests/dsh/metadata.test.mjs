@@ -23,7 +23,7 @@ test('manifest exports and ships the display resources', async () => {
   const manifest = await readJson('package.json')
   assert.equal(manifest.name, '@snowcore8/se-dsh')
   assert.deepEqual(manifest.dsh, { bundle: { patch: './plugins/dsh/cordis.patch.yml' } })
-  assert.deepEqual(manifest.engines, { dsh: '^0.2.3-alpha.3' })
+  assert.deepEqual(manifest.engines, { dsh: '^0.2.3-alpha.3 || ^0.3.0-alpha.1' })
   assert.deepEqual(manifest.exports, {
     '.': './plugins/dsh/src/index.js',
     './locale/*.json': './locale/*.json',

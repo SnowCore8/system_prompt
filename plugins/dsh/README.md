@@ -34,7 +34,7 @@ plugin_manager install_bundle
   target: "@snowcore8/se-dsh@<version>"
 ```
 
-运行版 DSH 必须满足 `engines.dsh`（`^0.2.3-alpha.3`）。
+运行版 DSH 必须满足 `engines.dsh`（`^0.2.3-alpha.3 || ^0.3.0-alpha.1`，支持 DSH 0.3）。
 
 ## 验证
 
