@@ -1,6 +1,6 @@
 # 智能体项目指令
 
-本文件是智能体在本仓库的项目指令。全局用户约束由宿主加载，两者冲突时以全局用户约束为准。人类贡献、维护与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
+全局用户约束由宿主加载，两者冲突时以全局用户约束为准。人类贡献、维护与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
 ## 仓库是什么
 
@@ -14,9 +14,10 @@
 ## 真源与入口
 
 - 唯一真源：全局用户约束 `rules/global-user-constraints.md`；15 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；三包清单 `plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、根 `package.json` 与 `npm/{qoder,qwen}/package.json`。
-- 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交，不得手写第二份真源。平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 与 Qwen 项目入口有头，Qwen `constraints/` 与 DSH `rules/` 为无头正文；源全局用户约束保持无头。
+- 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交，不得手写第二份真源。
+- 平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 与 Qwen 项目入口有头；Qwen `constraints/` 与 DSH `rules/` 为无头正文；源全局用户约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
-- 插件包内容（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`）与项目内容（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）分开修改、分开提交；不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
+- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`、根 `README.md`）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）同一提交只承载一侧，跨侧改动必须拆成独立提交；不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
 ## 编码变更
 

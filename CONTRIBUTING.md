@@ -1,6 +1,6 @@
 # 贡献与维护约定
 
-**本文件是人类贡献者与维护者的约定**。每次变更先固定对象与验收，再修改、验证、提交与发布，并留下可核验证据。本文件不进入模型上下文；智能体项目指令见 [AGENTS.md](AGENTS.md)，两者分离。
+**人类贡献者与维护者的约定**。每次变更先固定对象与验收，再修改、验证、提交与发布，并留下可核验证据。本约定不进入模型上下文；智能体项目指令见 [AGENTS.md](AGENTS.md)，两者分离。
 
 维护者：SnowCore8（仓库所有者）。审查与发布授权见 [GOVERNANCE.md](GOVERNANCE.md)。
 
@@ -19,6 +19,18 @@
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、`.qwen/skills`、包内 `skills/` |
 | hooks | `shared/scripts/` | Qoder/Qwen 包的 `scripts/` |
 | 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、根 `package.json`、`npm/{qoder,qwen}/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
+
+## 仓库结构
+
+| 路径 | 作用 |
+|---|---|
+| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、15 个编码 skill、hooks |
+| `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
+| `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
+| `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
+| `docs/` | 内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册 |
+| `tests/`、`.github/` | 测试与 CI/Release 工作流 |
+| `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |
 
 ## 变更流程
 
@@ -55,13 +67,36 @@
 
 ## 校验与打包
 
-- 环境：`python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 24 的组合上运行校验。
-- 依赖安装：`python3 -m pip install --require-hashes -r requirements-dev.txt`；`requirements-dev.txt` 由 `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12 重新生成。JS 工具链用 `npm ci` 安装。
-- 全量校验：`scripts/check.sh`，覆盖全局用户约束体积（≤128 KiB）、Markdown、15 个 skill 结构契约、校验器/hooks 测试、JS lint 与覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。
+本地环境需要 `python3`、`node`、`npm` 与 `git`；CI 在 Python 3.12/3.14 与 Node 24 的组合上运行校验。
+
+```bash
+python3 -m pip install --require-hashes -r requirements-dev.txt
+npm ci
+scripts/assemble.sh --check
+scripts/check.sh
+```
+
+需要 Qoder/Qwen/DSH 项目级入口做本地联调时，运行 `scripts/assemble.sh dev`，并在联调后清理生成目录。
+
+`scripts/check.sh` 覆盖：
+
+- 全局用户约束体积（≤128 KiB）、Markdown 严格校验与 15 个 skill 写法契约。
+- hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
+- shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
+- 零软链、组装与三端包清单及资源一致性。
+
+缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
+
+- 依赖安装：`requirements-dev.txt` 由 `pip-compile --generate-hashes --allow-unsafe` 从 `requirements-dev.in` 生成，用最低支持的 Python 3.12 重新生成；JS 工具链用 `npm ci` 安装。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、`python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`、`npm run --silent check:js`、`npm run --silent coverage:js`。
 - 性能预算：`npm run --silent bench:hooks`（hook 冷启动 p95 < 500ms）。
-- 发布、版本、tag 与出包流程见 [docs/release.md](docs/release.md)。
+- 包内容核对：`scripts/materialize.sh dsh /tmp/se-dsh`、`scripts/materialize.sh qoder /tmp/se-qoder`、`scripts/materialize.sh qwen /tmp/se-qwen`；Qoder 包再运行 `qoderclicn plugins validate /tmp/se-qoder`。
+
+## 安全与变更
+
+- 漏洞报告与安全责任见 [SECURITY.md](SECURITY.md)；威胁模型见 [docs/threat-model.md](docs/threat-model.md)。
+- 可观察变更记录在 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 分支与审查
 
