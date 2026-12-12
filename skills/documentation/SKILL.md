@@ -41,7 +41,7 @@ description: README、ADR、教程、操作指南、运行手册、变更记录�
 ### 平台文件
 
 - README、CONTRIBUTING、SECURITY、SUPPORT 与行为准则按对应模板交付内容；文件位置由 `project-structure` 与 `security-compliance` 裁定，issue 表单与 PR 模板置于平台认可路径。
-- 变更日志按 Keep a Changelog 分组；发布说明由 `.github/release.yml` 分类生成并补充迁移步骤。
+- 变更日志按 Keep a Changelog 1.1.0 分组；发布说明由 `.github/release.yml` 分类生成并补充迁移步骤。
 
 ### 效力与冲突
 
