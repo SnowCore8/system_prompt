@@ -9,6 +9,7 @@
 - `prompt-engineering` 的注入防线对照 OWASP Top 10 for LLM Applications 2026，至少覆盖 LLM01 提示注入；操作规则保持显式。
 - 升级开发依赖 `@biomejs/biome` 到 2.6.10，并同步 `biome.json` 的 schema。
 - 组装校验默认改用 `scripts/assemble.sh --check`；`dev` 仅在需要三端项目级入口联调时手动运行。
+- `GOVERNANCE.md` 明确单人维护下的发布授权：以维护者显式 tag 推送与全量校验为准，独立审查不作为发布阻塞门禁；安全、凭据与不可逆操作仍按独立审查处理。
 
 ### 修复（未发布）
 
