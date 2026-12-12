@@ -105,6 +105,29 @@ jobs:
           for file in se-governance-*.zip sbom.spdx.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
           done
+      - name: 生成 Release 说明
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          version = json.loads(Path("package.json").read_text(encoding="utf-8"))["version"]
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
+              text,
+              re.M | re.S,
+          )
+          if not match or not match.group(1).strip():
+              raise SystemExit(f"CHANGELOG.md 缺少 {version} 的非空版本节")
+          body = match.group(1).strip()
+          header = f"## {version}\n\n"
+          if "破坏性变更" in body:
+              header += "**本版本包含破坏性变更，升级前请阅读下文的迁移说明。**\n\n"
+          Path("release-notes.md").write_text(header + body + "\n", encoding="utf-8")
+          PY
+          cat release-notes.md
       - name: 发布三个 npm 包
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -129,4 +152,4 @@ jobs:
             THIRD-PARTY-NOTICES.md \
             sbom.spdx.json \
             --title "$GITHUB_REF_NAME" \
-            --generate-notes
+            --notes-file release-notes.md

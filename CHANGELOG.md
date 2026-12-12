@@ -14,6 +14,7 @@
 - 15 个编码 skill 的规则改为点名稳定外部标准并锁定版本，覆盖 SemVer 2.0.0、Conventional Commits 1.0.0、Keep a Changelog 1.1.0、RFC 9110/7386/6902、RFC 9745/8594、JSON Schema 2020-12、SARIF 2.1.0、OWASP Top 10:2025、SLSA 1.1、SPDX 3.0.1、CycloneDX 1.7、CSAF 2.0、ISO/IEC 29147:2018/30111:2019、STRIDE、Diátaxis、MADR 4.0.0、Fowler《重构》第 2 版与各语言官方风格指南；触发条件、例外与证据要求保持显式。
 - 受控提交类型补齐 `build`、`ci`、`style`、`revert` 与 `release`，与仓库历史及发布流程一致。
 - `Idempotency-Key` 标注 IETF 草案 `draft-ietf-httpapi-idempotency-key-header`，不锁版本；作用域与语义仍由 `api-data` 定义。
+- Release 说明改由 `CHANGELOG.md` 的对应版本节生成；版本节缺失或为空时 `release` 工作流在 npm 发布前失败。
 
 ## [5.0.1] - 2026-12-09
 
