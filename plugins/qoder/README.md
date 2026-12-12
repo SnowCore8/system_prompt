@@ -19,7 +19,7 @@ Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder 
 | `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；时间读数不进入子代理 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾时不留残留状态 |
 
-- hook 用 `node`（CI 覆盖 Node 24），超时 10 秒；payload 非法或事件不支持时静默退出 0。
+- hook 用 `node`，超时 10 秒；payload 非法或事件不支持时静默退出 0。
 - 约束提醒与时间注入相互独立：提醒脚本不输出时间，时间脚本不输出提醒。
 - 时间读数与 DSH `time-context` 一致：三行文本、turn 与 step、两种耗时基线；同一会话默认 10 分钟节流，`SE_TIME_REFRESH_MS=0` 时每个合格步骤都注入。
 
@@ -27,7 +27,6 @@ Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder 
 
 `constraints-check` 读取包内全局用户约束，审查当前请求、方案或待执行命令；只审查，不执行被审查对象。
 
-## 验证
+## 安装后确认
 
-- 组装：`scripts/materialize.sh qoder /tmp/se-qoder`；校验：`qoderclicn plugins validate /tmp/se-qoder`。
-- 冒烟：安装后确认 Qoder IDE 加载 Rules 组件、Qoder CLI 由 `SessionStart` hook 注入全局用户约束全文。
+安装后确认 Qoder IDE 加载 Rules 组件，Qoder CLI 由 `SessionStart` hook 注入全局用户约束全文。

@@ -1,6 +1,8 @@
 # se-governance（DSH bundle）
 
-DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级 `AGENTS.md` 已含同内容时按 sha256 去重。每条用户消息进入时追加包在 `<system-reminder>` 中的 `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.` 提醒。
+DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级 `AGENTS.md` 已含同内容时按 sha256 去重。
+
+每条用户消息进入时追加包在 `<system-reminder>` 中的 `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.` 提醒。
 
 `locale/en.json` 与 `locale/zh.json` 提供标题、描述和 `meta.detail`；`icon.svg` 经 `package.json` 的 `exports` 导出，`docs/DETAIL*.md` 与 `docs/preview.svg` 随 `files` 发布。Plugins 页面用它们显示 bundle 的标题、描述、图标与详情文档（详情图是 `docs/preview.svg`）。
 
@@ -36,7 +38,6 @@ plugin_manager install_bundle
 
 运行版 DSH 必须满足 `engines.dsh`（`^0.2.3-alpha.3 || ^0.3.0-alpha.1`，支持 DSH 0.3）。
 
-## 验证
+## 安装后确认
 
-- 测试：`npm run --silent coverage:js`（含 `tests/dsh/provider.test.mjs` 与 `tests/dsh/metadata.test.mjs`）。
-- 组装：`scripts/materialize.sh dsh /tmp/se-dsh`，核对 15 个编码 skill、全局用户约束与 `locale/`、`docs/`、`icon.svg` 齐全。
+在 Plugins 页启用 bundle 后开新会话，确认全局用户约束与用户消息提醒已注入。
