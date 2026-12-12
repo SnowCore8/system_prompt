@@ -2,6 +2,21 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [6.1.1] - 2026-12-13
+
+### 变更（6.1.1）
+
+- 15 个 SKILL.md 的开头、边界与效力模板精简；references 与全局用户约束的简介清理元话，编码规则语义不变。
+- 根 README 与 Qoder、Qwen、DSH 插件 README 移除开发、CI、测试、目录与治理内容；插件简介只保留组成、安装、注入行为、安装后确认与许可，仓库维护内容集中到 `CONTRIBUTING.md`。
+- `AGENTS.md` 增加“插件包与仓库内容不得混装”的底线规则：同一提交只承载插件包侧或仓库侧，根 `README.md` 归入插件包侧。
+- 发布手册改为版本清单提交 `release: <version>` 与 CHANGELOG 提交 `docs(changelog): <version>` 分开，满足单侧提交约束。
+
+### 迁移与回滚（6.1.1）
+
+- 迁移：无，插件行为与 6.1.0 一致。
+- 回滚：回退到 6.1.0；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
 ## [6.1.0] - 2026-12-13
 
 ### 变更（6.1.0）
