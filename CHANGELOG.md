@@ -2,9 +2,9 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
-## [未发布]
+## [6.1.0] - 2026-12-13
 
-### 变更（未发布）
+### 变更（6.1.0）
 
 - `prompt-engineering` 的注入防线对照 OWASP Top 10 for LLM Applications 2026，至少覆盖 LLM01 提示注入；操作规则保持显式。
 - 升级开发依赖 `@biomejs/biome` 到 2.6.10，并同步 `biome.json` 的 schema。
@@ -13,13 +13,19 @@
 - 删除“同一事实只在一处定义”的总则：移除共享事实单一管辖、跨位置不复制与相关术语；各 skill 内按主题的引用与不复制规则保留。
 - 待办清单规则改为工具无关：有专用待办工具时使用工具，没有时维护显式清单。
 - 新增派生索引测试：`prompt-inventory.md` 与 `content-map.md` 必须列出全部 skill。
-- DSH bundle 支持 DSH 0.3：`engines.dsh` 扩展为 `^0.2.3-alpha.3 || ^0.3.0-alpha.1`，覆盖 0.2.3+ 与 0.3.0 预发布/正式版；0.3 的破坏性变更不涉及本 bundle 使用的 API。
+- DSH bundle 支持 DSH 0.3：`engines.dsh` 扩展为 `^0.2.3-alpha.3 || ^0.3.0-alpha.1`，覆盖 0.2.3+ 与 0.3.0 预发布/正式版；0.3 的两项不兼容改动不涉及本 bundle 使用的 API。
 
-### 修复（未发布）
+### 修复（6.1.0）
 
 - 升级开发依赖 `cross-spawn` 到 7.1.2，修复其 Windows 命令注入的 critical/high 告警；发布制品不含第三方运行时依赖。
 - 通过 npm overrides 固定 `glob` 14.0.6 与 `minimatch` 11.0.12，清除剩余 moderate 告警；`npm audit` 归零。
 - 修正发布手册：`release` environment 当前无保护规则，tag 推送直接发布；恢复审批门禁需配置 required reviewers 并在工作流声明 environment。
+
+### 迁移与回滚（6.1.0）
+
+- 迁移：本版本与 6.0.0 兼容，无迁移步骤。
+- 回滚：回退到 6.0.0；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：DSH 0.3 仅完成静态兼容核对，建议安装后冒烟验证约束、skill 与提醒。
 
 ## [6.0.0] - 2026-12-13
 
