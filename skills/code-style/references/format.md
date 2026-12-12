@@ -1,6 +1,6 @@
 # 格式化与行宽
 
-本文件是格式化维度的完整规则：默认值、边界情况与实施纪律；已配置的 formatter 与 `.editorconfig` 属于项目事实，按本文件处理。
+格式化维度的完整规则：默认值、边界情况与实施纪律；已配置的 formatter 与 `.editorconfig` 属于项目事实。
 
 ## formatter 与行宽
 
