@@ -70,8 +70,27 @@ jobs:
         uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610  # v0
         with:
           path: ./
-          format: spdx-json
+          format: spdx-json@3.0
+          syft-version: v1.57.2
+          artifact-name: sbom.spdx.json
           output-file: sbom.spdx.json
+      - name: 校验 SBOM 版本
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          document = json.loads(Path("sbom.spdx.json").read_text(encoding="utf-8"))
+          context = document.get("@context")
+          versions = {
+              node.get("specVersion")
+              for node in document.get("@graph", [])
+              if isinstance(node, dict)
+          }
+          if context != "https://spdx.org/rdf/3.0.1/spdx-context.jsonld" or "3.0.1" not in versions:
+              raise SystemExit(f"SBOM 不是 SPDX 3.0.1: context={context!r}, versions={sorted(v for v in versions if v)}")
+          print("SBOM specVersion: 3.0.1")
+          PY
       - name: 生成构建来源证明
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:

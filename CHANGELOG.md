@@ -7,6 +7,7 @@
 ### 破坏性变更（未发布）
 
 - `api-data` 的 HTTP 错误信封改为 RFC 9457 Problem Details（`application/problem+json`）：错误码与 `details` 作为扩展成员，`title` 与 `detail` 承担安全说明；消费方需按新信封解析。
+- 发布 SBOM 由 SPDX 2.3 升级为 SPDX 3.0.1 JSON-LD；读取 SBOM 的下游工具需支持 3.0。
 
 ### 变更（未发布）
 

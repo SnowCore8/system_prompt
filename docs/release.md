@@ -35,7 +35,7 @@
 3. 提交 `release: <version>`，工作区保持干净。
 4. 打注释 tag：`git tag -a v<version> -m "release <version>"`。
 5. 推送：`git push origin master --tags`。
-6. GitHub Actions 的 `release` 工作流重跑校验、构建 zip 与 SHA256，把 DSH bundle、Qoder 与 Qwen 两个 zip 安装包以 provenance 发布到 npm 公共 registry，生成 SBOM（SPDX JSON）与构建来源证明，并把三个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。工作流绑定受保护的 `release` environment，仓库设置中必须为该 environment 配置 required reviewers；tag 推送后先由审批人确认再发布。
+6. GitHub Actions 的 `release` 工作流重跑校验、构建 zip 与 SHA256，把 DSH bundle、Qoder 与 Qwen 两个 zip 安装包以 provenance 发布到 npm 公共 registry，生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）与构建来源证明，并把三个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。工作流绑定受保护的 `release` environment，仓库设置中必须为该 environment 配置 required reviewers；tag 推送后先由审批人确认再发布。
 7. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
 8. npm 是唯一发布通道；GitHub Packages 不是发布目标。
 9. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的旧版本目录，两侧只保留最新版。
@@ -78,7 +78,7 @@
 ## 观测
 
 - 观测对象是工作流步骤、制品与 Release 附件，不是 npm 索引的可见性。
-- 发布后核对：三个 zip 与校验和齐全、SBOM 生成、Release 说明可读、三包版本一致。
+- 发布后核对：三个 zip 与校验和齐全、SBOM 为 SPDX 3.0.1、Release 说明可读、三包版本一致。
 - 核对 Release 附件与 npm 包的 provenance/attestation 可验证。
 - 仓库不收集使用遥测；安装问题与行为异常来自使用者报告，按 [SECURITY.md](../SECURITY.md) 或普通变更请求处理。
 
@@ -103,6 +103,6 @@
 - [ ] 工作区干净，`scripts/dist.sh --require-tag` 通过
 - [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
 - [ ] `release` 工作流成功（含 npm publish 与 GitHub Release）
-- [ ] Release 附件包含 zip、`.sha256` 与 SBOM
+- [ ] Release 附件包含 zip、`.sha256` 与 SPDX 3.0.1 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
