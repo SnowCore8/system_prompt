@@ -10,6 +10,7 @@
 - 发布到 npm 公共仓库、创建 Release 与推送 tag 都是不可逆操作：已发布的版本不能覆盖，已分发制品无法收回，只能靠弃用与新版本替代。
 - 打 tag、推送、npm publish 与创建 Release 前，必须取得维护者或用户的逐次明确同意。
 - 发布说明写明版本、变更范围、破坏性变更的迁移路径与受影响的使用者。
+- 版本清单与 CHANGELOG 分两次提交：版本清单属插件包侧，CHANGELOG 属仓库侧，不得混在同一提交。
 
 ## 版本规则
 
@@ -33,18 +34,19 @@
 
 1. 运行 `node scripts/bump-version.mjs <version>`，并在 CHANGELOG 顶部加对应版本节。
 2. 跑 `scripts/check.sh`，确认「全部通过」。
-3. 提交 `release: <version>`，工作区保持干净。
-4. 打注释 tag：`git tag -a v<version> -m "release <version>"`。
-5. 推送：`git push origin master --tags`。
-6. GitHub Actions 的 `release` 工作流完成发布：
+3. 提交版本清单（六个清单与锁文件）为 `release: <version>`；版本清单属插件包侧，不得夹带 CHANGELOG。
+4. 提交 CHANGELOG 版本节为 `docs(changelog): <version>`；CHANGELOG 属仓库侧，与版本清单分开提交。
+5. 确认工作区干净，打注释 tag：`git tag -a v<version> -m "release <version>"`。
+6. 推送：`git push origin master --tags`。
+7. GitHub Actions 的 `release` 工作流完成发布：
     - 重跑校验，构建 zip 与 SHA256，把 DSH bundle、Qoder 与 Qwen 两个 zip 安装包以 provenance 发布到 npm 公共 registry。
     - 生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）与构建来源证明，把三个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。
     - Release 说明由 CHANGELOG 的对应版本节生成；版本节缺失或为空时工作流在 npm 发布前失败。
     - 工作流未声明 `environment: release`；GitHub 的 `release` environment 当前没有保护规则，tag 推送后直接发布。
     - 发布授权以维护者显式打 tag 与推送为准；如需审批门禁，先为 environment 配置 required reviewers，再在 `release.yml` 声明 `environment: release`。
-7. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
-8. npm 是唯一发布通道；GitHub Packages 不是发布目标。
-9. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的非最新版本目录，两侧只保留最新版。
+8. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
+9. npm 是唯一发布通道；GitHub Packages 不是发布目标。
+10. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的非最新版本目录，两侧只保留最新版。
 
 ## 发布完成判定
 
@@ -105,6 +107,7 @@
 
 - [ ] `scripts/check.sh` 通过
 - [ ] 版本清单与 tag 一致（`node scripts/bump-version.mjs <version>`）
+- [ ] 版本清单提交与 CHANGELOG 提交分开，未混装插件包与仓库内容
 - [ ] CHANGELOG 已加版本节，破坏性变更写明迁移路径
 - [ ] 工作区干净，`scripts/dist.sh --require-tag` 通过
 - [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
