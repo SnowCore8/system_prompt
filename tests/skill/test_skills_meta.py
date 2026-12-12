@@ -15,6 +15,8 @@ REPO = Path(__file__).resolve().parents[2]
 SKILLS = REPO / "skills"
 H2 = re.compile(r"^## (.+)$", re.M)
 H3 = re.compile(r"^### (.+)$", re.M)
+OVERVIEW_BOUNDARY = re.compile(r"^# .+\n+(.+?)\n+## 何时使用", re.M | re.S)
+WHY = re.compile(r"防止|避免|导致|否则|失败|错误|风险|漂移|失控|退化|破坏|泄漏|冲突|不一致|不可复现|无法|误")
 MAX_DESCRIPTION_BYTES = 1024
 ARTICLE = re.compile(r"第 [A-Z]{2,5}-\d+ 条")
 CLAUSE = re.compile(r"^[一二三四五六七八九十]+、", re.M)
@@ -40,6 +42,11 @@ def frontmatter_of(path: Path) -> dict[str, str]:
         if match:
             meta[match.group(1)] = match.group(2).strip()
     return meta
+
+
+def overview_of(path: Path) -> str:
+    match = OVERVIEW_BOUNDARY.search(body_of(path))
+    return match.group(1).strip() if match else ""
 
 
 def paragraphs(text: str) -> set[str]:
@@ -77,6 +84,27 @@ class SkillsMetaTest(unittest.TestCase):
                     len(description.encode("utf-8")), MAX_DESCRIPTION_BYTES,
                     f"description 超过 {MAX_DESCRIPTION_BYTES} 字节",
                 )
+
+    def test_overview_states_failure(self) -> None:
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                overview = overview_of(path)
+                self.assertTrue(overview, "缺少概述")
+                self.assertFalse(
+                    overview.startswith(("本 skill 管辖", "本 skill 规定")),
+                    "概述不得复述管辖范围",
+                )
+                self.assertRegex(overview, WHY, "概述应说明防止的失败后果")
+                self.assertNotEqual(
+                    overview, frontmatter_of(path).get("description", ""),
+                    "概述不得复述 description",
+                )
+                body_lines = {
+                    line.strip()
+                    for line in body_of(path).splitlines()
+                    if line.strip() and line.strip() != overview
+                }
+                self.assertNotIn(overview, body_lines, "概述不得与正文其他行逐字相同")
 
     def test_required_sections_in_order(self) -> None:
         for path in skill_files():
