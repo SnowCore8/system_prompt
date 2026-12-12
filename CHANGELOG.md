@@ -8,6 +8,7 @@
 
 - `api-data` 的 HTTP 错误信封改为 RFC 9457 Problem Details（`application/problem+json`）：错误码与 `details` 作为扩展成员，`title` 与 `detail` 承担安全说明；消费方需按新信封解析。
 - 发布 SBOM 由 SPDX 2.3 升级为 SPDX 3.0.1 JSON-LD；读取 SBOM 的下游工具需支持 3.0。
+- `mcp-engineering` 迁移到 MCP specification 2026-07-28：Streamable HTTP 改为无状态，移除会话标识与协议级初始化握手；请求在 `_meta` 中携带协议版本与客户端能力，跨调用状态使用显式句柄。
 
 ### 变更（未发布）
 

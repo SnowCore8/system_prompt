@@ -9,18 +9,18 @@ description: MCP 服务器传输、工具契约、错误语义、注册安全、
 
 ## 何时使用
 
-- 需要新建或重构 MCP 服务器、选择 stdio 或 HTTP 传输时。
+- 需要新建或重构 MCP 服务器、选择 stdio 或 Streamable HTTP 传输时。
 - 需要设计工具命名、描述与参数 schema，或排查工具调用失败时。
 - 需要审查注册配置，或规划工具版本与弃用窗口时。
 - 调用方如何在提示词中描述工具与何时调用由 `prompt-engineering` 管辖，面向人的 API 契约与分页幂等由 `api-data` 管辖，一般标识符格式争议依 `naming`，凭据存储与轮换由 `security-compliance` 管辖，不加载本 skill。
 
 ## 核心规则
 
-### 传输与会话
+### 传输与生命周期
 
-- 一个服务器一次只绑定一种传输：stdio 归单个客户端进程，HTTP 用会话头关联请求。
+- 一个服务器一次只绑定一种传输：stdio 归单个客户端进程，Streamable HTTP 为无状态传输，每个请求独立处理。
 - **stdout 只承载协议帧，混入非协议输出会使客户端解析失败**。
-- 多个客户端共享时改用 HTTP。
+- 多个客户端共享时改用 Streamable HTTP。
 
 ### 工具契约
 
@@ -46,15 +46,16 @@ description: MCP 服务器传输、工具契约、错误语义、注册安全、
 
 - 契约测试覆盖工具 schema、参数约束、错误路径与返回结构。
 - **默认不对旧版保持兼容**：破坏性变更直接实施；仅在明确要求兼容旧客户端时，才走版本与弃用窗口。
+- 不使用已弃用的协议特性：Roots、Sampling、Logging 与 HTTP+SSE；按 2026-07-28 修订版的替代方案实现。
 
 ### 效力与冲突
 
-- 平台的协议规范与宿主规则的强制条款优先于本 skill 的规则。
+- MCP 协议行为以锁定的 MCP specification 修订版为准（当前为 2026-07-28）；其强制条款与宿主规则优先于本 skill 的规则，升级修订版按行为变更处理。
 - 既有服务器、注册配置与调用方提示词属于事实输入，先阅读再修改；用户明确表达的偏好优先于本 skill 的规则；未明确表达的默认风格不构成约束。
 
 ## 参考资料
 
-- `references/transport.md`：选择传输或梳理会话与生命周期时读。
+- `references/transport.md`：选择传输或梳理无状态请求与生命周期时读。
 - `references/tools.md`：设计工具命名、描述与参数 schema 时读。
 - `references/errors.md`：设计错误码与失败路径时读。
 - `references/registration-security.md`：审查注册配置与授权边界时读。
