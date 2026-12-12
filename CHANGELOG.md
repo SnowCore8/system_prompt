@@ -7,6 +7,7 @@
 ### 修复（未发布）
 
 - 升级开发依赖 `cross-spawn` 到 7.1.2，修复其 Windows 命令注入的 critical/high 告警；发布制品不含第三方运行时依赖。
+- 通过 npm overrides 固定 `glob` 14.0.6 与 `minimatch` 11.0.12，清除剩余 moderate 告警；`npm audit` 归零。
 
 ## [6.0.0] - 2026-12-13
 
