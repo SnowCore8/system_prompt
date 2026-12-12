@@ -2,6 +2,12 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [未发布]
+
+### 修复（未发布）
+
+- 升级开发依赖 `cross-spawn` 到 7.1.2，修复其 Windows 命令注入的 critical/high 告警；发布制品不含第三方运行时依赖。
+
 ## [6.0.0] - 2026-12-13
 
 ### 破坏性变更（6.0.0）
