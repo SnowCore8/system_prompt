@@ -5,7 +5,7 @@
 ## 仓库是什么
 
 - 本仓库是软件工程编码约束插件包 **se-governance**：一份全局用户约束 + 15 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder、Qwen 与 DSH 三端。
-- 全局用户约束是唯一最高准则，见 [rules/global-user-constraints.md](rules/global-user-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引。
+- 全局用户约束是唯一最高准则，见 [rules/global-user-constraints.md](rules/global-user-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 15 个 skill 索引。
 - 编码规则由 15 个 skill 唯一管辖；对应需求触发时必须强制加载对应 skill，不得跳过——skill 是快速迭代开发的刚需约束。仓库只维护编码约束与工程工具。
 - 多端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆与保密红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。

@@ -6,7 +6,7 @@
 
 | 层 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，以及编码约束总则 | `rules/global-user-constraints.md` |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，以及表达与交互规则、编码约束总则 | `rules/global-user-constraints.md` |
 | 编码约束层 | 代码、接口、数据、测试、构建制品与文档的规则 | `skills/<name>/` |
 | 工程工具层 | hooks、组装、出包、校验与发布 | `shared/`、`scripts/`、`.github/` |
 
