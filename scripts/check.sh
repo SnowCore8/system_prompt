@@ -127,7 +127,7 @@ rm -rf coverage
 
 echo "== shellcheck =="
 if command -v shellcheck >/dev/null 2>&1; then
-  shellcheck scripts/dist.sh scripts/check.sh scripts/assemble.sh scripts/materialize.sh || fail "shellcheck"
+  shellcheck scripts/dist.sh scripts/check.sh scripts/assemble.sh scripts/materialize.sh scripts/install-local.sh || fail "shellcheck"
 else
   skip "未安装 shellcheck"
 fi

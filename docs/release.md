@@ -46,7 +46,7 @@
     - 发布授权以维护者显式打 tag 与推送为准；如需审批门禁，先为 environment 配置 required reviewers，再在 `release.yml` 声明 `environment: release`。
 8. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
 9. npm 是唯一发布通道；GitHub Packages 不是发布目标。
-10. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的非最新版本目录，两侧只保留最新版。
+10. 发布完成后运行 `scripts/install-local.sh <version>` 预演，确认后加 `--apply`；脚本安装本机国际版 `qodercli` 与国内版 `qoderclicn`，并删除两侧该插件的旧版本缓存，只保留最新版。
 
 ## 发布完成判定
 
@@ -112,6 +112,7 @@
 - [ ] 工作区干净，`scripts/dist.sh --require-tag` 通过
 - [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
 - [ ] `release` 工作流成功（含 npm publish 与 GitHub Release）
+- [ ] 本机两个 CLI 已安装新版本，旧缓存已清理（`scripts/install-local.sh <version> --apply`）
 - [ ] Release 附件包含 zip、`.sha256` 与 SPDX 3.0.1 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
