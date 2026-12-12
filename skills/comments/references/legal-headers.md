@@ -5,7 +5,7 @@
 ## 规则
 
 - 许可证头的位置由许可证工具或项目策略指定，通常是文件开头几行，位于导入与文档注释之前。
-- 使用项目标准形式的 SPDX 标识符，例如 `SPDX-License-Identifier: Apache-2.0`；不改写许可证文本。
+- 许可证标识符取自 SPDX License List，按 `SPDX-License-Identifier: <ID>` 写入，例如 `SPDX-License-Identifier: Apache-2.0`；**不得自造标识符或改写许可证文本**。
 - 保留原始权利人的版权行；添加贡献者行遵循项目策略，不按个人偏好。
 - 不删除或重排第三方引入代码中的头；保留声明并添加项目的 NOTICE 条目。
 - 让许可证工具（reuse、licensee、addlicense）写入并更新头，不手工拼装变体。
