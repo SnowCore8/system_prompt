@@ -42,7 +42,7 @@
 2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」组织：frontmatter 只留 `name` 与 `description`，正文按 概述 → 何时使用 → 核心规则 → 参考资料 组织，无条文编号、无逐字重复、无历史措辞。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
 4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 15）。
-5. 运行 `scripts/assemble.sh dev` 刷新三端开发入口；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
+5. 运行 `scripts/assemble.sh --check` 校验三端组装；仅在需要三端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
 ## 文档变更

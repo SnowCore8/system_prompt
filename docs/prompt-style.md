@@ -45,7 +45,7 @@
 
 - 单文件 Markdown 严格校验通过：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - skill 契约测试通过：frontmatter 两字段、节序、无条文编号、链接有效、无逐字重复。
-- 修改 skill 或 rules 后运行 `scripts/assemble.sh dev` 刷新开发入口，并运行 `scripts/assemble.sh --check`。
+- 修改 skill 或 rules 后运行 `scripts/assemble.sh --check`；仅在需要三端项目级入口做本地联调时运行 `dev`，联调后清理生成目录。
 
 规则示例：
 

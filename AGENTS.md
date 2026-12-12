@@ -48,14 +48,14 @@
 ## 约束与文档
 
 - 全局用户约束以 UTF-8 字节计硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
-- skill 真源修改后运行 `scripts/assemble.sh dev` 刷新开发入口。
+- skill 真源修改后运行 `scripts/assemble.sh --check` 校验组装；仅在需要三端项目级入口做本地联调时运行 `dev`，联调后清理生成目录。
 - 文档中的 skill 数量保持 15；相对链接必须指向存在的文件。
 
 ## 校验与交付
 
 - 写完或改完规则、skill 或文档后，核对逻辑、规则与语义：规则不得互相矛盾，触发条件、例外与失败路径必须闭合；核对未通过或未执行的，不得交付。
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
-- 组装校验：`scripts/assemble.sh --check`；修改 skill 或 rules 后运行 `scripts/assemble.sh dev`。
+- 组装校验：`scripts/assemble.sh --check`；修改 skill 或 rules 后运行 `--check`，`dev` 仅在需要项目级入口联调时手动运行。
 - 相关用例：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、`npm run --silent check:js`、`npm run --silent coverage:js`、`npm run --silent bench:hooks`。JS 工具链先运行 `npm ci`。
 - **默认按主题拆分提交，无需询问**：一个提交只承载一个主题；同一主题的源码、测试与必要文档同批提交；跨主题改动分开提交。提交信息使用 `type(scope): short description`，空行后写明修改原因；不提交生成目录、缓存、构建产物或调试残留；推送仍需明确同意。
 - 发布、打 tag 与出包按 [docs/release.md](docs/release.md)，不得自行发布；发布完成以 `release` 工作流成功为准。

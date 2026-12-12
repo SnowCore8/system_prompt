@@ -60,9 +60,11 @@ qwen extensions install se-governance-qwen-<version>.zip
 ```bash
 python3 -m pip install --require-hashes -r requirements-dev.txt
 npm ci                       # 安装 Biome、c8 等开发依赖
-scripts/assemble.sh dev      # 生成三端开发入口（不提交）
+scripts/assemble.sh --check  # 在临时目录校验三端组装（不落工作区）
 scripts/check.sh             # 全量校验
 ```
+
+需要 Qoder/Qwen/DSH 项目级入口做本地联调时，再运行 `scripts/assemble.sh dev`，并在联调后清理生成目录。
 
 `scripts/check.sh` 覆盖：全局用户约束体积（≤128 KiB）、Markdown 严格校验、15 个 skill 写法契约、hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率、shellcheck、ruff、依赖审计、Python 覆盖率、JSON、敏感文件、零软链、组装与三端包清单及资源一致性。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
