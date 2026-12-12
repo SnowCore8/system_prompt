@@ -38,7 +38,7 @@
 6. GitHub Actions 的 `release` 工作流重跑校验、构建 zip 与 SHA256，把 DSH bundle、Qoder 与 Qwen 两个 zip 安装包以 provenance 发布到 npm 公共 registry，生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）与构建来源证明，并把三个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。Release 说明由 CHANGELOG 的对应版本节生成；版本节缺失或为空时工作流在 npm 发布前失败。工作流未声明 `environment: release`；GitHub 的 `release` environment 当前没有保护规则，tag 推送后直接发布。发布授权以维护者显式打 tag 与推送为准；如需审批门禁，先为 environment 配置 required reviewers，再在 `release.yml` 声明 `environment: release`。
 7. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
 8. npm 是唯一发布通道；GitHub Packages 不是发布目标。
-9. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的旧版本目录，两侧只保留最新版。
+9. 发布完成后在本机国际版 `qodercli` 与国内版 `qoderclicn` 均安装新版本（npm CDN 直链或本地目录），并清理两个 CLI 插件缓存目录中该插件的非最新版本目录，两侧只保留最新版。
 
 ## 发布完成判定
 
@@ -91,7 +91,7 @@
 ## 回滚
 
 - 发布内容有误：先发新的 patch 版本修复，不要复用已发布的版本号或重打同一个 tag。
-- 已发布的 tag 与 Release 不可变：禁止删除或移动它们。确需撤回时，发新的 patch 版本弃用旧版本。
+- 已发布的 tag 与 Release 不可变：禁止删除或移动它们。确需撤回时，发布新的 patch 版本并停止支持当前版本。
 - 发布失败时，在发布前删除尚未对外引用的 tag，修复后重新发布；已发布后不再删除。
 - 安全问题的撤回与披露节奏按 [SECURITY.md](../SECURITY.md) 处理。
 
