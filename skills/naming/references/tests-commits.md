@@ -9,6 +9,6 @@
 
 ## 提交
 
-- 提交标题遵循 Conventional Commits 1.0.0：type 取本项目受控集合（`feat`、`fix`、`refactor`、`docs`、`test`、`chore`），summary 用祈使式且不超过 72 个字符。
+- 提交标题遵循 Conventional Commits 1.0.0：type 取本项目受控集合（`feat`、`fix`、`refactor`、`docs`、`test`、`chore`、`build`、`ci`、`style`、`revert`、`release`），summary 用祈使式且不超过 72 个字符。
 - 提交正文另起一段说明原因，不重复标题；提交命名只裁定措辞。
 - issue 引用的语法与“裸的以后修复”判断依 `comments`；本文件只裁定提交措辞。
