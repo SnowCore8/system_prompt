@@ -16,6 +16,7 @@
 - 受控提交类型补齐 `build`、`ci`、`style`、`revert` 与 `release`，与仓库历史及发布流程一致。
 - `Idempotency-Key` 标注 IETF 草案 `draft-ietf-httpapi-idempotency-key-header`，不锁版本；作用域与语义仍由 `api-data` 定义。
 - Release 说明改由 `CHANGELOG.md` 的对应版本节生成；版本节缺失或为空时 `release` 工作流在 npm 发布前失败。
+- `security-compliance` 点名 OWASP ASVS 5.0：验证基线采用 L2，受监管或高价值系统升级到 L3，L1 仅作最低门槛。
 
 ## [5.0.1] - 2026-12-09
 
