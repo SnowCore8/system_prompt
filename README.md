@@ -1,6 +1,6 @@
 # se-governance：软件工程编码约束套件
 
-**面向编码智能体的编码约束套件**：一份全局用户约束、15 个编码 skill，以及 hooks 与 Qoder、Qwen Code、DSH 三端插件包。全局用户约束管授权、保密、不可逆、诚实与意图；编码 skill 管代码、接口、数据、测试、构建制品与文档。
+**面向编码智能体的编码约束套件**：一份全局用户约束、15 个编码 skill，以及 hooks 与 Qoder、Qwen Code、DSH 三端插件包。全局用户约束管授权、保密、不可逆、诚实、意图、表达与交互；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
 维护者：SnowCore8。
 
@@ -8,7 +8,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入，Qwen 由 `contextFileName` 注入） |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder/Qwen 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入，Qwen 由 `contextFileName` 注入） |
 | skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | 插件包 | Qoder、Qwen Code、DSH 三端清单、hooks 与 DSH 提供者 | `plugins/{qoder,qwen,dsh}`、`npm/{qoder,qwen}` |
