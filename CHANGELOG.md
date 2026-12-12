@@ -4,6 +4,10 @@
 
 ## [未发布]
 
+### 变更（未发布）
+
+- `prompt-engineering` 的注入防线对照 OWASP Top 10 for LLM Applications 2026，至少覆盖 LLM01 提示注入；操作规则保持显式。
+
 ### 修复（未发布）
 
 - 升级开发依赖 `cross-spawn` 到 7.1.2，修复其 Windows 命令注入的 critical/high 告警；发布制品不含第三方运行时依赖。
