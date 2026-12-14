@@ -15,7 +15,7 @@ import {
 } from './helpers.js';
 
 const REMINDER =
-  'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.';
+  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };

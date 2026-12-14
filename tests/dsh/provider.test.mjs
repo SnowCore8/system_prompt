@@ -115,7 +115,7 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SECTION_ORDER, 400)
   assert.equal(
     REMINDER,
-    'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.',
+    'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.',
   )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
   assert.equal(REMINDER_SOURCE, 'se-governance-reminder')

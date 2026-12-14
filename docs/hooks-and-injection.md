@@ -15,7 +15,7 @@
 | Qwen | `contextFileName` | 全局用户约束全文，包在 `--- Context from: <路径> ---` 标记中 |
 | Qwen | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入；上下文由宿主包进 `<qwen:user-prompt-submit-context>` 标签 |
 | DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
-| DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
+| DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：
     - Qoder `.qoder/rules` 与包内 `rules/` 为 `trigger: always_on` 与 `alwaysApply: true`；包内 `rules/` 由 `inject-constraints.js` 读取时去掉表头。
