@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Never violate **global user constraints**. Any violation must be recognized and corrected, or the task fails.';
+  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.';
 
 // 宿主在模型思考前触发且支持 additionalContext 的事件。
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
