@@ -16,7 +16,7 @@
 |---|---|---|
 | 全局用户约束与 15 个编码 skill | `rules/`、`skills/` | 进入模型上下文，直接决定智能体行为 |
 | hook 与 DSH 提供者代码 | `shared/scripts/`、`plugins/` | 在用户机器上以用户权限执行 |
-| 发布制品 | 三个 zip、三个 npm 包、SBOM 与 SHA256 | 用户安装的对象；被替换即等于代码被替换 |
+| 发布制品 | 两个 zip、两个 npm 包、SBOM 与 SHA256 | 用户安装的对象；被替换即等于代码被替换 |
 | 发布凭据 | GitHub Actions secrets、npm token | 可发布或改写制品 |
 | 用户本地状态 | 插件数据目录下的时钟状态文件 | 含会话标识哈希与时间，不含对话内容 |
 
@@ -41,7 +41,7 @@
 | T6 | 依赖供应链投毒 | pip、npm、GitHub Actions | 版本固定与哈希锁定；`pip-audit`；Dependabot；Action 按 SHA 固定；npm 锁文件 | 上游 0day 与投毒仍可能发生 |
 | T7 | 注入内容膨胀或降级 | 会话启动与压缩后注入 | 压缩后重新注入提醒；时间在下次用户提交或工具调用时恢复 | 用户须手动读取全局用户约束 |
 | T8 | 本地状态泄露 | 插件数据目录 | 状态文件仅含 turn 与时间，文件名是会话 ID 的 sha256 前缀；无网络调用 | 目录权限由宿主管理 |
-| T9 | 发布管线滥用 | tag、workflow、secrets | tag 与六个清单版本一致性校验；发布工作流仅授予 contents、id-token 与 attestations；npm publish 带 provenance；发布前重跑全量校验 | 维护者账号被攻破时无可信第三方阻断 |
+| T9 | 发布管线滥用 | tag、workflow、secrets | tag 与版本清单一致性校验；发布工作流仅授予 contents、id-token 与 attestations；npm publish 带 provenance；发布前重跑全量校验 | 维护者账号被攻破时无可信第三方阻断 |
 
 ## 信任假设
 

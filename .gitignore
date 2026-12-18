@@ -8,9 +8,6 @@ coverage/
 .venv/
 .DS_Store
 *.log
-.qwen/.env
-.qwen/settings.local.json
-.qwen/tmp/
 .env
 .env.*
 !.env.example
@@ -32,8 +29,6 @@ credentials.*
 .dsh/skills/
 .qoder/rules/
 .qoder/skills/
-.qwen/rules/
-.qwen/skills/
 plugins/qoder/commands/
 plugins/qoder/rules/
 plugins/qoder/scripts/

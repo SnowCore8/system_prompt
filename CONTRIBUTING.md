@@ -9,24 +9,24 @@
 - 本文件仅约束本仓库的维护工作；与全局用户约束冲突时，以全局用户约束为准。
 - 只修改被请求的内容；仓库为唯一真源，不另建副本。
 - 代码注释与文档注释使用中文；第三方引入代码保留其原文注释。
-- 开发入口由 `scripts/assemble.sh` 生成到 `.dsh`、`.qoder`、`.qwen`；生成目录不提交，不依赖软链。
+- 开发入口由 `scripts/assemble.sh` 生成到 `.dsh`、`.qoder`；生成目录不提交，不依赖软链。
 
 ## 真源与组装
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 全局用户约束 | `rules/global-user-constraints.md` | 三端 `rules/` 入口与包内 `rules/`、`constraints/`；Qoder/Qwen 项目入口前置表头，Qwen `constraints/` 与 DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
-| skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、`.qwen/skills`、包内 `skills/` |
-| hooks | `shared/scripts/` | Qoder/Qwen 包的 `scripts/` |
-| 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、根 `package.json`、`npm/{qoder,qwen}/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
+| 全局用户约束 | `rules/global-user-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
+| skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、包内 `skills/` |
+| hooks | `shared/scripts/` | Qoder 包的 `scripts/` |
+| 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json`、`npm/qoder/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
 
 ## 仓库结构
 
 | 路径 | 作用 |
 |---|---|
 | `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、15 个编码 skill、hooks |
-| `plugins/{qoder,qwen,dsh}` | 三端清单、hooks 与 DSH 提供者 |
-| `npm/{qoder,qwen}` | 平台 zip 承载包清单 |
+| `plugins/{qoder,dsh}` | 两端清单、hooks 与 DSH 提供者 |
+| `npm/qoder` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
 | `docs/` | 内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
@@ -54,7 +54,7 @@
 2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」组织：frontmatter 只留 `name` 与 `description`，正文按 概述 → 何时使用 → 核心规则 → 参考资料 组织，无条文编号、无逐字重复、无历史措辞。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
 4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 15）。
-5. 运行 `scripts/assemble.sh --check` 校验三端组装；仅在需要三端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
+5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
 ## 文档变更
@@ -77,14 +77,14 @@ scripts/assemble.sh --check
 scripts/check.sh
 ```
 
-需要 Qoder/Qwen/DSH 项目级入口做本地联调时，运行 `scripts/assemble.sh dev`，并在联调后清理生成目录。
+需要 Qoder/DSH 项目级入口做本地联调时，运行 `scripts/assemble.sh dev`，并在联调后清理生成目录。
 
 `scripts/check.sh` 覆盖：
 
 - 全局用户约束体积（≤128 KiB）、Markdown 严格校验与 15 个 skill 写法契约。
 - hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
-- 零软链、组装与三端包清单及资源一致性。
+- 零软链、组装与两端包清单及资源一致性。
 
 缺少 `shellcheck` 或 `qoderclicn` 时对应段打印「跳过」；缺少必要工具时脚本直接退出 2。CI 另含 Windows 验证、跨时区可复现构建、hook 冷启动预算与 CodeQL；发布流程带 npm provenance 与构建来源证明，见 [docs/release.md](docs/release.md)。
 
@@ -92,7 +92,7 @@ scripts/check.sh
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、`python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`、`npm run --silent check:js`、`npm run --silent coverage:js`。
 - 性能预算：`npm run --silent bench:hooks`（hook 冷启动 p95 < 500ms）。
-- 包内容核对：`scripts/materialize.sh dsh /tmp/se-dsh`、`scripts/materialize.sh qoder /tmp/se-qoder`、`scripts/materialize.sh qwen /tmp/se-qwen`；Qoder 包再运行 `qoderclicn plugins validate /tmp/se-qoder`。
+- 包内容核对：`scripts/materialize.sh dsh /tmp/se-dsh`、`scripts/materialize.sh qoder /tmp/se-qoder`；Qoder 包再运行 `qoderclicn plugins validate /tmp/se-qoder`。
 
 ## 安全与变更
 

@@ -40,10 +40,8 @@ jobs:
           import json, os
           versions = {
               "qoder": json.load(open("plugins/qoder/.qoder-plugin/plugin.json", encoding="utf-8"))["version"],
-              "qwen": json.load(open("plugins/qwen/qwen-extension.json", encoding="utf-8"))["version"],
               "dsh": json.load(open("package.json", encoding="utf-8"))["version"],
               "npm-qoder": json.load(open("npm/qoder/package.json", encoding="utf-8"))["version"],
-              "npm-qwen": json.load(open("npm/qwen/package.json", encoding="utf-8"))["version"],
           }
           tag = os.environ["GITHUB_REF_NAME"]
           if len(set(versions.values())) != 1:
@@ -55,15 +53,13 @@ jobs:
       # runner 没有 qoderclicn，插件校验在本地发布前完成；此处用 --no-validate 换取可重复构建
       - name: 构建制品
         run: ./scripts/dist.sh --no-validate --require-tag
-      - name: 准备三个 npm 包
+      - name: 准备两个 npm 包
         run: |
           scripts/materialize.sh dsh /tmp/npm-dsh
-          for p in qoder qwen; do
-            mkdir -p "/tmp/npm-$p"
-            cp "npm/$p/package.json" "npm/$p/README.md" "/tmp/npm-$p/"
-            cp se-governance-$p-*.zip se-governance-$p-*.sha256 "/tmp/npm-$p/"
-            cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md "/tmp/npm-$p/"
-          done
+          mkdir -p /tmp/npm-qoder
+          cp npm/qoder/package.json npm/qoder/README.md /tmp/npm-qoder/
+          cp se-governance-qoder-*.zip se-governance-qoder-*.sha256 /tmp/npm-qoder/
+          cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md /tmp/npm-qoder/
       - name: 清理 JS 依赖
         run: rm -rf node_modules
       - name: 生成 SBOM
@@ -128,12 +124,12 @@ jobs:
           Path("release-notes.md").write_text(header + body + "\n", encoding="utf-8")
           PY
           cat release-notes.md
-      - name: 发布三个 npm 包
+      - name: 发布两个 npm 包
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           version="$(node -p "require('./package.json').version")"
-          for p in dsh qoder qwen; do
+          for p in dsh qoder; do
             pkg="@snowcore8/se-$p"
             if npm view "$pkg@$version" version >/dev/null 2>&1; then
               echo "$pkg@$version 已发布，跳过"

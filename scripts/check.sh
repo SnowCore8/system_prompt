@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、三端包清单及资源校验。
+# 全量校验：Markdown、skill、hook 与 DSH 测试、JS lint/格式与覆盖率、shellcheck、ruff、JSON、敏感文件、零软链与组装、两端包清单及资源校验。
 # 故意不加 -e：要累积全部失败项后统一非零退出，而不是首错即停。
 set -uo pipefail
 
@@ -156,7 +156,7 @@ done < <(git ls-files --cached --others --exclude-standard -z '*.json')
 
 echo "== 敏感文件 =="
 for ignored in .env .env.local .env.production .env.development .env.test \
-  .qwen/.env .qwen/settings.local.json .qwen/tmp/ .qoder/settings.local.json; do
+  .qoder/settings.local.json; do
   git check-ignore -q --no-index "$ignored" || fail "未忽略敏感路径: $ignored"
 done
 if git grep -n -I -E '-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----' -- \
@@ -190,35 +190,27 @@ trap 'rm -rf "$staged"' EXIT
 if ! bash scripts/materialize.sh qoder "$staged/qoder" >/dev/null; then
   fail "组装 Qoder 包"
 fi
-if ! bash scripts/materialize.sh qwen "$staged/qwen" >/dev/null; then
-  fail "组装 Qwen 包"
-fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "组装 DSH 包"
 fi
 check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
-check_rules_body "$staged/qwen/constraints/global-user-constraints.md"
 check_rules_body "$staged/dsh/rules/global-user-constraints.md"
-if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/qwen" "$staged/dsh" <<'PY'
+if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/dsh" <<'PY'
 import json, re, sys
 from xml.etree import ElementTree
 from pathlib import Path
 
 root = Path(sys.argv[1])
 qdir = Path(sys.argv[2])
-wdir = Path(sys.argv[3])
+dsh_dir = Path(sys.argv[3])
 problems = []
 qoder = json.loads((qdir / ".qoder-plugin/plugin.json").read_text(encoding="utf-8"))
-qwen = json.loads((wdir / "qwen-extension.json").read_text(encoding="utf-8"))
 dsh = json.loads((root / "package.json").read_text(encoding="utf-8"))
 npmq = json.loads((root / "npm/qoder/package.json").read_text(encoding="utf-8"))
-npmw = json.loads((root / "npm/qwen/package.json").read_text(encoding="utf-8"))
 versions = {
     "qoder": qoder.get("version"),
-    "qwen": qwen.get("version"),
     "dsh": dsh.get("version"),
     "npm-qoder": npmq.get("version"),
-    "npm-qwen": npmw.get("version"),
 }
 version_files = json.loads(
     (root / "scripts/version-manifests.json").read_text(encoding="utf-8")
@@ -234,10 +226,9 @@ for name, version in versions.items():
         problems.append(f"{name} manifest 版本不是 SemVer")
 if len(set(versions.values())) != 1:
     problems.append(f"发布包版本不一致: {versions}")
-for label, pkg in (("Qoder", qdir), ("Qwen", wdir)):
-    for path in pkg.rglob("*"):
-        if path.is_symlink():
-            problems.append(f"{label} 包包含软链: {path.relative_to(pkg)}")
+for path in qdir.rglob("*"):
+    if path.is_symlink():
+        problems.append(f"Qoder 包包含软链: {path.relative_to(qdir)}")
 if not (qdir / str(qoder.get("hooks", ""))).is_file():
     problems.append("Qoder 插件的 hooks 路径不存在")
 if not (qdir / str(qoder.get("skills", ""))).is_dir():
@@ -283,19 +274,6 @@ if not (qdir / "scripts").is_dir():
     problems.append("Qoder 包缺少 scripts/")
 if list((qdir / "scripts").glob("test_*")):
     problems.append("Qoder 包包含开发测试")
-if not (wdir / str(qwen.get("hooks", ""))).is_file():
-    problems.append("Qwen 扩展的 hooks 路径不存在")
-for key in ("skills", "commands"):
-    if not (wdir / str(qwen.get(key, ""))).is_dir():
-        problems.append(f"Qwen 扩展的 {key} 路径不存在")
-if not (wdir / "constraints/global-user-constraints.md").is_file():
-    problems.append("Qwen 包缺少 constraints/global-user-constraints.md")
-if (wdir / "rules").exists():
-    problems.append("Qwen 包不应包含 rules/")
-if not (wdir / "scripts").is_dir():
-    problems.append("Qwen 包缺少 scripts/")
-if list((wdir / "scripts").glob("test_*")):
-    problems.append("Qwen 包包含开发测试")
 bundle = (dsh.get("dsh") or {}).get("bundle") or {}
 patch_path = bundle.get("patch")
 if not patch_path or not (root / patch_path).is_file():
@@ -355,7 +333,6 @@ for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")
     lines = [line for line in detail.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(lines) != 1 or not lines[0].startswith("![") or "](preview.svg)" not in lines[0]:
         problems.append(f"DSH bundle {expected} 必须是单张 preview.svg 图片行")
-dsh_dir = Path(sys.argv[4])
 for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
                  "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg"):
     if not (dsh_dir / relative).is_file():
@@ -364,15 +341,14 @@ if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 15:
     problems.append("DSH 包 skill 数量不是 15")
 if not (dsh_dir / "rules" / "global-user-constraints.md").is_file():
     problems.append("DSH 包缺少 rules/global-user-constraints.md")
-for name, pkg in (("dsh", dsh), ("qoder", npmq), ("qwen", npmw)):
+for name, pkg in (("dsh", dsh), ("qoder", npmq)):
     if pkg.get("name") != f"@snowcore8/se-{name}":
         problems.append(f"{name} npm 包名不一致")
     if (pkg.get("publishConfig") or {}).get("access") != "public":
         problems.append(f"{name} npm 包缺少公开 publishConfig")
-for name, pkg in (("qoder", npmq), ("qwen", npmw)):
-    for suffix in ("*.zip", "*.sha256"):
-        if not any(str(item).endswith(suffix) for item in pkg.get("files") or []):
-            problems.append(f"{name} npm 包 files 未包含 {suffix[2:]}")
+for suffix in ("*.zip", "*.sha256"):
+    if not any(str(item).endswith(suffix) for item in npmq.get("files") or []):
+        problems.append(f"qoder npm 包 files 未包含 {suffix[2:]}")
 if problems:
     sys.exit("; ".join(problems))
 PY

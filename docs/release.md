@@ -14,8 +14,8 @@
 
 ## 版本规则
 
-- 六个清单的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json`、`npm/qwen/package.json` 与 `package-lock.json` 的根版本。
-- 版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验三包版本且不推导或改写版本。
+- 四个文件的版本必须一致：`plugins/qoder/.qoder-plugin/plugin.json`、仓库根 `package.json`（DSH bundle）、`npm/qoder/package.json` 与 `package-lock.json` 的根版本。
+- 版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验两包版本且不推导或改写版本。
 
 | 变更 | 版本位 |
 |---|---|
@@ -34,17 +34,17 @@
 
 1. 运行 `node scripts/bump-version.mjs <version>`，并在 CHANGELOG 顶部加对应版本节。
 2. 跑 `scripts/check.sh`，确认「全部通过」。
-3. 提交版本清单（六个清单与锁文件）为 `release: <version>`；版本清单属插件包侧，不得夹带 CHANGELOG。
+3. 提交版本清单（四个文件，含锁文件）为 `release: <version>`；版本清单属插件包侧，不得夹带 CHANGELOG。
 4. 提交 CHANGELOG 版本节为 `docs(changelog): <version>`；CHANGELOG 属仓库侧，与版本清单分开提交。
 5. 确认工作区干净，打注释 tag：`git tag -a v<version> -m "release <version>"`。
 6. 推送：`git push origin master --tags`。
 7. GitHub Actions 的 `release` 工作流完成发布：
-    - 重跑校验，构建 zip 与 SHA256，把 DSH bundle、Qoder 与 Qwen 两个 zip 安装包以 provenance 发布到 npm 公共 registry。
-    - 生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）与构建来源证明，把三个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。
+    - 重跑校验，构建 zip 与 SHA256，把 DSH bundle 与 Qoder zip 安装包以 provenance 发布到 npm 公共 registry。
+    - 生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）与构建来源证明，把两个 zip、SHA256、`THIRD-PARTY-NOTICES.md` 与 SBOM 挂到 Release；需要仓库 secret `NPM_TOKEN`。
     - Release 说明由 CHANGELOG 的对应版本节生成；版本节缺失或为空时工作流在 npm 发布前失败。
     - 工作流未声明 `environment: release`；GitHub 的 `release` environment 当前没有保护规则，tag 推送后直接发布。
     - 发布授权以维护者显式打 tag 与推送为准；如需审批门禁，先为 environment 配置 required reviewers，再在 `release.yml` 声明 `environment: release`。
-8. 下载三个 zip 与对应的 `.sha256` 后，用 `for p in qoder qwen dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
+8. 下载两个 zip 与对应的 `.sha256` 后，用 `for p in qoder dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
 9. npm 是唯一发布通道；GitHub Packages 不是发布目标。
 10. 发布完成后运行 `scripts/install-local.sh <version>` 预演，确认后加 `--apply`；脚本安装本机国际版 `qodercli` 与国内版 `qoderclicn`，并删除两侧该插件的旧版本缓存，只保留最新版。
 
@@ -74,19 +74,12 @@
     --scope user
   ```
 
-- Qwen 的 zip 从同前缀包下载后安装：
-
-  ```bash
-  curl -fLO https://cdn.jsdelivr.net/npm/@snowcore8/se-qwen@<version>/se-governance-qwen-<version>.zip
-  qwen extensions install se-governance-qwen-<version>.zip
-  ```
-
-- `npm/qoder` 与 `npm/qwen` 只承载同版本 zip 与 `.sha256`，内容与 Release 附件一致。DSH bundle 为 `@snowcore8/se-dsh`。
+- `npm/qoder` 只承载同版本 zip 与 `.sha256`，内容与 Release 附件一致。DSH bundle 为 `@snowcore8/se-dsh`。
 
 ## 观测
 
 - 观测对象是工作流步骤、制品与 Release 附件，不是 npm 索引的可见性。
-- 发布后核对：三个 zip 与校验和齐全、SBOM 为 SPDX 3.0.1、Release 说明可读、三包版本一致。
+- 发布后核对：两个 zip 与校验和齐全、SBOM 为 SPDX 3.0.1、Release 说明可读、两包版本一致。
 - 核对 Release 附件与 npm 包的 provenance/attestation 可验证。
 - 仓库不收集使用遥测；安装问题与行为异常来自使用者报告，按 [SECURITY.md](../SECURITY.md) 或普通变更请求处理。
 

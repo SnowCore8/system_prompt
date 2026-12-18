@@ -4,16 +4,16 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-用法: scripts/materialize.sh <qoder|qwen|dsh> <目标目录>
+用法: scripts/materialize.sh <qoder|dsh> <目标目录>
 
-Qoder/Qwen 从 plugins/<包> 的清单与 hooks，加上顶层 skills/、rules/、shared/ 组装；
+Qoder 从 plugins/qoder 的清单与 hooks，加上顶层 skills/、rules/、shared/ 组装；
 DSH 从仓库根清单与 plugins/dsh，加上顶层 skills/、rules/ 组装。
 目标目录必须是新路径；产物自包含、无软链，供本地校验或打包使用。
 EOF
 }
 
 case "${1:-}" in
-  qoder|qwen|dsh) ;;
+  qoder|dsh) ;;
   -h|--help) usage; exit 0 ;;
   *) usage >&2; exit 2 ;;
 esac
@@ -36,7 +36,7 @@ fi
 PACKAGE="$REPO_ROOT/plugins/$1"
 TARGET="$2"
 
-if [ "$1" = qoder ] || [ "$1" = qwen ]; then
+if [ "$1" = qoder ]; then
   [ -d "$PACKAGE" ] || { echo "包不存在: $PACKAGE" >&2; exit 1; }
 fi
 [ ! -e "$TARGET" ] || { echo "目标已存在: $TARGET" >&2; exit 1; }
@@ -71,14 +71,6 @@ case "$1" in
     cp -a "$REPO_ROOT/skills" "$BUILD/skills"
     mkdir -p "$BUILD/rules"
     write_rules_entry qoder "$BUILD/rules/global-user-constraints.md"
-    cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
-    cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
-    ;;
-  qwen)
-    cp -a "$PACKAGE/qwen-extension.json" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
-    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
-    mkdir -p "$BUILD/constraints"
-    cp "$REPO_ROOT/rules/global-user-constraints.md" "$BUILD/constraints/global-user-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
     ;;

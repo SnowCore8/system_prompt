@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { CLOCK_HOOK, cleanup, contextOf, HOOKS_QODER, HOOKS_QWEN, makeSandbox, runHook } from './helpers.js';
+import { CLOCK_HOOK, cleanup, contextOf, HOOKS_QODER, makeSandbox, runHook } from './helpers.js';
 
 const STAMP = String.raw`\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}\[.+\]`;
 
@@ -165,9 +165,9 @@ describe('inject-clock.js', () => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
-    // Qwen 只设置 CLAUDE_* 变量；脚本不应据此写状态，也不做节流
+    // 没有 QODER_PLUGIN_DATA 时脚本不应写状态，也不做节流
     const env = box.env({ CLAUDE_PLUGIN_DATA: dataDir });
-    const payload = { hook_event_name: 'UserPromptSubmit', session_id: 'qwen-session' };
+    const payload = { hook_event_name: 'UserPromptSubmit', session_id: 'stateless-session' };
 
     for (let index = 0; index < 2; index += 1) {
       const { code, stdout } = await runHook(CLOCK_HOOK, payload, { env });
@@ -243,11 +243,5 @@ describe('时间注入配置', () => {
     assert.equal(references(hooks.hooks.PostToolUse, 'inject-clock.js'), false);
     assert.equal(references(hooks.hooks.PostToolUseFailure, 'inject-clock.js'), false);
     assert.equal(JSON.stringify(hooks).includes('inject-compact.js'), false);
-  });
-
-  it('Qwen 只在 UserPromptSubmit 调用 inject-clock.js', () => {
-    const hooks = JSON.parse(readFileSync(HOOKS_QWEN, 'utf-8'));
-    assert.deepEqual(Object.keys(hooks), ['UserPromptSubmit']);
-    assert.equal(references(hooks.UserPromptSubmit, 'inject-clock.js'), true);
   });
 });

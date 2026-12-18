@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 从顶层真源组装三端项目级入口；开发目录不提交，避免软链与复制漂移。
+# 从顶层真源组装两端项目级入口；开发目录不提交，避免软链与复制漂移。
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
 用法: scripts/assemble.sh [dev|qoder|--check]
 
-dev     生成 .dsh/skills、.qoder/rules、.qoder/skills、.qwen/rules、.qwen/skills；
+dev     生成 .dsh/skills、.qoder/rules、.qoder/skills；
         这些目录被 .gitignore 忽略，不提交。
 qoder   生成 plugins/qoder 的 skills/rules/commands/scripts，供 Qoder 本地市场使用；
         生成目录被 .gitignore 忽略，不提交。
---check 在临时目录组装并校验 15 个 skill、两个 rules 入口与零软链，不改工作区。
+--check 在临时目录组装并校验 15 个 skill、Qoder rules 入口与零软链，不改工作区。
 EOF
 }
 
@@ -51,15 +51,11 @@ check_rules_entry() {
 
 assemble_into() {
   local root="$1"
-  rm -rf "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills" \
-    "$root/.qwen/rules" "$root/.qwen/skills"
-  mkdir -p "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills" \
-    "$root/.qwen/rules" "$root/.qwen/skills"
+  rm -rf "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
+  mkdir -p "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
   cp -a "$REPO_ROOT/skills/." "$root/.dsh/skills/"
   cp -a "$REPO_ROOT/skills/." "$root/.qoder/skills/"
-  cp -a "$REPO_ROOT/skills/." "$root/.qwen/skills/"
   write_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
-  write_rules_entry qwen "$root/.qwen/rules/global-user-constraints.md"
 }
 
 assemble_qoder_local() {
@@ -77,7 +73,7 @@ check_assembly() {
   expected="$(find "$REPO_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   actual="$(find "$root/.dsh/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   [ "$actual" -eq "$expected" ] || { echo "组装后 skill 数量 $actual，期望 $expected" >&2; exit 1; }
-  if [ -n "$(find "$root/.dsh" "$root/.qoder" "$root/.qwen" -type l -print -quit)" ]; then
+  if [ -n "$(find "$root/.dsh" "$root/.qoder" -type l -print -quit)" ]; then
     echo "组装结果包含软链" >&2
     exit 1
   fi
@@ -89,9 +85,7 @@ check_assembly() {
     [ "$front" = "$name" ] || { echo "$name 的 frontmatter name 为 '$front'" >&2; exit 1; }
   done
   [ -f "$root/.qoder/rules/global-user-constraints.md" ] || { echo "Qoder rules 缺失" >&2; exit 1; }
-  [ -f "$root/.qwen/rules/global-user-constraints.md" ] || { echo "Qwen rules 缺失" >&2; exit 1; }
   check_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
-  check_rules_entry qwen "$root/.qwen/rules/global-user-constraints.md"
   echo "组装校验通过：$actual 个 skill，0 个软链"
 }
 

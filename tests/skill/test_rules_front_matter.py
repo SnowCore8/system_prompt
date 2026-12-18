@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """平台全局用户约束 front matter 契约校验。
 
-源全局用户约束保持无头；只有宿主解析表头的 Qoder rules 与 Qwen 项目入口从 scripts/rules-front-matter/
-取得表头。Qwen 包内 constraints/ 与 DSH 包内 rules/ 使用无头正文。
+源全局用户约束保持无头；只有宿主解析表头的 Qoder rules 从 scripts/rules-front-matter/ 取得表头。
+DSH 包内 rules/ 使用无头正文。
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
@@ -49,17 +49,12 @@ class RulesFrontMatterTest(unittest.TestCase):
         self.assertEqual(fields.get("alwaysApply"), "true")
         self.assertTrue(fields.get("description"))
 
-    def test_qwen_front_matter_is_baseline(self) -> None:
-        fields = parse_front_matter(FRONT_MATTER / "qwen.yml")
-        self.assertTrue(fields.get("description"))
-        self.assertNotIn("paths", fields, "Qwen 常驻全局用户约束不应声明条件规则 paths")
-
     def test_only_parsed_entries_have_front_matter(self) -> None:
         names = sorted(path.name for path in FRONT_MATTER.glob("*.yml"))
-        self.assertEqual(names, ["qoder.yml", "qwen.yml"], "只有 Qoder rules 与 Qwen 项目入口应前置表头")
+        self.assertEqual(names, ["qoder.yml"], "只有 Qoder rules 应前置表头")
 
     def test_snippets_are_header_only(self) -> None:
-        for name in ("qoder.yml", "qwen.yml"):
+        for name in ("qoder.yml",):
             text = (FRONT_MATTER / name).read_text(encoding="utf-8")
             self.assertTrue(text.endswith("---\n"), f"{name} 应以结束 --- 收尾")
             self.assertNotIn("\r", text, f"{name} 应使用 LF")

@@ -4,15 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import {
-  CONSTRAINTS_HOOK,
-  contextOf,
-  HOOKS_QODER,
-  HOOKS_QWEN,
-  MANIFEST_QODER,
-  MANIFEST_QWEN,
-  runHook,
-} from './helpers.js';
+import { CONSTRAINTS_HOOK, contextOf, HOOKS_QODER, MANIFEST_QODER, runHook } from './helpers.js';
 
 const REMINDER =
   'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.';
@@ -181,18 +173,6 @@ describe('约束注入配置', () => {
     assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart 应调用 inject-constraints.js');
     const compactOnly = (hooks.hooks.SessionStart || []).filter((group) => group.matcher === 'compact');
     assert.equal(compactOnly.length, 0, 'SessionStart 不应以 matcher 限定在 compact');
-  });
-
-  it('Qwen 在 UserPromptSubmit 同时调用提醒与时间脚本', () => {
-    const hooks = JSON.parse(readFileSync(HOOKS_QWEN, 'utf-8'));
-    const json = JSON.stringify(hooks);
-    assert.equal(json.includes('inject-constraints.js'), true);
-    assert.equal(json.includes('inject-clock.js'), true);
-  });
-
-  it('Qwen 清单用 contextFileName 加载约束', () => {
-    const manifest = JSON.parse(readFileSync(MANIFEST_QWEN, 'utf-8'));
-    assert.deepEqual(manifest.contextFileName, ['constraints/global-user-constraints.md']);
   });
 
   it('Qoder 清单声明插件 rules 组件', () => {

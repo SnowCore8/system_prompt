@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 分别打包 Qoder、Qwen Code、DeepSeek Harness 三个包；版本取各包清单并强制一致。
+# 分别打包 Qoder、DeepSeek Harness 两个包；版本取各包清单并强制一致。
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
 用法: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
 
-三个包分别是 plugins/qoder、plugins/qwen 与 plugins/dsh，版本以各自清单为准：
-`.qoder-plugin/plugin.json`、`qwen-extension.json`、`package.json` 的 version 必须一致
-（SemVer），输出 se-governance-<包名>-<版本>.zip 与对应 .sha256。
+两个包分别是 plugins/qoder 与 plugins/dsh，版本以各自清单为准：
+`.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
+输出 se-governance-<包名>-<版本>.zip 与对应 .sha256。
 
-Qoder/Qwen 包只放清单与 hook；三包都由 scripts/materialize.sh 从顶层 skills/、rules/ 与
+Qoder 包只放清单与 hook；两包都由 scripts/materialize.sh 从顶层 skills/、rules/ 与
 shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
 
 默认要求工作区干净；--allow-dirty 放行并在文件名加 -dirty。浅克隆直接拒绝。
@@ -85,7 +85,7 @@ for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
         sys.exit(f"{name} 的 version 不是 SemVer: {version!r}")
 if len(set(versions.values())) != 1:
-    sys.exit(f"三包版本不一致: {versions}")
+    sys.exit(f"版本不一致: {versions}")
 print(next(iter(versions.values())))
 PY
 )"
@@ -131,8 +131,6 @@ name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
     "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-user-constraints.md",
               "scripts/inject-constraints.js", "scripts/inject-clock.js"],
-    "qwen": ["qwen-extension.json", "hooks/qwen-hooks.json", "constraints/global-user-constraints.md",
-             "scripts/inject-constraints.js", "scripts/inject-clock.js"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "icon.svg", "locale/en.json", "locale/zh.json",
             "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg",
@@ -144,7 +142,6 @@ with zipfile.ZipFile(path) as zf:
     names = zf.namelist()
     manifest = {
         "qoder": ".qoder-plugin/plugin.json",
-        "qwen": "qwen-extension.json",
         "dsh": "package.json",
     }[name]
     embedded_version = json.loads(zf.read(manifest)).get("version") if manifest in names else None
@@ -167,7 +164,6 @@ for info in infos:
 
 allowed = {
     "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
-    "qwen": ("qwen-extension.json", "hooks/", "constraints/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "locale/", "docs/", "icon.svg", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
 for entry in names:
@@ -251,8 +247,8 @@ build_one() {
   retain "$name"
 }
 
-for package in qoder qwen dsh; do
+for package in qoder dsh; do
   build_one "$package"
 done
 
-echo "版本 $VERSION（commit $COMMIT）；三个包已生成于 $REPO_ROOT"
+echo "版本 $VERSION（commit $COMMIT）；两个包已生成于 $REPO_ROOT"

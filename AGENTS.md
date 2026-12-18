@@ -4,18 +4,18 @@
 
 ## 仓库是什么
 
-- 本仓库是软件工程编码约束插件包 **se-governance**：一份全局用户约束 + 15 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder、Qwen 与 DSH 三端。
+- 本仓库是软件工程编码约束插件包 **se-governance**：一份全局用户约束 + 15 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder 与 DSH 两端。
 - 全局用户约束是唯一最高准则，见 [rules/global-user-constraints.md](rules/global-user-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 15 个 skill 索引。
 - 编码规则由 15 个 skill 唯一管辖；对应需求触发时必须强制加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
-- 多端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
+- 两端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆与保密红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
 - **skill 与 rules 一律使用社区公认 Claude Code skill/rules 写法**：frontmatter 只留 `name` 与 `description`、祈使句要点、无条文编号、references 渐进披露；不得引入项目私有编号、七节结构或其他变体。
 
 ## 真源与入口
 
-- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；15 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；三包清单 `plugins/qoder/.qoder-plugin/plugin.json`、`plugins/qwen/qwen-extension.json`、根 `package.json` 与 `npm/{qoder,qwen}/package.json`。
-- 三端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`、`.qwen/rules`、`.qwen/skills`。生成目录不提交，不得手写第二份真源。
-- 平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 与 Qwen 项目入口有头；Qwen `constraints/` 与 DSH `rules/` 为无头正文；源全局用户约束保持无头。
+- 唯一真源：全局用户约束 `rules/global-user-constraints.md`；15 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；包清单 `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json` 与 `npm/qoder/package.json`。
+- 两端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`。生成目录不提交，不得手写第二份真源。
+- 平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局用户约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
 - **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`、根 `README.md`）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）同一提交只承载一侧，跨侧改动必须拆成独立提交；不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
