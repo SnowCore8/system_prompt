@@ -6,7 +6,7 @@
  * 文本与 DSH 一致，三行分别是带数字偏移与 IANA 时区的时间戳、时区策略、距基线的耗时；
  * 同一会话两次读数默认至少相隔 10 分钟，`SE_TIME_REFRESH_MS` 可覆盖，设为 0 时每次合格步骤都注入。
  *
- * Qoder 用 `QODER_PLUGIN_DATA` 按 session 记录 turn、step 与两次读数时间；Qwen 不提供插件数据目录，
+ * Qoder 用 `QODER_PLUGIN_DATA` 按 session 记录 turn、step 与两次读数时间；宿主不提供插件数据目录时
  * 退化为无状态：turn 1、step 1、耗时为 unavailable。SessionEnd 清理状态。任何异常静默退出 0。
  */
 

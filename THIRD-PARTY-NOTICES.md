@@ -17,6 +17,6 @@
 | @biomejs/biome | 2.6.9 | MIT OR Apache-2.0 | `scripts/check.sh` 的 JS lint、格式与导入排序 |
 | c8 | 12.0.0 | ISC | `scripts/check.sh` 的 JS 覆盖率检查 |
 
-这些依赖不随插件包分发，也不进入任何制品。其余涉及的外部工具（Qoder、Qwen Code、DeepSeek Harness）由使用者自行安装，其许可证与安全策略由各自项目负责。
+这些依赖不随插件包分发，也不进入任何制品。其余涉及的外部工具（Qoder、DeepSeek Harness）由使用者自行安装，其许可证与安全策略由各自项目负责。
 
 本仓库自身的双许可证范围见 [LICENSE](LICENSE)，全文见 [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) 与 [LICENSE-MIT.txt](LICENSE-MIT.txt)。
