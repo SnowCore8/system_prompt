@@ -14,7 +14,7 @@
 
 | 资产 | 位置 | 为什么重要 |
 |---|---|---|
-| 全局用户约束与 15 个编码 skill | `rules/`、`skills/` | 进入模型上下文，直接决定智能体行为 |
+| 全局用户约束与 14 个编码 skill | `rules/`、`skills/` | 进入模型上下文，直接决定智能体行为 |
 | hook 与 DSH 提供者代码 | `shared/scripts/`、`plugins/` | 在用户机器上以用户权限执行 |
 | 发布制品 | 两个 zip、两个 npm 包、SBOM 与 SHA256 | 用户安装的对象；被替换即等于代码被替换 |
 | 发布凭据 | GitHub Actions secrets、npm token | 可发布或改写制品 |

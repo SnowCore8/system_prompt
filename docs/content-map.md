@@ -1,6 +1,6 @@
 # 内容地图
 
-**15 个编码 skill 的职责边界与 references**；本表是跨 skill 分工的派生索引，唯一真源见 [AGENTS.md](../AGENTS.md)。
+**14 个编码 skill 的职责边界与 references**；本表是跨 skill 分工的派生索引，唯一真源见 [AGENTS.md](../AGENTS.md)。
 
 ## 内容层级
 
@@ -10,7 +10,7 @@
 | 编码约束层 | 代码、接口、数据、测试、构建制品与文档的规则 | `skills/<name>/` |
 | 工程工具层 | hooks、组装、出包、校验与发布 | `shared/`、`scripts/`、`.github/` |
 
-## 15 个编码 skill
+## 14 个编码 skill
 
 | skill | 编码约束范围 |
 |---|---|
@@ -27,7 +27,6 @@
 | `performance` | 性能目标、基准与剖析、常见瓶颈、优化纪律、缓存与索引取舍、复杂度分析 |
 | `project-structure` | 目录与包边界、导入图、公开入口、生成与第三方目录、结构检查 |
 | `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
-| `security-compliance` | 威胁模型、机密、供应链与 SBOM、许可证、隐私、披露、安全扫描 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
 每个 skill 的完整规则见其 `SKILL.md`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。

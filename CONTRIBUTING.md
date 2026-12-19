@@ -24,7 +24,7 @@
 
 | 路径 | 作用 |
 |---|---|
-| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、15 个编码 skill、hooks |
+| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、14 个编码 skill、hooks |
 | `plugins/{qoder,dsh}` | 两端清单、hooks 与 DSH 提供者 |
 | `npm/qoder` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
@@ -53,7 +53,7 @@
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 必须与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」组织：frontmatter 只留 `name` 与 `description`，正文按 概述 → 何时使用 → 核心规则 → 参考资料 组织，无条文编号、无逐字重复、无历史措辞。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 15）。
+4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前 14）。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
@@ -61,7 +61,7 @@
 
 - 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异必须与实际清单一致，不得虚构命令或行为。
 - **禁止废话文学**：文档不写空话、套话、同义反复与无信息量总结；**删除后不改变理解的内容不得保留**。
-- 文档提到的 skill 数量保持 15；全局用户约束上限保持 128 KiB（131,072 字节）。
+- 文档提到的 skill 数量保持 14；全局用户约束上限保持 128 KiB（131,072 字节）。
 - 重写规则、skill 或文档时，必须删除被替代的旧规则、旧路径、旧计数与旧示例；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
 - 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原结构。
 - 相对链接必须指向存在的文件；不使用制表符，文件以单个换行结尾。
@@ -81,7 +81,7 @@ scripts/check.sh
 
 `scripts/check.sh` 覆盖：
 
-- 全局用户约束体积（≤128 KiB）、Markdown 严格校验与 15 个 skill 写法契约。
+- 全局用户约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 写法契约。
 - hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
 - 零软链、组装与两端包清单及资源一致性。

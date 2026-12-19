@@ -149,7 +149,7 @@ for required in rules/global-user-constraints.md hooks/hooks.json; do
 done
 [ -d "$PKG_DIR/skills" ] || die "包内缺少 skills"
 SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-[ "$SKILL_COUNT" = "15" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 15"
+[ "$SKILL_COUNT" = "14" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 14"
 
 cache_root() {
   printf '%s\n' "$1/plugins/cache/local/se-governance"
@@ -327,7 +327,7 @@ assert_installed() {
     [ -f "$dir/$required" ] || die "[$label] 缓存缺少 $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-  [ "$count" = "15" ] || die "[$label] 缓存 skill 数量为 $count，期望 15"
+  [ "$count" = "14" ] || die "[$label] 缓存 skill 数量为 $count，期望 14"
   return 0
 }
 
