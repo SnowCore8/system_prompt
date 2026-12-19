@@ -1,6 +1,6 @@
 # se-governance（DSH bundle）
 
-DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级 `AGENTS.md` 已含同内容时按 sha256 去重。
+DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级 `AGENTS.md` 已含同内容时按 sha256 去重。
 
 每条用户消息进入时追加包在 `<system-reminder>` 中的 `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒。
 
@@ -12,7 +12,7 @@ DSH bundle：以 skill 提供者注册 15 个编码 skill，通过 `systemPrompt
 |---|---|
 | 全局用户约束 section | `rules/global-user-constraints.md` |
 | 用户消息提醒 | 监听 `agent/inbox/inserted`；每条 `source.kind = user` 的消息注入一次固定提醒，文本包在 `<system-reminder>` 中并声明 `source.form = instructions` |
-| skill 提供者 | 15 个编码 skill 的索引与按需读取 |
+| skill 提供者 | 14 个编码 skill 的索引与按需读取 |
 | 展示资源 | 中英 locale、`icon.svg`、单图详情文档 `docs/DETAIL*.md`（`docs/preview.svg`） |
 
 ## 安装

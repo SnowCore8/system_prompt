@@ -1,6 +1,6 @@
 # se-governance：软件工程编码约束套件
 
-**面向编码智能体的编码约束套件**：一份全局用户约束、15 个编码 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局用户约束管授权、保密、不可逆、诚实、意图、表达与交互；编码 skill 管代码、接口、数据、测试、构建制品与文档。
+**面向编码智能体的编码约束套件**：一份全局用户约束、14 个编码 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局用户约束管授权、保密、不可逆、诚实、意图、表达与交互；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
 维护者：SnowCore8。
 
@@ -8,20 +8,20 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 15 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
-| skill | 15 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
+| skill | 14 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugins/{qoder,dsh}`、`npm/qoder` |
 
 ## 编码约束
 
-全局用户约束只保留不可跳过的判定与证据要求；编码细节由 15 个 skill 管辖。
+全局用户约束只保留不可跳过的判定与证据要求；编码细节由 14 个 skill 管辖。
 
 | 分组 | skill |
 |---|---|
 | 结构与契约 | `architecture-design`、`project-structure`、`api-data` |
 | 代码质量 | `code-style`、`naming`、`comments`、`implementation` |
-| 质量属性 | `concurrency`、`performance`、`security-compliance`、`testing-quality`、`debugging` |
+| 质量属性 | `concurrency`、`performance`、`testing-quality`、`debugging` |
 | 交付文档 | `documentation` |
 | 智能体工程 | `prompt-engineering`、`mcp-engineering` |
 

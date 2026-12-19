@@ -1,6 +1,6 @@
 # se-governance（Qoder 插件）
 
-Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder CLI）按宿主提供全局用户约束全文；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 15 个编码 skill 与编码约束审查命令。
+Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder CLI）按宿主提供全局用户约束全文；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 14 个编码 skill 与编码约束审查命令。
 
 ## Rules
 
