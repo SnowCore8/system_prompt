@@ -2,6 +2,24 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [8.0.0] - 2026-12-19
+
+### 破坏性变更（8.0.0）
+
+- 移除 `security-compliance` 编码 skill：删除其 `SKILL.md` 与 6 个 references，编码 skill 总数由 15 降为 14；对象级授权、漏洞严重程度评定、工作流最小权限与机密处理规则并入 `api-data`、`code-style`、`comments`、`debugging`、`documentation`、`mcp-engineering`、`testing-quality` 与全局用户约束。受影响：按名称触发 `security-compliance` 或在项目指令、提示词与脚本中引用它的使用方。
+- 移除 Qwen Code 支持：删除 Qwen 插件、npm 承载包、构建与发布清单、文档与测试，只保留 Qoder 与 DSH 两端。受影响：安装 Qwen Code 扩展的使用方，继续使用旧版或迁移到 Qoder 或 DSH。
+
+### 迁移与回滚（8.0.0）
+
+- 迁移：安全合规类需求改由全局用户约束与上述 skill 中对应规则承担；项目指令、提示词与脚本中对 `security-compliance` 的引用按该归属改写。Qwen Code 使用方停留在 7.0.0 或迁移到 Qoder 或 DSH 安装。
+- 回滚：回退到 7.0.0；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
+### 变更（8.0.0）
+
+- 全局用户约束的 skill 索引、两端 README、locale、包清单与描述、仓库文档、术语表与安全策略同步为 14 个编码 skill 与 Qoder、DSH 两端。
+- `scripts/assemble.sh`、`scripts/check.sh`、`scripts/dist.sh`、`scripts/install-local.sh`、`scripts/materialize.sh` 与 DSH 提供者测试的数量断言和校验路径同步为 14 个 skill 与两端版本清单。
+
 ## [7.0.0] - 2026-12-14
 
 ### 破坏性变更（7.0.0）
