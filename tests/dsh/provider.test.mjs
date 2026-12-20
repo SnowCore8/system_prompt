@@ -115,7 +115,7 @@ test('constants keep the bundle identity and injection contract', () => {
   assert.equal(SECTION_ORDER, 400)
   assert.equal(
     REMINDER,
-    'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.',
+    'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.',
   )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
   assert.equal(REMINDER_SOURCE, 'global-agent-behavior-constraints-reminder')

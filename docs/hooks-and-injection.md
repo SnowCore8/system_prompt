@@ -6,20 +6,20 @@
 
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
-| Qoder | 插件 `rules/`（IDE） | 全局用户约束作为 Rules 组件注入系统提示词，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
-| Qoder | `SessionStart`（仅 CLI） | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-agent-behavior-constraints.md`（去掉 front matter）注入；宿主带 `QODER_CLI`/`QODERCN_CLI` 标记才注入，IDE 由 rules 组件加载不重复 |
+| Qoder | 插件 `rules/`（IDE） | 全局智能体行为约束作为 Rules 组件注入系统提示词，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
+| Qoder | `SessionStart`（仅 CLI） | 全局智能体行为约束全文，由 `inject-constraints.js` 读取包内 `rules/global-agent-behavior-constraints.md`（去掉 front matter）注入；宿主带 `QODER_CLI`/`QODERCN_CLI` 标记才注入，IDE 由 rules 组件加载不重复 |
 | Qoder | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入 |
 | Qoder | `PreToolUse` | 同一提醒；同一时间读数，分两条注入 |
 | Qoder | `SubagentStart` | 同一提醒，注入子代理会话；不注入时间 |
 | Qoder | `SessionEnd` | 清理本 session 的时间状态 |
-| DSH | `systemPrompt.section()` | 全局用户约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
-| DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
+| DSH | `systemPrompt.section()` | 全局智能体行为约束 section；与用户级 AGENTS.md 同内容时按 sha256 去重 |
+| DSH | `agent/inbox/inserted`（`source.kind = user`） | 包在 `<system-reminder>` 中的 `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.`（`source.form = instructions`）；每条用户消息注入一次，作为下 一步的用户角色上下文 |
 
 - 只有宿主解析规则表头的入口前置平台 front matter（`scripts/rules-front-matter/`）：
     - Qoder `.qoder/rules` 与包内 `rules/` 为 `trigger: always_on` 与 `alwaysApply: true`；包内 `rules/` 由 `inject-constraints.js` 读取时去掉表头。
     - DSH 包内 `rules/` 为无头正文，由 section 直接注入。
 - DSH 的用户消息提醒按宿主注入上下文的标准结构包在 `<system-reminder>` 中，并声明 `source.form = instructions`；section 注入保持无头原文，不额外加外框。
-- Qoder 全局用户约束全文：IDE 由插件 Rules 组件注入系统提示词；CLI 由 `SessionStart` hook 注入会话上下文（CLI 不加载插件 rules 组件；hook 仅在 `QODER_CLI`/`QODERCN_CLI` 标记存在时注入）。两路互斥。
+- Qoder 全局智能体行为约束全文：IDE 由插件 Rules 组件注入系统提示词；CLI 由 `SessionStart` hook 注入会话上下文（CLI 不加载插件 rules 组件；hook 仅在 `QODER_CLI`/`QODERCN_CLI` 标记存在时注入）。两路互斥。
 - 提醒由 `UserPromptSubmit`、`PreToolUse`、`SubagentStart` 输出；时间由 `inject-clock.js` 另行输出，两者不共用同一段文本。
 - `Stop` 不支持 `additionalContext`，不能作为提醒注入点。
 

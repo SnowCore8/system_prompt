@@ -6,7 +6,7 @@
 
 ## 范围与优先级
 
-- 本文件仅约束本仓库的维护工作；与全局用户约束冲突时，以全局用户约束为准。
+- 本文件仅约束本仓库的维护工作；与全局智能体行为约束冲突时，以全局智能体行为约束为准。
 - 只修改被请求的内容；仓库为唯一真源，不另建副本。
 - 代码注释与文档注释使用中文；第三方引入代码保留其原文注释。
 - 开发入口由 `scripts/assemble.sh` 生成到 `.dsh`、`.qoder`；生成目录不提交，不依赖软链。
@@ -15,7 +15,7 @@
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 全局用户约束 | `rules/global-agent-behavior-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
+| 全局智能体行为约束 | `rules/global-agent-behavior-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、包内 `skills/` |
 | hooks | `shared/scripts/` | Qoder 包的 `scripts/` |
 | 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json`、`npm/qoder/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
@@ -24,7 +24,7 @@
 
 | 路径 | 作用 |
 |---|---|
-| `rules/`、`skills/`、`shared/` | 唯一真源：全局用户约束、14 个编码 skill、hooks |
+| `rules/`、`skills/`、`shared/` | 唯一真源：全局智能体行为约束、14 个编码 skill、hooks |
 | `plugins/{qoder,dsh}` | 两端清单、hooks 与 DSH 提供者 |
 | `npm/qoder` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
@@ -61,7 +61,7 @@
 
 - 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异必须与实际清单一致，不得虚构命令或行为。
 - **禁止废话文学**：文档不写空话、套话、同义反复与无信息量总结；**删除后不改变理解的内容不得保留**。
-- 文档提到的 skill 数量保持 14；全局用户约束上限保持 128 KiB（131,072 字节）。
+- 文档提到的 skill 数量保持 14；全局智能体行为约束上限保持 128 KiB（131,072 字节）。
 - 重写规则、skill 或文档时，必须删除被替代的旧规则、旧路径、旧计数与旧示例；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
 - 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原结构。
 - 相对链接必须指向存在的文件；不使用制表符，文件以单个换行结尾。
@@ -81,7 +81,7 @@ scripts/check.sh
 
 `scripts/check.sh` 覆盖：
 
-- 全局用户约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 写法契约。
+- 全局智能体行为约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 写法契约。
 - hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
 - 零软链、组装与两端包清单及资源一致性。

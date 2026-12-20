@@ -1,11 +1,11 @@
 # 智能体项目指令
 
-全局用户约束由宿主加载，两者冲突时以全局用户约束为准。人类贡献、维护与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
+全局智能体行为约束由宿主加载，两者冲突时以全局智能体行为约束为准。人类贡献、维护与发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)。
 
 ## 仓库是什么
 
-- 本仓库是全局智能体行为约束插件包 **global-agent-behavior-constraints**：一份全局用户约束 + 14 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder 与 DSH 两端。
-- 全局用户约束是唯一最高准则，见 [rules/global-agent-behavior-constraints.md](rules/global-agent-behavior-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引。
+- 本仓库是全局智能体行为约束插件包 **global-agent-behavior-constraints**：一份全局智能体行为约束 + 14 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder 与 DSH 两端。
+- 全局智能体行为约束是唯一最高准则，见 [rules/global-agent-behavior-constraints.md](rules/global-agent-behavior-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引。
 - 编码规则由 14 个 skill 唯一管辖；对应需求触发时必须强制加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
 - 两端一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆与保密红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
@@ -13,16 +13,16 @@
 
 ## 真源与入口
 
-- 唯一真源：全局用户约束 `rules/global-agent-behavior-constraints.md`；14 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；包清单 `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json` 与 `npm/qoder/package.json`。
+- 唯一真源：全局智能体行为约束 `rules/global-agent-behavior-constraints.md`；14 个编码 skill `skills/<name>/`；hooks `shared/scripts/`；包清单 `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json` 与 `npm/qoder/package.json`。
 - 两端入口由 `scripts/assemble.sh` 从 `skills/`、`rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`。生成目录不提交，不得手写第二份真源。
-- 平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局用户约束保持无头。
+- 平台前置表头在 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局智能体行为约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从顶层真源组装；不依赖也不提交软链。
 - **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`、根 `README.md`）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`tests/`、`scripts/`、`.github/`）同一提交只承载一侧，跨侧改动必须拆成独立提交；不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
 ## 编码变更
 
 - 每个变更先固定对象、范围与验收，再修改；涉及代码时保留基线提交、复现步骤与验证命令。
-- 编码规则以对应 skill 为准；跨 skill 冲突按全局用户约束的效力顺序裁定。
+- 编码规则以对应 skill 为准；跨 skill 冲突按全局智能体行为约束的效力顺序裁定。
 - 修改代码、配置、脚本或 skill 后，必须运行相关构建、测试与静态检查；未运行的验证写「未运行」。
 - 跨文件、跨阶段或预计超过五步的多步操作先列出全部步骤并逐项跟踪，状态为未开始、进行中、完成，阻塞项保持进行中并标注“[阻塞]”；有专用待办工具时使用工具，没有时在回复中维护显式清单；最终回复前全部待办项必须已更新，存在未更新项不得交付；不得只在开始或结束时批量更新。
 - 未取得用户明确同意，不得推送、打 tag、发布、写生产数据、轮换凭据或执行其他不可逆操作。
@@ -53,7 +53,7 @@
 
 ## 约束与文档
 
-- 全局用户约束以 UTF-8 字节计硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
+- 全局智能体行为约束以 UTF-8 字节计硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
 - 文档中的 skill 数量保持 14；相对链接必须指向存在的文件。
 
 ## 校验与交付

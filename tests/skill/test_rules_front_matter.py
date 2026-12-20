@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""平台全局用户约束 front matter 契约校验。
+"""平台全局智能体行为约束 front matter 契约校验。
 
-源全局用户约束保持无头；只有宿主解析表头的 Qoder rules 从 scripts/rules-front-matter/ 取得表头。
+源全局智能体行为约束保持无头；只有宿主解析表头的 Qoder rules 从 scripts/rules-front-matter/ 取得表头。
 DSH 包内 rules/ 使用无头正文。
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -40,7 +40,7 @@ def parse_front_matter(path: Path) -> dict[str, str]:
 class RulesFrontMatterTest(unittest.TestCase):
     def test_source_charter_has_no_front_matter(self) -> None:
         text = RULES.read_text(encoding="utf-8")
-        self.assertFalse(text.startswith("---\n"), "源全局用户约束应保持无头，表头只由组装脚本前置")
+        self.assertFalse(text.startswith("---\n"), "源全局智能体行为约束应保持无头，表头只由组装脚本前置")
 
     def test_qoder_front_matter(self) -> None:
         fields = parse_front_matter(FRONT_MATTER / "qoder.yml")

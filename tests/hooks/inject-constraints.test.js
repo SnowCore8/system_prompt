@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { CONSTRAINTS_HOOK, contextOf, HOOKS_QODER, MANIFEST_QODER, runHook } from './helpers.js';
 
 const REMINDER =
-  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.';
+  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };
