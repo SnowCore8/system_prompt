@@ -1,6 +1,6 @@
 # 全局智能体行为约束（Qoder 插件）
 
-Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder CLI）按宿主提供全局用户约束全文；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 14 个编码 skill 与编码约束审查命令。
+Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder CLI）按宿主提供全局智能体行为约束全文；在用户提交与每次工具调用前注入提醒与时间读数，子代理启动时注入提醒；随包提供 14 个编码 skill 与编码约束审查命令。
 
 ## Rules
 
@@ -13,8 +13,8 @@ Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder 
 
 | 事件 | 注入内容 | 作用 |
 |---|---|---|
-| `SessionStart` | 全局用户约束全文（`inject-constraints.js` 读取包内 rules，去掉 front matter） | 会话启动与压缩后恢复时注入全文，仅 CLI 环境；桌面版由 rules 组件加载，跳过 |
-| `UserPromptSubmit` | `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局用户约束与时间基准 |
+| `SessionStart` | 全局智能体行为约束全文（`inject-constraints.js` 读取包内 rules，去掉 front matter） | 会话启动与压缩后恢复时注入全文，仅 CLI 环境；桌面版由 rules 组件加载，跳过 |
+| `UserPromptSubmit` | `Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局智能体行为约束与时间基准 |
 | `PreToolUse` | 同一提醒；同一三行读数，分两条注入 | 每次工具调用前重申，覆盖工具结果返回后的下一次思考 |
 | `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；时间读数不进入子代理 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾时不留残留状态 |
@@ -25,8 +25,8 @@ Qoder 插件：以插件 `rules/`（Qoder IDE）与 `SessionStart` hook（Qoder 
 
 ## 命令
 
-`constraints-check` 读取包内全局用户约束，审查当前请求、方案或待执行命令；只审查，不执行被审查对象。
+`constraints-check` 读取包内全局智能体行为约束，审查当前请求、方案或待执行命令；只审查，不执行被审查对象。
 
 ## 安装后确认
 
-安装后确认 Qoder IDE 加载 Rules 组件，Qoder CLI 由 `SessionStart` hook 注入全局用户约束全文。
+安装后确认 Qoder IDE 加载 Rules 组件，Qoder CLI 由 `SessionStart` hook 注入全局智能体行为约束全文。

@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.';
+  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.';
 
 // 宿主在模型思考前触发且支持 additionalContext 的事件。
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
@@ -31,7 +31,7 @@ function stripFrontmatter(text) {
 }
 
 /**
- * 读取包内全局用户约束全文；插件根缺失、读取失败或正文为空时退回固定提醒。
+ * 读取包内全局智能体行为约束全文；插件根缺失、读取失败或正文为空时退回固定提醒。
  *
  * @returns {Promise<string>}
  */

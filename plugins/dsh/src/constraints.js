@@ -1,5 +1,5 @@
 /**
- * 全局用户约束 section：读取包内 rules/ 正文，并按 sha256 与用户级 AGENTS.md 去重。
+ * 全局智能体行为约束 section：读取包内 rules/ 正文，并按 sha256 与用户级 AGENTS.md 去重。
  */
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -59,7 +59,7 @@ export function sectionFromFile(pkgRoot, filename, sectionName, order) {
   }
 }
 
-/** 全局用户约束 section；文件缺失或已去重时返回 undefined。 */
+/** 全局智能体行为约束 section；文件缺失或已去重时返回 undefined。 */
 export function constraintsSection(pkgRoot) {
   return sectionFromFile(pkgRoot, CONSTRAINTS_FILENAME, SECTION_NAME, SECTION_ORDER)
 }
