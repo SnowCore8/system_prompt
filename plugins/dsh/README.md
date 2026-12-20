@@ -10,7 +10,7 @@ DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt
 
 | 组件 | 说明 |
 |---|---|
-| 全局用户约束 section | `rules/global-user-constraints.md` |
+| 全局用户约束 section | `rules/global-agent-behavior-constraints.md` |
 | 用户消息提醒 | 监听 `agent/inbox/inserted`；每条 `source.kind = user` 的消息注入一次固定提醒，文本包在 `<system-reminder>` 中并声明 `source.form = instructions` |
 | skill 提供者 | 14 个编码 skill 的索引与按需读取 |
 | 展示资源 | 中英 locale、`icon.svg`、单图详情文档 `docs/DETAIL*.md`（`docs/preview.svg`） |

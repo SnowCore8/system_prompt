@@ -8,7 +8,7 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引 | `rules/global-user-constraints.md`（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
+| 全局用户约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引 | `rules/global-agent-behavior-constraints.md`（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
 | skill | 14 个编码 skill，覆盖代码、契约、质量、安全与文档 | `skills/<name>/` |
 | hooks | 提示提交提醒、压缩后提醒、时间注入与状态清理 | `shared/scripts/` |
 | 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugins/{qoder,dsh}`、`npm/qoder` |
@@ -42,7 +42,7 @@ qoderclicn plugins install \
   --scope user
 ```
 
-Qoder 的全局用户约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）注入，两路互斥；需要系统提示词级注入时，把 `rules/global-user-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
+Qoder 的全局用户约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）注入，两路互斥；需要系统提示词级注入时，把 `rules/global-agent-behavior-constraints.md` 放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
 
 ## 许可
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Qoder 约束注入钩子：Qoder CLI 不加载插件 rules 组件，全文改由本脚本在会话启动（含压缩后恢复）时
- * 从包内 rules/global-user-constraints.md 读取并注入，且仅当宿主是 Qoder CLI（QODER_CLI/QODERCN_CLI
+ * 从包内 rules/global-agent-behavior-constraints.md 读取并注入，且仅当宿主是 Qoder CLI（QODER_CLI/QODERCN_CLI
  * 标记）时注入——桌面版由插件 rules 组件加载，不重复注入；用户提交后（首轮思考前）、每次工具调用前
  * （工具结果返回后的下一次思考前）与子代理启动时输出固定提醒。时间由 inject-clock.js 另行注入。
  *
@@ -41,7 +41,9 @@ async function constraintsText() {
     return REMINDER;
   }
   try {
-    const body = stripFrontmatter(await readFile(join(root, 'rules', 'global-user-constraints.md'), 'utf-8')).trim();
+    const body = stripFrontmatter(
+      await readFile(join(root, 'rules', 'global-agent-behavior-constraints.md'), 'utf-8'),
+    ).trim();
     return body === '' ? REMINDER : body;
   } catch {
     return REMINDER;

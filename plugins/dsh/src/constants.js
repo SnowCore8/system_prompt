@@ -11,7 +11,7 @@ export const SOURCE = 'bundled'
 export const SECTION_NAME = 'global-agent-behavior-constraints'
 // 全局用户约束排在计划策略（500）之前。
 export const SECTION_ORDER = 400
-export const CONSTRAINTS_FILENAME = 'global-user-constraints.md'
+export const CONSTRAINTS_FILENAME = 'global-agent-behavior-constraints.md'
 // 每条用户消息进入时追加的固定提醒。
 export const REMINDER =
   'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.'
