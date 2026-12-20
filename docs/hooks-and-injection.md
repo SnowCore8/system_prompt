@@ -7,7 +7,7 @@
 | 端 | 事件或机制 | 注入内容 |
 |---|---|---|
 | Qoder | 插件 `rules/`（IDE） | 全局用户约束作为 Rules 组件注入系统提示词，声明 `"rules": "./rules/"`，front matter 为 `trigger: always_on` |
-| Qoder | `SessionStart`（仅 CLI） | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-user-constraints.md`（去掉 front matter）注入；宿主带 `QODER_CLI`/`QODERCN_CLI` 标记才注入，IDE 由 rules 组件加载不重复 |
+| Qoder | `SessionStart`（仅 CLI） | 全局用户约束全文，由 `inject-constraints.js` 读取包内 `rules/global-agent-behavior-constraints.md`（去掉 front matter）注入；宿主带 `QODER_CLI`/`QODERCN_CLI` 标记才注入，IDE 由 rules 组件加载不重复 |
 | Qoder | `UserPromptSubmit` | 提醒（`inject-constraints.js`）；时间读数（`inject-clock.js`），分两条注入 |
 | Qoder | `PreToolUse` | 同一提醒；同一时间读数，分两条注入 |
 | Qoder | `SubagentStart` | 同一提醒，注入子代理会话；不注入时间 |

@@ -38,19 +38,19 @@ check_rules_entry() {
   if [ "$actual" != "$expected" ]; then
     fail "$file 缺少 $platform front matter"
   fi
-  expected="$(cat rules/global-user-constraints.md)"
+  expected="$(cat rules/global-agent-behavior-constraints.md)"
   body="$(tail -n +$((lines + 1)) "$file")"
   if [ "$body" != "$expected" ]; then
-    fail "$file 正文与 rules/global-user-constraints.md 不一致"
+    fail "$file 正文与 rules/global-agent-behavior-constraints.md 不一致"
   fi
 }
 
 check_rules_body() {
   local file="$1" expected actual
-  expected="$(cat rules/global-user-constraints.md)"
+  expected="$(cat rules/global-agent-behavior-constraints.md)"
   actual="$(cat "$file")"
   if [ "$actual" != "$expected" ]; then
-    fail "$file 应为无头正文且与 rules/global-user-constraints.md 一致"
+    fail "$file 应为无头正文且与 rules/global-agent-behavior-constraints.md 一致"
   fi
 }
 
@@ -92,7 +92,7 @@ python3 -m pip_audit --version >/dev/null 2>&1 || {
 }
 
 echo "== 常驻约束体积 =="
-constraints_file="rules/global-user-constraints.md"
+constraints_file="rules/global-agent-behavior-constraints.md"
 constraints_limit=131072
 if [ ! -f "$constraints_file" ]; then
   fail "缺少常驻约束正文: $constraints_file"
@@ -178,7 +178,7 @@ fi
 
 echo "== 组装 =="
 bash scripts/assemble.sh --check || fail "开发组装校验"
-[ -f rules/global-user-constraints.md ] || fail "缺少约束正文 rules/global-user-constraints.md"
+[ -f rules/global-agent-behavior-constraints.md ] || fail "缺少约束正文 rules/global-agent-behavior-constraints.md"
 [ -s AGENTS.md ] || fail "缺少智能体项目指令 AGENTS.md"
 if [ -L AGENTS.md ]; then
   fail "AGENTS.md 应为真实文件，不得软链"
@@ -193,8 +193,8 @@ fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "组装 DSH 包"
 fi
-check_rules_entry qoder "$staged/qoder/rules/global-user-constraints.md"
-check_rules_body "$staged/dsh/rules/global-user-constraints.md"
+check_rules_entry qoder "$staged/qoder/rules/global-agent-behavior-constraints.md"
+check_rules_body "$staged/dsh/rules/global-agent-behavior-constraints.md"
 if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/dsh" <<'PY'
 import json, re, sys
 from xml.etree import ElementTree
@@ -233,8 +233,8 @@ if not (qdir / str(qoder.get("hooks", ""))).is_file():
     problems.append("Qoder 插件的 hooks 路径不存在")
 if not (qdir / str(qoder.get("skills", ""))).is_dir():
     problems.append("Qoder 插件的 skills 路径不存在")
-if not (qdir / "rules" / "global-user-constraints.md").is_file():
-    problems.append("Qoder 包缺少 rules/global-user-constraints.md")
+if not (qdir / "rules" / "global-agent-behavior-constraints.md").is_file():
+    problems.append("Qoder 包缺少 rules/global-agent-behavior-constraints.md")
 if qoder.get("rules") != "./rules/":
     problems.append("Qoder 插件未声明 rules 组件")
 def hook_commands(node):
@@ -339,8 +339,8 @@ for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
         problems.append(f"DSH 包缺少 {relative}")
 if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 14:
     problems.append("DSH 包 skill 数量不是 14")
-if not (dsh_dir / "rules" / "global-user-constraints.md").is_file():
-    problems.append("DSH 包缺少 rules/global-user-constraints.md")
+if not (dsh_dir / "rules" / "global-agent-behavior-constraints.md").is_file():
+    problems.append("DSH 包缺少 rules/global-agent-behavior-constraints.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq)):
     if pkg.get("name") != f"@snowcore8/global-agent-behavior-constraints-{name}":
         problems.append(f"{name} npm 包名不一致")

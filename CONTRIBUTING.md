@@ -15,7 +15,7 @@
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 全局用户约束 | `rules/global-user-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
+| 全局用户约束 | `rules/global-agent-behavior-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
 | skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、包内 `skills/` |
 | hooks | `shared/scripts/` | Qoder 包的 `scripts/` |
 | 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json`、`npm/qoder/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |

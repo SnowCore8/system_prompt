@@ -144,7 +144,7 @@ python3 -m zipfile -e "$ZIP" "$PKG_DIR" || die "解压失败"
 [ -f "$PKG_DIR/.qoder-plugin/plugin.json" ] || die "包内缺少 .qoder-plugin/plugin.json"
 PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$PKG_DIR/.qoder-plugin/plugin.json")"
 [ "$PKG_VERSION" = "$VERSION" ] || die "包内版本 $PKG_VERSION 与目标 $VERSION 不一致"
-for required in rules/global-user-constraints.md hooks/hooks.json; do
+for required in rules/global-agent-behavior-constraints.md hooks/hooks.json; do
   [ -f "$PKG_DIR/$required" ] || die "包内缺少 $required"
 done
 [ -d "$PKG_DIR/skills" ] || die "包内缺少 skills"
@@ -323,7 +323,7 @@ assert_installed() {
   [ -f "$dir/.qoder-plugin/plugin.json" ] || die "[$label] 缓存缺少插件清单"
   PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$dir/.qoder-plugin/plugin.json")"
   [ "$PKG_VERSION" = "$VERSION" ] || die "[$label] 缓存版本 $PKG_VERSION 与目标不一致"
-  for required in rules/global-user-constraints.md hooks/hooks.json; do
+  for required in rules/global-agent-behavior-constraints.md hooks/hooks.json; do
     [ -f "$dir/$required" ] || die "[$label] 缓存缺少 $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"

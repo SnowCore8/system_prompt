@@ -39,7 +39,7 @@ async function temporaryDirectory(t, prefix) {
 async function createRulesPackage(t, body) {
   const root = await temporaryDirectory(t, 'dsh-constraints-')
   await mkdir(path.join(root, 'rules'))
-  await writeFile(path.join(root, 'rules', 'global-user-constraints.md'), body, 'utf8')
+  await writeFile(path.join(root, 'rules', 'global-agent-behavior-constraints.md'), body, 'utf8')
   return root
 }
 
@@ -420,7 +420,7 @@ test('apply owns both registrations as plugin effects', async (t) => {
 })
 
 test('apply skips the constraints section when a user AGENTS.md already has it', async (t) => {
-  const constraints = await readFile(path.join(PACKAGE_ROOT, 'rules', 'global-user-constraints.md'), 'utf8')
+  const constraints = await readFile(path.join(PACKAGE_ROOT, 'rules', 'global-agent-behavior-constraints.md'), 'utf8')
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), constraints, 'utf8')
     const { sections } = createContext()

@@ -48,7 +48,7 @@ trap cleanup EXIT
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$REPO_ROOT/rules/global-user-constraints.md" > "$target"
+    "$REPO_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
 }
 
 case "$1" in
@@ -63,14 +63,14 @@ case "$1" in
     cp -a "$REPO_ROOT/docs" "$BUILD/docs"
     cp "$REPO_ROOT/icon.svg" "$BUILD/icon.svg"
     mkdir -p "$BUILD/rules"
-    cp "$REPO_ROOT/rules/global-user-constraints.md" "$BUILD/rules/global-user-constraints.md"
+    cp "$REPO_ROOT/rules/global-agent-behavior-constraints.md" "$BUILD/rules/global-agent-behavior-constraints.md"
     cp "$REPO_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
     ;;
   qoder)
     cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
     cp -a "$REPO_ROOT/skills" "$BUILD/skills"
     mkdir -p "$BUILD/rules"
-    write_rules_entry qoder "$BUILD/rules/global-user-constraints.md"
+    write_rules_entry qoder "$BUILD/rules/global-agent-behavior-constraints.md"
     cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
     cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
     ;;

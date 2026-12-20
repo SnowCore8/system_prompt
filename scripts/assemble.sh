@@ -34,7 +34,7 @@ fi
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$REPO_ROOT/rules/global-user-constraints.md" > "$target"
+    "$REPO_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
 }
 
 check_rules_entry() {
@@ -44,9 +44,9 @@ check_rules_entry() {
   expected="$(cat "$snippet")"
   actual="$(head -n "$lines" "$file")"
   [ "$actual" = "$expected" ] || { echo "$file 缺少 $platform front matter" >&2; exit 1; }
-  expected="$(cat "$REPO_ROOT/rules/global-user-constraints.md")"
+  expected="$(cat "$REPO_ROOT/rules/global-agent-behavior-constraints.md")"
   body="$(tail -n +$((lines + 1)) "$file")"
-  [ "$body" = "$expected" ] || { echo "$file 正文与 rules/global-user-constraints.md 不一致" >&2; exit 1; }
+  [ "$body" = "$expected" ] || { echo "$file 正文与 rules/global-agent-behavior-constraints.md 不一致" >&2; exit 1; }
 }
 
 assemble_into() {
@@ -55,7 +55,7 @@ assemble_into() {
   mkdir -p "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
   cp -a "$REPO_ROOT/skills/." "$root/.dsh/skills/"
   cp -a "$REPO_ROOT/skills/." "$root/.qoder/skills/"
-  write_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
+  write_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
 }
 
 assemble_qoder_local() {
@@ -63,7 +63,7 @@ assemble_qoder_local() {
   rm -rf "$pkg/skills" "$pkg/rules" "$pkg/commands" "$pkg/scripts"
   cp -a "$REPO_ROOT/skills" "$pkg/skills"
   mkdir -p "$pkg/rules"
-  write_rules_entry qoder "$pkg/rules/global-user-constraints.md"
+  write_rules_entry qoder "$pkg/rules/global-agent-behavior-constraints.md"
   cp -a "$REPO_ROOT/shared/commands" "$pkg/commands"
   cp -a "$REPO_ROOT/shared/scripts" "$pkg/scripts"
 }
@@ -84,8 +84,8 @@ check_assembly() {
     front="$(sed -n 's/^name:[[:space:]]*//p' "$dir/SKILL.md" | head -n 1 | tr -d '\r')"
     [ "$front" = "$name" ] || { echo "$name 的 frontmatter name 为 '$front'" >&2; exit 1; }
   done
-  [ -f "$root/.qoder/rules/global-user-constraints.md" ] || { echo "Qoder rules 缺失" >&2; exit 1; }
-  check_rules_entry qoder "$root/.qoder/rules/global-user-constraints.md"
+  [ -f "$root/.qoder/rules/global-agent-behavior-constraints.md" ] || { echo "Qoder rules 缺失" >&2; exit 1; }
+  check_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
   echo "组装校验通过：$actual 个 skill，0 个软链"
 }
 

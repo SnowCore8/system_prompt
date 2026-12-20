@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "rules" / "global-user-constraints.md"
+RULES = REPO / "rules" / "global-agent-behavior-constraints.md"
 SKILLS = REPO / "skills"
 REFERENCE = re.compile(r"`([a-z][a-z0-9-]*)`")
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")

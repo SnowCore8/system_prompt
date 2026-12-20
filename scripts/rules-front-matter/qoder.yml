@@ -1,5 +1,5 @@
 ---
-name: global-user-constraints
+name: global-agent-behavior-constraints
 description: 全局用户约束；智能体回答任何问题前必须遵守
 trigger: always_on
 alwaysApply: true

@@ -129,12 +129,12 @@ import json, sys, zipfile
 
 name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
-    "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-user-constraints.md",
+    "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-agent-behavior-constraints.md",
               "scripts/inject-constraints.js", "scripts/inject-clock.js"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "icon.svg", "locale/en.json", "locale/zh.json",
             "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg",
-            "rules/global-user-constraints.md"],
+            "rules/global-agent-behavior-constraints.md"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
 with zipfile.ZipFile(path) as zf:

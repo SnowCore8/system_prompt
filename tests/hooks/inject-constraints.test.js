@@ -58,7 +58,7 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '---\ntrigger: always_on\n---\n# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '---\ntrigger: always_on\n---\n# 正文\n');
     for (const source of ['startup', 'compact']) {
       const { code, stdout, stderr } = await runHook(
         CONSTRAINTS_HOOK,
@@ -75,7 +75,7 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# 正文\n');
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
@@ -90,7 +90,7 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# 正文\n');
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
@@ -129,7 +129,7 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-user-constraints.md'), '\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '\n');
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },

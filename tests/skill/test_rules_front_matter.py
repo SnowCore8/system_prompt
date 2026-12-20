@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "rules" / "global-user-constraints.md"
+RULES = REPO / "rules" / "global-agent-behavior-constraints.md"
 FRONT_MATTER = REPO / "scripts" / "rules-front-matter"
 
 
@@ -44,7 +44,7 @@ class RulesFrontMatterTest(unittest.TestCase):
 
     def test_qoder_front_matter(self) -> None:
         fields = parse_front_matter(FRONT_MATTER / "qoder.yml")
-        self.assertEqual(fields.get("name"), "global-user-constraints")
+        self.assertEqual(fields.get("name"), "global-agent-behavior-constraints")
         self.assertEqual(fields.get("trigger"), "always_on")
         self.assertEqual(fields.get("alwaysApply"), "true")
         self.assertTrue(fields.get("description"))
