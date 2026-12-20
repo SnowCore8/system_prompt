@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 安装本地发布制品到两个 Qoder CLI，并清理 se-governance 的旧版本缓存。
+# 安装本地发布制品到两个 Qoder CLI，并清理 global-agent-behavior-constraints 的旧版本缓存。
 set -euo pipefail
 
 usage() {
@@ -7,9 +7,9 @@ usage() {
 用法: scripts/install-local.sh <version> [--apply] [--zip <path>] [--sha256 <path>]
 
 默认 dry-run：校验制品、两个 CLI 的清单与缓存，打印将安装和删除的内容，不改动文件。
---apply 才安装到 qodercli 与 qoderclicn，并删除两侧 se-governance 的旧版本缓存。
+--apply 才安装到 qodercli 与 qoderclicn，并删除两侧 global-agent-behavior-constraints 的旧版本缓存。
 
-<version> 必须是 X.Y.Z；默认读取仓库根的 se-governance-qoder-<version>.zip
+<version> 必须是 X.Y.Z；默认读取仓库根的 global-agent-behavior-constraints-qoder-<version>.zip
 与对应的 .sha256（先运行 scripts/dist.sh --require-tag）。
 环境变量: QODER_CLI_BIN、QODER_CN_CLI_BIN、QODER_CLI_HOME、QODER_CN_CLI_HOME。
 EOF
@@ -76,7 +76,7 @@ while [ -L "$SCRIPT_SOURCE" ]; do
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 
-ZIP="${ZIP:-$REPO_ROOT/se-governance-qoder-$VERSION.zip}"
+ZIP="${ZIP:-$REPO_ROOT/global-agent-behavior-constraints-qoder-$VERSION.zip}"
 if [ -z "$SHA" ]; then
   case "$ZIP" in
     *.zip) SHA="${ZIP%.zip}.sha256" ;;
@@ -136,7 +136,7 @@ note "校验制品: $(basename "$ZIP")"
   sha256sum -c "$(basename "$SHA")" >/dev/null
 ) || die "SHA256 校验失败"
 
-EXTRACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/se-install-local.XXXXXX")"
+EXTRACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/qoder-install-local.XXXXXX")"
 PKG_DIR="$EXTRACT_DIR/pkg"
 mkdir -p "$PKG_DIR"
 python3 -m zipfile -e "$ZIP" "$PKG_DIR" || die "解压失败"
@@ -152,7 +152,7 @@ SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | w
 [ "$SKILL_COUNT" = "14" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 14"
 
 cache_root() {
-  printf '%s\n' "$1/plugins/cache/local/se-governance"
+  printf '%s\n' "$1/plugins/cache/local/global-agent-behavior-constraints"
 }
 
 manifest_path() {
@@ -175,8 +175,8 @@ from pathlib import Path
 
 mode, home, target = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 manifest = home / "plugins/installed_plugins_v2.json"
-cache_root = (home / "plugins/cache/local/se-governance").resolve()
-key = "se-governance@local"
+cache_root = (home / "plugins/cache/local/global-agent-behavior-constraints").resolve()
+key = "global-agent-behavior-constraints@local"
 
 
 def fail(message):
@@ -284,7 +284,7 @@ try:
     data = json.load(sys.stdin)
 except Exception:
     sys.exit(2)
-if data.get("ok") is not True or data.get("pluginId") != "se-governance@local" or data.get("version") != sys.argv[1]:
+if data.get("ok") is not True or data.get("pluginId") != "global-agent-behavior-constraints@local" or data.get("version") != sys.argv[1]:
     sys.exit(1)
 print(data.get("path", ""))
 ' "$VERSION")"; then
@@ -305,7 +305,7 @@ cleanup_cache() {
     if version_gt "$name" "$VERSION"; then
       die "[$label] 缓存中存在更高版本 $name，拒绝删除"
     fi
-    if grep -RslI --exclude-dir=cache -- "se-governance/$name" "$home/plugins" >/dev/null 2>&1; then
+    if grep -RslI --exclude-dir=cache -- "global-agent-behavior-constraints/$name" "$home/plugins" >/dev/null 2>&1; then
       die "[$label] 仍有配置引用旧版本 $name，停止清理"
     fi
     note "[$label] 删除旧缓存: $dir"
@@ -350,7 +350,7 @@ assert_only_version() {
 assert_list() {
   local bin="$1" label="$2" out
   out="$("$bin" plugins list 2>&1)" || die "[$label] plugins list 失败"
-  printf '%s\n' "$out" | grep -Fq "se-governance@local v$VERSION" || die "[$label] 未列出 se-governance@local v$VERSION"
+  printf '%s\n' "$out" | grep -Fq "global-agent-behavior-constraints@local v$VERSION" || die "[$label] 未列出 global-agent-behavior-constraints@local v$VERSION"
 }
 
 precheck_home() {
@@ -373,12 +373,12 @@ precheck_home "$QODER_CLI_HOME" "qodercli"
 precheck_home "$QODER_CN_CLI_HOME" "qoderclicn"
 
 if [ "$APPLY" -eq 0 ]; then
-  note "[dry-run] 将安装到两个 CLI，并删除 se-governance 的非 $VERSION 缓存；未改动任何文件"
+  note "[dry-run] 将安装到两个 CLI，并删除 global-agent-behavior-constraints 的非 $VERSION 缓存；未改动任何文件"
   note "[dry-run] 确认后重新运行并加 --apply"
   exit 0
 fi
 
-BACKUP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/se-install-local-backup.XXXXXX")"
+BACKUP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/qoder-install-local-backup.XXXXXX")"
 for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
   manifest="$(manifest_path "$home")"
   if [ -f "$manifest" ]; then
@@ -407,4 +407,4 @@ done
 assert_list "$QODER_CLI" "qodercli"
 assert_list "$QODER_CN_CLI" "qoderclicn"
 SUCCESS=1
-note "完成：两个 CLI 均为 se-governance@local $VERSION，旧版本缓存已清理"
+note "完成：两个 CLI 均为 global-agent-behavior-constraints@local $VERSION，旧版本缓存已清理"

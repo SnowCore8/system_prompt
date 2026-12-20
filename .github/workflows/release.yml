@@ -58,7 +58,7 @@ jobs:
           scripts/materialize.sh dsh /tmp/npm-dsh
           mkdir -p /tmp/npm-qoder
           cp npm/qoder/package.json npm/qoder/README.md /tmp/npm-qoder/
-          cp se-governance-qoder-*.zip se-governance-qoder-*.sha256 /tmp/npm-qoder/
+          cp global-agent-behavior-constraints-qoder-*.zip global-agent-behavior-constraints-qoder-*.sha256 /tmp/npm-qoder/
           cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md /tmp/npm-qoder/
       - name: 清理 JS 依赖
         run: rm -rf node_modules
@@ -91,14 +91,14 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:
           subject-path: |
-            se-governance-*.zip
-            se-governance-*.sha256
+            global-agent-behavior-constraints-*.zip
+            global-agent-behavior-constraints-*.sha256
             sbom.spdx.json
       - name: 校验构建来源证明
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in se-governance-*.zip sbom.spdx.json; do
+          for file in global-agent-behavior-constraints-*.zip sbom.spdx.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
           done
       - name: 生成 Release 说明
@@ -130,7 +130,7 @@ jobs:
         run: |
           version="$(node -p "require('./package.json').version")"
           for p in dsh qoder; do
-            pkg="@snowcore8/se-$p"
+            pkg="@snowcore8/global-agent-behavior-constraints-$p"
             if npm view "$pkg@$version" version >/dev/null 2>&1; then
               echo "$pkg@$version 已发布，跳过"
             else
@@ -143,8 +143,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            se-governance-*.zip \
-            se-governance-*.sha256 \
+            global-agent-behavior-constraints-*.zip \
+            global-agent-behavior-constraints-*.sha256 \
             THIRD-PARTY-NOTICES.md \
             sbom.spdx.json \
             --title "$GITHUB_REF_NAME" \

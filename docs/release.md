@@ -44,7 +44,7 @@
     - Release 说明由 CHANGELOG 的对应版本节生成；版本节缺失或为空时工作流在 npm 发布前失败。
     - 工作流未声明 `environment: release`；GitHub 的 `release` environment 当前没有保护规则，tag 推送后直接发布。
     - 发布授权以维护者显式打 tag 与推送为准；如需审批门禁，先为 environment 配置 required reviewers，再在 `release.yml` 声明 `environment: release`。
-8. 下载两个 zip 与对应的 `.sha256` 后，用 `for p in qoder dsh; do sha256sum -c "se-governance-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
+8. 下载两个 zip 与对应的 `.sha256` 后，用 `for p in qoder dsh; do sha256sum -c "global-agent-behavior-constraints-$p-<version>.sha256"; done` 核对；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
 9. npm 是唯一发布通道；GitHub Packages 不是发布目标。
 10. 发布完成后运行 `scripts/install-local.sh <version>` 预演，确认后加 `--apply`；脚本安装本机国际版 `qodercli` 与国内版 `qoderclicn`，并删除两侧该插件的旧版本缓存，只保留最新版。
 
@@ -57,7 +57,7 @@
 
 ## 出包
 
-- `scripts/dist.sh` 只出包，不改写版本；构建归一 mtime、按名称排序并使用 `zip -X`，同一版本同一 tag 的制品可复现；制品名 `se-governance-<包名>-<版本>.zip`。
+- `scripts/dist.sh` 只出包，不改写版本；构建归一 mtime、按名称排序并使用 `zip -X`，同一版本同一 tag 的制品可复现；制品名 `global-agent-behavior-constraints-<包名>-<版本>.zip`。
 - 默认要求工作区干净；`--allow-dirty` 放行并在文件名加 `-dirty`；浅克隆直接拒绝。
 - `--require-tag` 要求 HEAD 正好带有 `v<version>` 注释 tag。
 - 默认用 `qoderclicn` 校验组装后的 Qoder 包，缺失时失败；`--no-validate` 跳过校验，CI 发布流水线用它换取可重复构建，发布前须在本地补跑校验。
@@ -70,11 +70,11 @@
 
   ```bash
   qoderclicn plugins install \
-    https://cdn.jsdelivr.net/npm/@snowcore8/se-qoder@<version>/se-governance-qoder-<version>.zip \
+    https://cdn.jsdelivr.net/npm/@snowcore8/global-agent-behavior-constraints-qoder@<version>/global-agent-behavior-constraints-qoder-<version>.zip \
     --scope user
   ```
 
-- `npm/qoder` 只承载同版本 zip 与 `.sha256`，内容与 Release 附件一致。DSH bundle 为 `@snowcore8/se-dsh`。
+- `npm/qoder` 只承载同版本 zip 与 `.sha256`，内容与 Release 附件一致。DSH bundle 为 `@snowcore8/global-agent-behavior-constraints-dsh`。
 
 ## 观测
 

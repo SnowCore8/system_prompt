@@ -8,7 +8,7 @@ usage() {
 
 两个包分别是 plugins/qoder 与 plugins/dsh，版本以各自清单为准：
 `.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
-输出 se-governance-<包名>-<版本>.zip 与对应 .sha256。
+输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
 
 Qoder 包只放清单与 hook；两包都由 scripts/materialize.sh 从顶层 skills/、rules/ 与
 shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
@@ -190,7 +190,7 @@ retain() {
     fi
     rm -f "$old" "${old%.zip}.sha256"
     echo "已删除较旧制品: $(basename "$old")" >&2
-  done < <(ls -1t "$REPO_ROOT"/se-governance-"$name"-*.zip 2>/dev/null || true)
+  done < <(ls -1t "$REPO_ROOT"/global-agent-behavior-constraints-"$name"-*.zip 2>/dev/null || true)
 }
 
 # 自检失败时 EXIT trap 不在函数作用域内运行，局部变量那时已消失；用全局变量承载临时目录。
@@ -231,7 +231,7 @@ build_one() {
     qoderclicn plugins validate "$STAGE_DIR/pkg"
   fi
 
-  out="$REPO_ROOT/se-governance-$name-$VERSION$SUFFIX.zip"
+  out="$REPO_ROOT/global-agent-behavior-constraints-$name-$VERSION$SUFFIX.zip"
   sums="${out%.zip}.sha256"
   mv "$zip" "$out"
   if command -v sha256sum >/dev/null 2>&1; then

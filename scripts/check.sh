@@ -342,7 +342,7 @@ if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 14:
 if not (dsh_dir / "rules" / "global-user-constraints.md").is_file():
     problems.append("DSH 包缺少 rules/global-user-constraints.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq)):
-    if pkg.get("name") != f"@snowcore8/se-{name}":
+    if pkg.get("name") != f"@snowcore8/global-agent-behavior-constraints-{name}":
         problems.append(f"{name} npm 包名不一致")
     if (pkg.get("publishConfig") or {}).get("access") != "public":
         problems.append(f"{name} npm 包缺少公开 publishConfig")

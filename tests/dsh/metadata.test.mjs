@@ -21,7 +21,7 @@ async function readText(relative) {
 
 test('manifest exports and ships the display resources', async () => {
   const manifest = await readJson('package.json')
-  assert.equal(manifest.name, '@snowcore8/se-dsh')
+  assert.equal(manifest.name, '@snowcore8/global-agent-behavior-constraints-dsh')
   assert.deepEqual(manifest.dsh, { bundle: { patch: './plugins/dsh/cordis.patch.yml' } })
   assert.deepEqual(manifest.engines, { dsh: '^0.2.3-alpha.3 || ^0.3.0-alpha.1' })
   assert.deepEqual(manifest.exports, {
@@ -43,6 +43,12 @@ test('manifest exports and ships the display resources', async () => {
   for (const relative of ['plugins/dsh/src/index.js', 'plugins/dsh/cordis.patch.yml', 'icon.svg']) {
     assert.ok((await stat(resolve(relative))).isFile())
   }
+})
+
+test('qoder manifest declares the renamed plugin identity', async () => {
+  const manifest = await readJson('plugins/qoder/.qoder-plugin/plugin.json')
+  assert.equal(manifest.name, 'global-agent-behavior-constraints')
+  assert.equal(manifest.displayName, '全局智能体行为约束')
 })
 
 test('locales declare display text and localized detail documents', async () => {

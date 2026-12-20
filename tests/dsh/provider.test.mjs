@@ -106,19 +106,19 @@ function createContext() {
 }
 
 test('constants keep the bundle identity and injection contract', () => {
-  assert.equal(NAME, 'se-governance-skills')
+  assert.equal(NAME, 'global-agent-behavior-constraints-skills')
   assert.deepEqual(INJECT, ['skills', 'systemPrompt'])
-  assert.equal(PROVIDER, 'se-governance')
+  assert.equal(PROVIDER, 'global-agent-behavior-constraints')
   assert.equal(RANK, 700)
   assert.equal(SOURCE, 'bundled')
-  assert.equal(SECTION_NAME, 'se-governance')
+  assert.equal(SECTION_NAME, 'global-agent-behavior-constraints')
   assert.equal(SECTION_ORDER, 400)
   assert.equal(
     REMINDER,
     'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global user constraints**; red-line violations that are not recognized and corrected fail the task.',
   )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
-  assert.equal(REMINDER_SOURCE, 'se-governance-reminder')
+  assert.equal(REMINDER_SOURCE, 'global-agent-behavior-constraints-reminder')
 })
 
 test('index exports the bundle identity and re-exports legacy helpers', () => {

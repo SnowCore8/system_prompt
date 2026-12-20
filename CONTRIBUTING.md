@@ -92,7 +92,7 @@ scripts/check.sh
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 单独运行测试：`python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`、`python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`、`npm run --silent check:js`、`npm run --silent coverage:js`。
 - 性能预算：`npm run --silent bench:hooks`（hook 冷启动 p95 < 500ms）。
-- 包内容核对：`scripts/materialize.sh dsh /tmp/se-dsh`、`scripts/materialize.sh qoder /tmp/se-qoder`；Qoder 包再运行 `qoderclicn plugins validate /tmp/se-qoder`。
+- 包内容核对：`scripts/materialize.sh dsh /tmp/global-agent-behavior-constraints-dsh`、`scripts/materialize.sh qoder /tmp/global-agent-behavior-constraints-qoder`；Qoder 包再运行 `qoderclicn plugins validate /tmp/global-agent-behavior-constraints-qoder`。
 
 ## 安全与变更
 
