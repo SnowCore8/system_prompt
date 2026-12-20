@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Proceed within the task scope and workspace without asking; stop only at critical decision points. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.';
+  'Finish every in-scope step before replying; stop only at enumerated critical decision points after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.';
 
 // 宿主在模型思考前触发且支持 additionalContext 的事件。
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
