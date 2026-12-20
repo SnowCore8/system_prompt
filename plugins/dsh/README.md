@@ -1,4 +1,4 @@
-# se-governance（DSH bundle）
+# 全局智能体行为约束（DSH bundle）
 
 DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt.section()` 注入全局用户约束；用户级 `AGENTS.md` 已含同内容时按 sha256 去重。
 
@@ -20,20 +20,20 @@ DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt
 通过 pnpm 安装到 `web` profile：
 
 ```bash
-pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>
+pnpm dsh plugin --profile web add @snowcore8/global-agent-behavior-constraints-dsh@<version>
 ```
 
 本地目录安装：
 
 ```bash
-pnpm dsh plugin --profile web add ./se-dsh
+pnpm dsh plugin --profile web add ./global-agent-behavior-constraints-dsh
 ```
 
-安装后，bundle 需要被选中才能生效：在 DSH 左侧栏打开 **Plugins** 页，找到 `@snowcore8/se-dsh` 并点击启用；或在智能体会话中使用 `plugin_manager install_bundle` 工具：
+安装后，bundle 需要被选中才能生效：在 DSH 左侧栏打开 **Plugins** 页，找到 `@snowcore8/global-agent-behavior-constraints-dsh` 并点击启用；或在智能体会话中使用 `plugin_manager install_bundle` 工具：
 
 ```
 plugin_manager install_bundle
-  target: "@snowcore8/se-dsh@<version>"
+  target: "@snowcore8/global-agent-behavior-constraints-dsh@<version>"
 ```
 
 运行版 DSH 必须满足 `engines.dsh`（`^0.2.3-alpha.3 || ^0.3.0-alpha.1`，支持 DSH 0.3）。

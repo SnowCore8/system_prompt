@@ -1,1 +1,1 @@
-![以约束卡片、三个 skill 卡片与用户消息提醒气泡表示 se-governance 的作用](preview.svg)
+![以约束卡片、三个 skill 卡片与用户消息提醒气泡表示全局智能体行为约束的作用](preview.svg)

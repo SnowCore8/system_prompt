@@ -1,4 +1,4 @@
-# se-governance：软件工程编码约束套件
+# 全局智能体行为约束
 
 **面向编码智能体的编码约束套件**：一份全局用户约束、14 个编码 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局用户约束管授权、保密、不可逆、诚实、意图、表达与交互；编码 skill 管代码、接口、数据、测试、构建制品与文档。
 
@@ -32,13 +32,13 @@
 | 平台 | 方式 |
 |---|---|
 | Qoder | `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
-| DSH | `pnpm dsh plugin --profile web add @snowcore8/se-dsh@<version>`（兼容 `^0.2.3-alpha.3` 与 `^0.3.0-alpha.1`，支持 DSH 0.3）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
+| DSH | `pnpm dsh plugin --profile web add @snowcore8/global-agent-behavior-constraints-dsh@<version>`（兼容 `^0.2.3-alpha.3` 与 `^0.3.0-alpha.1`，支持 DSH 0.3）；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
 
 Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
 
 ```bash
 qoderclicn plugins install \
-  https://cdn.jsdelivr.net/npm/@snowcore8/se-qoder@<version>/se-governance-qoder-<version>.zip \
+  https://cdn.jsdelivr.net/npm/@snowcore8/global-agent-behavior-constraints-qoder@<version>/global-agent-behavior-constraints-qoder-<version>.zip \
   --scope user
 ```
 
