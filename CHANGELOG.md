@@ -2,6 +2,25 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [9.0.0] - 2026-12-20
+
+### 破坏性变更（9.0.0）
+
+- 插件全量更名为「全局智能体行为约束」：Qoder 插件名改为 `global-agent-behavior-constraints`，DSH bundle 与 Qoder npm 包改为 `@snowcore8/global-agent-behavior-constraints-dsh` 与 `@snowcore8/global-agent-behavior-constraints-qoder`，制品前缀改为 `global-agent-behavior-constraints-<包名>-<版本>`；DSH 提供者、section 与 reminder id，Qoder 安装缓存与插件 id，locale 标题、展示 SVG、README 与安装脚本同步更名。受影响：安装旧 `se-governance` 插件、引用旧 npm 包与旧制品文件名或自定义 DSH 配置 id 的使用方。
+- 规则文件与术语更名：`rules/global-user-constraints.md` 改为 `rules/global-agent-behavior-constraints.md`，Qoder 表头 `name` 改为 `global-agent-behavior-constraints`，规则正文、skills、locale、hook 提醒与仓库文档中的「全局用户约束」改为「全局智能体行为约束」，英文提醒改为 `global agent behavior constraints`。
+- 规则语义不兼容调整：新增完成不变量与一次性集中提问；收窄关键决策点与歧义确认；依赖安装、新增必要模块与工作区验证环境纳入任务级预授权；范围外问题与障碍报告不再中断任务；skills 中无法复现、仅修症状、无测试覆盖区域与规则冲突等条款改为记录、披露或按更严格方案继续执行。受影响：依赖旧停问口径或旧任务级审批边界的提示词、项目指令与审查脚本。
+
+### 迁移与回滚（9.0.0）
+
+- 迁移：卸载旧 `se-governance@local` 插件并安装新 `global-agent-behavior-constraints@local`；安装命令、npm 包名、制品 URL、DSH bundle 名与配置 id 按新标识替换；脚本、提示词或项目指令中引用旧规则文件名与旧术语的同步改写；需要保留旧停问口径的项目在项目指令或用户偏好中显式申明。
+- 回滚：回退到 8.0.0 并重新安装旧 `se-governance@local` 插件；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：旧 npm 包 `@snowcore8/se-dsh` 与 `@snowcore8/se-qoder` 保留在 registry 但不再更新。
+
+### 变更（9.0.0）
+
+- 全局规则、14 个编码 skill、AGENTS.md、hook 提醒与文档同步完成不变量与停问规则调整，保留保密红线、受保护文件、不可逆操作、批量删除、降低验收标准与测试豁免等合理停下条件。
+- 测试新增 Qoder 插件清单名称与展示名断言，并同步 hooks 与 DSH provider 的 reminder 预期；本地安装脚本、发布脚本与 CI 工作流统一使用新插件标识与制品前缀。
+
 ## [8.0.0] - 2026-12-19
 
 ### 破坏性变更（8.0.0）
