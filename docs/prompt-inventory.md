@@ -1,8 +1,6 @@
 # 提示词台账
 
-**定位**：14 个编码 skill 的触发条件派生索引，用于核对触发冲突与覆盖缺口；防止 skill 漏载、误载或触发条件漂移。
-
-本表必须派生自各 skill 的 frontmatter `description` 与「何时使用」；本表不得作为触发真源，触发真源必须是 `skills/<name>/SKILL.md`。本表必须适用于审查 skill 触发冲突、覆盖缺口与变更同步；不得替代各 skill 正文。
+14 个编码 skill 的触发条件索引，用于核对触发冲突与覆盖缺口。本表手工维护，触发真源是各 skill 的 frontmatter `description` 与「何时使用」；`tests/skill/test_derived_indexes.py` 校验本表与内容地图包含全部 skill 名称。
 
 | skill | 触发摘要 |
 |---|---|
@@ -21,8 +19,4 @@
 | `prompt-engineering` | 编写新的提示词、系统提示或任务指令时；修改既有提示词，或排查提示词退化与效果波动时；创建或审查常驻指令文件（AGENTS.md、CLAUDE.md 等）时；设计输出契约、结构化输出 schema 或 few-shot 示例时；加固不可信输入、设定指令层级与注入防线时；设计评测集、回归流程与提示词版本化时 |
 | `testing-quality` | 项目缺少测试策略或测试层级划分时；需要设定质量阈值、覆盖率基线或失败处置时；本地与 CI 不一致，或工作流命令与本地命令不同时；存在不稳定测试，或需要豁免、隔离与重试时；需要配置静态分析、扫描阈值或结果制品时 |
 
-## 验收
-
-- 交付前必须核对本表列出全部 14 个 skill，触发摘要与对应 `SKILL.md` 的 frontmatter 及「何时使用」一致。
-- 变更 skill description 或何时使用时必须同步本表，并确认派生索引测试与触发冲突复核通过。
-- 本表不得新增未列入 `skills/` 的 skill 或省略现有 skill。
+修改 skill 的 description 或「何时使用」时同步更新本表，并运行 `scripts/check.sh`。

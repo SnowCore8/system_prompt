@@ -1,8 +1,6 @@
 # 内容地图
 
-**定位**：14 个编码 skill 的职责边界与 references 派生索引，防止跨 skill 分工与实际真源不一致或遗漏 skill。
-
-本表必须派生自 `skills/` 与 `rules/global-agent-behavior-constraints.md`；本表不得作为规则真源，[AGENTS.md](../AGENTS.md) 必须只作为智能体项目指令。本表必须适用于核对所有编码 skill 的职责边界与 references 归属；不得替代各 skill 的 `SKILL.md` 与 references 正文。
+14 个编码 skill 的职责边界与 references 索引。本表手工维护，规则真源在 `rules/global-agent-behavior-constraints.md`，skill 真源在 `skills/<name>/`；[AGENTS.md](../AGENTS.md) 只作为智能体项目指令。`tests/skill/test_derived_indexes.py` 校验本表与提示词台账列出全部 skill 名称。
 
 ## 内容层级
 
@@ -31,10 +29,4 @@
 | `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
-每个 skill 的完整规则必须见其 `SKILL.md`；提示词台账必须见 [prompt-inventory.md](prompt-inventory.md)。
-
-## 验收
-
-- 交付前必须核对本表列出全部 14 个 skill，且每个名称与 `skills/<name>/` 目录一致。
-- 变更 skill 职责时必须同步本表与 `prompt-inventory.md`，并确认派生索引测试通过。
-- 本表不得复制规则正文或新增未列入 `skills/` 的条目。
+每个 skill 的完整规则见其 `SKILL.md`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并运行 `scripts/check.sh`。
