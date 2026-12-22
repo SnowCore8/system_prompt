@@ -2,11 +2,24 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
-## [未发布]
+## [9.1.0] - 2026-12-22
 
-### 变更（未发布）
+### 变更（9.1.0）
 
-- 对规则、14 个编码 skill、references 与仓库文档进行语义级重写与事实修正：恢复 spec 化前的强度、例外与阈值，修正发布授权、审查时限、分支流程、frontmatter 表头、包内容、DSH 去重与 engines 等文档漂移；README、术语表与派生索引恢复说明与索引体例。
+- 规则、14 个编码 skill 与 references 统一 spec 体例：规范文档增加定位、适用范围与验收，`SKILL.md` 核心规则末尾增加 `### 验收`，references 增加 `## 验收`；规则与 skill 的语义、强度、例外与阈值以 9.0.0 为基线校正。
+- 新增 `tests/skill/test_spec_style.py` 校验规范文档定位、验收末尾位置、无条文编号与 references 覆盖；`tests/skill/test_skills_meta.py` 继续约束 frontmatter、节序、字节上限与去重。
+- README、插件与 npm 说明、仓库文档与 locale 按实际实现修正事实与体例；Qoder 插件描述改用 Qoder IDE 术语，DSH 去重说明补充 BOM、换行与首尾空白规范化，engines 与 `npm/qoder` 包内容表述对齐清单。
+
+### 修复（9.1.0）
+
+- 修正 9.0.0 后文档漂移：frontmatter 字段与 1024 字节口径、仅 Qoder 包复制 `shared/scripts/`、发布授权与 `release` 工作流关系、SECURITY 与 GOVERNANCE 的时限和审查/分支流程、威胁模型 T7/T8 与注入文档、`npm/qoder` 包内容、DSH README 关闭行为与 engines。
+- 恢复 spec 化过程中误改的规则与 skill 语义：建议与默认不升格为必须，恢复 debugging 例外与根因修复边界，恢复 naming 与 documentation 等原强度以及三处同 skill references 引用。
+
+### 迁移与回滚（9.1.0）
+
+- 迁移：无，插件名、包名、hook 事件、提醒文案与 skill 数量保持 9.0.0 兼容；升级后按新的定位与验收文本阅读。
+- 回滚：回退到 9.0.0；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
 
 ## [9.0.0] - 2026-12-20
 
