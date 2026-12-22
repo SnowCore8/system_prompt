@@ -1,19 +1,25 @@
 # 数据库与配置命名
 
-表、列、索引与环境变量跨系统可见：各按固定形态命名，索引与约束带前缀，配置键在所有环境保持一致。
+**定位**：约束数据库表列索引、环境变量、CLI 标志、配置键与前端及可观测性字段的命名；防止跨系统可见名称形态不一致、环境间配置键漂移或日志指标字段无法聚合。
 
 ## 数据库
 
-- 表名用复数 snake_case：`order_items`；列名用单数 snake_case：`created_at`、`customer_id`。
-- 主键用 `id`，外键用 `<表名单数>_id`；索引与约束带前缀：`idx_orders_customer_id`、`uq_users_email`。
+- 表名必须使用复数 snake_case：`order_items`；列名必须使用单数 snake_case：`created_at`、`customer_id`，**不得在同一库中混用单复数**。
+- 主键必须使用 `id`，外键必须使用 `<表名单数>_id`；索引与约束必须带前缀：`idx_orders_customer_id`、`uq_users_email`，**否则无法从名称区分索引与约束类型**。
 
 ## 配置
 
-- 环境变量用带应用前缀的 UPPER_SNAKE_CASE：`APP_DATABASE_URL`；名称不包含机密值。
-- CLI 标志用 kebab-case：`--dry-run`、`--output-format`；短标志与长标志一一对应并保持一致。
-- 配置键使用与所在格式匹配的大小写；同一个键在所有环境与文档中使用同一个名称。
+- 环境变量必须使用带应用前缀的 UPPER_SNAKE_CASE：`APP_DATABASE_URL`；名称**不得包含机密值**，否则凭据会随变量名进入日志。
+- CLI 标志必须使用 kebab-case：`--dry-run`、`--output-format`；短标志与长标志必须一一对应并保持一致，**不得出现同义标志**。
+- 配置键必须使用与所在格式匹配的大小写；同一个键必须在所有环境与文档中使用同一个名称，**否则部署时读取不到配置**。
 
 ## 前端与可观测性
 
-- CSS 类用 kebab-case 或 BEM：`order-item__price--discounted`；i18n 键用点分隔小写：`orders.list.empty`。
-- 日志、事件与指标字段用稳定的 snake_case，事件名用 `object.action` 形式，指标名带单位后缀。
+- CSS 类必须使用 kebab-case 或 BEM：`order-item__price--discounted`；i18n 键必须使用点分隔小写：`orders.list.empty`，**不得混用驼峰或下划线**。
+- 日志、事件与指标字段必须使用稳定的 snake_case，事件名必须使用 `object.action` 形式，指标名必须带单位后缀，**否则查询与告警无法按字段聚合**。
+
+## 验收
+
+- 新增表或列时必须核对复数表名、单数列名与索引前缀，并在迁移文件中确认命名一致，**命名不一致即不得合并**。
+- 新增配置项时必须确认环境变量带应用前缀、所有环境键名相同且不泄露机密值，**任一环境名称不同即未通过**。
+- 新增指标或事件时必须确认字段为 snake_case、事件名为 `object.action` 且指标带单位后缀，**缺少单位或分段即不得上线**。
