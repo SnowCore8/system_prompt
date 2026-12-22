@@ -2,6 +2,12 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [未发布]
+
+### 变更（未发布）
+
+- 全局规则、14 个编码 skill、references 与全部仓库及分发文档全量改为 spec 体例：规范文档新增定位、规范要求与验收节，规则与 skill 条目统一情态动词与失败后果，并同步修正真源、包内容、hook 节流与体积表述等文档漂移。
+
 ## [9.0.0] - 2026-12-20
 
 ### 破坏性变更（9.0.0）
