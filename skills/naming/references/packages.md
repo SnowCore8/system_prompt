@@ -4,14 +4,14 @@
 
 ## 语言形态
 
-- 包名必须遵循宿主生态的官方风格指南：Java 必须按 Google Java Style，Kotlin 必须按 Kotlin Coding Conventions，Python 必须按 PEP 8，Go 必须按 Go Code Review Comments；Rust 模块与 crate 必须用 snake_case，**不得自定义与生态冲突的写法**。
-- npm 包必须小写，公开时**必须加 scope**：`@example/billing`；同一路径中**不得让 crate 与模块同名**，否则导入时无法区分。
+- 包名遵循宿主生态的官方风格指南：Java 按 Google Java Style，Kotlin 按 Kotlin Coding Conventions，Python 按 PEP 8，Go 按 Go Code Review Comments；Rust 模块与 crate 用 snake_case。
+- npm 包小写，公开时加 scope：`@example/billing`；同一路径中避免 crate 与模块同名。
 
 ## 命名原则
 
-- 包必须按领域命名，不得按层次命名：应当使用 `billing.payments` 而非 `services.managers`，**层次名会随重构失效**。
-- 名称必须避免重复（stuttering）：应当使用 `billing.Invoice` 而非 `billing.BillingInvoice`，仅当限定词能消除歧义时才可保留重复。
-- 公开接口必须置于具名包中；公开入口与可见性边界（`internal/`、`_private` 等）必须由 `project-structure` 裁定，本文件只裁定包的名称形态，**不得越界重复裁定可见性**。
+- 按领域命名，不按层次命名：`billing.payments` 而非 `services.managers`。
+- 避免名称重复（stuttering）：用 `billing.Invoice` 而非 `billing.BillingInvoice`，限定词能消除歧义的除外。
+- 公开接口置于具名包中；公开入口与可见性边界（`internal/`、`_private` 等）由 `project-structure` 裁定，本文件只裁定包的名称形态。
 
 ## 正反例
 
@@ -23,6 +23,6 @@
 
 ## 验收
 
-- 新增包时必须确认名称按领域命名且符合宿主生态风格指南，评审时应当对照官方风格要求逐项核对，**违反风格指南即不得合并**。
-- 公开 npm 包必须确认使用小写与 scope，且不存在 crate 与模块同名，**缺 scope 或同名即不得发布**。
-- 包名出现重复限定词时必须确认该限定词用于消除歧义，否则必须去除，**重复限定词未说明理由即未通过**。
+- 新增包按领域命名并符合宿主生态风格指南，**使用层次名或违反风格指南即不得合并**。
+- 公开 npm 包使用小写并带 scope，同一路径避免 crate 与模块同名，**缺少 scope 或同名即未通过**。
+- 包名中的重复限定词已说明其消除歧义的作用，**无法说明即未通过**。

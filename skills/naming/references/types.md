@@ -4,19 +4,19 @@
 
 ## 命名形态
 
-- 类、结构体、record 与类型别名必须使用单数名词短语：`Invoice`、`OrderItem`、`UserId`，**不得使用复数或动词短语**。
-- 接口必须命名能力或角色：`Readable`、`UserStore`、`PaymentGateway`；I 前缀必须仅用于 C# 及其约定要求的语言，**不得带入 Python、Go 或 Rust**，否则与语言惯例冲突。
-- 抽象基类必须使用有意义的角色，不得使用默认的 `Base`：应当使用 `Repository` 或 `Storage` 而非 `BaseRepository`，**默认后缀无法表达角色**。
-- 泛型参数必须简短且符合惯例：`T`、`TKey`、`TValue`；角色不明显时必须使用描述性名称，**不得使用无意义编号**。
+- 类、结构体、record 与类型别名用单数名词短语：`Invoice`、`OrderItem`、`UserId`。
+- 接口命名能力或角色：`Readable`、`UserStore`、`PaymentGateway`；I 前缀仅用于 C# 及其约定要求的语言，不带入 Python、Go 或 Rust。
+- 抽象基类用有意义的角色，不用默认的 `Base`：用 `Repository` 或 `Storage` 而非 `BaseRepository`。
+- 泛型参数简短且符合惯例：`T`、`TKey`、`TValue`；角色不明显的用描述性名称。
 
 ## 边界类型与后缀
 
-- DTO 必须属于边界类型：`InvoiceDto`、`CreateOrderRequest`、`OrderResponse`；**不得给领域类型加 `Dto` 后缀**，否则领域与传输边界混淆。
-- 名称必须避免 `Impl` 后缀，应当改用技术或角色：`SqlUserRepository`、`InMemoryUserRepository`，**否则实现变化时名称失真**。
-- 类型名**不得编码可空性或可选性**，必须由类型系统表达，否则类型检查结果与名称矛盾。
+- DTO 属于边界类型：`InvoiceDto`、`CreateOrderRequest`、`OrderResponse`；不给领域类型加 `Dto` 后缀。
+- 避免 `Impl` 后缀，改用技术或角色：`SqlUserRepository`、`InMemoryUserRepository`。
+- 不在类型名中编码可空性或可选性，由类型系统表达。
 
 ## 验收
 
-- 新增类型时必须确认名称为单数名词短语且能说明数据或角色，评审时应当附声明与调用点证据，**名称为复数或动词短语即不得合并**。
-- 接口与前缀使用必须符合宿主语言约定，检查 Python、Go 与 Rust 中没有 I 前缀，**引入跨语言前缀即必须修正**。
-- DTO 必须仅出现在边界层且领域类型不得带 `Dto` 后缀，**领域类型出现边界后缀即未通过**。
+- 类、结构体、record 与类型别名使用单数名词短语，**复数或动词短语即未通过**。
+- 接口与 I 前缀符合宿主语言约定，Python、Go 或 Rust 中不出现 I 前缀，**带入跨语言前缀即未通过**。
+- DTO 只出现在边界类型上，领域类型不带 `Dto` 后缀，实现名不含 `Impl` 且类型名不编码可空性，**出现即未通过**。
