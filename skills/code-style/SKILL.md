@@ -70,7 +70,7 @@ description: 约定格式化、文件布局、依赖声明、配置加载、错�
 - 每个文件只承载一个内聚职责，应用代码 300 行警告、500 行拆分。
 - 常量、类型与辅助函数就近放置于使用处，共用时提升为模块内公共文件。
 - 修改生成器、schema 或模板后重新生成，不得手工修补生成代码。
-- `.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按 schema 校验。
+- 仓库使用 GitHub Actions 时，将 `.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按可得 schema 校验，其他平台按等价配置校验。
 - `.gitattributes` 统一文本换行为 LF，并把生成树与第三方引入树标为不参与 diff 与语言统计；Dependabot 的格式与分组属于本 skill。
 
 ### 验收

@@ -26,7 +26,8 @@
 - `rules/global-agent-behavior-constraints.md` 保持无 frontmatter、UTF-8 字节不超过 131072；导语写明不变量组成、红线优先与违反即失败的判定。
 - 平台规则表头只由 `scripts/rules-front-matter/qoder.yml` 在组装时前置，包含 `name`、`description`、`trigger`、`alwaysApply`；源规则文件与 DSH 包内 `rules/` 保持无头。skill 的 frontmatter 才限定为 `name` 与 `description` 两字段。
 - 规则条目按主题小节组织，一条一个要点；被其他条目引用的规则用粗体标签开头；红线整条加粗，普通要求不加粗。
-- 末尾保留 `## 验收`，列出交付前核对语义与体积的检查项。
+- 末尾保留 `## 验收`，列出交付前核对语义与适用性的检查项。
+- 规则文件与 skill 面向任意项目，不写入本仓库专属的脚本、路径、版本号或校验设施；本仓库维护要求写在 AGENTS、CONTRIBUTING 与 `docs/`。
 
 ## 文档与命令
 

@@ -6,7 +6,7 @@ DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt
 
 每条用户消息进入时追加包在 `<system-reminder>` 中的提醒：
 
-`Finish every in-scope step before replying; stop only at enumerated critical decision points after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.`
+`Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, time, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.`
 
 全局智能体行为约束 section 读取包内 `rules/global-agent-behavior-constraints.md`。与用户级 AGENTS.md 比较前会规范化文本（去 BOM、统一换行、去首尾空白）再按 sha256 去重；内容相同则跳过 section 注入。`locale/en.json` 与 `locale/zh.json` 提供标题、描述和 `meta.detail`；`icon.svg` 经 `package.json` 的 `exports` 导出，`docs/DETAIL*.md` 与 `docs/preview.svg` 随 `files` 发布。Plugins 页面用这些资源显示标题、描述、图标与详情图。
 
