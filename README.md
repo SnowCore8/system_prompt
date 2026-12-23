@@ -34,8 +34,6 @@
 | Qoder | 使用 `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
 | DSH | 使用 `pnpm dsh plugin --profile web add @snowcore8/global-agent-behavior-constraints-dsh@<version>`；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
 
-DSH 要求 `engines.dsh` 为 `^0.2.3-alpha.3 || ^0.3.0-alpha.1`（覆盖 DSH 0.2.3+ 与 0.3.0 预发布/正式版）。
-
 Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
 
 ```bash

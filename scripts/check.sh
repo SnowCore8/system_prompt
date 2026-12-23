@@ -280,8 +280,6 @@ if not patch_path or not (root / patch_path).is_file():
     problems.append("DSH bundle 的 patch 路径不存在")
 if not (root / str(dsh.get("main", ""))).is_file():
     problems.append("DSH bundle 的 main 入口不存在")
-if not dsh.get("engines", {}).get("dsh"):
-    problems.append("DSH bundle 缺少 engines.dsh")
 exports = dsh.get("exports") or {}
 if exports.get(".") != "./plugins/dsh/src/index.js":
     problems.append("DSH bundle exports['.'] 未指向入口")

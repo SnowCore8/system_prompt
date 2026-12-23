@@ -2,6 +2,12 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [Unreleased]
+
+### 变更（未发布）
+
+- 取消 DSH bundle 的 `engines.dsh` 版本限制：移除根 `package.json` 与 `package-lock.json` 中的 `engines.dsh`，`scripts/check.sh` 不再要求该字段，`tests/dsh/metadata.test.mjs` 改为断言不存在 DSH 版本限制，README 与 DSH 插件 README 删除版本范围说明。
+
 ## [10.0.0] - 2026-12-24
 
 ### 破坏性变更（10.0.0）
