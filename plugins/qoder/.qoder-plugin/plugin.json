@@ -1,7 +1,7 @@
 {
   "name": "global-agent-behavior-constraints",
   "displayName": "全局智能体行为约束",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "description": "Qoder 插件：以插件 rules 与 SessionStart hook 双路注入全局智能体行为约束全文；UserPromptSubmit/PreToolUse 提醒与时间；十四个编码 skill 与编码约束审查命令。",
   "author": {
     "name": "SnowCore8"

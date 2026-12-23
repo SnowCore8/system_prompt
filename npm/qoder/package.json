@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/global-agent-behavior-constraints-qoder",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "description": "global-agent-behavior-constraints Qoder 安装包：承载同版本 global-agent-behavior-constraints-qoder-*.zip 与校验和。",
   "files": [
     "global-agent-behavior-constraints-qoder-*.zip",
