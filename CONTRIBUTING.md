@@ -38,7 +38,7 @@
 | 受理 | 复述变更对象、预期结果、不做什么与停止条件 | 变更说明 |
 | 计划 | 固定范围与验收标准，写明受影响的 skill、文档与回滚方式 | 计划或任务清单、验收句 |
 | 实施 | 只改真源，小步提交；生成目录由脚本重建 | 源文件 diff、组装结果 |
-| 验证 | 按改动范围运行相关用例；跨模块、共享配置或发布前运行 `scripts/check.sh`；人工核对规则语义 | 校验输出、退出码、核对结论 |
+| 验证 | 按改动范围运行相关用例；跨模块、共享配置、依赖或构建系统变更或发布前运行 `scripts/check.sh`；人工核对规则语义 | 校验输出、退出码、核对结论 |
 | 提交 | 按主题拆分提交，粘贴真实输出 | 提交消息、PR 记录 |
 | 发布 | 按 [docs/release.md](docs/release.md) 走发布流程 | 发布记录、校验和 |
 
@@ -52,13 +52,13 @@
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」组织：frontmatter 只留 `name` 与 `description`（按 UTF-8 计不超过 1024 字节），正文按 概述 → 何时使用 → 核心规则（末尾含 `### 验收`）→ 参考资料 组织；references 首段以 `**定位**：` 开头、末尾含 `## 验收`，无条文编号、无超过 80 字符的逐字重复、无历史措辞。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-4. 同步计数：`scripts/dist.sh` 与 `tests/dsh/provider.test.mjs` 的数量断言（当前为 14）。
+4. 全仓检索旧的 skill 数量（当前为 14）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugins/qoder/.qoder-plugin/plugin.json`、`package.json`、`plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
 ## 文档变更
 
-- 根文档与包 README 属于分发材料：安装命令、包名、路径与平台差异与实际清单一致，不虚构命令或行为。
+- 根 README 与各包 README 的安装命令、包名、路径与平台差异与实际清单一致，不虚构命令或行为；根 README 不进入发布包。
 - **禁止废话文学**：文档不写空话、套话、同义反复与无信息量总结；**删除后不改变理解的内容不得保留**。
 - 文档提到的 skill 数量保持 14；全局智能体行为约束上限保持 128 KiB（131,072 字节）。
 - 重写规则、skill 或文档时删除被替代的旧规则、旧路径、旧计数与旧示例；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
@@ -108,5 +108,5 @@ scripts/check.sh
 ## 验收
 
 - 变更交付前确认修改只落在真源与必要文档，未改动生成目录，提交按主题与跨侧边界拆分。
-- 交付前运行与改动范围相关的测试；跨模块、共享配置或依赖变更时运行 `scripts/check.sh` 并通过；未运行项写明「未运行」并粘贴真实输出。
+- 交付前运行与改动范围相关的测试；跨模块、共享配置、依赖或构建系统变更时运行 `scripts/check.sh` 并通过；未运行项写明「未运行」并粘贴真实输出。
 - 新增、改名 skill 时确认 14 个计数、内容地图、台账、README 与测试断言已同步；规范文档通过 spec 体例契约测试。
