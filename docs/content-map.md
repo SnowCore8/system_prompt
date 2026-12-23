@@ -29,4 +29,4 @@
 | `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
-每个 skill 的完整规则见其 `SKILL.md`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并运行 `scripts/check.sh`。
+每个 skill 的完整规则见其 `SKILL.md`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并按改动范围运行相关校验；跨模块改动或交付前需要确认整体状态时运行 `scripts/check.sh`。

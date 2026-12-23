@@ -14,7 +14,7 @@ Qoder 插件：随包提供 `rules/`、hooks、`constraints-check` 命令与 14 
 | 事件 | 注入内容 | 作用 |
 |---|---|---|
 | `SessionStart` | 全局智能体行为约束全文（`inject-constraints.js` 读取包内 rules，去掉 front matter） | 会话启动与压缩后恢复时注入全文，仅 CLI 环境；Qoder IDE 由 rules 组件加载并跳过 |
-| `UserPromptSubmit` | `Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, time, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局智能体行为约束与时间基准 |
+| `UserPromptSubmit` | `Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, tool time limits, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局智能体行为约束与时间基准 |
 | `PreToolUse` | 同一提醒；同一三行读数，分两条注入 | 每次工具调用前重申 |
 | `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；不注入时间 |
 | `SessionEnd` | 清理本 session 的时间状态 | 收尾不留残留状态 |
