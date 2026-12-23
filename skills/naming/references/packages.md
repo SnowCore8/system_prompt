@@ -5,7 +5,7 @@
 ## 语言形态
 
 - 包名遵循宿主生态的官方风格指南：Java 按 Google Java Style，Kotlin 按 Kotlin Coding Conventions，Python 按 PEP 8，Go 按 Go Code Review Comments；Rust 模块与 crate 用 snake_case。
-- npm 包小写，公开时加 scope：`@example/billing`；同一路径中避免 crate 与模块同名。
+- npm 包小写；组织采用 scope 约定时，公开包加 scope，如 `@example/billing`；同一路径中避免 crate 与模块同名。
 
 ## 命名原则
 
@@ -24,5 +24,5 @@
 ## 验收
 
 - 新增包按领域命名并符合宿主生态风格指南，**使用层次名或违反风格指南即不得合并**。
-- 公开 npm 包使用小写并带 scope，同一路径避免 crate 与模块同名，**缺少 scope 或同名即未通过**。
+- 公开 npm 包使用小写并遵循组织 scope 约定，同一路径避免 crate 与模块同名，**违反组织 scope 约定或同名即未通过**。
 - 包名中的重复限定词已说明其消除歧义的作用，**无法说明即未通过**。

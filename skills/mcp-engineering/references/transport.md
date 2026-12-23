@@ -12,7 +12,7 @@
 
 - 传输是无状态的：每个请求独立处理，不依赖会话标识；协议版本与客户端能力随每个请求的 `_meta` 传递。
 - 每个消息是对单个 MCP 端点的 HTTP POST；响应为 JSON 对象或与该请求绑定的 SSE 流。
-- 请求携带 `Mcp-Method` 与 `Mcp-Name` 头供中间层路由；请求体是事实来源，头与体不一致时拒绝请求。
+- 每个 POST 请求携带 `MCP-Protocol-Version`、`Mcp-Method` 头，协议版本与 `_meta` 一致；涉及名称的 `tools/call`、`resources/read` 与 `prompts/get` 同时携带 `Mcp-Name`；请求体是事实来源，头与体不一致时返回 HeaderMismatch 拒绝请求。
 - 响应流中断即请求丢失，客户端以新的请求 ID 重新发起；不依赖 `Last-Event-ID` 或事件 ID 续传。
 - 端点只放协议路由；认证、限流与审计在网关或服务器入口处理，不放进工具。
 - 超时、断开与重连要可恢复：读取可重试，写入按幂等契约处理。
@@ -31,6 +31,6 @@
 ## 验收
 
 - stdio 服务器只服务启动它的那个客户端进程，协议帧只写 stdout，日志只写 stderr。
-- Streamable HTTP 对每个请求独立处理，协议版本与客户端能力放在 `_meta`，`Mcp-Method`/`Mcp-Name` 头与请求体不一致时请求被拒绝。
+- Streamable HTTP 对每个请求独立处理，协议版本与客户端能力放在 `_meta`；每个 POST 带 `MCP-Protocol-Version`、`Mcp-Method` 头，`tools/call`、`resources/read`、`prompts/get` 带 `Mcp-Name`，头与请求体不一致时返回 HeaderMismatch。
 - 响应流中断后客户端以新请求 ID 重试，不依赖 `Last-Event-ID`；未使用 HTTP+SSE。
 - 服务端实现 `server/discover`，请求缺少或不支持协议版本时返回结构化版本错误，跨调用状态通过显式句柄传递。

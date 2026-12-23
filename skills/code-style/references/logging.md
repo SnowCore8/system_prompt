@@ -10,7 +10,7 @@
 
 ## 字段与脱敏
 
-- 结构化日志带稳定字段：`timestamp`、`level`、`event`、`service`、`trace_id`、`error_code`；可变数据放字段，不放事件字符串。
+- 结构化日志带基础字段 `timestamp`、`level`、`event`；`service`、`trace_id`、`error_code` 在有对应上下文时必填；可变数据放字段，不放事件字符串。
 - 不记录机密、令牌、Authorization 头、完整请求或响应体、未脱敏的个人数据；记录标识符或脱敏值。
 - 调用方取消与截止是预期情况，不记 ERROR；库代码返回错误，由调用方决定记录什么。
 
