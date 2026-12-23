@@ -2,8 +2,6 @@
 
 DSH bundle：以 skill 提供者注册 14 个编码 skill，通过 `systemPrompt.section()` 注入全局智能体行为约束，并在每条用户消息进入时注入提醒。
 
-运行版 DSH 需满足 `engines.dsh`：`^0.2.3-alpha.3 || ^0.3.0-alpha.1`（覆盖 DSH 0.2.3+ 与 0.3.0 预发布/正式版）。
-
 每条用户消息进入时追加包在 `<system-reminder>` 中的提醒：
 
 `Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, tool time limits, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.`

@@ -25,9 +25,6 @@
     "LICENSE-MIT.txt",
     "THIRD-PARTY-NOTICES.md"
   ],
-  "engines": {
-    "dsh": "^0.2.3-alpha.3 || ^0.3.0-alpha.1"
-  },
   "scripts": {
     "check:js": "biome check .",
     "format:js": "biome check --write .",
