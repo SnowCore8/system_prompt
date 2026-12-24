@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/global-agent-behavior-constraints-dsh",
-  "version": "10.3.0",
+  "version": "10.4.0",
   "description": "global-agent-behavior-constraints DSH bundle：全局智能体行为约束注入与十四个编码约束 skill。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
