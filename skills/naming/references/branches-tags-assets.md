@@ -24,7 +24,7 @@
 |---|---|---|
 | 好 | `feat/order-export`、`v1.4.0-rc.1`、`logo-dark.svg` | 符合分支、发布标签与资产形态 |
 | 差 | `feature/fix-123`、`v1.4`、`summer-sale-banner@2x.png` | 分支含编号、版本非 SemVer、资产名编码活动 |
-| 边界 | `docs/0012-order-state` | 分支描述用短 kebab-case，不能借用 ADR 的四位编号规则 |
+| 边界 | `docs/order-state` | 文档分支同样使用短 kebab-case，不借用 ADR 的四位编号 |
 
 ## 不确定性处理
 

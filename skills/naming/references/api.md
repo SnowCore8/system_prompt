@@ -13,7 +13,7 @@
 - 每个 schema 只选一种 JSON 键大小写（camelCase 或 snake_case 之一），**同一 schema 不得混用**。
 - 边界处必须把 JSON 键映射为代码的大小写，**不得在代码层沿用另一套大小写**。
 - 标识符在代码中必须写作 `<Entity>Id`，HTTP JSON 资源按 schema 选定的大小写映射：snake_case 用 `<entity>_id`、`<event>_at`、`<quantity>_ms`、`<thing>_count`，camelCase 用 `entityId`、`eventAt`、`quantityMs`、`thingCount`。
-- 金额字段必须使用 `<amount>_cents` 并配货币字段。
+- 金额字段必须以最小货币单位整数存储并在名称中体现单位（snake_case 用 `<amount>_cents`，camelCase 用 `<amount>Cents`），并配货币字段。
 - 比率字段必须使用 `_ratio`（范围 0 到 1）或 `_pct`（范围 0 到 100），范围写入名称或文档。
 - 错误码必须稳定且每个原因一个码，使用 `E_SYNC` 这类机器可读形式。
 - 对外错误码的目录由 `api-data` 的契约裁定，本文件只裁定码的命名形态。

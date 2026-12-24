@@ -20,7 +20,7 @@
 | 写法 | 示例 | 原因 |
 |---|---|---|
 | 好 | `// TODO(maria): v1 clients still call this shim; drop it after v2 ships (#512).` | 写明原因、动作、负责人、移除触发条件与 issue |
-| 差 | `// TODO: fix later` | 缺少原因、动作、负责人、移除触发条件与 issue |
+| 差 | `// TODO: fix later` | 缺少原因、动作与移除触发条件；有负责人机制或工单系统时也未标注负责人与 issue |
 | 好 | `// WARNING: on timeout the partial batch is dropped; retry the batch.` | 写明条件、后果与动作 |
 | 差 | `// WARNING: be careful` | 只有警示，缺少条件、后果与动作 |
 

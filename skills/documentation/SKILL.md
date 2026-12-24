@@ -50,7 +50,7 @@ description: README、ADR、教程、操作指南、运行手册、变更记录�
 
 ### 平台文件
 
-- README、CONTRIBUTING、SECURITY、SUPPORT 与行为准则必须按对应模板交付内容。
+- README、CONTRIBUTING、SECURITY、SUPPORT 与行为准则必须按项目模板或公认模板交付内容；项目没有模板时记录缺口并按必需章节组织。
 - 这些文件的位置由 `project-structure` 裁定；issue 表单与 PR 模板置于平台认可路径。
 - 变更日志必须按 Keep a Changelog 1.1.0 分组。
 - 发布说明必须按平台机制分类生成（如 GitHub Releases 的 `.github/release.yml`），并补充迁移步骤。

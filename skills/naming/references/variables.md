@@ -10,7 +10,7 @@
 - 集合必须使用复数（`users`），映射必须把键写进名称（`usersById`，不用 `userMap`）。
 - 布尔值必须使用肯定的 `is`/`has`/`can`/`should` 加形容词。
 - 常量大小写必须遵循宿主语言约定，如 Python、Java 的 UPPER_SNAKE_CASE。
-- 仅有量纲的常量必须在名称中带单位，如 `MAX_RETRIES`、`DEFAULT_TIMEOUT_MS`。
+- 带量纲的常量必须在名称中带单位，如 `DEFAULT_TIMEOUT_MS`、`MAX_UPLOAD_MB`；无量纲计数如 `MAX_RETRIES` 不带伪单位。
 - **不得使用魔法值**。
 
 ## 禁止形态

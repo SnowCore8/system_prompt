@@ -10,7 +10,7 @@
 
 ## Streamable HTTP 传输
 
-- 传输必须无状态：每个请求独立处理，不依赖会话标识；协议版本与客户端能力随每个请求的 `_meta` 传递。
+- 传输默认无状态：每个请求独立处理，不依赖会话标识；需要会话时必须使用 `Mcp-Session-Id` 并在服务端声明会话生命周期；协议版本与客户端能力随每个请求的 `_meta` 传递。
 - 每个消息必须是对单个 MCP 端点的 HTTP POST；响应为 JSON 对象或与该请求绑定的 SSE 流。
 - 每个 POST 请求必须携带 `MCP-Protocol-Version` 与 `Mcp-Method` 头，协议版本与 `_meta` 一致。
 - 涉及名称的 `tools/call`、`resources/read` 与 `prompts/get` 必须同时携带 `Mcp-Name`。
