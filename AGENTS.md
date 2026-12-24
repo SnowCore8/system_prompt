@@ -36,9 +36,9 @@
 - 始终使用社区公认 Claude Code skill 写法与统一 spec 体例；新写或改写 skill 与 rules 均不改用其他体例。
 - skill 真源为 `skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 一致。
 - skill frontmatter 只保留 `name` 与 `description`；`description` 写明管辖范围与触发条件，包含「当……时必须加载本 skill」，按 UTF-8 计不超过 1024 字节；14 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
-- `SKILL.md` 按序组织：`# 标题` → 概述 → `## 何时使用` → `## 核心规则`（`###` 主题小节，末尾为 `### 验收`）→ `## 工作流程`（可选）→ `## 参考资料`。
-- 规则一行一条祈使句或陈述句要点，禁止项与关键失败后果用粗体；不编条文号；不强制每条列表项含情态动词。
-- `references/` 文件自包含、无深链，首段以 `**定位**：` 开头，末尾为 `## 验收`；正文与 references 之间、跨 skill 之间不得有超过 80 字符的逐字重复段落；同 skill 内可引用兄弟 references 文件。
+- `SKILL.md` 按序组织：`# 标题` → 概述（`**定位**：` 写明读者、失败后果与成功判据）→ `## 何时使用` → `## 核心规则`（开头声明硬约束与软偏好标记方式，`###` 主题小节含 `### 示例` 与 `### 不确定性处理`，末尾为 `### 验收`）→ `## 工作流程`（可选）→ `## 参考资料`。
+- 规则一行一条祈使句或陈述句要点，禁止项与关键失败后果用粗体；不编条文号；硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；项目相关路径、命令与阈值写占位符或项目配置引用。
+- 每个 `SKILL.md` 至少含一个正例与一个反例或边界例；`references/` 文件自包含、无深链，首段以 `**定位**：` 开头并写明「面向」读者，末尾为 `## 验收`；同 skill 的正文与 references 之间不得有超过 80 字符的逐字重复段落，跨 skill 允许共享一句约定即可；同 skill 内可引用兄弟 references 文件。
 - 不写历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明）；迁移与回滚路径写在 CHANGELOG 与发布说明中。
 - 仓库共 14 个编码 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md) 与 [docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓检索旧的 skill 数量，更新所有硬编码断言与说明（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugins/qoder/.qoder-plugin/plugin.json`、`package.json`、`plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs` 等）。
 
