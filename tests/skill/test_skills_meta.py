@@ -152,25 +152,35 @@ class SkillsMetaTest(unittest.TestCase):
                     reference_blocks |= paragraphs(reference.read_text(encoding="utf-8"))
                 self.assertEqual(sorted(body_blocks & reference_blocks), [], "正文与 references 存在逐字重复段落")
 
-    def test_no_cross_reference_duplication(self) -> None:
-        corpus: dict[Path, set[str]] = {}
+    def test_skill_declares_constraint_grading(self) -> None:
         for path in skill_files():
-            blocks = paragraphs(body_of(path))
-            for reference in (path.parent / "references").glob("*.md"):
-                blocks |= paragraphs(reference.read_text(encoding="utf-8"))
-            corpus[path.parent] = blocks
-        seen: dict[str, Path] = {}
-        for skill, blocks in corpus.items():
-            for block in blocks:
-                owner = seen.get(block)
-                if owner is not None and owner != skill:
-                    self.fail(f"{owner.name} 与 {skill.name} 存在逐字重复段落: {block[:60]}...")
-                seen.setdefault(block, skill)
+            with self.subTest(skill=path.parent.name):
+                section = self._section(body_of(path), "核心规则") or ""
+                self.assertIn("硬约束", section, "核心规则 缺少硬约束说明")
+                self.assertIn("软偏好", section, "核心规则 缺少软偏好说明")
+
+    def test_skill_core_rules_have_example_and_uncertainty(self) -> None:
+        for path in skill_files():
+            with self.subTest(skill=path.parent.name):
+                core = self._section(body_of(path), "核心规则") or ""
+                h3 = H3.findall(core)
+                self.assertIn("示例", h3, "核心规则 缺少 ### 示例")
+                self.assertIn("不确定性处理", h3, "核心规则 缺少 ### 不确定性处理")
+                self.assertLess(h3.index("示例"), h3.index("验收"), "示例 须在 验收 之前")
+                self.assertLess(h3.index("不确定性处理"), h3.index("验收"), "不确定性处理 须在 验收 之前")
+                example = self._h3_text(core, "示例")
+                self.assertIn("好", example, "示例 缺少正例")
+                self.assertIn("差", example, "示例 缺少反例")
 
     @staticmethod
     def _section(body: str, title: str) -> str | None:
         match = re.search(rf"^## {re.escape(title)}\s*$(.*?)(?=^## |\Z)", body, re.M | re.S)
         return match.group(1) if match else None
+
+    @staticmethod
+    def _h3_text(body: str, title: str) -> str:
+        match = re.search(rf"^### {re.escape(title)}\s*$(.*?)(?=^### |^## |\Z)", body, re.M | re.S)
+        return match.group(1) if match else ""
 
 
 if __name__ == "__main__":

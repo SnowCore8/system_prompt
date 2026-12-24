@@ -75,6 +75,14 @@ class SpecStyleTest(unittest.TestCase):
                     f"{path} 首段必须以 **定位**： 开头",
                 )
 
+    def test_positioning_names_audience(self) -> None:
+        for path in SKILLS + REFERENCES:
+            with self.subTest(doc=path.relative_to(REPO)):
+                self.assertIn(
+                    "面向", first_paragraph(body_of(path)),
+                    f"{path} 定位缺少读者或适用角色",
+                )
+
     def test_references_have_positioning(self) -> None:
         for path in REFERENCES:
             with self.subTest(reference=path.relative_to(REPO)):
