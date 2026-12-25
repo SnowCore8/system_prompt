@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Global Agent Behavior Constraints",
-    "description": "Adds global agent behavior constraints and 14 coding skills to every session, plus a short completion-discipline reminder per user message that makes no separate model request. Constraints enter every model request as a system-prompt section; users can choose a skill with / and the model can load skills automatically from their descriptions. Constraints come from rules/global-agent-behavior-constraints.md and are skipped when existing AGENTS.md content is identical after normalization. The plugin has no settings page, sends no network requests, and stores no credentials. Turning it off stops injection in new sessions.",
+    "description": "Adds global agent behavior constraints and 16 skills to every session, plus a short completion-discipline reminder per user message that makes no separate model request. Constraints enter every model request as a system-prompt section; users can choose a skill with / and the model can load skills automatically from their descriptions. Constraints come from rules/global-agent-behavior-constraints.md and are skipped when existing AGENTS.md content is identical after normalization. The plugin has no settings page, sends no network requests, and stores no credentials. Turning it off stops injection in new sessions.",
     "detail": "docs/DETAIL.md"
   }
 }
