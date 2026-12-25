@@ -1,6 +1,6 @@
 ---
-name: skill-authoring
-description: 用于编写或修改 Qoder skill 包。当需要新建 skill、设计触发与排除边界、组织 SKILL.md 与 references/scripts/assets，或把复杂流程拆成多个 skill 时使用；输出 skill 文件、触发用例与验证记录。不用于业务代码实现、工具集成开发、普通文档写作或通用提示词写法（归 prompt-authoring）。
+name: user-skill-creator
+description: 用于编写或修改 Qoder skill 包。当需要新建 skill、设计触发与排除边界、组织 SKILL.md 与 references/scripts/assets，或把复杂流程拆成多个 skill 时使用；输出 skill 文件、触发用例与验证记录。不用于业务代码实现、工具集成开发、普通文档写作或通用提示词写法（归 user-prompt-creator）。
 ---
 
 # Skill 编写

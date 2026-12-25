@@ -164,9 +164,9 @@
 | `naming` | 文件、目录、包、类型、函数、变量、API、数据库、配置、测试、提交、分支、标签与资产命名 |
 | `performance` | 性能目标、瓶颈、测量、缓存与复杂度 |
 | `project-structure` | 目录、包、导入图、公开入口、生成与第三方目录 |
-| `prompt-authoring` | 提示词编写、输出契约、示例、工具与检索指令、注入防线、常驻指令与评测 |
+| `user-prompt-creator` | 提示词编写、输出契约、示例、工具与检索指令、注入防线、常驻指令与评测 |
 | `prompt-review` | 提示词审查、约束与输出契约核对、注入防线与常驻指令校验、评测与回归证据 |
-| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets 与验证 |
+| `user-skill-creator` | skill 选型、触发边界、渐进披露、references/scripts/assets 与验证 |
 | `skill-review` | skill 结构、触发、证据、脚本安全与跨 skill 冲突审查 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐与不稳定测试 |
 
