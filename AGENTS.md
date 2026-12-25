@@ -18,7 +18,7 @@
 - 唯一真源：全局智能体行为约束 `plugin/rules/global-agent-behavior-constraints.md`；14 个编码 skill `plugin/skills/<name>/`；hooks `plugin/shared/scripts/`；包清单 `plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/package.json`、`plugin/npm/qoder/package.json`。
 - 两端入口由 `scripts/assemble.sh` 从 `plugin/skills/`、`plugin/rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二份真源。
 - 平台前置表头位于 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局智能体行为约束保持无头。
-- 发布包由 `scripts/materialize.sh` 从顶层真源组装，不依赖也不提交软链。
+- 发布包由 `scripts/materialize.sh` 从 `plugin/` 真源组装，不依赖也不提交软链。
 - **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 下的 `rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`、`docs/` 展示文档、`package.json`、`icon.svg`、`LICENSE`、`LICENSE-CC-BY-4.0.txt`、`LICENSE-MIT.txt`、`THIRD-PARTY-NOTICES.md`）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同主题跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交，这两个提交属于同一逻辑单元；仓库侧内部同主题的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
 ## 编码变更

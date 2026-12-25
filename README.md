@@ -25,7 +25,7 @@
 | 交付文档 | `documentation` |
 | 智能体工程 | `prompt-engineering`、`mcp-engineering` |
 
-每个 skill 的职责边界见其 `SKILL.md` 开头的说明与「何时使用」。
+每个 skill 的职责边界见其 `SKILL.md` 开头的说明与适用场景。
 
 ## 安装
 
