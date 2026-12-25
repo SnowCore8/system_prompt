@@ -2,6 +2,24 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [12.0.0] - 2026-12-25
+
+### 变更（12.0.0）
+
+- skill 全部改为 `user-` 前缀：`prompt-engineering` 拆分为 `user-prompt-creator` 与 `user-prompt-review`，`skill-authoring` 与 `skill-review` 更名为 `user-skill-creator` 与 `user-skill-review`，其余 skill 同步加 `user-` 前缀，skill 总数由 16 增至 17；规则索引、提示词台账、内容地图、README、清单与测试同步更新。
+- `user-skill-review` 增加 G1–G5 准入闸门、E0–E3 证据等级、八维评分与准入裁定，输出模板要求逐闸门结论与证据等级。
+- Qoder 插件清单增加 `descriptionZh`、`category`、`tags` 与 `logo`，新增包内 `assets/logo.svg`，README 补充安装与卸载命令；组装、出包、校验与测试同步支持 `assets/` 与展示元数据。
+- 全仓修复通读发现的问题：统一调试残留、提交拆分、比率命名、429 重试、MCP 示例、文档优先级、命名示例、死锁与生成目录等规则口径；修正示例表头、描述长度口径与多处文案笔误；补齐许可范围与用户级 `AGENTS.md` 去重说明。
+- 修复 `scripts/check.sh` 敏感文件正则与文案、`scripts/assemble.sh` 的 17 个 skill 源断言、`scripts/dist.sh` 版本提示、`mdcheck` 同名嵌套标签漏报、`audit-skill.mjs` 行数统计，并补强索引测试、fuzz 静默断言、时区断言与测试收集。
+- 发布手册、威胁模型、hook 与注入说明、安全范围与测试同步更新。
+
+### 破坏性变更与迁移（12.0.0）
+
+- skill 调用名与目录全部改为 `user-*`，并拆分或更名原有 skill；依赖旧名称的 `/skill-name`、提示词、索引与自动化必须按新名称同步。插件包名、zip 布局、hook 事件与 `constraints-check` 命令调用名不变。
+- Qoder 插件清单新增展示字段，当前 `qoderclicn plugins validate` 会给出与官方 CN 包一致的无害告警；skill 正文与约束语义有修正，依赖旧条款的下游提示词需按新版同步。
+- 回滚：回退到 11.2.0 并重新安装对应版本；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
 ## [11.2.0] - 2026-12-25
 
 ### 变更（11.2.0）
