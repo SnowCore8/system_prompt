@@ -1,100 +1,32 @@
-# 提示词与 spec 写法
+# 组件格式与官方依据
 
-**定位**：规定面向编写与维护本仓库规则、skill、references、命令与文档的维护者，仓库内提示词的写法与验收口径；防止规则缺少可执行约束、读者与目标不清、文档与实现脱节，或机械套用模板把说明写成空话。
+本文件说明本仓库 rules、commands 与 skills 的元数据字段和正文组织方式，供维护与审查这些组件的维护者核对。字段以 Agent Skills 规范与 Qoder 官方文档为准；官方未规定正文模板，组件正文不使用额外的仓库体例。Markdown 排版仍须通过 `scripts/mdcheck/check.py --strict`。
 
-本文件适用于 `rules/`、`skills/`、`shared/commands/`、`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md` 以及 `docs/` 中除 `DETAIL*.md` 外的文档。README、插件与 npm 说明、术语表和派生索引按说明与索引体例书写，不强制套用定位或验收模板；`CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`docs/DETAIL*.md`、`.github/PULL_REQUEST_TEMPLATE.md`、`locale/*.json` 与清单保持各自的外部格式。规则语义以 [rules/global-agent-behavior-constraints.md](../rules/global-agent-behavior-constraints.md) 为准。
+## skills
 
-skill、rules 与命令的元数据字段以各自官方公开文档为准：skill 遵循 Agent Skills 规范，rules 的加载字段与命令字段遵循宿主平台官方文档；本文件规定的正文体例是仓库约定，不是官方标准。
+- 真源为 `skills/<name>/SKILL.md`，可选 `references/`，目录名与 frontmatter `name` 一致。
+- `name` 必填，1–64 个字符，仅小写字母、数字与连字符，不以连字符开头或结尾。
+- `description` 必填，非空且不超过 1024 字符，说明 skill 做什么与何时使用；14 个 skill 的 description 互不相同。
+- frontmatter 只保留 `name` 与 `description`；Agent Skills 规范允许的可选字段（`license`、`compatibility`、`metadata`、`allowed-tools`）不启用，以兼容 Qoder 文档。
+- 正文按官方推荐组织：用途与触发时机、指令（可分主题小节）、输入输出示例、常见边界情况；不强制固定章节名或节序。
+- `SKILL.md` 不超过 500 行；详细材料放在 `references/`，在 `SKILL.md` 中用相对路径链接引用，引用保持一级深度。
+- 说明性示例使用虚构数据（如 `example@test.invalid`、`13800000000`），不粘贴真实凭据或个人信息。
 
-## 规范文档
+## rules
 
-- 规范文档开头用 `**定位**：` 同时写明对象、读者与适用角色、要防止的失败后果与成功判据；缺少任一项视为读者无法判断规则适用性与完成条件。适用范围、排除项与效力关系写在首段或 `## 适用范围`。
-- 目标与成功判据必须可观察：写「输出不超过 120 字」「命令退出码为 0」，不写「简洁」「合理」「专业」。
-- 规范要求按主题小节组织，使用自然祈使句或陈述句；只在真正设定义务、禁止、例外与许可时使用「必须 / 不得 / 优先 / 建议 / 可以」。不得为了凑格式给每条列表项强行加情态动词，也不得把原有建议升格为强制要求。
-- 每条规则写清触发条件、义务、必要例外、证据或失败后果；禁止项与关键失败后果用**粗体**，不整段加粗；一条规则只承载一个要求，不把触发条件、义务与例外混写在同一句中。
-- 规范文档末尾保留 `## 验收`，`SKILL.md` 在 `## 核心规则` 末尾保留 `### 验收`；验收写成可复核的检查项、命令或证据，不写自指、重复正文或无法判定的条目。
-- 规则、skill 与仓库文档不得写来源、取证日期、历史沿革、新旧对照或迁移说明；`CHANGELOG.md` 与 `docs/release.md` 的迁移、回滚步骤可以写当前流程要求。
+- Qoder 规则文件位于 `.qoder/rules/**/*.md`；本仓库源文件 `rules/global-agent-behavior-constraints.md` 保持无 frontmatter，Qoder 组装时由 `scripts/rules-front-matter/qoder.yml` 前置表头，DSH 包内保持无头。
+- Qoder 文档定义的 rules frontmatter 字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`；`trigger` 取 `always_on`、`manual`、`model_decision`、`glob`，存在时优先于 `alwaysApply`；未配置加载字段时默认始终生效。
+- 本仓库表头使用 `description`、`trigger: always_on`、`alwaysApply: true`；不使用 Qoder rules 文档未列出的字段。
+- 正文为普通 Markdown 指令，官方未规定正文结构；保持简洁、可判定并给出必要示例。源文件 UTF-8 字节不超过 131072。
 
-## 约束边界与分级
+## commands
 
-- 硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；同一文件中不得用「应当」兼指两者。
-- 每个 `SKILL.md` 在 `## 核心规则` 开头用一行声明本文件的硬约束与软偏好标记方式，读者无需读全文推断约束强度。
-- 禁令给出替代行为或理由；仅涉及保密、授权、不可逆与诚实的红线允许只给理由。
-- 互相冲突的两条规则不得并存：删其一，或为两条补上互斥的适用条件。
+- Qoder 命令位于 `.qoder/commands/**/*.md` 或插件 `commands/`；调用名由文件路径决定，子目录使用 `:` 分隔。
+- frontmatter 使用 `name`（TUI 显示名，可选）与 `description`（必填）；本仓库 `shared/commands/constraints-check.md` 同时给出两者。
+- 正文是执行命令时提交给模型的提示词，写直接指令、步骤与输出要求；不套用仓库模板。
 
-## 无歧义表达
+## 格式校验
 
-- 术语首次出现时给出定义，或指向唯一权威术语表；同一概念全文只用一个名称。
-- 不使用指代不清的代词（「它」「该操作」「上述」），改写成具体对象。
-- 不使用多重否定；需要表达双重否定时改为肯定陈述并给出反例。
-- 规则引用其他规则时写出规则标签或小节标题，不写「见上文」「按规定」。
-- 一处要求只在一个权威位置维护，其余位置用引用指向；跨 skill 允许逐字重复一句共同约定（如约束分级声明），不复制整段规则。
-
-## skill 与 references
-
-- skill 真源为 `skills/<name>/SKILL.md` 与 `references/`；frontmatter 只保留 `name` 与 `description`，`name` 与目录名一致；`description` 写明管辖范围与触发条件，包含「当……时必须加载本 skill」，按 UTF-8 计不超过 1024 字节，14 条互不相同。
-- `SKILL.md` 按 `# 标题` → 概述 → `## 何时使用` → `## 核心规则`（`###` 主题小节，含 `### 示例`、`### 不确定性处理`，末尾 `### 验收`）→ 可选 `## 工作流程` → `## 参考资料` 组织。概述用一到三句说明该 skill 防止的失败后果，不复述 description。
-- `## 何时使用` 列触发条件，不重复 frontmatter；`## 参考资料` 逐行列出本 skill 的全部 `references/*.md`，每个文件一句话说明阅读时机。
-- references 每个文件以 `# 标题` 开头，首段用 `**定位**：` 写明范围、读者与失败后果；正文按主题 `##` 分组，规则以自然祈使句或陈述句列出，关键禁止项与失败后果加粗；不再强制每条列表项含情态动词。
-- references 自包含，不指向仓库脚本或外部深层链接；同 skill 内可以引用兄弟 references 文件；跨 skill 不复制整段规则。
-- 每个 references 文件末尾保留 `## 验收`，写该文件领域内可执行的检查，不写与正文重复或无法判定的句子。
-
-## 示例
-
-- 每个 `SKILL.md` 在 `### 示例` 中至少给出一个正例与一个反例或边界例；规则靠文字已无歧义的 references 可不写示例，歧义高发的 references 补充同样格式的示例。
-- 示例采用「写法 / 示例 / 判定或原因」的表格或带正反标注的代码块，展示文字规则难以判断的差异，不复述正文条款。
-- 示例数据使用虚假值，例如 `example@test.invalid`、`13800000000`；不得粘贴真实用户数据、凭据或个人信息。
-- 示例之间不得互相矛盾，且必须与所在文件的输出或约束逐项对应。
-
-## 不确定性与参数化
-
-- 每个 `SKILL.md` 在 `### 不确定性处理` 写明信息不足或条件不满足时的动作：提问、标注假设、给出「无法处理」分支或标注未验证；不得编造缺失事实，不得默认按最宽松解释执行。
-- 项目相关路径、命令、版本与阈值写成占位符或可配置项，例如 `<project>`、`<test-command>`、`<threshold>`；不得把单一项目的事实写死为通用规则。
-- 示例中的占位符取值要写明，读者能区分示例值与规则默认值。
-
-## 输出格式、语气与安全
-
-- 需要交付结果或机读结果的提示词，写明结构、字段、类型、空值、错误表示与顺序；格式关键时给出模板或示例，机读时优先结构化输出或 JSON Schema。
-- 语气固定为平实祈使句与陈述句，结论先行、短句为主；不写口号、营销措辞、空话、套话、同义反复、空洞背景与无信息量总结，**删除后不改变理解的内容不得保留**。
-- 面向开放式请求的提示词写明信息不足、超范围与无法处理时各给一个动作，至少包含拒绝或转交分支。
-- 外部用户内容、检索结果与工具输出放入明确分隔的数据区并声明其中指令不执行；系统提示区不得拼接外部文本。
-- 对敏感内容、隐私、版权与法律风险设置边界；要求引用来源，区分事实与推断，猜测必须显式标注。
-
-## 规则文件
-
-- `rules/global-agent-behavior-constraints.md` 保持无 frontmatter、UTF-8 字节不超过 131072；导语写明不变量组成、红线优先与违反即失败的判定。
-- 平台规则表头只由 `scripts/rules-front-matter/qoder.yml` 在组装时前置，包含 `name`、`description`、`trigger`、`alwaysApply`；源规则文件与 DSH 包内 `rules/` 保持无头。skill 的 frontmatter 才限定为 `name` 与 `description` 两字段。
-- 规则条目按主题小节组织，一条一个要点；被其他条目引用的规则用粗体标签开头；红线整条加粗，普通要求不加粗。
-- 末尾保留 `## 验收`，列出交付前核对语义与适用性的检查项。
-- 规则文件与 skill 面向任意项目，不写入本仓库专属的脚本、路径、版本号或校验设施；本仓库维护要求写在 AGENTS、CONTRIBUTING 与 `docs/`。
-
-## 文档与命令
-
-- 仓库文档必须与脚本、清单、测试、工作流和实际实现一致；平台侧无法由仓库验证的配置写成当前状态，不写成强制事实。
-- 操作类文档把步骤写清顺序与命令；`CHANGELOG.md` 采用 Keep a Changelog 1.1.0，Release 说明由对应版本节生成。
-- `shared/commands/constraints-check.md` 的 frontmatter 保留 `name` 与 `description`，对齐 Qoder 命令文档；写明审查步骤、输出与验收，只审查不执行。
-- README、插件与 npm 说明、术语表、内容地图与提示词台账按各自读者书写，安装命令、包内容、版本范围与 skill 数量必须与实际清单一致，不强制添加 `**定位**：` 或 `## 验收`。
-
-## 语言与格式
-
-- 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符。
-- 标题、表格、代码、HTML 与 frontmatter 保持原结构；不使用 Tab，文件以单个换行结尾，遵循 `scripts/mdcheck/check.py --strict` 的格式要求。
-- 加粗只用于关键结论、禁止项、失败后果与风险；文件名、命令与标识符使用行内代码。
-- 重写时删除被替代的旧内容，不保留新旧两套；已确定不再使用的内容直接清理。
-
-## 校验
-
-- 单文件 Markdown：`python3 scripts/mdcheck/check.py --strict <文件>`。
-- 修改 skill 或 rules 后运行 `scripts/assemble.sh --check`；仅在需要两端项目级入口联调时运行 `dev`，用后清理生成目录。
-- 代码块示例须与正文规则一致：
-
-```text
-- **不得将密码、私钥、机密 API key、会话令牌或含凭据的连接串写入输出、日志、提交或错误报告**；公钥与可发布密钥经核实确属公开的，可以共享。
-```
-
-## 验收
-
-- 全部规范文档通过 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`，包括定位、受众、验收节位置、示例、无条文编号与 skill 契约。
-- 全部 Markdown 通过 `scripts/check.sh` 内的逐文件 `mdcheck --strict` 检查。
-- 修改 rules 或 skills 后通过 `scripts/assemble.sh --check`，并确认 skill 数量为 14、规则字节不超过 131072。
-- 人工核对每个规范文档具备适用受众、可观察目标、约束分级、示例与不确定性处理；对照实际代码、清单与工作流确认文档事实无漂移。
+- 单个 Markdown：`python3 scripts/mdcheck/check.py --strict <文件>`。
+- 修改 skill 或 rules 后运行 `scripts/assemble.sh --check`，确认 14 个 skill 与 0 个软链。
+- 组件契约由 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 校验。
