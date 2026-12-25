@@ -23,8 +23,8 @@
 | 代码质量 | `code-style`、`naming`、`comments`、`implementation` |
 | 质量属性 | `concurrency`、`performance`、`testing-quality`、`debugging` |
 | 交付文档 | `documentation` |
-| 智能体工程 | `prompt-authoring`、`prompt-review`、`mcp-engineering` |
-| Skill 工程 | `skill-authoring`、`skill-review` |
+| 智能体工程 | `user-prompt-creator`、`prompt-review`、`mcp-engineering` |
+| Skill 工程 | `user-skill-creator`、`skill-review` |
 
 每个 skill 的职责边界见其描述与正文。
 
