@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -92,6 +93,25 @@ class SkillAuditScriptTest(unittest.TestCase):
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
             self.assertIn("frontmatter", data["skills"][0]["errors"][0])
+
+    def test_detects_symlinks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = write_skill(
+                root,
+                "demo-skill",
+                "用于演示审计脚本的软链检查能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。",
+                "# 演示\n\n## 输入要求\n\n- 输入。\n\n## 执行步骤\n\n1. 执行。\n\n## 输出格式\n\n- 输出。\n\n## 边界与错误处理\n\n- 处理错误。\n",
+            )
+            target = root / "outside.md"
+            target.write_text("外部文件\n", encoding="utf-8")
+            try:
+                os.symlink(target, skill / "linked.md")
+            except OSError as error:
+                self.skipTest(f"当前平台无法创建软链: {error}")
+            code, data = self.run_audit(str(skill))
+            self.assertEqual(code, 1)
+            self.assertIn("不允许的软链", " ".join(data["skills"][0]["errors"]))
 
 
 if __name__ == "__main__":
