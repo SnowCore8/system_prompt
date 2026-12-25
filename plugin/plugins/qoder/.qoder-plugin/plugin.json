@@ -2,7 +2,7 @@
   "name": "global-agent-behavior-constraints",
   "displayName": "全局智能体行为约束",
   "version": "11.0.0",
-  "description": "Qoder 插件：以插件 rules 与 SessionStart hook 双路注入全局智能体行为约束全文；UserPromptSubmit/PreToolUse 提醒与时间；十四个编码 skill 与编码约束审查命令。",
+  "description": "Adds persistent behavior constraints and 14 coding skills to Qoder, with a review command and hook reminders that keep authorization, secrecy, irreversibility, honesty, and completion boundaries.",
   "author": {
     "name": "SnowCore8"
   },
@@ -10,7 +10,7 @@
     "qoder-plugin",
     "rules",
     "constraints",
-    "system-prompt",
+    "coding-skills",
     "security"
   ],
   "skills": "./skills/",
@@ -18,7 +18,7 @@
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",
-      "description": "依全局智能体行为约束与编码 skill 审查当前对话中的请求、方案或待执行命令"
+      "description": "审查当前对话中的请求、方案或待执行命令是否符合全局行为约束与编码 skill"
     }
   },
   "hooks": "./hooks/hooks.json",

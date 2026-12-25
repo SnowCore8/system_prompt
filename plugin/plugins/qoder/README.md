@@ -1,32 +1,34 @@
 # 全局智能体行为约束（Qoder 插件）
 
-Qoder 插件：随包提供 `rules/`、hooks、`constraints-check` 命令与 14 个编码 skill。Qoder IDE 通过插件 rules 组件加载全局智能体行为约束全文；Qoder CLI 通过 `SessionStart` hook 注入同一文件。用户提交、工具调用前与子代理启动时注入提醒，用户提交与工具调用前另注入时间读数。
+为 Qoder 会话提供一份常驻行为约束、14 个编码 skill、`constraints-check` 审查命令与 hooks 提醒。插件不连接外部服务，不保存凭据，不包含 MCP 服务器或可执行的服务端组件。
 
-## Rules
+## 前置条件
 
-- 插件清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-agent-behavior-constraints.md` 作为 Rules 组件注入系统提示词，包内文件的 front matter 为 `trigger: always_on` 与 `alwaysApply: true`。
-- Qoder CLI 不加载插件 rules 组件，全文由 `SessionStart` hook 的 `inject-constraints.js` 读取同一文件并去掉 front matter 后注入会话上下文。仅宿主带 `QODER_CLI` 或 `QODERCN_CLI` 标记（CLI 环境）时注入；Qoder IDE 不重复注入。
-- hook 注入的是会话上下文，优先级低于系统提示词。需要系统提示词级注入时，把组装产物中的 `.qoder/rules/global-agent-behavior-constraints.md`（已带组装生成表头）放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
-- 包内 rules 文件读取失败时退回固定提醒，不阻断会话。
+- 使用支持插件组件与 hooks 的 Qoder IDE 或 Qoder CLI。
+- hooks 通过 `node` 运行包内脚本，宿主环境需提供可执行的 `node`。
+- 无需外部账号、API key、网络访问或额外运行时依赖。
 
-## 事件与注入
+## 首次启用
 
-| 事件 | 注入内容 | 作用 |
-|---|---|---|
-| `SessionStart` | 全局智能体行为约束全文（`inject-constraints.js` 读取包内 rules，去掉 front matter） | 会话启动与压缩后恢复时注入全文，仅 CLI 环境；Qoder IDE 由 rules 组件加载并跳过 |
-| `UserPromptSubmit` | `Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, tool time limits, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.` 提醒（`inject-constraints.js`）；三行时间读数（`inject-clock.js`），分两条注入 | 首轮思考前重申全局智能体行为约束与时间基准 |
-| `PreToolUse` | 同一提醒；同一三行读数，分两条注入 | 每次工具调用前重申 |
-| `SubagentStart` | 同一提醒（`inject-constraints.js`） | 子代理会话启动时重申；不注入时间 |
-| `SessionEnd` | 清理本 session 的时间状态 | 收尾不留残留状态 |
+1. 安装并启用插件，确认组件列表中包含 `rules/`、14 个 skill、`constraints-check` 命令与 hooks。
+2. 在 Qoder IDE 新会话中确认规则已加载；在 Qoder CLI 新会话中确认 `SessionStart` 已注入约束全文。
+3. 运行一次 `/constraints-check` 或提一个普通编码请求，确认 skill 可按 `description` 触发且命令只审查不执行。
 
-- hook 使用 `node`，超时 10 秒；payload 非法或事件不支持时静默退出 0。
-- 约束提醒与时间注入相互独立：提醒脚本不输出时间，时间脚本不输出提醒。
-- 时间读数与 DSH `time-context` 一致：三行文本、turn 与 step、两种耗时基线；同一会话默认至少间隔 600000 毫秒（10 分钟），`SE_TIME_REFRESH_MS=0` 时每个合格步骤都注入。
+## 组件
 
-## 命令
+- 规则：`rules/global-agent-behavior-constraints.md` 规定保密、授权、不可逆、诚实与意图红线，以及表达规则、编码总则与 skill 索引。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` hook 注入同一正文，二者不重复注入。
+- skills：`skills/` 提供 14 个编码 skill，按各自 `description` 自动或通过 `/skill-name` 加载；每个 skill 以 `SKILL.md` 为入口，详细规则在 `references/`。
+- 命令：`constraints-check` 审查当前请求、方案或待执行命令，输出结论、命中规则、证据缺口与合规补救方式，不执行被审查对象。
+- hooks：`SessionStart` 注入约束全文；`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 注入完成纪律提醒；`UserPromptSubmit` 与 `PreToolUse` 另注入时间读数；`SessionEnd` 清理时间状态。提醒与时间注入相互独立。
 
-`constraints-check` 读取包内全局智能体行为约束，审查当前请求、方案或待执行命令；只审查，不执行被审查对象。
+## 配置与限制
+
+- 时间读数默认同一会话至少间隔 10 分钟，可用 `SE_TIME_REFRESH_MS` 调整，设为 `0` 时每个合格步骤都注入。
+- 包内 rules 文件读取失败或无 `QODER_PLUGIN_ROOT` 时，hook 退回固定提醒；任何 hook 异常静默退出，不阻断会话。
+- hook 注入的是会话上下文，优先级低于系统提示词；需要系统提示词级规则时，使用项目或用户级 `.qoder/rules/` 加载同一规则。
+- 插件没有设置页；启用或停用插件会同时启用或停用其 rules、skills、命令与 hooks。停用后新会话不再注入，已有会话中的上下文不会自动撤回。
+- 卸载插件不会影响 Qoder 本身或外部系统；本插件不签发 OAuth 授权，也不存在需要远端吊销的凭据。
 
 ## 安装后确认
 
-确认 Qoder IDE 加载 Rules 组件、Qoder CLI 由 `SessionStart` hook 注入全局智能体行为约束全文；若重复注入或未注入，检查宿主标记、rules 组件配置与 `QODER_PLUGIN_ROOT`。
+确认 Qoder IDE 加载 Rules 组件、Qoder CLI 由 `SessionStart` hook 注入约束全文；若重复注入或未注入，检查宿主标记、rules 组件配置与 `QODER_PLUGIN_ROOT`。若 skill 未触发，先核对 `description` 中的任务关键词与排除边界。
