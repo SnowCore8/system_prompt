@@ -27,8 +27,8 @@
 | `performance` | 性能目标、基准与剖析、常见瓶颈、优化纪律、缓存与索引取舍、复杂度分析 |
 | `project-structure` | 目录与包边界、导入图、公开入口、生成与第三方目录、结构检查 |
 | `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
-| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets、验证与插件集成 |
-| `skill-review` | skill 结构、触发、证据、脚本安全、跨 skill 冲突、插件集成与全量回读 |
+| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets 与验证 |
+| `skill-review` | skill 结构、触发、证据、脚本安全与跨 skill 冲突审查 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
 每个 skill 的 `SKILL.md` 给出输入要求、执行步骤、输出格式与边界处理，详细材料与资源在各自 `references/`、`scripts/`、`assets/`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并按改动范围运行相关校验；跨模块改动或交付前需要确认整体状态时运行 `scripts/check.sh`。
