@@ -4,6 +4,8 @@
 
 本文件适用于 `rules/`、`skills/`、`shared/commands/`、`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md` 以及 `docs/` 中除 `DETAIL*.md` 外的文档。README、插件与 npm 说明、术语表和派生索引按说明与索引体例书写，不强制套用定位或验收模板；`CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`docs/DETAIL*.md`、`.github/PULL_REQUEST_TEMPLATE.md`、`locale/*.json` 与清单保持各自的外部格式。规则语义以 [rules/global-agent-behavior-constraints.md](../rules/global-agent-behavior-constraints.md) 为准。
 
+skill、rules 与命令的元数据字段以各自官方公开文档为准：skill 遵循 Agent Skills 规范，rules 的加载字段与命令字段遵循宿主平台官方文档；本文件规定的正文体例是仓库约定，不是官方标准。
+
 ## 规范文档
 
 - 规范文档开头用 `**定位**：` 同时写明对象、读者与适用角色、要防止的失败后果与成功判据；缺少任一项视为读者无法判断规则适用性与完成条件。适用范围、排除项与效力关系写在首段或 `## 适用范围`。
@@ -70,7 +72,7 @@
 
 - 仓库文档必须与脚本、清单、测试、工作流和实际实现一致；平台侧无法由仓库验证的配置写成当前状态，不写成强制事实。
 - 操作类文档把步骤写清顺序与命令；`CHANGELOG.md` 采用 Keep a Changelog 1.1.0，Release 说明由对应版本节生成。
-- `shared/commands/constraints-check.md` 保留 frontmatter 的 `name`、`description` 与 `argument-hint`，写明审查步骤、输出与验收，只审查不执行。
+- `shared/commands/constraints-check.md` 的 `name`、`description` 对齐 Qoder 命令文档，`argument-hint` 是 Claude Code 命令字段且 Qoder 文档未定义；写明审查步骤、输出与验收，只审查不执行。
 - README、插件与 npm 说明、术语表、内容地图与提示词台账按各自读者书写，安装命令、包内容、版本范围与 skill 数量必须与实际清单一致，不强制添加 `**定位**：` 或 `## 验收`。
 
 ## 语言与格式
