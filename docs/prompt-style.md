@@ -29,7 +29,7 @@
 
 - 正文开头直接说明主题与适用范围，不写 `**定位**：`、读者/失败后果/成功判据或 `## 验收` 模板。
 - 按主题命名的小节组织内容；原验收中的校验要求并入相关小节。
-- `CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`plugin/docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+- `CHANGELOG.md`、`plugin/THIRD-PARTY-NOTICES.md`、`plugin/docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
 
 ## 格式校验
 
