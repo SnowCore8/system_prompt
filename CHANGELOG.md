@@ -2,6 +2,23 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [11.0.0] - 2026-12-25
+
+### 变更（11.0.0）
+
+- 仓库目录隔离：插件侧真源、清单、资源与展示文档移入 `plugin/`，仓库侧文档、测试、脚本、CI 与私有工具链留在根目录；`docs/` 不再进入插件包，`plugin/docs/` 仅保留展示文档；发布清单拆分为 `plugin/package.json` 与根私有 `package.json`，版本同步覆盖五个文件。
+- 三类组件按官方公开文档重写：rules、commands 与 skills 的元数据字段对齐 Qoder 与 Agent Skills 规范；删除仓库自定的定位、核心规则、验收与不确定性处理模板，skill 正文改为用途、指令、示例与边界情况，references 改为一级相对链接；Qoder rules 表头移除未定义的 `name`，命令移除 Claude Code 的 `argument-hint`。
+- 全仓 Markdown 正文统一为直接说明与直接指令；`docs/prompt-style.md` 改为官方组件格式说明，测试契约改为官方字段、行数上限、一级链接与旧模板清理，并覆盖全仓 Markdown。
+- 双向文档引用清理：插件包内文档、许可证与第三方声明不再引用仓库侧文件与脚本；仓库侧文档只经 `plugin/` 目录入口说明插件包；构建、测试与 CI 必需路径保持不变。
+- 行为约束更新：提交默认按逻辑单元拆分提交、无需许可、默认不推送；同步修正许可证范围、第三方依赖版本与仓库规则表述。
+
+### 破坏性变更与迁移（11.0.0）
+
+- 仓库目录结构重组：插件侧真源迁入 `plugin/`，仓库根仅保留维护文档、测试、脚本与工具链；依赖旧根路径（`rules/`、`skills/`、`shared/`、`plugins/`、`npm/`、`locale/`、`docs/DETAIL*.md`）的脚本、引用与派生文档必须改用 `plugin/` 路径。包名、zip 布局、hook 事件与 14 个 skill 数量不变。
+- 组件正文体例与字段变更：`SKILL.md` 与 references 不再包含定位、核心规则、验收与不确定性处理模板；命令 frontmatter 不再包含 `argument-hint`；Qoder rules 表头不再包含 `name`。依赖旧章节名或字段的下游提示词与校验需同步。
+- 回滚：回退到 10.4.0 并重新安装对应版本；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
 ## [10.4.0] - 2026-12-25
 
 ### 变更（10.4.0）
