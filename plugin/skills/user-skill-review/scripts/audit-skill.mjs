@@ -170,7 +170,7 @@ function auditSkill(input, options) {
   }
 
   const text = readFileSync(skillFile, 'utf8');
-  result.stats.lines = text.split(/\r?\n/).length;
+  result.stats.lines = text.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n').length;
   const parsed = parseFrontmatter(text);
   if (parsed.error) {
     add(result, 'error', `SKILL.md: ${parsed.error}`);
