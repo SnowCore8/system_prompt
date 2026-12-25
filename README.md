@@ -8,10 +8,10 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引 | `plugin/rules/global-agent-behavior-constraints.md`（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
-| skill | 14 个编码 skill，覆盖代码、契约、质量、安全与文档 | `plugin/skills/<name>/` |
-| hooks | 约束全文注入、提醒、时间注入与状态清理 | `plugin/shared/scripts/` |
-| 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugin/plugins/{qoder,dsh}`、`plugin/npm/qoder` |
+| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引 | `plugin/` 内的规则文件（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
+| skill | 14 个编码 skill，覆盖代码、契约、质量、安全与文档 | `plugin/` 内的 skill 目录 |
+| hooks | 约束全文注入、提醒、时间注入与状态清理 | `plugin/` 内的 hooks |
+| 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugin/` 内的两端插件与发布清单 |
 
 ## 编码约束
 
@@ -25,7 +25,7 @@
 | 交付文档 | `documentation` |
 | 智能体工程 | `prompt-engineering`、`mcp-engineering` |
 
-每个 skill 的职责边界见其 `SKILL.md` 开头的说明与适用场景。
+每个 skill 的职责边界见其描述与正文。
 
 ## 安装
 
@@ -48,4 +48,4 @@ Qoder 的全局智能体行为约束全文由插件 rules 组件（Qoder IDE，�
 
 ## 许可
 
-文档与规范正文采用 [CC BY 4.0](plugin/LICENSE-CC-BY-4.0.txt)，代码与配置采用 [MIT](plugin/LICENSE-MIT.txt)。
+文档与规范正文采用 CC BY 4.0，代码与配置采用 MIT；许可证文本位于 `plugin/` 目录。

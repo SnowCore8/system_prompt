@@ -14,7 +14,7 @@
 
 ## 版本规则
 
-- 五个文件的版本一致：`package.json`（仓库工具链）、`plugin/package.json`（DSH bundle）、`plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/npm/qoder/package.json` 与 `package-lock.json` 的根版本。
+- 五个文件的版本一致：根 `package.json`（仓库工具链）、`plugin/` 内的 DSH、Qoder 与 npm 承载体清单，以及 `package-lock.json` 的根版本。
 - 版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验两包版本且不改写版本。
 
 | 变更 | 版本位 |
@@ -37,7 +37,7 @@
 4. `release` 工作流按当前 `release.yml` 执行：
     - 重跑全量校验并校验 tag 与清单版本一致。
     - 用 `scripts/dist.sh --no-validate --require-tag` 构建两个 zip 与 `.sha256`；CI runner 没有 `qoderclicn`，本地发布前需补跑插件校验。
-    - 组装两个 npm 包：DSH 由 `scripts/materialize.sh dsh` 生成；Qoder 包包含 `plugin/npm/qoder/package.json`、`README.md`、zip、`.sha256`、双许可证与 `THIRD-PARTY-NOTICES.md`。
+    - 组装两个 npm 包：DSH 由 `scripts/materialize.sh dsh` 生成；Qoder 包包含 `plugin/` 内的 npm 承载体清单、README、zip、`.sha256`、双许可证与第三方声明。
     - 删除 `node_modules` 后生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）并校验 `@context` 与 `specVersion`；生成并验证构建来源证明。
     - 由 `CHANGELOG.md` 对应版本节生成 Release 说明；版本节缺失或为空时在 npm 发布前失败。含「破坏性变更」时说明前部会加迁移提示。
     - 用 `NPM_TOKEN` 以 `--provenance` 发布 DSH 与 Qoder 两个 npm 包；同版本已存在时跳过。
@@ -73,7 +73,7 @@ qoderclicn plugins install \
   --scope user
 ```
 
-`plugin/npm/qoder` 包发布同版本 zip、`.sha256`、双许可证、`THIRD-PARTY-NOTICES.md`、README 与 `package.json`；zip 与 `.sha256` 与 Release 附件一致。DSH bundle 为 `@snowcore8/global-agent-behavior-constraints-dsh`。
+`plugin/` 内的 npm 承载体发布同版本 zip、`.sha256`、双许可证、`THIRD-PARTY-NOTICES.md`、README 与 `package.json`；zip 与 `.sha256` 与 Release 附件一致。DSH bundle 为 `@snowcore8/global-agent-behavior-constraints-dsh`。
 
 ## 观测
 
@@ -105,7 +105,7 @@ qoderclicn plugins install \
 - [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
 - [ ] `release` 工作流成功（含 npm publish 与 GitHub Release）
 - [ ] 本机两个 CLI 已安装新版本，旧缓存已清理（`scripts/install-local.sh <version> --apply`）
-- [ ] Release 附件包含 zip、`.sha256`、`plugin/THIRD-PARTY-NOTICES.md` 与 SPDX 3.0.1 SBOM
+- [ ] Release 附件包含 zip、`.sha256`、`plugin/` 内的第三方声明与 SPDX 3.0.1 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
 - [ ] 发布前核对发布检查单、版本清单、CHANGELOG 版本节与跨侧提交拆分，确认 `scripts/check.sh` 全部通过并留存输出

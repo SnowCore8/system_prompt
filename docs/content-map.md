@@ -1,14 +1,14 @@
 # 内容地图
 
-14 个编码 skill 的职责边界与 references 索引。本表手工维护，规则真源在 `plugin/rules/global-agent-behavior-constraints.md`，skill 真源在 `plugin/skills/<name>/`；[AGENTS.md](../AGENTS.md) 只作为智能体项目指令。`tests/skill/test_derived_indexes.py` 校验本表与提示词台账列出全部 skill 名称。
+14 个编码 skill 的职责边界与 references 索引。本表手工维护，规则与 skill 真源均在 `plugin/`；[AGENTS.md](../AGENTS.md) 只作为智能体项目指令。`tests/skill/test_derived_indexes.py` 校验本表与提示词台账列出全部 skill 名称。
 
 ## 内容层级
 
 | 层 | 内容 | 载体 |
 |---|---|---|
-| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，以及表达与交互规则、编码约束总则 | `plugin/rules/global-agent-behavior-constraints.md` |
-| 编码约束层 | 代码、接口、数据、测试、构建制品与文档的规则 | `plugin/skills/<name>/` |
-| 工程工具层 | hooks、组装、出包、校验与发布 | `plugin/shared/`、`scripts/`、`.github/` |
+| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，以及表达与交互规则、编码约束总则 | `plugin/` 内的规则文件 |
+| 编码约束层 | 代码、接口、数据、测试、构建制品与文档的规则 | `plugin/` 内的 skill 目录 |
+| 工程工具层 | hooks、组装、出包、校验与发布 | `plugin/`、`scripts/`、`.github/` |
 
 ## 14 个编码 skill
 

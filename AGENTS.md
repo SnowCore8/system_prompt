@@ -7,7 +7,7 @@
 ## 仓库是什么
 
 - 本仓库是全局智能体行为约束插件包 **global-agent-behavior-constraints**：一份全局智能体行为约束 + 14 个编码 skill + hooks + scripts + workflows，一套真源，分发到 Qoder 与 DSH 两端。
-- 全局智能体行为约束是唯一最高准则，见 [plugin/rules/global-agent-behavior-constraints.md](plugin/rules/global-agent-behavior-constraints.md)：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引。
+- 全局智能体行为约束是唯一最高准则，见 `plugin/` 目录中的规则文件：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 14 个 skill 索引。
 - 编码规则由 14 个 skill 唯一管辖；对应需求触发时必须加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
 - 两端保持一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆、保密与诚实红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
@@ -15,11 +15,11 @@
 
 ## 真源与入口
 
-- 唯一真源：全局智能体行为约束 `plugin/rules/global-agent-behavior-constraints.md`；14 个编码 skill `plugin/skills/<name>/`；hooks `plugin/shared/scripts/`；包清单 `plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/package.json`、`plugin/npm/qoder/package.json`。
-- 两端入口由 `scripts/assemble.sh` 从 `plugin/skills/`、`plugin/rules/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二份真源。
+- 唯一真源：插件包侧集中在 `plugin/` 目录，包含全局智能体行为约束、14 个编码 skill、hooks、两端插件清单与发布资源。
+- 两端入口由 `scripts/assemble.sh` 从 `plugin/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二份真源。
 - 平台前置表头位于 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局智能体行为约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从 `plugin/` 真源组装，不依赖也不提交软链。
-- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 下的 `rules/`、`skills/`、`plugins/`、`npm/`、`shared/`、`locale/`、`docs/` 展示文档、`package.json`、`icon.svg`、`LICENSE`、`LICENSE-CC-BY-4.0.txt`、`LICENSE-MIT.txt`、`THIRD-PARTY-NOTICES.md`）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同主题跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交，这两个提交属于同一逻辑单元；仓库侧内部同主题的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
+- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 目录整体）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同主题跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交，这两个提交属于同一逻辑单元；仓库侧内部同主题的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
 ## 编码变更
 
@@ -35,12 +35,12 @@
 ## skill 写法
 
 - 始终按 Agent Skills 规范与 Qoder 文档组织 skill，格式依据见 [docs/prompt-style.md](docs/prompt-style.md)；字段对齐官方公开文档，正文按官方推荐结构书写，不套用仓库自定模板。
-- skill 真源为 `plugin/skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 一致。
+- skill 真源为 `plugin/` 下的 skill 目录；目录名与 frontmatter `name` 一致。
 - skill frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 个小写字母、数字或连字符，与目录名一致；`description` 说明做什么与何时使用，1–1024 字符，14 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
 - `SKILL.md` 按官方推荐组织：用途与触发时机、指令（可分主题小节）、输入输出示例、常见边界情况；不强制固定章节名或节序；主文件不超过 500 行。
 - 详细材料放在 `references/` 并以一级相对路径链接引用；同 skill 内不复制正文规则，示例使用虚构数据；不写历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明），迁移与回滚路径写在 CHANGELOG 与发布说明中。
 - 规则正文用祈使句或陈述句要点；硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；项目相关路径、命令与阈值写占位符或项目配置引用。
-- 仓库共 14 个编码 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md) 与 [docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓检索旧的 skill 数量，更新所有硬编码断言与说明（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/package.json`、`plugin/plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs` 等）。
+- 仓库共 14 个编码 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md) 与 [docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓检索旧的 skill 数量，更新所有硬编码断言与说明（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与说明、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs` 等）。
 
 ## 与用户交互
 
@@ -54,12 +54,12 @@
 - 加粗只用于关键结论、禁止项、失败后果与风险；不整段加粗，不用加粗强调普通要求。
 - 重写或改写规则、skill 与文档时删除被替代的旧内容；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存。
 - 说明性文档只写当前状态与事实；变更原因写入 [CHANGELOG.md](CHANGELOG.md)、提交消息或 PR；发布与迁移步骤按 [docs/release.md](docs/release.md) 保留迁移路径。
-- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`plugin/THIRD-PARTY-NOTICES.md`、`plugin/docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`plugin/` 内的第三方声明与展示文档、`.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
 
 ## 约束与文档
 
 - 全局智能体行为约束以 UTF-8 字节计保持硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
-- 文档中的 skill 数量保持 14；根 README 与仓库文档只引用 `plugin/` 下的插件真源，不把维护文档放入插件包；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 说明、术语表和派生索引按各自读者书写。
+- 文档中的 skill 数量保持 14；根 README 与仓库文档只通过 `plugin/` 目录入口引用插件包，不列插件内部路径，也不把维护文档放入插件包；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 说明、术语表和派生索引按各自读者书写。
 
 ## 校验与交付
 

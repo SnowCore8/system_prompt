@@ -1,6 +1,6 @@
 # 维护与决策
 
-本文件规定本仓库的决策、审查与发布规则，适用于维护者对范围、编码审查、安全与发布事务的处理。日常流程与校验要求见 [CONTRIBUTING.md](CONTRIBUTING.md)；全局智能体行为约束与编码 skill 的规则由 `plugin/rules/` 与 `plugin/skills/` 裁定。维护者为 SnowCore8（仓库所有者）。
+本文件规定本仓库的决策、审查与发布规则，适用于维护者对范围、编码审查、安全与发布事务的处理。日常流程与校验要求见 [CONTRIBUTING.md](CONTRIBUTING.md)；全局智能体行为约束与编码 skill 的规则由 `plugin/` 内的规则与 skill 裁定。维护者为 SnowCore8（仓库所有者）。
 
 ## 适用范围
 

@@ -16,8 +16,8 @@
 
 | 资产 | 位置 | 为什么重要 |
 |---|---|---|
-| 全局智能体行为约束与 14 个编码 skill | `plugin/rules/`、`plugin/skills/` | 进入模型上下文，直接决定智能体行为 |
-| hook 与 DSH 提供者代码 | `plugin/shared/scripts/`、`plugin/plugins/` | 在用户机器上以用户权限执行 |
+| 全局智能体行为约束与 14 个编码 skill | `plugin/` 内的规则与 skill | 进入模型上下文，直接决定智能体行为 |
+| hook 与 DSH 提供者代码 | `plugin/` 内的 hooks 与提供者 | 在用户机器上以用户权限执行 |
 | 发布制品 | 两个 zip、两个 npm 包、SBOM 与 SHA256 | 用户安装的对象；被替换即等于代码被替换 |
 | 发布凭据 | GitHub Actions secrets、npm token | 可发布或改写制品 |
 | 用户本地状态 | 插件数据目录下的时钟状态文件 | 含会话标识哈希、turn、step 与两次读数时间，不含对话内容 |
