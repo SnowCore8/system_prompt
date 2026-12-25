@@ -53,6 +53,17 @@ test('qoder manifest declares the renamed plugin identity', async () => {
   const manifest = await readJson('plugin/plugins/qoder/.qoder-plugin/plugin.json')
   assert.equal(manifest.name, 'global-agent-behavior-constraints')
   assert.equal(manifest.displayName, '全局智能体行为约束')
+  assert.ok(typeof manifest.descriptionZh === 'string' && manifest.descriptionZh.trim().length > 0)
+  assert.equal(manifest.category, 'Coding')
+  assert.ok(
+    Array.isArray(manifest.tags) &&
+      manifest.tags.length > 0 &&
+      manifest.tags.every((tag) => typeof tag === 'string' && tag.trim().length > 0),
+  )
+  assert.equal(manifest.logo, './assets/logo.svg')
+  const logo = await readFile(resolve('plugin/plugins/qoder/assets/logo.svg'), 'utf8')
+  assert.match(logo, /^<svg /u)
+  for (const marker of FORBIDDEN_SVG) assert.ok(!logo.includes(marker))
 })
 
 test('locales declare display text and localized detail documents', async () => {

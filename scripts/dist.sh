@@ -131,7 +131,7 @@ import json, sys, zipfile
 name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
     "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-agent-behavior-constraints.md",
-              "scripts/inject-constraints.js", "scripts/inject-clock.js"],
+              "scripts/inject-constraints.js", "scripts/inject-clock.js", "assets/logo.svg"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "icon.svg", "locale/en.json", "locale/zh.json",
             "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg",
@@ -164,7 +164,7 @@ for info in infos:
         problems.append(f"包含 Python 缓存: {info.filename}")
 
 allowed = {
-    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
+    "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "assets/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
     "dsh": ("package.json", "plugins/dsh/", "skills/", "rules/", "locale/", "docs/", "icon.svg", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
 }[name]
 for entry in names:

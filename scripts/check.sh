@@ -238,6 +238,26 @@ if not (qdir / "rules" / "global-agent-behavior-constraints.md").is_file():
     problems.append("Qoder 包缺少 rules/global-agent-behavior-constraints.md")
 if qoder.get("rules") != "./rules/":
     problems.append("Qoder 插件未声明 rules 组件")
+description_zh = qoder.get("descriptionZh")
+if not isinstance(description_zh, str) or not description_zh.strip():
+    problems.append("Qoder 插件缺少 descriptionZh")
+if not isinstance(qoder.get("category"), str) or not qoder["category"].strip():
+    problems.append("Qoder 插件缺少 category")
+tags = qoder.get("tags")
+if not isinstance(tags, list) or not tags or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
+    problems.append("Qoder 插件 tags 无效")
+logo = qoder.get("logo")
+logo_path = qdir / str(logo or "")
+if not isinstance(logo, str) or not logo.startswith("./") or ".." in logo.split("/") or not logo_path.is_file():
+    problems.append("Qoder 插件 logo 路径不存在")
+elif logo_path.is_file():
+    try:
+        ElementTree.fromstring(logo_path.read_text(encoding="utf-8"))
+    except ElementTree.ParseError as error:
+        problems.append(f"Qoder 插件 logo 不是合法 XML: {error}")
+    for marker in ("<script", "<text", "<foreignObject", "<style", "<image", " onload="):
+        if marker in logo_path.read_text(encoding="utf-8"):
+            problems.append(f"Qoder 插件 logo 含不允许的 {marker}")
 def hook_commands(node):
     if isinstance(node, dict):
         for key, value in node.items():

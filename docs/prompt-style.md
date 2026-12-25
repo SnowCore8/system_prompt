@@ -29,8 +29,8 @@
 
 ## Plugins、hooks 与提示词
 
-- `plugin/plugins/qoder/.qoder-plugin/plugin.json` 使用当前 Qoder 校验器接受的官方字段：`name` 为稳定 kebab-case，`version` 为语义版本，`description` 写解决的问题与核心能力，`displayName` 不超过 160 字符，`author`、`keywords` 与组件路径按实际声明；未在当前运行时落地的可选字段不加入，以免被忽略或告警。
-- 插件 README 写明用途、前置条件、首次启用、组件、配置、限制与卸载影响；不写实现流水账，不硬编码本机路径。组件路径使用 `${QODER_PLUGIN_ROOT}` 等运行时变量；包根直接放置清单与标准组件目录，不包含 `.env`、凭据、缓存与构建产物，包体不超过 20 MB。
+- `plugin/plugins/qoder/.qoder-plugin/plugin.json` 使用 Qoder 插件规范字段并保留 Qoder CN 官方包使用的展示元数据：`name` 为稳定 kebab-case，`version` 为语义版本，`description` 写解决的问题与核心能力，`descriptionZh` 写中文摘要，`displayName` 不超过 160 字符，`author`、`keywords`、`category`、`tags` 与组件路径按实际声明，`logo` 指向随包组装的包内 SVG 资源。当前 `qoderclicn plugins validate` 会把 `descriptionZh` 与 `logo` 标为未识别字段、把 `category` 与 `tags` 标为应放 marketplace.json 的无害告警；官方 CN 包携带同样的字段与告警，保留这些字段以对齐其元数据，不视为校验失败。
+- 插件 README 写明用途、前置条件、安装与卸载、首次启用、组件、配置、限制与卸载影响；不写实现流水账，不硬编码本机路径。组件路径使用 `${QODER_PLUGIN_ROOT}` 等运行时变量；包根直接放置清单与标准组件目录，不包含 `.env`、凭据、缓存与构建产物，包体不超过 20 MB。
 - hooks 事件、匹配器、超时与静默退出行为保持稳定；描述写清各事件注入什么、何时不注入。注入到模型的提醒与提示词必须直接、可执行，不写空话、不夸大，并与脚本实际行为一致。
 - 同一提醒在 Qoder 与 DSH 两份实现中保持同步，由测试校验；提示词改动不得顺带改变状态、去重或事件逻辑。
 - 插件在代码中内嵌的提示词（hook 提醒、注入文本）与 Markdown 提示词遵守同一高信号与不可信输入规则；用户可见说明只写当前事实与限制。

@@ -68,7 +68,7 @@ case "$1" in
     cp "$PLUGIN_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
     ;;
   qoder)
-    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
+    cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/assets" "$PACKAGE/README.md" "$BUILD/"
     cp -a "$PLUGIN_ROOT/skills" "$BUILD/skills"
     mkdir -p "$BUILD/rules"
     write_rules_entry qoder "$BUILD/rules/global-agent-behavior-constraints.md"
