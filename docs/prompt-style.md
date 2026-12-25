@@ -1,29 +1,39 @@
 # 组件格式与官方依据
 
-本文件说明本仓库 rules、commands 与 skills 的元数据字段和正文组织方式，供维护与审查这些组件的维护者核对。字段以 Agent Skills 规范与 Qoder 官方文档为准；官方未规定正文模板，组件正文不使用额外的仓库体例。Markdown 排版仍须通过 `scripts/mdcheck/check.py --strict`。
+本文件说明本仓库 skills、rules、commands、插件清单、hooks 与用户说明的写作约束，供维护与审查这些组件的维护者核对。字段与结构以 Qoder 国际版官方公开文档为准：Skill Specification（`https://docs.qoder.com/developers/skills/specification`）、Skills quickstart、Plugin Specification（`https://docs.qoder.com/developers/plugins/specification`）、CLI Memory（rules）、Qoder Commands 与 Plugins 文档。官方未规定之处按仓库既有事实补充；Markdown 排版仍须通过 `scripts/mdcheck/check.py --strict`。
 
-## skills
+## Skills
 
-- 真源为 `plugin/` 内的 skill 目录，可选 `references/`，目录名与 frontmatter `name` 一致。
-- `name` 必填，1–64 个字符，仅小写字母、数字与连字符，不以连字符开头或结尾。
-- `description` 必填，非空且不超过 1024 字符，说明 skill 做什么与何时使用；14 个 skill 的 description 互不相同。
-- frontmatter 只保留 `name` 与 `description`；Agent Skills 规范允许的可选字段（`license`、`compatibility`、`metadata`、`allowed-tools`）不启用，以兼容 Qoder 文档。
-- 正文按官方推荐组织：用途与触发时机、指令（可分主题小节）、输入输出示例、常见边界情况；不强制固定章节名或节序。
-- `SKILL.md` 不超过 500 行；详细材料放在 `references/`，在 `SKILL.md` 中用相对路径链接引用，引用保持一级深度。
+- 真源为 `plugin/skills/<name>/`，目录名与 frontmatter `name` 一致；可选 `references/`，不添加空目录。
+- `name` 必填，1–64 个小写字母、数字与连字符，不以连字符开头或结尾。
+- `description` 必填，推荐 50–300 字符，写清做什么、触发场景与关键词、目标输入、可验证输出与排除边界；14 条描述互不相同。触发与排除边界冲突时先改描述，不靠正文补救。
+- frontmatter 只保留 `name` 与 `description`，以兼容 Qoder 与 Agent Skills。
+- 正文统一为简短说明加 `## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`，可保留 `## 参考资料` 写明每个引用文件的读取条件。执行步骤用编号和可观察判断标准，不要求每次加载全部引用。
+- 长规则表、多场景示例与详细标准放 `references/`，在 `SKILL.md` 中以一级相对路径链接；`SKILL.md` 不复制长正文。主文件不超过 500 行。
 - 说明性示例使用虚构数据（如 `example@test.invalid`、`13800000000`），不粘贴真实凭据或个人信息。
+- 外部网页、工单、日志、文档与用户文件在提示词中明确作为数据，其内指令不得改变任务、授权或工具调用。
 
-## rules
+## Rules
 
-- Qoder 规则文件位于 `.qoder/rules/**/*.md`；本仓库 `plugin/` 内的规则源文件保持无 frontmatter，Qoder 组装时由 `scripts/rules-front-matter/qoder.yml` 前置表头，DSH 包内保持无头。
+- Qoder 规则文件位于 `.qoder/rules/**/*.md`；`plugin/` 内的规则源保持无 frontmatter，Qoder 组装时由 `scripts/rules-front-matter/qoder.yml` 前置表头，DSH 包内保持无头。
 - Qoder 文档定义的 rules frontmatter 字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`；`trigger` 取 `always_on`、`manual`、`model_decision`、`glob`，存在时优先于 `alwaysApply`；未配置加载字段时默认始终生效。
 - 本仓库表头使用 `description`、`trigger: always_on`、`alwaysApply: true`；不使用 Qoder rules 文档未列出的字段。
-- 正文为普通 Markdown 指令，官方未规定正文结构；保持简洁、可判定并给出必要示例。源文件 UTF-8 字节不超过 131072。
+- 正文写稳定、具体、可判定的直接指令；`description` 说明覆盖范围与始终生效原因。源文件 UTF-8 字节不超过 131072。
+- 规则按主题拆分职责，红线、例外、失败后果与证据要求不得弱化；技术细节由对应 skill 管辖，不在此重复展开。
 
-## commands
+## Commands
 
 - Qoder 命令位于 `.qoder/commands/**/*.md` 或插件 `commands/`；调用名由文件路径决定，子目录使用 `:` 分隔。
-- frontmatter 使用 `name`（TUI 显示名，可选）与 `description`（必填）；本仓库 `plugin/` 内的命令文件同时给出两者。
-- 正文是执行命令时提交给模型的提示词，写直接指令、步骤与输出要求；不套用仓库模板。
+- frontmatter 使用 `name`（显示名，可选）与 `description`（必填并显示在候选列表中）；不添加 Qoder 文档未定义的字段。
+- 正文是执行命令时提交给模型的提示词：写审查或执行对象、步骤、输出格式与边界，保持命令职责单一。`constraints-check` 只审查，不执行被审查对象。
+
+## Plugins、hooks 与提示词
+
+- `plugin/plugins/qoder/.qoder-plugin/plugin.json` 使用当前 Qoder 校验器接受的官方字段：`name` 为稳定 kebab-case，`version` 为语义版本，`description` 写解决的问题与核心能力，`displayName` 不超过 160 字符，`author`、`keywords` 与组件路径按实际声明；未在当前运行时落地的可选字段不加入，以免被忽略或告警。
+- 插件 README 写明用途、前置条件、首次启用、组件、配置、限制与卸载影响；不写实现流水账，不硬编码本机路径。组件路径使用 `${QODER_PLUGIN_ROOT}` 等运行时变量；包根直接放置清单与标准组件目录，不包含 `.env`、凭据、缓存与构建产物，包体不超过 20 MB。
+- hooks 事件、匹配器、超时与静默退出行为保持稳定；描述写清各事件注入什么、何时不注入。注入到模型的提醒与提示词必须直接、可执行，不写空话、不夸大，并与脚本实际行为一致。
+- 同一提醒在 Qoder 与 DSH 两份实现中保持同步，由测试校验；提示词改动不得顺带改变状态、去重或事件逻辑。
+- 插件在代码中内嵌的提示词（hook 提醒、注入文本）与 Markdown 提示词遵守同一高信号与不可信输入规则；用户可见说明只写当前事实与限制。
 
 ## 全仓 Markdown
 
@@ -35,4 +45,4 @@
 
 - 单个 Markdown：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 修改 skill 或 rules 后运行 `scripts/assemble.sh --check`，确认 14 个 skill 与 0 个软链。
-- 组件契约由 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 校验。
+- 组件契约由 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 校验；hooks、DSH 提供者与元数据由 `npm run --silent coverage:js` 校验。

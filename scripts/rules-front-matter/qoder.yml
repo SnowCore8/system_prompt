@@ -1,5 +1,5 @@
 ---
-description: 全局智能体行为约束；智能体回答任何问题前必须遵守
+description: 为任何任务设定保密、授权、不可逆、诚实与意图红线，以及表达规则、编码总则与 skill 索引；每个会话必须始终生效
 trigger: always_on
 alwaysApply: true
 ---

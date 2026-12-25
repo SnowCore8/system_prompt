@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { CONSTRAINTS_HOOK, contextOf, HOOKS_QODER, MANIFEST_QODER, runHook } from './helpers.js';
 
 const REMINDER =
-  'Finish every in-scope step you can before replying; stop only at enumerated critical decision points or when context, tool time limits, or platform limits prevent completion, after completing all work that does not depend on the decision, with questions batched once. Never violate **global agent behavior constraints**; red-line violations that are not recognized and corrected fail the task.';
+  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when context, tool time, or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Never violate **global agent behavior constraints**: unrecognized or uncorrected red-line violations fail the task.';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };
