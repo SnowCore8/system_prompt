@@ -21,7 +21,7 @@ description: 用于建立或修正代码格式、文件布局、依赖、配置�
 3. 配置：机密必须按名称引用，并在运行时自项目机密存储解析；配置按「命令行标志 > 环境变量 > 本地配置文件 > 共享配置文件 > 编译期默认值」的单一顺序在启动时加载并合并一次，模块不得自行读取环境；按 schema 在启动时校验一次必填键、类型、范围与组合；校验失败必须指出键并拒绝启动，不得待负载到达后才失败；必填键缺省即失败，默认值属于契约时必须带单位与范围写明；环境按数据而非分支分离，业务逻辑不得写环境分支判断；每个行为只保留一个键，不再生效的键必须退役；项目无集中机密存储时按设施缺口记录并使用现有等效机制；机密必须在所有可能被写入的位置掩码或省略；本地 `.env` 只放开发用非机密值并列入忽略。读取 [references/config.md](references/config.md)。
 4. 错误：仅捕获能够处理的错误；处理失败时补充上下文并保留原因，或使其继续传播；空 catch 与记录日志后再抛出都会破坏下一位响应者所需的证据；每个模块公开接口面声明唯一的错误风格，不得在一个 API 中混用；内部错误必须在 API 边缘映射为公开错误码，不得泄露堆栈、SQL 与内部主机名；错误消息必须说明失败原因、下一步与关联 ID。读取 [references/errors.md](references/errors.md)。
 5. 日志：必须在决定结果的边界记录一次结构化日志，较低层不得重复记录返回的错误；日志级别必须说明需要谁采取行动，ERROR 表示必须有人行动，WARN、INFO、DEBUG 分别用于降级、生命周期与调试；日志必须带稳定字段，可变数据置于字段，不得拼进事件字符串；任何日志行均不得包含机密或未脱敏的个人数据；调用方取消与截止不得记 ERROR。读取 [references/logging.md](references/logging.md)。
-6. 布局与生成：每个文件只承载一个内聚职责，应用代码在 `<warn-lines>` 行触发警告、在 `<split-lines>` 行拆分，默认值分别为 300 与 500，可随项目配置覆盖；常量、类型与辅助函数就近放置于使用处，共用时提升为模块内公共文件；修改生成器、schema 或模板后必须重新生成，不得手工修补生成代码。仓库使用 GitHub Actions 时，必须将 `.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按可得 schema 校验，其他平台按等价配置校验；`.gitattributes` 统一文本换行为 LF，并把生成树与第三方引入树标为不参与 diff 与语言统计。读取 [references/layout.md](references/layout.md) 与 [references/generated.md](references/generated.md)。
+6. 布局与生成：每个文件只承载一个内聚职责，应用代码在 `<warn-lines>` 行触发警告、在 `<split-lines>` 行拆分，默认值分别为 300 与 500，可随项目配置覆盖；常量、类型与辅助函数就近放置于使用处，共用时提升为模块内公共文件；修改生成器、schema 或模板后必须重新生成，不得手工修补生成代码。仓库级配置与 CI 文件的格式化、校验及 `.gitattributes` 行尾约定读取 [references/format.md](references/format.md)，模块内布局与资源读取 [references/layout.md](references/layout.md)，生成代码与第三方引入代码读取 [references/generated.md](references/generated.md)。
 7. 使用项目锁定的 formatter 与 linter 处理格式与静态规则，依赖变化同时更新 manifest 与锁文件并核对未使用与未声明包，配置与日志变化检查启动校验、必填键与稳定字段，记录运行过的命令与退出码。
 
 ## 输出格式
@@ -41,7 +41,7 @@ description: 用于建立或修正代码格式、文件布局、依赖、配置�
 
 ## 参考资料
 
-- [references/format.md](references/format.md)：配置 formatter、行宽或导入排序时阅读。
+- [references/format.md](references/format.md)：配置 formatter、行宽、导入排序，或处理仓库级配置与 CI 校验时阅读。
 - [references/layout.md](references/layout.md)：组织模块内文件与资源时阅读。
 - [references/generated.md](references/generated.md)：处理生成代码与第三方引入代码时阅读。
 - [references/deps.md](references/deps.md)：管理依赖声明、锁文件与依赖准入时阅读。

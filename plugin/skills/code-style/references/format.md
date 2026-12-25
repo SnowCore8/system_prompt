@@ -14,6 +14,11 @@
 - import 必须按标准库、第三方、项目三组排列，组内排序，组间空行，禁止通配符导入。
 - 块结构必须保持扁平：每行一条语句，花括号可选的写法亦必须写花括号，以提前返回代替 return 之后的 else；嵌套超过三层时必须提取为函数，提取手法见 `implementation`。
 
+## 仓库级配置与校验
+
+- 仓库使用 GitHub Actions 时，必须将 `.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按可得 schema 校验；其他 CI 平台按等价配置校验。
+- 仓库必须使用 `.gitattributes` 统一文本换行为 LF，并把生成树与第三方引入树标为不参与 diff 与语言统计。
+
 ## 实施纪律
 
 - 空白必须交给 formatter，不得手工折行、对齐或缩进；手工编辑会被下一次运行撤销，其间只产生审查噪声。
