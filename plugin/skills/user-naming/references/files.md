@@ -4,7 +4,7 @@
 
 ## 命名形态
 
-- 名称必须使用小写，**不得包含空格与版本后缀**。
+- 名称默认使用小写，**不得包含空格与版本后缀**；语言要求 PascalCase 时按语言约定。
 - 每种语言必须选定一种大小写：Python 与 Rust 模块用 snake_case，文档用 kebab-case，仅语言要求时用 PascalCase。
 - 文件必须按主要导出或职责命名，不按层次命名：用 `user_repository.py` 而非 `db.py`，用 `billing/invoice_calculator.go` 而非 `helpers.go`。
 - 目录中集合必须使用复数名词（`users/`、`orders/`），单个功能必须使用单数名词（`billing/`）。

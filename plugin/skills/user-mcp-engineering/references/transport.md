@@ -22,7 +22,7 @@
 
 | 写法 | 示例 | 原因 |
 |---|---|---|
-| 好 | POST 体 `{"method":"tools/call","params":{"name":"repo.list"}}`，头 `Mcp-Method: tools/call`、`Mcp-Name: repo.list` | 头与体一致，可按名称路由 |
+| 好 | POST 体在 `_meta` 携带协议版本与客户端能力并调用 `repo.list`，头 `MCP-Protocol-Version`、`Mcp-Method: tools/call`、`Mcp-Name: repo.list` | 头与体一致，可按名称路由，满足请求头与 `_meta` 要求 |
 | 差 | 请求体调用 `repo.create`，头写 `Mcp-Name: repo.list` | 头与体不一致，必须返回 HeaderMismatch 拒绝 |
 | 边界 | SSE 流在响应中途断开，客户端用新请求 ID 重新发起读取 | 无状态恢复，不依赖事件 ID 续传 |
 

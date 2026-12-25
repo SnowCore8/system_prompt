@@ -8,7 +8,7 @@
 - 一个名称必须对应一个动作；`do`、`handle`、`process` 后必须带对象。
 - 谓词必须使用布尔形容词，如 `isExpired`、`hasAccess`。
 - 非布尔值**不得使用** `isX` 形式。
-- 回调与事件处理器的命名必须遵循语言约定；语言不惯用时，**不得加 `Async` 后缀**。
+- 回调与事件处理器的命名必须遵循语言约定；语言不以 `Async` 作为习惯后缀时，**不得加 `Async` 后缀**。
 
 ## 专有角色后缀
 
@@ -23,7 +23,7 @@
 | 写法 | 示例 | 原因 |
 |---|---|---|
 | 好 | `sendInvoice`、`isExpired`、`OrderRepository`、`SlackPaymentGateway` | 动词或布尔形容词清晰，角色后缀与职责一致 |
-| 差 | `handle`、`processData`、`isCount`、`PaymentHelper` | 动词无对象、对非布尔值用 `isX`、后缀与角色不符 |
+| 差 | `handle`、`process`、`isCount`、`PaymentHelper` | 动词无对象、对非布尔值用 `isX`、后缀与角色不符 |
 | 边界 | `handleOrderCancellation` | `handle` 带对象且动作清晰，属于可接受形态 |
 
 ## 边界情况
