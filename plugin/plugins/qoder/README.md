@@ -8,6 +8,11 @@
 - hooks 通过 `node` 运行包内脚本，宿主环境需提供可执行的 `node`。
 - 无需外部账号、API key、网络访问或额外运行时依赖。
 
+## 安装与卸载
+
+- 安装：`qoderclicn plugins install <zip URL> --scope user`；国际版使用 `qodercli plugins install <zip URL> --scope user`，也可传入本地目录路径。
+- 卸载：`qoderclicn plugins uninstall global-agent-behavior-constraints --scope user`；国际版将命令中的 `qoderclicn` 换成 `qodercli`。
+
 ## 首次启用
 
 1. 安装并启用插件，确认组件列表中包含 `rules/`、17 个 skill、`constraints-check` 命令与 hooks。

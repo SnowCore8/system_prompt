@@ -3,6 +3,7 @@
   "displayName": "全局智能体行为约束",
   "version": "11.2.0",
   "description": "Adds persistent behavior constraints and 17 skills to Qoder, with a review command and hook reminders that keep authorization, secrecy, irreversibility, honesty, and completion boundaries.",
+  "descriptionZh": "为 Qoder 会话注入全局智能体行为约束与 17 个 skill，并提供审查命令与 hooks 提醒。",
   "author": {
     "name": "SnowCore8"
   },
@@ -13,6 +14,15 @@
     "coding-skills",
     "security"
   ],
+  "category": "Coding",
+  "tags": [
+    "rules",
+    "constraints",
+    "skills",
+    "governance",
+    "security"
+  ],
+  "logo": "./assets/logo.svg",
   "skills": "./skills/",
   "rules": "./rules/",
   "commands": {
