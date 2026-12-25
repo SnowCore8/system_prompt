@@ -11,10 +11,12 @@ const SECTION_PATTERNS = [
   ['输出格式', /^## (?:输出格式|Output Format)$/im],
   ['边界与错误处理', /^## (?:边界与错误处理|Edge Cases.*|Failure Handling)$/im],
 ];
-const ROOT_EXTRAS = new Set(['README.md', 'CHANGELOG.md', 'INSTALLATION_GUIDE.md']);
+const ALLOWED_ROOT_ENTRIES = new Set(['SKILL.md', 'references', 'scripts', 'assets']);
 const FORBIDDEN_NAMES = new Set(['.env', '.DS_Store']);
 const FORBIDDEN_DIRS = new Set(['__pycache__', 'node_modules']);
 const CODE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.ts', '.py', '.sh']);
+const MARKDOWN_EXTENSIONS = new Set(['.md', '.markdown']);
+const TODO_PATTERN = /\b(?:TODO|FIXME)(?:\([^)]*\))?:\s*/i;
 
 function parseArgs(argv) {
   const paths = [];
@@ -68,7 +70,8 @@ function collectFiles(root) {
       if (entry.isSymbolicLink()) {
         files.push({ path: full, directory: false, name: entry.name, symlink: true });
       } else if (entry.isDirectory()) {
-        files.push({ path: full, directory: true, name: entry.name });
+        const empty = readdirSync(full).length === 0;
+        files.push({ path: full, directory: true, name: entry.name, empty });
         walk(full);
       } else {
         files.push({ path: full, directory: false, name: entry.name });
@@ -101,6 +104,47 @@ function toPosix(path) {
 
 function add(result, level, message) {
   result[level === 'error' ? 'errors' : 'warnings'].push(message);
+}
+
+function checkLinks(text, baseDir, root, result, label = '') {
+  const targets = new Set();
+  for (const match of text.matchAll(LINK_PATTERN)) {
+    const raw = match[1].replace(/^<|>$/g, '');
+    if (/^(?:https?:|mailto:|data:|#)/i.test(raw)) continue;
+    const withoutAnchor = raw.split('#')[0];
+    if (!withoutAnchor) continue;
+    const resolved = resolve(baseDir, withoutAnchor);
+    const rel = toPosix(relative(root, resolved));
+    targets.add(rel);
+    const prefix = label ? `${label}: ` : '';
+    if (rel.startsWith('..') || isAbsolute(rel)) {
+      add(result, 'warning', `${prefix}链接指向 skill 目录之外: ${raw}`);
+    }
+    if (!isFile(resolved)) {
+      add(result, 'error', `${prefix}链接目标不存在: ${raw}`);
+    }
+  }
+  return targets;
+}
+
+function stripMarkdownCode(text) {
+  const lines = [];
+  let fence = null;
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trimStart();
+    if (fence) {
+      const match = /^(`{3,}|~{3,})[ \t]*$/.exec(trimmed);
+      if (match && match[1][0] === fence[0] && match[1].length >= fence.length) fence = null;
+      continue;
+    }
+    const match = /^(`{3,}|~{3,})/.exec(trimmed);
+    if (match) {
+      fence = match[1];
+      continue;
+    }
+    lines.push(line);
+  }
+  return lines.join('\n').replace(/`[^`\n]*`/g, '');
 }
 
 function auditSkill(input, options) {
@@ -166,22 +210,7 @@ function auditSkill(input, options) {
   }
   if (result.stats.lines > 500) add(result, 'warning', 'SKILL.md 超过 500 行');
 
-  const linkTargets = new Set();
-  for (const match of body.matchAll(LINK_PATTERN)) {
-    const raw = match[1].replace(/^<|>$/g, '');
-    if (/^(?:https?:|mailto:|data:|#)/i.test(raw)) continue;
-    const withoutAnchor = raw.split('#')[0];
-    if (!withoutAnchor) continue;
-    const resolved = resolve(root, withoutAnchor);
-    const rel = toPosix(relative(root, resolved));
-    linkTargets.add(rel);
-    if (rel.startsWith('..') || isAbsolute(rel)) {
-      add(result, 'warning', `链接指向 skill 目录之外: ${raw}`);
-    }
-    if (!isFile(resolved)) {
-      add(result, 'error', `链接目标不存在: ${raw}`);
-    }
-  }
+  const linkTargets = checkLinks(body, root, root, result);
 
   const files = collectFiles(root);
   const referenceFiles = files
@@ -196,6 +225,8 @@ function auditSkill(input, options) {
   result.stats.references = referenceFiles.length;
   for (const ref of referenceFiles) {
     if (!linkTargets.has(ref)) add(result, 'warning', `references 文件未被 SKILL.md 链接: ${ref}`);
+    const refPath = join(root, ref);
+    checkLinks(readFileSync(refPath, 'utf8'), dirname(refPath), root, result, ref);
   }
 
   const scriptFiles = files.filter(
@@ -214,22 +245,28 @@ function auditSkill(input, options) {
     }
   }
 
-  for (const extra of ROOT_EXTRAS) {
-    if (isFile(join(root, extra))) add(result, 'error', `skill 根目录含无关文件: ${extra}`);
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!ALLOWED_ROOT_ENTRIES.has(entry.name)) {
+      add(result, 'error', `skill 根目录含无关${entry.isDirectory() ? '目录' : '文件'}: ${entry.name}`);
+    }
   }
   for (const item of files) {
     if (item.symlink) {
       add(result, 'error', `不允许的软链: ${toPosix(relative(root, item.path))}`);
       continue;
     }
+    if (item.directory && item.empty) {
+      add(result, 'error', `存在空目录: ${toPosix(relative(root, item.path))}`);
+    }
     if (FORBIDDEN_NAMES.has(item.name))
       add(result, 'error', `不允许的敏感或临时文件: ${toPosix(relative(root, item.path))}`);
     if (item.directory && FORBIDDEN_DIRS.has(item.name))
       add(result, 'error', `不允许的目录: ${toPosix(relative(root, item.path))}`);
     const ext = item.directory ? '' : item.name.slice(item.name.lastIndexOf('.'));
-    if (!item.directory && CODE_EXTENSIONS.has(ext)) {
+    if (!item.directory && (CODE_EXTENSIONS.has(ext) || MARKDOWN_EXTENSIONS.has(ext))) {
       const content = readFileSync(item.path, 'utf8');
-      if (/\b(?:TODO|FIXME)(?:\([^)]*\))?:\s*/i.test(content)) {
+      const scanned = MARKDOWN_EXTENSIONS.has(ext) ? stripMarkdownCode(content) : content;
+      if (TODO_PATTERN.test(scanned)) {
         add(result, 'warning', `存在未完成的 TODO/FIXME 标记: ${toPosix(relative(root, item.path))}`);
       }
     }
@@ -249,9 +286,13 @@ function main() {
     process.exitCode = 2;
     return;
   }
-  if (options.help || options.paths.length === 0) {
+  if (options.help) {
     console.log(usage());
-    process.exitCode = options.help ? 0 : 2;
+    return;
+  }
+  if (options.paths.length === 0) {
+    console.error(usage());
+    process.exitCode = 2;
     return;
   }
 
