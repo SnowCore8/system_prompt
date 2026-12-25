@@ -18,7 +18,7 @@ description: 用于为文件、目录、包、类型、函数、变量、API、�
 1. 保证术语一致：新增术语在第二处使用前查询现有代码与文档；项目已有术语表时同步登记，并记录被禁用的同义词；生成代码、第三方引入代码与外部协议字段保留原名并在边界隔离，项目有术语表时记录原名到领域名映射。
 2. 采用名称形态：用意图命名而非实现命名（如 `activeUsers` 而非 `filteredList2`，`retryCount` 而非 `loopCounter`）；遵循宿主语言大小写与前后缀约定，不得从其他语言引入大小写或前缀；除循环索引与泛型参数等语言惯例外，优先避免单字母、双字母、省略元音与辅音连缀；不得在名称中编码类型，不用匈牙利命名法或 `obj`、`str`、`arr`、`list` 后缀，仅当类型无法表达单位、范围或含义时才把单位、范围或含义写进名称；布尔名称取肯定式，不得构造双重否定；可数集合用复数，不可数保持原形；映射名称写明键，如 `usersById` 而非 `userMap`；局部名称优先简短，公开 API 优先清楚，词数是建议而非硬上限，超出行宽或重复出现时压缩词数，每个词都承载含义的长名称优先于含糊名称。
 3. 执行重命名：重命名属于独立变更，先读全部引用，在授权范围内更新测试、文档与 fixture，公开名称视为 API；重命名限于完成请求所必需，并在交付说明范围与引用更新；纯清理式批量重命名属于另一次需要审查的变更，不得混入当前任务。
-4. 处理 GitHub 命名产物：使用 GitHub 议题时，新增标签必须取自受控词表中的小写值，多词标签统一使用连字符或空格中的一种写法；GitHub 默认标签如 `good first issue` 保留原写法；标签词表放进仓库，新增条目前先检查同义词；仓库名使用小写 kebab-case；工作流、job 与复用 action 使用稳定标识；发布标题等于发布标签名。
+4. 处理 GitHub 命名产物：使用 GitHub 时读取 [references/branches-tags-assets.md](references/branches-tags-assets.md)，按其中的 GitHub 命名规则处理议题标签、仓库名、工作流、job、复用 action 与发布标题。
 5. 在同一变更中更新代码、测试、文档与 fixture 的全部引用，运行 `<check-command>` 确认引用无遗漏。
 
 ## 输出格式
@@ -45,4 +45,4 @@ description: 用于为文件、目录、包、类型、函数、变量、API、�
 - [references/api.md](references/api.md)：为 HTTP 资源、JSON 键、RPC 方法与错误码确定名称时阅读。
 - [references/database-config.md](references/database-config.md)：为表、列、索引、环境变量、配置键与日志字段确定名称时阅读。
 - [references/tests-commits.md](references/tests-commits.md)：为测试函数与提交消息确定名称时阅读。
-- [references/branches-tags-assets.md](references/branches-tags-assets.md)：为分支、发布标签、静态资产与文档确定名称时阅读。
+- [references/branches-tags-assets.md](references/branches-tags-assets.md)：为分支、发布标签、静态资产、文档或 GitHub 命名产物确定名称时阅读。
