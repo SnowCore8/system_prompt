@@ -1,8 +1,8 @@
 # 发布手册
 
-**定位**：规定本仓库的版本规则、发布步骤、出包、观测、通告与回滚；防止未授权发布、版本不一致或制品不可追溯。
+本文件规定本仓库的版本规则、发布步骤、出包、观测、通告与回滚流程。
 
-发布通过 `release` 工作流一次完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release。版本、tag、制品与 npm 包的事实以本文件为准，维护者为 SnowCore8；切版本、打 tag、出包或回滚发布时阅读。实际执行以 `.github/workflows/release.yml`、`scripts/dist.sh`、`scripts/install-local.sh` 与当前平台配置为准。
+发布通过 `release` 工作流一次完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release。版本、tag、制品与 npm 包的事实以本文件为准，维护者为 SnowCore8。实际执行以 `.github/workflows/release.yml`、`scripts/dist.sh`、`scripts/install-local.sh` 与当前平台配置为准。
 
 ## 发布原则
 
@@ -108,9 +108,6 @@ qoderclicn plugins install \
 - [ ] Release 附件包含 zip、`.sha256`、`THIRD-PARTY-NOTICES.md` 与 SPDX 3.0.1 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
-
-## 验收
-
-- 发布前核对发布检查单、版本清单、CHANGELOG 版本节与跨侧提交拆分，确认 `scripts/check.sh` 全部通过并留存输出。
-- 发布后核对两个 zip、校验和、SPDX 3.0.1 SBOM、provenance 与 Release 说明，确认 `reproducible` 任务通过。
-- 失败或回滚时记录失败步骤、处理动作与后续版本，确认未复用已发布版本号或移动已发布 tag。
+- [ ] 发布前核对发布检查单、版本清单、CHANGELOG 版本节与跨侧提交拆分，确认 `scripts/check.sh` 全部通过并留存输出
+- [ ] 发布后核对两个 zip、校验和、SPDX 3.0.1 SBOM、provenance 与 Release 说明，确认 `reproducible` 任务通过
+- [ ] 失败或回滚时记录失败步骤、处理动作与后续版本，确认未复用已发布版本号或移动已发布 tag

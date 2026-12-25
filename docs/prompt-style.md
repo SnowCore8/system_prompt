@@ -25,6 +25,12 @@
 - frontmatter 使用 `name`（TUI 显示名，可选）与 `description`（必填）；本仓库 `shared/commands/constraints-check.md` 同时给出两者。
 - 正文是执行命令时提交给模型的提示词，写直接指令、步骤与输出要求；不套用仓库模板。
 
+## 全仓 Markdown
+
+- 正文开头直接说明主题与适用范围，不写 `**定位**：`、读者/失败后果/成功判据或 `## 验收` 模板。
+- 按主题命名的小节组织内容；原验收中的校验要求并入相关小节。
+- `CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+
 ## 格式校验
 
 - 单个 Markdown：`python3 scripts/mdcheck/check.py --strict <文件>`。

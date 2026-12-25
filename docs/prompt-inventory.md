@@ -1,6 +1,6 @@
 # 提示词台账
 
-14 个编码 skill 的触发条件索引，用于核对触发冲突与覆盖缺口。本表手工维护，触发真源是各 skill 的 frontmatter `description` 与「何时使用」；`tests/skill/test_derived_indexes.py` 校验本表与内容地图包含全部 skill 名称。
+14 个编码 skill 的触发条件索引，用于核对触发冲突与覆盖缺口。本表手工维护，触发真源是各 skill 的 frontmatter `description` 与正文；`tests/skill/test_derived_indexes.py` 校验本表与内容地图包含全部 skill 名称。
 
 | skill | 触发摘要 |
 |---|---|

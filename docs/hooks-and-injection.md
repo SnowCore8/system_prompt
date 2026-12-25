@@ -1,6 +1,6 @@
 # hook 与注入
 
-**定位**：说明 Qoder 与 DSH 两端的 hook 事件、注入时序、去重与失败语义；防止注入重复、压缩后漏注入，或把 hook 故障暴露给宿主会话。
+本文件说明 Qoder 与 DSH 两端的 hook 事件、注入时序、去重与失败语义。
 
 本文描述 `shared/scripts/` 的实现与 Qoder 包 `scripts/` 中的同一批脚本，适用于核对 `plugins/qoder/hooks/hooks.json`、DSH 提供者与文档中的注入行为；实际行为以 `shared/scripts/` 与宿主配置为准。
 
@@ -32,6 +32,9 @@
 
 - 所有 hook 静默失败：payload 非法或事件不匹配时退出码为 0，不阻断宿主会话。
 - hook 超时为 10 秒；不写日志、不访问网络、不启动子进程。
+- 核对事件表与 `plugins/qoder/hooks/hooks.json`、`plugins/dsh/src/index.js` 及 `shared/scripts/` 一致，提醒与三行时间文本匹配 hooks 测试断言。
+- 验证 SessionStart 仅在 CLI 标记存在时注入全文、Qoder IDE 不重复注入、压缩后恢复触发 SessionStart 重新注入全文。
+- 验证畸形 payload 退出码为 0、hook 超时 10 秒、DSH 去重忽略 BOM/CRLF/首尾空白、时间节流默认 600000 毫秒且 `SE_TIME_REFRESH_MS=0` 时每步注入。
 
 ## 时间注入
 
@@ -45,9 +48,3 @@
 - 同一会话两次读数默认至少相隔 600000 毫秒（10 分钟），`SE_TIME_REFRESH_MS` 可覆盖；设为 `0` 时每个合格步骤都注入。
 - Qoder 用 `QODER_PLUGIN_DATA` 按 session 保存 turn、step 与两次读数时间；无状态宿主不做节流。
 - 读数正文与 DSH 一致；`<system-reminder>` 外框由 DSH 宿主添加，Qoder 由 `additionalContext` 承载。
-
-## 验收
-
-- 核对事件表与 `plugins/qoder/hooks/hooks.json`、`plugins/dsh/src/index.js` 及 `shared/scripts/` 一致，提醒与三行时间文本匹配 hooks 测试断言。
-- 验证 SessionStart 仅在 CLI 标记存在时注入全文、Qoder IDE 不重复注入、压缩后恢复触发 SessionStart 重新注入全文。
-- 验证畸形 payload 退出码为 0、hook 超时 10 秒、DSH 去重忽略 BOM/CRLF/首尾空白、时间节流默认 600000 毫秒且 `SE_TIME_REFRESH_MS=0` 时每步注入。
