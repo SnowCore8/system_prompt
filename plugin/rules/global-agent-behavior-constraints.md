@@ -163,8 +163,8 @@
 | `performance` | 性能目标、瓶颈、测量、缓存与复杂度 |
 | `project-structure` | 目录、包、导入图、公开入口、生成与第三方目录 |
 | `prompt-engineering` | 输出契约、结构、示例、工具指令、评测、常驻指令与注入防线 |
-| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets 与插件集成 |
-| `skill-review` | skill 结构、触发、证据、脚本安全、跨 skill 冲突与插件集成审查 |
+| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets 与验证 |
+| `skill-review` | skill 结构、触发、证据、脚本安全与跨 skill 冲突审查 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐与不稳定测试 |
 
 ## 示例

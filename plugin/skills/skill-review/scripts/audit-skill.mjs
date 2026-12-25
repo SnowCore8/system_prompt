@@ -176,7 +176,7 @@ function auditSkill(input, options) {
     const rel = toPosix(relative(root, resolved));
     linkTargets.add(rel);
     if (rel.startsWith('..') || isAbsolute(rel)) {
-      add(result, 'warning', `链接指向 skill 目录之外，需确认为插件共享引用: ${raw}`);
+      add(result, 'warning', `链接指向 skill 目录之外: ${raw}`);
     }
     if (!isFile(resolved)) {
       add(result, 'error', `链接目标不存在: ${raw}`);
