@@ -29,7 +29,29 @@ LEGACY_HEADINGS = (
     re.compile(r"^### 验收$", re.M),
     re.compile(r"^## 不确定性处理$", re.M),
     re.compile(r"^### 不确定性处理$", re.M),
+    re.compile(r"^适用场景：", re.M),
+    re.compile(r"成功判据是"),
 )
+EXTERNAL_FORMAT = {
+    "CHANGELOG.md",
+    "THIRD-PARTY-NOTICES.md",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+}
+SKIP_DIRS = {".git", ".venv", "node_modules", ".dsh", ".qoder"}
+
+
+def markdown_files() -> list[Path]:
+    files = []
+    for path in sorted(REPO.rglob("*.md")):
+        if any(part in SKIP_DIRS for part in path.parts):
+            continue
+        rel = path.relative_to(REPO).as_posix()
+        if rel in EXTERNAL_FORMAT:
+            continue
+        files.append(path)
+    return files
 
 
 def parse_frontmatter(path: Path) -> dict[str, str]:
@@ -70,8 +92,8 @@ class ComponentContractTest(unittest.TestCase):
         if "name" in fields:
             self.assertTrue(fields["name"], "命令 name 不得为空")
 
-    def test_no_legacy_template_in_components(self) -> None:
-        for path in (RULES, COMMAND, *SKILLS, *REFERENCES):
+    def test_no_legacy_template_in_markdown(self) -> None:
+        for path in markdown_files():
             text = path.read_text(encoding="utf-8")
             for pattern in LEGACY_HEADINGS:
                 with self.subTest(doc=path.relative_to(REPO), pattern=pattern.pattern):

@@ -1,6 +1,6 @@
 # 智能体项目指令
 
-**定位**：本文件是仓库的智能体项目指令，规定仓库事实、真源与入口、编码变更、skill 写法、交互与校验要求；防止智能体混淆插件包与仓库内容、跳过验证或误改真源。
+本文件是仓库的智能体项目指令，约束本仓库的智能体工作，规定仓库事实、真源与入口、编码变更、skill 写法、交互与校验要求。
 
 本文件只适用于本仓库的智能体工作；全局智能体行为约束由宿主加载，两者冲突时以全局智能体行为约束为准。人类的贡献、维护与发布流程遵循 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)，本文件不替代这些流程文件。
 
@@ -54,6 +54,7 @@
 - 加粗只用于关键结论、禁止项、失败后果与风险；不整段加粗，不用加粗强调普通要求。
 - 重写或改写规则、skill 与文档时删除被替代的旧内容；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存。
 - 说明性文档只写当前状态与事实；变更原因写入 [CHANGELOG.md](CHANGELOG.md)、提交消息或 PR；发布与迁移步骤按 [docs/release.md](docs/release.md) 保留迁移路径。
+- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
 
 ## 约束与文档
 
@@ -69,9 +70,4 @@
 - 相关用例按改动范围选择：规则与 skill 改动运行 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 与 `scripts/assemble.sh --check`，Markdown 校验器改动运行 `tests/mdcheck`，hooks、DSH 提供者或脚本改动运行 `npm run --silent check:js`、对应的 `npm run --silent coverage:js` 或 `npm run --silent bench:hooks`；无需为每次修改重复运行全部用例。JS 工具链先运行 `npm ci`；安装已声明依赖与创建本地验证环境属于任务级预授权，直接执行，不等待批准。
 - **默认按主题拆分提交，无需询问**：每个逻辑单元完成并通过相关验证后立即提交，不等用户要求；一个提交只承载一个主题；同一主题的源码、测试与必要文档同批提交；任务执行中发现的功能缺陷修复随本任务同批提交，并在提交说明中写明缺陷与验证；跨主题改动分开提交。提交信息使用 `type(scope): short description`，空行后写明修改原因，发布提交按 [docs/release.md](docs/release.md) 的格式例外；不提交生成目录、缓存、构建产物或调试残留；推送仍需明确同意；跨侧拆分的两个连续提交直接完成，不等待批准。
 - 发布、打 tag 与出包按 [docs/release.md](docs/release.md)，不自行发布；发布完成以 `release` 工作流成功为准。
-
-## 验收
-
-- 交付前确认变更遵守全局智能体行为约束与本文件的真源、跨侧提交与校验要求，未运行项如实标注「未运行」。
-- 交付前运行与改动范围相关的测试；跨模块、共享配置、依赖或构建系统变更时运行 `scripts/check.sh` 并通过，未运行项如实标注；提交按主题与跨侧边界拆分完成，每个逻辑单元通过相关验证后即时提交，未就绪标记已显式披露。
 - 修改 skill 或 rules 后确认 skill 数量为 14、规则字节不超过 131072、`scripts/assemble.sh --check` 通过。
