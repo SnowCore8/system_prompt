@@ -18,6 +18,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SCRIPT = REPO / "plugin" / "skills" / "skill-review" / "scripts" / "audit-skill.mjs"
 NODE = shutil.which("node")
+VALID_DESCRIPTION = "用于演示审计脚本的能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。"
+VALID_BODY = (
+    "# 演示\n\n## 输入要求\n\n- 输入。\n\n## 执行步骤\n\n1. 执行。\n\n"
+    "## 输出格式\n\n- 输出。\n\n## 边界与错误处理\n\n- 处理错误。\n\n"
+    "## 参考资料\n\n- [guide.md](references/guide.md)\n"
+)
 
 
 def write_skill(root: Path, name: str, description: str, body: str = "", extra: dict[str, str] | None = None) -> Path:
@@ -112,6 +118,96 @@ class SkillAuditScriptTest(unittest.TestCase):
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
             self.assertIn("不允许的软链", " ".join(data["skills"][0]["errors"]))
+
+    def test_detects_arbitrary_root_entries_and_empty_dirs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = write_skill(
+                Path(tmp),
+                "extra-skill",
+                VALID_DESCRIPTION,
+                VALID_BODY,
+                {
+                    "references/guide.md": "# 指南\n",
+                    "notes.txt": "多余文件\n",
+                    "notes/keep.txt": "多余目录\n",
+                },
+            )
+            (skill / "assets" / "empty").mkdir(parents=True)
+            code, data = self.run_audit(str(skill))
+            self.assertEqual(code, 1)
+            errors = " ".join(data["skills"][0]["errors"])
+            self.assertIn("无关文件: notes.txt", errors)
+            self.assertIn("无关目录: notes", errors)
+            self.assertIn("存在空目录: assets/empty", errors)
+
+    def test_detects_broken_reference_links(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            write_skill(
+                Path(tmp),
+                "demo-skill",
+                VALID_DESCRIPTION,
+                VALID_BODY,
+                {"references/guide.md": "# 指南\n\n[缺失](missing.md)\n"},
+            )
+            code, data = self.run_audit(str(Path(tmp) / "demo-skill"))
+            self.assertEqual(code, 1)
+            self.assertIn(
+                "references/guide.md: 链接目标不存在: missing.md",
+                " ".join(data["skills"][0]["errors"]),
+            )
+
+    def test_detects_markdown_todo_outside_code(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            write_skill(
+                Path(tmp),
+                "demo-skill",
+                VALID_DESCRIPTION,
+                VALID_BODY,
+                {"references/guide.md": "# 指南\n\nTODO: 补充说明\n"},
+            )
+            code, data = self.run_audit(str(Path(tmp) / "demo-skill"), "--strict")
+            self.assertEqual(code, 1)
+            self.assertIn(
+                "存在未完成的 TODO/FIXME 标记: references/guide.md",
+                " ".join(data["skills"][0]["warnings"]),
+            )
+
+    def test_ignores_markdown_todo_in_code_examples(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            write_skill(
+                Path(tmp),
+                "demo-skill",
+                VALID_DESCRIPTION,
+                VALID_BODY,
+                {
+                    "references/guide.md": "# 指南\n\n`// TODO(owner): 示例`\n\n```js\n// FIXME: 示例\n```\n",
+                },
+            )
+            code, data = self.run_audit(str(Path(tmp) / "demo-skill"), "--strict")
+            self.assertEqual(code, 0, data)
+            self.assertEqual(data["summary"]["warnings"], 0)
+
+    def test_missing_args_uses_stderr(self) -> None:
+        completed = subprocess.run(
+            [NODE, str(SCRIPT)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 2)
+        self.assertEqual(completed.stdout, "")
+        self.assertIn("用法", completed.stderr)
+        helped = subprocess.run(
+            [NODE, str(SCRIPT), "--help"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(helped.returncode, 0)
+        self.assertIn("用法", helped.stdout)
+        self.assertEqual(helped.stderr, "")
 
 
 if __name__ == "__main__":
