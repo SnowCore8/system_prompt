@@ -6,7 +6,7 @@ Qoder 插件：随包提供 `rules/`、hooks、`constraints-check` 命令与 14 
 
 - 插件清单声明 `"rules": "./rules/"`；Qoder IDE 把包内 `rules/global-agent-behavior-constraints.md` 作为 Rules 组件注入系统提示词，包内文件的 front matter 为 `trigger: always_on` 与 `alwaysApply: true`。
 - Qoder CLI 不加载插件 rules 组件，全文由 `SessionStart` hook 的 `inject-constraints.js` 读取同一文件并去掉 front matter 后注入会话上下文。仅宿主带 `QODER_CLI` 或 `QODERCN_CLI` 标记（CLI 环境）时注入；Qoder IDE 不重复注入。
-- hook 注入的是会话上下文，优先级低于系统提示词。需要系统提示词级注入时，把组装产物中的 `.qoder/rules/global-agent-behavior-constraints.md`（已由仓库组装脚本生成表头）放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
+- hook 注入的是会话上下文，优先级低于系统提示词。需要系统提示词级注入时，把组装产物中的 `.qoder/rules/global-agent-behavior-constraints.md`（已带组装生成表头）放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
 - 包内 rules 文件读取失败时退回固定提醒，不阻断会话。
 
 ## 事件与注入

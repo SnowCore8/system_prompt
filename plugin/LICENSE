@@ -1,12 +1,10 @@
 本仓库采用双许可证，按文件类型划分：
 
 - 文档与规范正文：CC BY 4.0，全文见 LICENSE-CC-BY-4.0.txt。
-  适用 plugin/rules/、plugin/skills/、plugin/docs/、plugin/shared/commands/、plugin/locale/、
-  plugin/icon.svg、README.md、AGENTS.md、CONTRIBUTING.md、GLOSSARY.md、CHANGELOG.md、
-  GOVERNANCE.md、SECURITY.md、docs/、plugin/THIRD-PARTY-NOTICES.md 与两个插件包的说明类 Markdown。
+  适用包内 `rules/`、`skills/`、`docs/`、`commands/`、`locale/`、`icon.svg`、`README.md`、
+  `THIRD-PARTY-NOTICES.md` 与各插件说明类 Markdown。
 - 代码、脚本与配置：MIT，全文见 LICENSE-MIT.txt。
-  适用 scripts/、plugin/shared/scripts/、plugin/plugins/*/hooks/、plugin/plugins/*/src/、tests/、
-  .github/、package.json、plugin/package.json 等清单与可执行代码与配置。
+  适用包内 `scripts/`、`plugins/*/hooks/`、`plugins/*/src/` 与各包清单及配置。
 
 
 Copyright (c) 2026 SnowCore8
