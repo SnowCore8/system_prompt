@@ -10,7 +10,7 @@
 | 证据 | 可被复核的测试输出、构建日志、静态检查、扫描结果、diff 或审查结论 |
 | 验证 | 按改动范围运行项目配置的构建、测试、静态检查或扫描，并保留命令与退出码；本次不适用的检查说明原因并标注未运行 |
 | skill | `plugin/` 内的 skill 目录：`SKILL.md` 与按需加载的 `references/`、`scripts/`、`assets/` |
-| MCP | Model Context Protocol；外部工具与资源接入协议，工程规则见 `mcp-engineering` skill |
+| MCP | Model Context Protocol；外部工具与资源接入协议，工程规则见 `user-mcp-engineering` skill |
 | hook | 宿主在会话事件上执行的注入脚本，静默失败、不阻断会话 |
 | 真源 | 唯一权威的源文件；两端入口与发布包均由脚本从真源组装 |
 | 默认风格 | 用户未在请求中明确表达的个人习惯或偏好，不构成约束 |

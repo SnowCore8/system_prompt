@@ -19,12 +19,12 @@
 
 | 分组 | skill |
 |---|---|
-| 结构与契约 | `architecture-design`、`project-structure`、`api-data` |
-| 代码质量 | `code-style`、`naming`、`comments`、`implementation` |
-| 质量属性 | `concurrency`、`performance`、`testing-quality`、`debugging` |
-| 交付文档 | `documentation` |
-| 智能体工程 | `user-prompt-creator`、`prompt-review`、`mcp-engineering` |
-| Skill 工程 | `user-skill-creator`、`skill-review` |
+| 结构与契约 | `user-architecture-design`、`user-project-structure`、`user-api-data` |
+| 代码质量 | `user-code-style`、`user-naming`、`user-comments`、`user-implementation` |
+| 质量属性 | `user-concurrency`、`user-performance`、`user-testing-quality`、`user-debugging` |
+| 交付文档 | `user-documentation` |
+| 智能体工程 | `user-prompt-creator`、`user-prompt-review`、`user-mcp-engineering` |
+| Skill 工程 | `user-skill-creator`、`user-skill-review` |
 
 每个 skill 的职责边界见其描述与正文。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill-review 审计脚本的契约测试。
+"""user-skill-review 审计脚本的契约测试。
 
 用标准库 unittest 与 Node 验证退出码、JSON 输出及结构问题检测：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SCRIPT = REPO / "plugin" / "skills" / "skill-review" / "scripts" / "audit-skill.mjs"
+SCRIPT = REPO / "plugin" / "skills" / "user-skill-review" / "scripts" / "audit-skill.mjs"
 NODE = shutil.which("node")
 VALID_DESCRIPTION = "用于演示审计脚本的能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。"
 VALID_BODY = (
