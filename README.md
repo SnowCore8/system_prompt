@@ -1,6 +1,6 @@
 # 全局智能体行为约束
 
-本套件面向编码智能体，提供一份全局智能体行为约束、16 个 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局智能体行为约束管授权、保密、不可逆、诚实、意图、表达与交互；skill 管代码、接口、数据、测试、构建制品、文档与 skill 工程。
+本套件面向编码智能体，提供一份全局智能体行为约束、17 个 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局智能体行为约束管授权、保密、不可逆、诚实、意图、表达与交互；skill 管代码、接口、数据、测试、构建制品、文档与 skill 工程。
 
 维护者：SnowCore8。
 
@@ -8,14 +8,14 @@
 
 | 组件 | 内容 | 载体 |
 |---|---|---|
-| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 16 个 skill 索引 | `plugin/` 内的规则文件（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
-| skill | 16 个 skill，覆盖代码、契约、质量、安全、文档与 skill 工程 | `plugin/` 内的 skill 目录 |
+| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 17 个 skill 索引 | `plugin/` 内的规则文件（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
+| skill | 17 个 skill，覆盖代码、契约、质量、安全、文档与 skill 工程 | `plugin/` 内的 skill 目录 |
 | hooks | 约束全文注入、提醒、时间注入与状态清理 | `plugin/` 内的 hooks |
 | 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugin/` 内的两端插件与发布清单 |
 
 ## skill 分组
 
-全局智能体行为约束只保留不可跳过的判定与证据要求；编码细节与 skill 工程由 16 个 skill 管辖。
+全局智能体行为约束只保留不可跳过的判定与证据要求；编码细节与 skill 工程由 17 个 skill 管辖。
 
 | 分组 | skill |
 |---|---|
@@ -23,7 +23,7 @@
 | 代码质量 | `code-style`、`naming`、`comments`、`implementation` |
 | 质量属性 | `concurrency`、`performance`、`testing-quality`、`debugging` |
 | 交付文档 | `documentation` |
-| 智能体工程 | `prompt-engineering`、`mcp-engineering` |
+| 智能体工程 | `prompt-authoring`、`prompt-review`、`mcp-engineering` |
 | Skill 工程 | `skill-authoring`、`skill-review` |
 
 每个 skill 的职责边界见其描述与正文。

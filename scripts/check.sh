@@ -336,8 +336,8 @@ for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
                  "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg"):
     if not (dsh_dir / relative).is_file():
         problems.append(f"DSH 包缺少 {relative}")
-if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 16:
-    problems.append("DSH 包 skill 数量不是 16")
+if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 17:
+    problems.append("DSH 包 skill 数量不是 17")
 if not (dsh_dir / "rules" / "global-agent-behavior-constraints.md").is_file():
     problems.append("DSH 包缺少 rules/global-agent-behavior-constraints.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq)):

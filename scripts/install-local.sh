@@ -149,7 +149,7 @@ for required in rules/global-agent-behavior-constraints.md hooks/hooks.json; do
 done
 [ -d "$PKG_DIR/skills" ] || die "包内缺少 skills"
 SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-[ "$SKILL_COUNT" = "16" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 16"
+[ "$SKILL_COUNT" = "17" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 17"
 
 cache_root() {
   printf '%s\n' "$1/plugins/cache/local/global-agent-behavior-constraints"
@@ -327,7 +327,7 @@ assert_installed() {
     [ -f "$dir/$required" ] || die "[$label] 缓存缺少 $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-  [ "$count" = "16" ] || die "[$label] 缓存 skill 数量为 $count，期望 16"
+  [ "$count" = "17" ] || die "[$label] 缓存 skill 数量为 $count，期望 17"
   return 0
 }
 
