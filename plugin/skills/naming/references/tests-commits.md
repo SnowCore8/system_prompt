@@ -12,7 +12,7 @@
 ## 提交
 
 - 提交标题必须遵循 Conventional Commits 1.0.0。
-- type 必须取本项目受控集合（`feat`、`fix`、`refactor`、`docs`、`test`、`chore`、`build`、`ci`、`style`、`revert`、`release`）。
+- type 必须取项目受控集合 `<type-set>`（如 `feat`、`fix`、`docs`、`test` 等，具体以项目约定为准）。
 - summary 必须使用祈使式且不超过 72 个字符。
 - 提交正文必须另起一段说明原因，**不得重复标题**。
 - 提交命名只裁定措辞。
