@@ -1,10 +1,10 @@
 本仓库采用双许可证，按文件类型划分：
 
 - 文档与规范正文：CC BY 4.0，全文见 LICENSE-CC-BY-4.0.txt。
-  适用包内 `rules/`、`skills/`、`docs/`、`commands/`、`locale/`、`icon.svg`、`README.md`、
+  适用真源与发布包内的 `rules/`、`skills/` 下的 Markdown 文档、`docs/`、`commands/`、`locale/`、`icon.svg`、`plugins/qoder/assets/`、`assets/`、`README.md`、
   `THIRD-PARTY-NOTICES.md` 与各插件说明类 Markdown。
 - 代码、脚本与配置：MIT，全文见 LICENSE-MIT.txt。
-  适用包内 `scripts/`、`plugins/*/hooks/`、`plugins/*/src/` 与各包清单及配置。
+  适用真源与发布包内的 `scripts/`、`shared/scripts/`、`skills/**/scripts/`、`plugins/*/hooks/`、`plugins/*/src/` 与各包清单及配置。
 
 
 Copyright (c) 2026 SnowCore8
