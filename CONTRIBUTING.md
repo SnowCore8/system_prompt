@@ -50,7 +50,7 @@
 ## 新增或改名 skill
 
 1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 与目录名一致。
-2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」组织：frontmatter 只留 `name` 与 `description`（按 UTF-8 计不超过 1024 字节），正文按 概述 → 何时使用 → 核心规则（末尾含 `### 验收`）→ 参考资料 组织；references 首段以 `**定位**：` 开头、末尾含 `## 验收`，无条文编号、无超过 80 字符的逐字重复、无历史措辞。
+2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」与 [docs/prompt-style.md](docs/prompt-style.md) 组织：frontmatter 只留 `name` 与 `description`，正文写用途与触发时机、指令、输入输出示例与边界情况；主文件不超过 500 行，详细材料放 `references/` 并用一级相对路径链接引用。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
 4. 全仓检索旧的 skill 数量（当前为 14）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugins/qoder/.qoder-plugin/plugin.json`、`package.json`、`plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
@@ -64,7 +64,7 @@
 - 重写规则、skill 或文档时删除被替代的旧规则、旧路径、旧计数与旧示例；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
 - 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原结构。
 - 相对链接指向存在的文件；不使用制表符，文件以单个换行结尾。
-- 规范文档遵循 [docs/prompt-style.md](docs/prompt-style.md) 的分层体例：定位、适用范围、规范要求与验收；README、术语表、内容地图与提示词台账按说明或索引体例书写，不强制定位或验收模板。
+- 组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md)；其它文档按各自读者与用途组织，不套用统一模板。
 
 ## 校验与打包
 
@@ -81,7 +81,7 @@ scripts/check.sh
 
 `scripts/check.sh` 覆盖：
 
-- 全局智能体行为约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 写法及 spec 体例契约。
+- 全局智能体行为约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 及组件官方格式契约。
 - hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
 - 零软链、组装与两端包清单及资源一致性。
@@ -109,4 +109,4 @@ scripts/check.sh
 
 - 变更交付前确认修改只落在真源与必要文档，未改动生成目录，提交按主题与跨侧边界拆分。
 - 交付前运行与改动范围相关的测试；跨模块、共享配置、依赖或构建系统变更时运行 `scripts/check.sh` 并通过；未运行项写明「未运行」并粘贴真实输出。
-- 新增、改名 skill 时确认 14 个计数、内容地图、台账、README 与测试断言已同步；规范文档通过 spec 体例契约测试。
+- 新增、改名 skill 时确认 14 个计数、内容地图、台账、README 与测试断言已同步；组件通过官方格式契约测试。

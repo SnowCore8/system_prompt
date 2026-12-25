@@ -11,7 +11,7 @@
 - 编码规则由 14 个 skill 唯一管辖；对应需求触发时必须加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
 - 两端保持一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆、保密与诚实红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
-- **skill、rules 与命令的元数据字段对齐官方公开文档，正文体例为本仓库约定**：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 加载字段按宿主官方文档（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 按宿主命令文档（Qoder 为 `name`、`description`）。正文体例见 [docs/prompt-style.md](docs/prompt-style.md)，不得把仓库体例写成官方标准，不引入项目私有编号、七节结构或其他变体。
+- **skill、rules 与命令的元数据字段对齐官方公开文档，正文按官方推荐写法组织**：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；Qoder rules 加载字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`，表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 按 Qoder 命令文档为 `name`、`description`。skill 正文按官方推荐结构写用途、指令、示例与边界情况，rules 与命令正文写为直接指令，不套用仓库模板；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)。
 
 ## 真源与入口
 
@@ -34,13 +34,12 @@
 
 ## skill 写法
 
-- 始终遵循 [docs/prompt-style.md](docs/prompt-style.md) 的仓库正文体例，并让 skill、rules 与命令的字段分别对齐官方公开文档；新写或改写 skill、rules 或命令均不改用其他体例。
+- 始终按 Agent Skills 规范与 Qoder 文档组织 skill，格式依据见 [docs/prompt-style.md](docs/prompt-style.md)；字段对齐官方公开文档，正文按官方推荐结构书写，不套用仓库自定模板。
 - skill 真源为 `skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 一致。
-- skill frontmatter 只保留 `name` 与 `description`；`description` 写明管辖范围与触发条件，包含「当……时必须加载本 skill」，按 UTF-8 计不超过 1024 字节；14 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
-- `SKILL.md` 按序组织：`# 标题` → 概述（`**定位**：` 写明读者、失败后果与成功判据）→ `## 何时使用` → `## 核心规则`（开头声明硬约束与软偏好标记方式，`###` 主题小节含 `### 示例` 与 `### 不确定性处理`，末尾为 `### 验收`）→ `## 工作流程`（可选）→ `## 参考资料`。
-- 规则一行一条祈使句或陈述句要点，禁止项与关键失败后果用粗体；不编条文号；硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；项目相关路径、命令与阈值写占位符或项目配置引用。
-- 每个 `SKILL.md` 至少含一个正例与一个反例或边界例；`references/` 文件自包含、无深链，首段以 `**定位**：` 开头并写明「面向」读者，末尾为 `## 验收`；同 skill 的正文与 references 之间不得有超过 80 字符的逐字重复段落，跨 skill 允许共享一句约定即可；同 skill 内可引用兄弟 references 文件。
-- 不写历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明）；迁移与回滚路径写在 CHANGELOG 与发布说明中。
+- skill frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 个小写字母、数字或连字符，与目录名一致；`description` 说明做什么与何时使用，1–1024 字符，14 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
+- `SKILL.md` 按官方推荐组织：用途与触发时机、指令（可分主题小节）、输入输出示例、常见边界情况；不强制固定章节名或节序；主文件不超过 500 行。
+- 详细材料放在 `references/` 并以一级相对路径链接引用；同 skill 内不复制正文规则，示例使用虚构数据；不写历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明），迁移与回滚路径写在 CHANGELOG 与发布说明中。
+- 规则正文用祈使句或陈述句要点；硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；项目相关路径、命令与阈值写占位符或项目配置引用。
 - 仓库共 14 个编码 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md) 与 [docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓检索旧的 skill 数量，更新所有硬编码断言与说明（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugins/qoder/.qoder-plugin/plugin.json`、`package.json`、`plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs` 等）。
 
 ## 与用户交互
@@ -59,7 +58,7 @@
 ## 约束与文档
 
 - 全局智能体行为约束以 UTF-8 字节计保持硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
-- 文档中的 skill 数量保持 14；相对链接指向存在的文件。规范文档遵循 [docs/prompt-style.md](docs/prompt-style.md) 的分层体例；README、插件与 npm 说明、术语表和派生索引不强制套用定位或验收模板。
+- 文档中的 skill 数量保持 14；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 说明、术语表和派生索引按各自读者书写。
 
 ## 校验与交付
 

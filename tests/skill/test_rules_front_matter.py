@@ -15,6 +15,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RULES = REPO / "rules" / "global-agent-behavior-constraints.md"
 FRONT_MATTER = REPO / "scripts" / "rules-front-matter"
+RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}
 
 
 def parse_front_matter(path: Path) -> dict[str, str]:
@@ -44,7 +45,8 @@ class RulesFrontMatterTest(unittest.TestCase):
 
     def test_qoder_front_matter(self) -> None:
         fields = parse_front_matter(FRONT_MATTER / "qoder.yml")
-        self.assertEqual(fields.get("name"), "global-agent-behavior-constraints")
+        self.assertNotIn("name", fields, "Qoder rules 文档未定义 name")
+        self.assertTrue(set(fields) <= RULE_FIELDS, "qoder.yml 含非官方字段")
         self.assertEqual(fields.get("trigger"), "always_on")
         self.assertEqual(fields.get("alwaysApply"), "true")
         self.assertTrue(fields.get("description"))
