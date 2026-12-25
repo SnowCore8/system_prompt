@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agent Skills 与 Qoder 的 skill 契约校验。
 
-校验 name、description 的 Qoder 官方约束，输入要求至边界处理的四段结构，SKILL.md 行数上限与 references 的一级相对链接。
+校验 name、description 的 Qoder 官方约束，输入要求至边界处理的四段结构，SKILL.md 行数上限与 references/scripts/assets 的一级相对链接。
 用标准库 unittest 编写：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
@@ -108,7 +108,11 @@ class SkillContractTest(unittest.TestCase):
             with self.subTest(skill=path.parent.name):
                 _, body = parse(path)
                 for target in LINK.findall(body):
-                    self.assertRegex(target, r"^references/[^/]+\.md$", "references 须用一级相对路径")
+                    self.assertRegex(
+                        target,
+                        r"^(?:references/[^/]+\.md|scripts/[^/]+|assets/[^/]+)$",
+                        "skill 资源须用一级相对路径",
+                    )
                     self.assertTrue((path.parent / target).is_file(), f"缺少引用文件 {target}")
 
     def test_all_reference_files_are_linked(self) -> None:

@@ -23,7 +23,7 @@
 
 | 路径 | 作用 |
 |---|---|
-| `plugin/` | 插件包真源：规则、14 个编码 skill、hooks、两端清单与发布资源 |
+| `plugin/` | 插件包真源：规则、16 个 skill、hooks、两端清单与发布资源 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
 | `docs/` | 仓库维护文档：内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
@@ -47,10 +47,10 @@
 
 ## 新增或改名 skill
 
-1. 在 `plugin/` 下的 skill 目录建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 与目录名一致。
-2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」与 [docs/prompt-style.md](docs/prompt-style.md) 组织：frontmatter 只留 `name` 与 `description`，正文写用途与触发时机、指令、输入输出示例与边界情况；主文件不超过 500 行，详细材料放 `references/` 并用一级相对路径链接引用。
+1. 在 `plugin/` 下的 skill 目录建立 `SKILL.md` 与必要的 `references/`、`scripts/`、`assets/`；frontmatter 的 `name` 与目录名一致。
+2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」与 [docs/prompt-style.md](docs/prompt-style.md) 组织：frontmatter 只留 `name` 与 `description`，正文按输入要求、执行步骤、输出格式、边界与错误处理四段组织；主文件不超过 500 行，详细材料放 `references/`，确定性校验放 `scripts/`，模板放 `assets/`，使用一级相对路径并写明读取条件。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-4. 全仓检索旧的 skill 数量（当前为 14）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与说明、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
+4. 全仓检索旧的 skill 数量（当前为 16）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与说明、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 
@@ -58,7 +58,7 @@
 
 - 根 README 与各包 README 的安装命令、包名、路径与平台差异与实际清单一致，不虚构命令或行为；根 README 不进入发布包。
 - **禁止废话文学**：文档不写空话、套话、同义反复与无信息量总结；**删除后不改变理解的内容不得保留**。
-- 文档提到的 skill 数量保持 14；全局智能体行为约束上限保持 128 KiB（131,072 字节）。
+- 文档提到的 skill 数量保持 16；全局智能体行为约束上限保持 128 KiB（131,072 字节）。
 - 重写规则、skill 或文档时删除被替代的旧规则、旧路径、旧计数与旧示例；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不让新旧内容并存，历史信息写入 CHANGELOG 或提交消息。
 - 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原结构。
 - 相对链接指向存在的文件；不使用制表符，文件以单个换行结尾。
@@ -79,7 +79,7 @@ scripts/check.sh
 
 `scripts/check.sh` 覆盖：
 
-- 全局智能体行为约束体积（≤128 KiB）、Markdown 严格校验与 14 个 skill 及组件官方格式契约。
+- 全局智能体行为约束体积（≤128 KiB）、Markdown 严格校验与 16 个 skill 及组件官方格式契约。
 - hooks/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
 - 零软链、组装与两端包清单及资源一致性。
@@ -103,4 +103,4 @@ scripts/check.sh
 - `.github/CODEOWNERS` 将全部路径指派给仓库所有者；PR 模板要求粘贴 `scripts/check.sh` 的真实输出与退出码。
 - 安全、凭据与不可逆操作变更须取得独立审查，结论不得由执行者自批；发布变更的授权以维护者显式打 tag 与推送、推送前 `scripts/check.sh` 通过为准，独立审查在可得时执行、不作为发布阻塞门禁。分支保护与发布授权见 [GOVERNANCE.md](GOVERNANCE.md)。
 - 交付前确认修改只落在真源与必要文档，未改动生成目录，提交按主题与跨侧边界拆分；跨模块、共享配置、依赖或构建系统变更时运行 `scripts/check.sh` 并通过，未运行项写明「未运行」并粘贴真实输出。
-- 新增、改名 skill 时确认 14 个计数、内容地图、台账、README 与测试断言已同步；组件通过官方格式契约测试。
+- 新增、改名 skill 时确认 16 个计数、内容地图、台账、README 与测试断言已同步；组件通过官方格式契约测试。

@@ -1,18 +1,18 @@
 # 内容地图
 
-14 个编码 skill 的职责边界与 references 索引。本表手工维护，规则与 skill 真源均在 `plugin/`；[AGENTS.md](../AGENTS.md) 只作为智能体项目指令。`tests/skill/test_derived_indexes.py` 校验本表与提示词台账列出全部 skill 名称。
+16 个 skill 的职责边界与资源索引。本表手工维护，规则与 skill 真源均在 `plugin/`；[AGENTS.md](../AGENTS.md) 只作为智能体项目指令。`tests/skill/test_derived_indexes.py` 校验本表与提示词台账列出全部 skill 名称。
 
 ## 内容层级
 
 | 层 | 内容 | 载体 |
 |---|---|---|
 | 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，以及表达与交互规则、编码约束总则 | `plugin/` 内的规则文件 |
-| 编码约束层 | 代码、接口、数据、测试、构建制品与文档的规则 | `plugin/` 内的 skill 目录 |
+| 编码约束层 | 代码、接口、数据、测试、构建制品与文档规则，以及 skill 工程规则 | `plugin/` 内的 skill 目录 |
 | 工程工具层 | hooks、组装、出包、校验与发布 | `plugin/`、`scripts/`、`.github/` |
 
-## 14 个编码 skill
+## 16 个 skill
 
-| skill | 编码约束范围 |
+| skill | 职责范围 |
 |---|---|
 | `api-data` | API 契约、资源与错误、分页与幂等、授权边界、schema 演进、数据保留 |
 | `architecture-design` | 模块边界、分层与依赖、数据流、框架选择、可测试性接缝、ADR |
@@ -27,6 +27,8 @@
 | `performance` | 性能目标、基准与剖析、常见瓶颈、优化纪律、缓存与索引取舍、复杂度分析 |
 | `project-structure` | 目录与包边界、导入图、公开入口、生成与第三方目录、结构检查 |
 | `prompt-engineering` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
+| `skill-authoring` | skill 选型、触发边界、渐进披露、references/scripts/assets、验证与插件集成 |
+| `skill-review` | skill 结构、触发、证据、脚本安全、跨 skill 冲突、插件集成与全量回读 |
 | `testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
-每个 skill 的 `SKILL.md` 给出输入要求、执行步骤、输出格式与边界处理，完整规则在各自 `references/`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并按改动范围运行相关校验；跨模块改动或交付前需要确认整体状态时运行 `scripts/check.sh`。
+每个 skill 的 `SKILL.md` 给出输入要求、执行步骤、输出格式与边界处理，详细材料与资源在各自 `references/`、`scripts/`、`assets/`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并按改动范围运行相关校验；跨模块改动或交付前需要确认整体状态时运行 `scripts/check.sh`。
