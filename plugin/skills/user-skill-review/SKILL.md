@@ -1,6 +1,6 @@
 ---
 name: user-skill-review
-description: 用于审查 Qoder skill 包质量。当需要检查 skill 结构、触发描述、渐进披露、证据与输出契约、脚本安全、跨 skill 冲突，或回读修改后的隐藏问题时使用；输出分级问题、证据与修复建议。不用于从零编写 skill、业务代码审查、运行时故障排查或通用提示词写法与审查（归 user-prompt-creator 与 user-prompt-review）。
+description: 用于审查 Qoder skill 包质量。当需要检查 skill 结构、触发描述、渐进披露、证据与输出契约、准入闸门、脚本安全、跨 skill 冲突，或回读修改后的隐藏问题时使用；输出准入结论、证据等级、分级问题与修复建议。不用于从零编写 skill、业务代码审查、运行时故障排查或通用提示词写法与审查（归 user-prompt-creator 与 user-prompt-review）。
 ---
 
 # Skill 审查
