@@ -1,0 +1,42 @@
+{
+  "name": "@snowcore8/global-agent-behavior-constraints-dsh",
+  "version": "10.4.0",
+  "description": "global-agent-behavior-constraints DSH bundle：全局智能体行为约束注入与十四个编码约束 skill。",
+  "type": "module",
+  "main": "plugins/dsh/src/index.js",
+  "exports": {
+    ".": "./plugins/dsh/src/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "plugins/dsh",
+    "skills",
+    "rules",
+    "locale",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "docs/preview.svg",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "LICENSE-CC-BY-4.0.txt",
+    "LICENSE-MIT.txt",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./plugins/dsh/cordis.patch.yml"
+    }
+  },
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SnowCore8/system_prompt.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  }
+}
