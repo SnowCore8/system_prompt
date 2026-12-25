@@ -19,7 +19,7 @@
 - 两端入口由 `scripts/assemble.sh` 从 `plugin/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二份真源。
 - 平台前置表头位于 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局智能体行为约束保持无头。
 - 发布包由 `scripts/materialize.sh` 从 `plugin/` 真源组装，不依赖也不提交软链。
-- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 目录整体）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同主题跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交，这两个提交属于同一逻辑单元；仓库侧内部同主题的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
+- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 目录整体）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同一逻辑单元的跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交；仓库侧内部同一逻辑单元的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
 
 ## 编码变更
 
@@ -68,6 +68,6 @@
 - 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
 - 组装校验：`scripts/assemble.sh --check`；修改 skill 或 rules 后运行 `--check`，`dev` 仅在需要项目级入口联调时手动运行。
 - 相关用例按改动范围选择：规则与 skill 改动运行 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 与 `scripts/assemble.sh --check`，Markdown 校验器改动运行 `tests/mdcheck`，hooks、DSH 提供者或脚本改动运行 `npm run --silent check:js`、对应的 `npm run --silent coverage:js` 或 `npm run --silent bench:hooks`；无需为每次修改重复运行全部用例。JS 工具链先运行 `npm ci`；安装已声明依赖与创建本地验证环境属于任务级预授权，直接执行，不等待批准。
-- **默认按主题拆分提交，无需询问**：每个逻辑单元完成并通过相关验证后立即提交，不等用户要求；一个提交只承载一个主题；同一主题的源码、测试与必要文档同批提交；任务执行中发现的功能缺陷修复随本任务同批提交，并在提交说明中写明缺陷与验证；跨主题改动分开提交。提交信息使用 `type(scope): short description`，空行后写明修改原因，发布提交按 [docs/release.md](docs/release.md) 的格式例外；不提交生成目录、缓存、构建产物或调试残留；推送仍需明确同意；跨侧拆分的两个连续提交直接完成，不等待批准。
+- **默认按逻辑单元拆分提交，无需许可，无需推送**：每个逻辑单元完成并通过相关验证后立即提交，不等用户要求；一个提交只承载一个逻辑单元；同一逻辑单元可以包含完成目标所需的源码、测试与必要文档；任务执行中发现的功能缺陷修复随本任务同批提交，并在提交说明中写明缺陷与验证；不同逻辑单元分开提交。提交信息使用 `type(scope): short description`，空行后写明修改原因，发布提交按 [docs/release.md](docs/release.md) 的格式例外；不提交生成目录、缓存、构建产物或调试残留；默认不推送，推送仍需明确同意；跨侧拆分的两个连续提交直接完成，不等待批准。
 - 发布、打 tag 与出包按 [docs/release.md](docs/release.md)，不自行发布；发布完成以 `release` 工作流成功为准。
 - 修改 skill 或 rules 后确认 skill 数量为 14、规则字节不超过 131072、`scripts/assemble.sh --check` 通过。
