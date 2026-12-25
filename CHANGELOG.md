@@ -2,6 +2,21 @@
 
 本文件记录本项目的可观察变更，按 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 组织；版本号遵循 [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html)。
 
+## [11.1.2] - 2026-12-25
+
+### 修复（11.1.2）
+
+- 修复 `implementation` 与 `debugging` 的触发边界；收窄 `documentation` 对 ADR 页面的职责，将 ADR 决策与模板规则归 `architecture-design`，并同步规则索引、提示词台账与内容地图。
+- 提升 skill 纯度：生成代码与第三方代码的编辑、格式化及 lint 排除规则统一归 `code-style`；将 `naming` 的 GitHub 命名细则移入 references，提交类型改用项目占位符；移除 `prompt-engineering` 示例中的仓库专用工具名。
+- 扩展 `skill-review` 审计脚本：增加根目录白名单、空目录、references 相对链接与 Markdown TODO/FIXME 检查；缺少参数时改为向 stderr 输出用法，并补充回归测试。
+- 修正 `implementation` 的异味示例证据与 `testing-quality` 的重复引用。
+
+### 迁移与回滚（11.1.2）
+
+- 迁移：无需修改包名、路径、hook 事件或 skill 数量；依赖 skill 描述、提交类型清单或审计脚本旧行为的下游索引与自动化按新版同步。
+- 回滚：回退到 11.1.1 并重新安装对应版本；已发布版本不复用版本号，修复以新的 patch 版本发布。
+- 已知问题：无。
+
 ## [11.1.1] - 2026-12-25
 
 ### 修复（11.1.1）
