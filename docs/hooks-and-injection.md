@@ -41,10 +41,10 @@
 `inject-clock.js` 按 DSH `time-context` 的读数与调度实现，输出三行文本：
 
 - 第一行 `Time sampled while preparing turn <turn>, step <step>: <时间戳>`；时间戳精确到秒，带数字偏移与 IANA 时区。
-- 第二行 `Browser time zone for this request: <zone>.` 后接 `Interpret otherwise-unqualified dates and times in this zone.`；Qoder 不提供浏览器时区，按本机时区解析为 `resolved`。
+- 第二行 `Browser time zone for this request: <zone>.` 后接 `Interpret otherwise-unqualified dates and times in this zone.`；`time.js` 另实现 `mixed` 与 `missing` 上下文分支供测试与复用（`missing` 输出 `unavailable` 文本），当前 Qoder hook 固定传入 `resolved`，DSH 不注入时间。
 - 第三行 `Elapsed since the preceding model-visible message: <耗时>` 或 `... step context: <耗时>`；step 1 以本轮用户消息（刚提交，即当前时刻）为基线，后续 step 以本轮上一次读数为基线，无基线时报告 `unavailable`。
 - 时区依次取有效的 `TZ`、Intl 系统时区、`/etc/timezone`，最后用 UTC 整点偏移兜底（见 `plugin/` 内的实现）。
 - 读数只在 `UserPromptSubmit`（新一轮的 step 1）与 `PreToolUse`（下一步）出现；工具结果事件不触发注入。
 - 同一会话两次读数默认至少相隔 600000 毫秒（10 分钟），`SE_TIME_REFRESH_MS` 可覆盖；设为 `0` 时每个合格步骤都注入。
 - Qoder 用 `QODER_PLUGIN_DATA` 按 session 保存 turn、step 与两次读数时间；无状态宿主不做节流。
-- 读数正文与 DSH 一致；`<system-reminder>` 外框由 DSH 宿主添加，Qoder 由 `additionalContext` 承载。
+- 读数正文采用与 DSH 同构的三行格式；`<system-reminder>` 外框由 DSH 宿主添加，Qoder 由 `additionalContext` 承载。

@@ -10,7 +10,7 @@
 - 发布到 npm 公共仓库、创建 Release 与推送 tag 都是不可逆操作：已发布的版本不能覆盖，已分发制品无法收回，只能靠弃用与新版本替代。
 - 打 tag、推送、npm publish 与创建 Release 前，必须取得用户或维护者的逐次明确同意。一个明确的发布目标同意覆盖该版本的 tag 推送以及随后 `release` 工作流中的 npm publish 与 Release 创建，不覆盖后续版本或其他环境。
 - 发布说明写明版本、变更范围、破坏性变更的迁移路径与受影响的使用者。
-- 版本清单与 CHANGELOG 分两次提交：版本清单属插件包侧，CHANGELOG 属仓库侧，不混在同一提交。
+- 版本清单与 CHANGELOG 分开提交：版本清单按跨侧边界拆为插件包侧在前、仓库侧收尾两个连续提交，CHANGELOG 属仓库侧另起提交。
 
 ## 版本规则
 
@@ -31,9 +31,9 @@
 
 ## 发布步骤
 
-1. 提交版本清单（五个文件，含锁文件）为 `release: <version>`；版本清单属插件包侧，不夹带 CHANGELOG。
+1. 提交版本清单：先提交插件包侧三份清单（`plugin/package.json`、`plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/npm/qoder/package.json`），再提交仓库侧根 `package.json` 与 `package-lock.json`；两个提交均不夹带 CHANGELOG。
 2. 提交 CHANGELOG 版本节为 `docs(changelog): <version>`；CHANGELOG 属仓库侧，与版本清单分开提交。
-3. 确认工作区干净，打注释 tag：`git tag -a v<version> -m "release <version>"`，并推送 `git push origin master --tags`；该推送触发 `release` 工作流。
+3. 确认工作区干净，打注释 tag：`git tag -a v<version> -m "release <version>"`，分别推送 `git push origin master` 与 `git push origin v<version>`；tag 推送触发 `release` 工作流。
 4. `release` 工作流按当前 `release.yml` 执行：
     - 重跑全量校验并校验 tag 与清单版本一致。
     - 用 `scripts/dist.sh --no-validate --require-tag` 构建两个 zip 与 `.sha256`；CI runner 没有 `qoderclicn`，本地发布前需补跑插件校验。
@@ -108,6 +108,4 @@ qoderclicn plugins install \
 - [ ] Release 附件包含 zip、`.sha256`、`plugin/` 内的第三方声明与 SPDX 3.0.1 SBOM
 - [ ] npm 包带 provenance，Release 附件带构建来源证明
 - [ ] `reproducible` 任务通过（跨时区重建一致）
-- [ ] 发布前核对发布检查单、版本清单、CHANGELOG 版本节与跨侧提交拆分，确认 `scripts/check.sh` 全部通过并留存输出
-- [ ] 发布后核对两个 zip、校验和、SPDX 3.0.1 SBOM、provenance 与 Release 说明，确认 `reproducible` 任务通过
 - [ ] 失败或回滚时记录失败步骤、处理动作与后续版本，确认未复用已发布版本号或移动已发布 tag
