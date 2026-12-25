@@ -10,8 +10,8 @@ usage() {
 `.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
 输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
 
-Qoder 包只放清单与 hook；两包都由 scripts/materialize.sh 从 plugin/ 下的 skills/、rules/ 与
-shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
+Qoder 包源包含清单、hooks、assets 与 README；两包都由 scripts/materialize.sh 从 plugin/ 下的
+skills/、rules/ 与 shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
 
 默认要求工作区干净；--allow-dirty 放行并在文件名加 -dirty。浅克隆直接拒绝。
 --require-tag 要求 HEAD 正好带有 v<version> 注释 tag，发布流水线用它出包。

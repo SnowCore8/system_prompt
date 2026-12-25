@@ -6,7 +6,7 @@ usage() {
   cat <<'EOF'
 用法: scripts/materialize.sh <qoder|dsh> <目标目录>
 
-Qoder 从 plugin/plugins/qoder 的清单与 hooks，加上 plugin/ 下的 skills/、rules/、shared/ 组装；
+Qoder 从 plugin/plugins/qoder 的清单、hooks、assets 与 README，加上 plugin/ 下的 skills/、rules/、shared/ 组装；
 DSH 从 plugin/package.json 与 plugin/plugins/dsh，加上 plugin/ 下的 skills/、rules/ 组装。
 目标目录必须是新路径；产物自包含、无软链，供本地校验或打包使用。
 EOF

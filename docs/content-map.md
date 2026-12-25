@@ -29,7 +29,7 @@
 | `user-prompt-creator` | 提示词结构、输出契约、示例、工具与检索指令、注入防线、常驻指令、评测与版本 |
 | `user-prompt-review` | 提示词审查、约束与输出契约核对、注入防线、常驻指令校验、评测证据与回归 |
 | `user-skill-creator` | skill 选型、触发边界、渐进披露、references/scripts/assets 与验证 |
-| `user-skill-review` | skill 结构、触发、证据、脚本安全与跨 skill 冲突审查 |
+| `user-skill-review` | skill 结构、触发、证据、准入闸门、证据等级、脚本安全与跨 skill 冲突审查 |
 | `user-testing-quality` | 测试层级、质量阈值、覆盖率、静态分析、环境对齐、不稳定测试处理 |
 
 每个 skill 的 `SKILL.md` 给出输入要求、执行步骤、输出格式与边界处理，详细材料与资源在各自 `references/`、`scripts/`、`assets/`；提示词台账见 [prompt-inventory.md](prompt-inventory.md)。新增或改名 skill 时同步更新本表，并按改动范围运行相关校验；跨模块改动或交付前需要确认整体状态时运行 `scripts/check.sh`。

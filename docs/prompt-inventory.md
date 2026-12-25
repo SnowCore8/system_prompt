@@ -19,7 +19,7 @@
 | `user-prompt-creator` | 创建、改写或维护运行时提示词、常驻指令、输出契约、few-shot、工具检索指令、注入防线及评测时；输出提示词、契约、示例与评测证据。不用于审查现有提示词（归 user-prompt-review）、普通文档写作、代码注释、业务实现或 skill 包结构、触发边界与资源组织（归 user-skill-creator 与 user-skill-review） |
 | `user-prompt-review` | 审查运行时提示词、常驻指令、输出契约、few-shot、工具检索指令、注入防线及评测，检查结构、约束冲突、不可信输入隔离、退化与回归证据时；输出分级问题、证据与修复建议。不用于从零编写或改写提示词（归 user-prompt-creator）、普通文档写作、代码注释、业务实现或 skill 包结构审查（归 user-skill-review） |
 | `user-skill-creator` | 新建或修改 skill、设计触发与排除边界、组织 SKILL.md 与 references/scripts/assets、拆分流程时；输出 skill 文件、触发用例与验证记录。不用于业务代码、工具集成开发、普通文档写作或通用提示词写法（归 user-prompt-creator） |
-| `user-skill-review` | 审查 skill 结构、触发描述、渐进披露、证据与输出契约、脚本安全或跨 skill 冲突，或回读修改后的隐藏问题时；输出分级问题、证据与修复建议。不用于从零编写 skill、业务代码审查、运行时故障排查或通用提示词写法与审查（归 user-prompt-creator 与 user-prompt-review） |
+| `user-skill-review` | 审查 skill 结构、触发描述、渐进披露、证据与输出契约、准入闸门、脚本安全或跨 skill 冲突，或回读修改后的隐藏问题时；输出准入结论、证据等级、分级问题与修复建议。不用于从零编写 skill、业务代码审查、运行时故障排查或通用提示词写法与审查（归 user-prompt-creator 与 user-prompt-review） |
 | `user-testing-quality` | 设计测试层级、质量阈值、覆盖率、静态分析、本地 CI 对齐或处理不稳定测试时；输出测试方案、阈值与验证范围。不用于 API 契约设计、代码异味重构或缺陷根因诊断 |
 
 修改 skill 的 description 或正文时同步更新本表，并运行相关测试；仅在跨模块、共享配置、依赖或构建系统变更，或交付前需要确认整体状态时运行 `scripts/check.sh`。
