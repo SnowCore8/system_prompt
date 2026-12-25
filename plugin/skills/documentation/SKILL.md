@@ -1,11 +1,11 @@
 ---
 name: documentation
-description: 用于编写、重构或同步 README、ADR、教程、操作指南、运行手册、变更记录与文档站。当需要确定事实权威归属、随代码或 schema 更新文档、校验链接与示例，或归档过时页面时使用；输出页面变更与验证结果。不用于源码注释、API 契约细节或日志文案。
+description: 用于编写、重构或同步 README、设计文档、教程、操作指南、运行手册、变更记录与文档站。当需要确定事实权威归属、维护 ADR 与设计文档的存放和互引、随代码或 schema 更新文档、校验链接与示例，或归档过时页面时使用；输出页面变更与验证结果。不用于源码注释、API 契约细节、日志文案或 ADR 决策与模板规则（归 architecture-design）。
 ---
 
 # 文档
 
-README、ADR、教程、操作指南、运行手册、变更记录与文档站的写法、事实归属与同步校验。每个页面必须写明服务哪位读者、回答什么问题；结果、决定或下一步放在开头数行，背景放在其后。每项事实只设一个权威页面；面向客户的页面与内部笔记必须分开存放并标注受众；指南与参考页只描述当前行为。源码注释与 docstring 归 `comments`，API 契约内容归 `api-data`；完整分工见全局智能体行为约束的 skill 索引，效力顺序依全局智能体行为约束。法律披露模板、文档站生成器约束与公司强制政策优先；既有目录、模板与工具链必须首先阅读再裁定，并在本 skill 未规定处补充。
+README、设计文档、教程、操作指南、运行手册、变更记录与文档站的写法、事实归属与同步校验，以及 ADR 与设计文档页面的存放、互引与归档。每个页面必须写明服务哪位读者、回答什么问题；结果、决定或下一步放在开头数行，背景放在其后。每项事实只设一个权威页面；面向客户的页面与内部笔记必须分开存放并标注受众；指南与参考页只描述当前行为。源码注释与 docstring 归 `comments`，API 契约内容归 `api-data`，ADR 决策内容、模板与编写时机归 `architecture-design`；完整分工见全局智能体行为约束的 skill 索引，效力顺序依全局智能体行为约束。法律披露模板、文档站生成器约束与公司强制政策优先；既有目录、模板与工具链必须首先阅读再裁定，并在本 skill 未规定处补充。
 
 ## 输入要求
 
@@ -15,7 +15,7 @@ README、ADR、教程、操作指南、运行手册、变更记录与文档站�
 
 ## 执行步骤
 
-1. 判定页面类型与权威归属，检索现有页面、相对链接与引用，确定需要更新、迁移或归档的范围；不得把同一事实补写到第二个页面。写或重构 README 与入口页面时读取 [references/readme.md](references/readme.md)；写 ADR 与设计文档时读取 [references/adr.md](references/adr.md)。
+1. 判定页面类型与权威归属，检索现有页面、相对链接与引用，确定需要更新、迁移或归档的范围；不得把同一事实补写到第二个页面。写或重构 README 与入口页面时读取 [references/readme.md](references/readme.md)；写或重构设计文档，或维护 ADR 与设计文档页面的存放、互引与归档时读取 [references/adr.md](references/adr.md)。
 2. 按模板或必需章节编写或修订内容：新页面从该文档类型的章节模板开始，必需章节按文档类型定义；不适用的必需章节写明理由后省略，不得静默留空或删除；文档优先写受支持的路径；指南、操作说明、教程或参考页读取 [references/tutorials.md](references/tutorials.md)。
 3. 随代码、schema 或 UI 变更同步事实；文档改动必须与对应行为改动同批提交，审查与发布按项目现有流程进行，可以不同批；破坏性变更的迁移指南必须随对应版本交付。运行手册、变更记录、发布说明与迁移指南读取 [references/runbooks-changelog.md](references/runbooks-changelog.md)。
 4. 保持内容高信号：结果、决定或下一步放在开头；禁止废话文学，删除空话、套话、同义反复与无信息量总结，删除后不改变理解的内容不得保留；每项事实只保留一个权威页面；版本化、跨平台或分受众内容必须写明适用版本、平台与受众；项目有负责人机制时为主要页面登记负责人与审查触发条件。
@@ -41,7 +41,7 @@ README、ADR、教程、操作指南、运行手册、变更记录与文档站�
 ## 参考资料
 
 - [references/readme.md](references/readme.md)：写或重构 README 与其他入口页面时阅读。
-- [references/adr.md](references/adr.md)：写或重构 ADR 与设计文档时阅读。
+- [references/adr.md](references/adr.md)：写或重构设计文档，或维护 ADR 与设计文档页面的存放、互引与归档时阅读。
 - [references/tutorials.md](references/tutorials.md)：写教程、操作指南、参考页或解释页时阅读。
 - [references/runbooks-changelog.md](references/runbooks-changelog.md)：写运行手册、变更记录、发布说明或迁移指南时阅读。
 - [references/doc-site.md](references/doc-site.md)：维护文档站、同步文档事实或校验链接时阅读。
