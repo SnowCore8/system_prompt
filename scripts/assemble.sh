@@ -72,6 +72,7 @@ assemble_qoder_local() {
 check_assembly() {
   local root="$1" expected actual dir name front
   expected="$(find "$PLUGIN_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+  [ "$expected" -eq 17 ] || { echo "源 skill 数量 $expected，期望 17" >&2; exit 1; }
   actual="$(find "$root/.dsh/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   [ "$actual" -eq "$expected" ] || { echo "组装后 skill 数量 $actual，期望 $expected" >&2; exit 1; }
   if [ -n "$(find "$root/.dsh" "$root/.qoder" -type l -print -quit)" ]; then

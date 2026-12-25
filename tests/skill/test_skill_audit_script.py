@@ -100,6 +100,20 @@ class SkillAuditScriptTest(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertIn("frontmatter", data["skills"][0]["errors"][0])
 
+    def test_line_count_excludes_trailing_newline(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = write_skill(
+                Path(tmp),
+                "demo-skill",
+                VALID_DESCRIPTION,
+                VALID_BODY,
+                {"references/guide.md": "# 指南\n"},
+            )
+            expected = len((skill / "SKILL.md").read_text(encoding="utf-8").splitlines())
+            code, data = self.run_audit(str(skill))
+            self.assertEqual(code, 0, data)
+            self.assertEqual(data["skills"][0]["stats"]["lines"], expected)
+
     def test_detects_symlinks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

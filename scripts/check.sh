@@ -144,7 +144,7 @@ echo "== 覆盖率 =="
 cov_cfg="$(mktemp)"
 printf '[run]\nbranch = true\nparallel = true\nsource = %s/scripts/mdcheck\ndata_file = %s/.coverage\ndisable_warnings = no-data-collected\n' \
   "$REPO_ROOT" "$REPO_ROOT" > "$cov_cfg"
-COVERAGE_PROCESS_START="$cov_cfg" python3 -B -m coverage run --rcfile="$cov_cfg" -m unittest discover -s tests/mdcheck -p 'test_*.py' || fail "覆盖率 skill 测试"
+COVERAGE_PROCESS_START="$cov_cfg" python3 -B -m coverage run --rcfile="$cov_cfg" -m unittest discover -s tests/mdcheck -p 'test_*.py' || fail "覆盖率 mdcheck 测试"
 python3 -m coverage combine --rcfile="$cov_cfg" >/dev/null 2>&1 || fail "覆盖率合并"
 python3 -m coverage report --rcfile="$cov_cfg" --fail-under=90 || fail "覆盖率低于 90%"
 rm -f "$cov_cfg" .coverage .coverage.*
@@ -163,7 +163,7 @@ if git grep -n -I -E '-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----' -- \
   '*.py' '*.sh' '*.json' '*.yml' '*.yaml' '*.mjs' '*.js' '*.md' '*.txt' >/dev/null 2>&1; then
   fail "疑似私钥内容已入库"
 fi
-sensitive_tracked="$(git ls-files | grep -E '(^|/)\.env($|\.)|(^|/)(credentials|secret)\.[^/]+$|\.(pem|key|p12|pfx|sql|sqlite|sqlite3|db|dump)$' | grep -vE '(^|/)\.env\.example$' || true)"
+sensitive_tracked="$(git ls-files | grep -E '(^|/)\.env($|\.)|(^|/)(credentials|secret)\.[^/]+$|\.(pem|key|p12|pfx|sql|sqlite|sqlite3|db|dump)$|\.secret$' | grep -vE '(^|/)\.env\.example$' || true)"
 if [ -n "$sensitive_tracked" ]; then
   printf '%s\n' "$sensitive_tracked" >&2
   fail "版本库跟踪了敏感文件"
@@ -224,7 +224,7 @@ for relative in version_files:
         versions["manifest:package-lock-root"] = lock_root.get("version")
 for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
-        problems.append(f"{name} manifest 版本不是 SemVer")
+        problems.append(f"{name} manifest 版本不是 X.Y.Z")
 if len(set(versions.values())) != 1:
     problems.append(f"发布包版本不一致: {versions}")
 for path in qdir.rglob("*"):

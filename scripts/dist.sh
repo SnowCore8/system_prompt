@@ -7,7 +7,7 @@ usage() {
 用法: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
 
 两个包分别是 plugin/plugins/qoder 与 plugin/plugins/dsh，版本以各自清单为准：
-`.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
+`.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（X.Y.Z），
 输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
 
 Qoder 包源包含清单、hooks、assets 与 README；两包都由 scripts/materialize.sh 从 plugin/ 下的
@@ -84,7 +84,7 @@ paths = {
 versions = {name: json.loads(path.read_text(encoding="utf-8")).get("version") for name, path in paths.items()}
 for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
-        sys.exit(f"{name} 的 version 不是 SemVer: {version!r}")
+        sys.exit(f"{name} 的 version 不是 X.Y.Z: {version!r}")
 if len(set(versions.values())) != 1:
     sys.exit(f"版本不一致: {versions}")
 print(next(iter(versions.values())))

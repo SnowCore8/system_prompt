@@ -122,7 +122,7 @@ def find_unclosed_inline_html(doc: Doc) -> list[tuple[int, str]]:
     未知标签不在已知标签表里，都不会被误报。
     """
     skip = doc.code_lines | doc.html_lines
-    open_tags: dict[str, int] = {}
+    open_tags: dict[str, list[int]] = {}
     for token in doc.tokens:
         if token.type != "inline" or not token.map:
             continue
@@ -141,10 +141,14 @@ def find_unclosed_inline_html(doc: Doc) -> list[tuple[int, str]]:
                 if name not in HTML_PAIRED_TAGS:
                     continue
                 if closing:
-                    open_tags.pop(name, None)
+                    stack = open_tags.get(name)
+                    if stack:
+                        stack.pop()
+                        if not stack:
+                            open_tags.pop(name, None)
                 else:
-                    open_tags.setdefault(name, line)
-    return [(line, name) for name, line in open_tags.items()]
+                    open_tags.setdefault(name, []).append(line)
+    return [(line, name) for name, lines in open_tags.items() for line in lines]
 
 
 def check_anchors(doc: Doc) -> list[Finding]:

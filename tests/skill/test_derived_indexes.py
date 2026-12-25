@@ -17,7 +17,7 @@ INDEXES = (
     REPO / "docs" / "prompt-inventory.md",
     REPO / "docs" / "content-map.md",
 )
-REFERENCE = re.compile(r"`([a-z][a-z0-9-]*)`")
+INDEX_ROW = re.compile(r"^\| `([a-z][a-z0-9-]*)` \|", re.M)
 
 
 def skill_names() -> set[str]:
@@ -25,13 +25,12 @@ def skill_names() -> set[str]:
 
 
 class DerivedIndexTest(unittest.TestCase):
-    def test_every_skill_is_listed(self) -> None:
+    def test_indexes_match_skills_exactly(self) -> None:
         names = skill_names()
         for path in INDEXES:
             with self.subTest(index=path.name):
-                listed = set(REFERENCE.findall(path.read_text(encoding="utf-8")))
-                missing = sorted(names - listed)
-                self.assertEqual(missing, [], f"{path.name} 未列出这些 skill")
+                listed = set(INDEX_ROW.findall(path.read_text(encoding="utf-8")))
+                self.assertEqual(listed, names, f"{path.name} 的 skill 列表与目录不一致")
 
 
 if __name__ == "__main__":

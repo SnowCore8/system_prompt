@@ -2,7 +2,7 @@
 """check.py 的自测用例。
 
 用标准库 unittest 编写：
-    python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
+    python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'
 """
 
 from __future__ import annotations
@@ -499,6 +499,9 @@ class InlineHtmlTest(unittest.TestCase):
 
     def test_uppercase_tag_paired(self):
         self.assertNotIn("MD-INLINE-HTML", rules_of("# 标题\n\n<DIV>x</div>\n"))
+
+    def test_nested_same_name_unclosed_outer(self):
+        self.assertIn("MD-INLINE-HTML", rules_of("# 标题\n\n<span><span>文本</span>\n"))
 
 
 class HtmlBlockTest(unittest.TestCase):
@@ -1125,12 +1128,12 @@ class TableHeaderEmptyTest(unittest.TestCase):
         self.assertNotIn("MD-TABLE-HEADER-EMPTY", rules_of(text))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TableLinkRegressionTest(unittest.TestCase):
     def test_link_inside_table_row_is_not_broken(self):
         text = "# t\n\n| 步骤 | 动作 |\n|---|---|\n| 发布 | 按 [x.md](x.md) 走发布门 |\n"
         findings = all_findings(text)
         self.assertEqual([f.rule for f in findings if f.rule == "MD-LINK-SYNTAX"], [])
+
+
+if __name__ == "__main__":
+    unittest.main()

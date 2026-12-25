@@ -98,7 +98,9 @@ describe('time 文本格式', () => {
     const saved = process.env.TZ;
     process.env.TZ = 'Invalid/Zone';
     try {
-      assert.ok(timezoneName(now));
+      const zone = timezoneName(now);
+      assert.notEqual(zone, 'Invalid/Zone');
+      assert.ok(new Intl.DateTimeFormat('en-US', { timeZone: zone }).format(now));
     } finally {
       if (saved === undefined) {
         delete process.env.TZ;

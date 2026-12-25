@@ -48,20 +48,17 @@ test('hooks 对畸形输入静默且退出码为 0', () => {
   for (const hook of HOOKS) {
     for (let i = 0; i < ITERATIONS; i += 1) {
       const payload = randomPayload();
+      const env = { ...process.env, QODER_PLUGIN_ROOT: PLUGIN };
+      delete env.QODER_CLI;
+      delete env.QODERCN_CLI;
       const result = spawnSync(process.execPath, [join(SCRIPTS, hook)], {
         input: payload,
         encoding: 'utf8',
-        env: { ...process.env, QODER_PLUGIN_ROOT: PLUGIN },
+        env,
       });
       assert.equal(result.status, 0, `${hook} 收到畸形输入后退出码非 0`);
-      if (result.stdout?.trim()) {
-        const parsed = JSON.parse(result.stdout);
-        assert.equal(typeof parsed, 'object');
-        if (parsed?.hookSpecificOutput) {
-          assert.equal(typeof parsed.hookSpecificOutput.hookEventName, 'string');
-          assert.equal(typeof parsed.hookSpecificOutput.additionalContext, 'string');
-        }
-      }
+      assert.equal(result.stdout, '', `${hook} 收到畸形输入后不应输出 stdout`);
+      assert.equal(result.stderr, '', `${hook} 收到畸形输入后不应输出 stderr`);
     }
   }
 });
