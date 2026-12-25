@@ -6,15 +6,15 @@ import { dirname, join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { isMain } from '../../shared/scripts/lib/hook.js';
-import { createClockState } from '../../shared/scripts/lib/state.js';
+import { isMain } from '../../plugin/shared/scripts/lib/hook.js';
+import { createClockState } from '../../plugin/shared/scripts/lib/state.js';
 import {
   formatClockText,
   formatDuration,
   formatTimestamp,
   renderBrowserTimeZone,
   timezoneName,
-} from '../../shared/scripts/lib/time.js';
+} from '../../plugin/shared/scripts/lib/time.js';
 
 /** 计算测试用 sha256 摘要。 */
 function sha256(data) {

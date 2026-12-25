@@ -28,7 +28,7 @@
   },
   "overrides": [
     {
-      "includes": ["plugins/dsh/**", "tests/dsh/**"],
+      "includes": ["plugin/plugins/dsh/**", "tests/dsh/**"],
       "javascript": {
         "formatter": {
           "semicolons": "asNeeded"

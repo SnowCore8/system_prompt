@@ -11,11 +11,12 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 export const REPO = join(HERE, '..', '..');
-export const SCRIPTS = join(REPO, 'shared', 'scripts');
+export const PLUGIN = join(REPO, 'plugin');
+export const SCRIPTS = join(PLUGIN, 'shared', 'scripts');
 export const CONSTRAINTS_HOOK = join(SCRIPTS, 'inject-constraints.js');
 export const CLOCK_HOOK = join(SCRIPTS, 'inject-clock.js');
-export const HOOKS_QODER = join(REPO, 'plugins', 'qoder', 'hooks', 'hooks.json');
-export const MANIFEST_QODER = join(REPO, 'plugins', 'qoder', '.qoder-plugin', 'plugin.json');
+export const HOOKS_QODER = join(PLUGIN, 'plugins', 'qoder', 'hooks', 'hooks.json');
+export const MANIFEST_QODER = join(PLUGIN, 'plugins', 'qoder', '.qoder-plugin', 'plugin.json');
 
 // 子进程环境里必须隔离的宿主变量，避免测试机上的 Qoder 配置影响断言
 const ISOLATED_ENVS = [

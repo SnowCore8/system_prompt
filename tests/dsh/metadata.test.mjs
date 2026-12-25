@@ -20,7 +20,7 @@ async function readText(relative) {
 }
 
 test('manifest exports and ships the display resources', async () => {
-  const manifest = await readJson('package.json')
+  const manifest = await readJson('plugin/package.json')
   assert.equal(manifest.name, '@snowcore8/global-agent-behavior-constraints-dsh')
   assert.deepEqual(manifest.dsh, { bundle: { patch: './plugins/dsh/cordis.patch.yml' } })
   assert.equal(manifest.engines?.dsh, undefined)
@@ -40,13 +40,17 @@ test('manifest exports and ships the display resources', async () => {
   ]) {
     assert.ok(manifest.files.includes(required))
   }
-  for (const relative of ['plugins/dsh/src/index.js', 'plugins/dsh/cordis.patch.yml', 'icon.svg']) {
+  for (const relative of [
+    'plugin/plugins/dsh/src/index.js',
+    'plugin/plugins/dsh/cordis.patch.yml',
+    'plugin/icon.svg',
+  ]) {
     assert.ok((await stat(resolve(relative))).isFile())
   }
 })
 
 test('qoder manifest declares the renamed plugin identity', async () => {
-  const manifest = await readJson('plugins/qoder/.qoder-plugin/plugin.json')
+  const manifest = await readJson('plugin/plugins/qoder/.qoder-plugin/plugin.json')
   assert.equal(manifest.name, 'global-agent-behavior-constraints')
   assert.equal(manifest.displayName, '全局智能体行为约束')
 })
@@ -54,20 +58,20 @@ test('qoder manifest declares the renamed plugin identity', async () => {
 test('locales declare display text and localized detail documents', async () => {
   const details = { en: 'docs/DETAIL.md', zh: 'docs/DETAIL.zh.md' }
   for (const language of Object.keys(details)) {
-    const locale = await readJson(`locale/${language}.json`)
+    const locale = await readJson(`plugin/locale/${language}.json`)
     assert.ok(locale.meta.title.trim().length > 0)
     assert.ok(locale.meta.description.trim().length > 0)
     assert.equal(locale.meta.detail, details[language])
-    const document = (await readText(details[language])).trim()
+    const document = (await readText(`plugin/${details[language]}`)).trim()
     assert.ok(!document.includes('\n'))
     assert.ok(document.startsWith('!['))
     assert.ok(document.endsWith('](preview.svg)'))
-    assert.ok((await stat(resolve('docs/preview.svg'))).isFile())
+    assert.ok((await stat(resolve('plugin/docs/preview.svg'))).isFile())
   }
 })
 
 test('icon is a self-contained 36px SVG within the metadata limit', async () => {
-  const bytes = await readFile(resolve('icon.svg'))
+  const bytes = await readFile(resolve('plugin/icon.svg'))
   assert.ok(bytes.length <= 256 * 1024)
   const svg = bytes.toString('utf8')
   assert.match(svg, /^<svg width="36" height="36" viewBox="0 0 36 36"/u)
@@ -75,7 +79,7 @@ test('icon is a self-contained 36px SVG within the metadata limit', async () => 
 })
 
 test('preview is a self-contained 640x300 feature image', async () => {
-  const svg = await readText('docs/preview.svg')
+  const svg = await readText('plugin/docs/preview.svg')
   assert.match(svg, /^<svg width="640" height="300" viewBox="0 0 640 300"/u)
   for (const marker of FORBIDDEN_SVG) assert.ok(!svg.includes(marker))
 })

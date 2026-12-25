@@ -9,13 +9,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SCRIPT = join(REPO, 'shared', 'scripts', 'inject-constraints.js');
+const PLUGIN = join(REPO, 'plugin');
+const SCRIPT = join(PLUGIN, 'shared', 'scripts', 'inject-constraints.js');
 const BUDGET_MS = 500;
 const ITERATIONS = 20;
 const PAYLOAD = JSON.stringify({ hook_event_name: 'UserPromptSubmit' });
 
 const home = mkdtempSync(join(tmpdir(), 'hook-bench-'));
-const env = { ...process.env, HOME: home, USERPROFILE: home, QODER_PLUGIN_ROOT: REPO };
+const env = { ...process.env, HOME: home, USERPROFILE: home, QODER_PLUGIN_ROOT: PLUGIN };
 for (const name of ['QODER_PLUGIN_DATA', 'QODERCN_CONFIG_DIR', 'QODER_CONFIG_DIR', 'QODER_PROJECT_DIR'])
   delete env[name];
 

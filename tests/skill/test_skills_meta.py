@@ -13,7 +13,8 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SKILLS = REPO / "skills"
+PLUGIN = REPO / "plugin"
+SKILLS = PLUGIN / "skills"
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 MAX_NAME = 64

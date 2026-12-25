@@ -14,11 +14,12 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "rules" / "global-agent-behavior-constraints.md"
+PLUGIN = REPO / "plugin"
+RULES = PLUGIN / "rules" / "global-agent-behavior-constraints.md"
 QODER = REPO / "scripts" / "rules-front-matter" / "qoder.yml"
-COMMAND = REPO / "shared" / "commands" / "constraints-check.md"
-SKILLS = sorted((REPO / "skills").glob("*/SKILL.md"))
-REFERENCES = sorted((REPO / "skills").glob("*/references/*.md"))
+COMMAND = PLUGIN / "shared" / "commands" / "constraints-check.md"
+SKILLS = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
+REFERENCES = sorted((PLUGIN / "skills").glob("*/references/*.md"))
 RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}
 COMMAND_FIELDS = {"name", "description"}
 LEGACY_HEADINGS = (
@@ -34,9 +35,9 @@ LEGACY_HEADINGS = (
 )
 EXTERNAL_FORMAT = {
     "CHANGELOG.md",
-    "THIRD-PARTY-NOTICES.md",
-    "docs/DETAIL.md",
-    "docs/DETAIL.zh.md",
+    "plugin/THIRD-PARTY-NOTICES.md",
+    "plugin/docs/DETAIL.md",
+    "plugin/docs/DETAIL.zh.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 }
 SKIP_DIRS = {".git", ".venv", "node_modules", ".dsh", ".qoder"}

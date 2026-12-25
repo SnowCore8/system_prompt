@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "rules" / "global-agent-behavior-constraints.md"
+RULES = REPO / "plugin" / "rules" / "global-agent-behavior-constraints.md"
 FRONT_MATTER = REPO / "scripts" / "rules-front-matter"
 RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}
 

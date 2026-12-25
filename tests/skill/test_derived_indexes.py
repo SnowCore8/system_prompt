@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SKILLS = REPO / "skills"
+SKILLS = REPO / "plugin" / "skills"
 INDEXES = (
     REPO / "docs" / "prompt-inventory.md",
     REPO / "docs" / "content-map.md",

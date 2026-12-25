@@ -29,7 +29,7 @@ credentials.*
 .dsh/skills/
 .qoder/rules/
 .qoder/skills/
-plugins/qoder/commands/
-plugins/qoder/rules/
-plugins/qoder/scripts/
-plugins/qoder/skills/
+plugin/plugins/qoder/commands/
+plugin/plugins/qoder/rules/
+plugin/plugins/qoder/scripts/
+plugin/plugins/qoder/skills/

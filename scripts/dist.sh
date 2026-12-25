@@ -10,7 +10,7 @@ usage() {
 `.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
 输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
 
-Qoder 包只放清单与 hook；两包都由 scripts/materialize.sh 从顶层 skills/、rules/ 与
+Qoder 包只放清单与 hook；两包都由 scripts/materialize.sh 从 plugin/ 下的 skills/、rules/ 与
 shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
 
 默认要求工作区干净；--allow-dirty 放行并在文件名加 -dirty。浅克隆直接拒绝。
@@ -45,9 +45,10 @@ while [ -L "$SCRIPT_SOURCE" ]; do
   esac
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
+PLUGIN_ROOT="$REPO_ROOT/plugin"
 cd "$REPO_ROOT"
-if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
-  echo "仓库根目录无效: $REPO_ROOT" >&2
+if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
+  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
   exit 1
 fi
 
@@ -78,7 +79,7 @@ manifest_paths = json.loads(
 paths = {
     relative: root / relative
     for relative in manifest_paths
-    if relative != "package-lock.json" and not relative.startswith("npm/")
+    if relative != "package-lock.json" and not relative.startswith("plugin/npm/")
 }
 versions = {name: json.loads(path.read_text(encoding="utf-8")).get("version") for name, path in paths.items()}
 for name, version in versions.items():

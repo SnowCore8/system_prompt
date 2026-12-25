@@ -8,7 +8,7 @@ usage() {
 
 dev     生成 .dsh/skills、.qoder/rules、.qoder/skills；
         这些目录被 .gitignore 忽略，不提交。
-qoder   生成 plugins/qoder 的 skills/rules/commands/scripts，供 Qoder 本地市场使用；
+qoder   生成 plugin/plugins/qoder 的 skills/rules/commands/scripts，供 Qoder 本地市场使用；
         生成目录被 .gitignore 忽略，不提交。
 --check 在临时目录组装并校验 14 个 skill、Qoder rules 入口与零软链，不改工作区。
 EOF
@@ -24,17 +24,18 @@ while [ -L "$SCRIPT_SOURCE" ]; do
   esac
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
+PLUGIN_ROOT="$REPO_ROOT/plugin"
 MODE="${1:-dev}"
 
-if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
-  echo "仓库根目录无效: $REPO_ROOT" >&2
+if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
+  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
   exit 1
 fi
 
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$REPO_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
+    "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
 }
 
 check_rules_entry() {
@@ -44,33 +45,33 @@ check_rules_entry() {
   expected="$(cat "$snippet")"
   actual="$(head -n "$lines" "$file")"
   [ "$actual" = "$expected" ] || { echo "$file 缺少 $platform front matter" >&2; exit 1; }
-  expected="$(cat "$REPO_ROOT/rules/global-agent-behavior-constraints.md")"
+  expected="$(cat "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md")"
   body="$(tail -n +$((lines + 1)) "$file")"
-  [ "$body" = "$expected" ] || { echo "$file 正文与 rules/global-agent-behavior-constraints.md 不一致" >&2; exit 1; }
+  [ "$body" = "$expected" ] || { echo "$file 正文与 plugin/rules/global-agent-behavior-constraints.md 不一致" >&2; exit 1; }
 }
 
 assemble_into() {
   local root="$1"
   rm -rf "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
   mkdir -p "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
-  cp -a "$REPO_ROOT/skills/." "$root/.dsh/skills/"
-  cp -a "$REPO_ROOT/skills/." "$root/.qoder/skills/"
+  cp -a "$PLUGIN_ROOT/skills/." "$root/.dsh/skills/"
+  cp -a "$PLUGIN_ROOT/skills/." "$root/.qoder/skills/"
   write_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
 }
 
 assemble_qoder_local() {
-  local pkg="$REPO_ROOT/plugins/qoder"
+  local pkg="$PLUGIN_ROOT/plugins/qoder"
   rm -rf "$pkg/skills" "$pkg/rules" "$pkg/commands" "$pkg/scripts"
-  cp -a "$REPO_ROOT/skills" "$pkg/skills"
+  cp -a "$PLUGIN_ROOT/skills" "$pkg/skills"
   mkdir -p "$pkg/rules"
   write_rules_entry qoder "$pkg/rules/global-agent-behavior-constraints.md"
-  cp -a "$REPO_ROOT/shared/commands" "$pkg/commands"
-  cp -a "$REPO_ROOT/shared/scripts" "$pkg/scripts"
+  cp -a "$PLUGIN_ROOT/shared/commands" "$pkg/commands"
+  cp -a "$PLUGIN_ROOT/shared/scripts" "$pkg/scripts"
 }
 
 check_assembly() {
   local root="$1" expected actual dir name front
-  expected="$(find "$REPO_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+  expected="$(find "$PLUGIN_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   actual="$(find "$root/.dsh/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   [ "$actual" -eq "$expected" ] || { echo "组装后 skill 数量 $actual，期望 $expected" >&2; exit 1; }
   if [ -n "$(find "$root/.dsh" "$root/.qoder" -type l -print -quit)" ]; then
@@ -96,7 +97,7 @@ case "$MODE" in
     ;;
   qoder)
     assemble_qoder_local
-    echo "Qoder 本地市场包已生成：plugins/qoder（生成目录不提交）"
+    echo "Qoder 本地市场包已生成：plugin/plugins/qoder（生成目录不提交）"
     ;;
   --check)
     tmp="$(mktemp -d)"

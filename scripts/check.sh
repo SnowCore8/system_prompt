@@ -38,19 +38,19 @@ check_rules_entry() {
   if [ "$actual" != "$expected" ]; then
     fail "$file 缺少 $platform front matter"
   fi
-  expected="$(cat rules/global-agent-behavior-constraints.md)"
+  expected="$(cat plugin/rules/global-agent-behavior-constraints.md)"
   body="$(tail -n +$((lines + 1)) "$file")"
   if [ "$body" != "$expected" ]; then
-    fail "$file 正文与 rules/global-agent-behavior-constraints.md 不一致"
+    fail "$file 正文与 plugin/rules/global-agent-behavior-constraints.md 不一致"
   fi
 }
 
 check_rules_body() {
   local file="$1" expected actual
-  expected="$(cat rules/global-agent-behavior-constraints.md)"
+  expected="$(cat plugin/rules/global-agent-behavior-constraints.md)"
   actual="$(cat "$file")"
   if [ "$actual" != "$expected" ]; then
-    fail "$file 应为无头正文且与 rules/global-agent-behavior-constraints.md 一致"
+    fail "$file 应为无头正文且与 plugin/rules/global-agent-behavior-constraints.md 一致"
   fi
 }
 
@@ -92,7 +92,7 @@ python3 -m pip_audit --version >/dev/null 2>&1 || {
 }
 
 echo "== 常驻约束体积 =="
-constraints_file="rules/global-agent-behavior-constraints.md"
+constraints_file="plugin/rules/global-agent-behavior-constraints.md"
 constraints_limit=131072
 if [ ! -f "$constraints_file" ]; then
   fail "缺少常驻约束正文: $constraints_file"
@@ -178,7 +178,7 @@ fi
 
 echo "== 组装 =="
 bash scripts/assemble.sh --check || fail "开发组装校验"
-[ -f rules/global-agent-behavior-constraints.md ] || fail "缺少约束正文 rules/global-agent-behavior-constraints.md"
+[ -f plugin/rules/global-agent-behavior-constraints.md ] || fail "缺少约束正文 plugin/rules/global-agent-behavior-constraints.md"
 [ -s AGENTS.md ] || fail "缺少智能体项目指令 AGENTS.md"
 if [ -L AGENTS.md ]; then
   fail "AGENTS.md 应为真实文件，不得软链"
@@ -201,12 +201,13 @@ from xml.etree import ElementTree
 from pathlib import Path
 
 root = Path(sys.argv[1])
+plugin_root = root / "plugin"
 qdir = Path(sys.argv[2])
 dsh_dir = Path(sys.argv[3])
 problems = []
 qoder = json.loads((qdir / ".qoder-plugin/plugin.json").read_text(encoding="utf-8"))
-dsh = json.loads((root / "package.json").read_text(encoding="utf-8"))
-npmq = json.loads((root / "npm/qoder/package.json").read_text(encoding="utf-8"))
+dsh = json.loads((plugin_root / "package.json").read_text(encoding="utf-8"))
+npmq = json.loads((plugin_root / "npm/qoder/package.json").read_text(encoding="utf-8"))
 versions = {
     "qoder": qoder.get("version"),
     "dsh": dsh.get("version"),
@@ -276,9 +277,9 @@ if list((qdir / "scripts").glob("test_*")):
     problems.append("Qoder 包包含开发测试")
 bundle = (dsh.get("dsh") or {}).get("bundle") or {}
 patch_path = bundle.get("patch")
-if not patch_path or not (root / patch_path).is_file():
+if not patch_path or not (plugin_root / patch_path).is_file():
     problems.append("DSH bundle 的 patch 路径不存在")
-if not (root / str(dsh.get("main", ""))).is_file():
+if not (plugin_root / str(dsh.get("main", ""))).is_file():
     problems.append("DSH bundle 的 main 入口不存在")
 exports = dsh.get("exports") or {}
 if exports.get(".") != "./plugins/dsh/src/index.js":
@@ -292,7 +293,7 @@ for required in ("plugins/dsh", "locale", "docs/DETAIL.md", "docs/DETAIL.zh.md",
         problems.append(f"DSH bundle files 未包含 {required}")
 svg_limits = {"icon.svg": (36, 256 * 1024), "docs/preview.svg": (640, 5 * 1024 * 1024)}
 for relative, (width, limit) in svg_limits.items():
-    asset = root / relative
+    asset = plugin_root / relative
     if not asset.is_file():
         problems.append(f"DSH bundle 缺少 {relative}")
         continue
@@ -309,7 +310,7 @@ for relative, (width, limit) in svg_limits.items():
         if marker in svg:
             problems.append(f"DSH bundle {relative} 含不允许的 {marker}")
 for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")):
-    locale_file = root / "locale" / f"{language}.json"
+    locale_file = plugin_root / "locale" / f"{language}.json"
     if not locale_file.is_file():
         problems.append(f"DSH bundle 缺少 locale/{language}.json")
         continue
@@ -324,7 +325,7 @@ for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")
             problems.append(f"DSH bundle locale/{language}.json 缺少 meta.{field}")
     if meta.get("detail") != expected:
         problems.append(f"DSH bundle locale/{language}.json 的 meta.detail 不是 {expected}")
-    detail = root / expected
+    detail = plugin_root / expected
     if not detail.is_file():
         problems.append(f"DSH bundle 缺少 {expected}")
         continue

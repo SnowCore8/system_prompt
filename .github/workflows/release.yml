@@ -39,9 +39,9 @@ jobs:
           python3 - <<'PY'
           import json, os
           versions = {
-              "qoder": json.load(open("plugins/qoder/.qoder-plugin/plugin.json", encoding="utf-8"))["version"],
-              "dsh": json.load(open("package.json", encoding="utf-8"))["version"],
-              "npm-qoder": json.load(open("npm/qoder/package.json", encoding="utf-8"))["version"],
+              "qoder": json.load(open("plugin/plugins/qoder/.qoder-plugin/plugin.json", encoding="utf-8"))["version"],
+              "dsh": json.load(open("plugin/package.json", encoding="utf-8"))["version"],
+              "npm-qoder": json.load(open("plugin/npm/qoder/package.json", encoding="utf-8"))["version"],
           }
           tag = os.environ["GITHUB_REF_NAME"]
           if len(set(versions.values())) != 1:
@@ -57,9 +57,9 @@ jobs:
         run: |
           scripts/materialize.sh dsh /tmp/npm-dsh
           mkdir -p /tmp/npm-qoder
-          cp npm/qoder/package.json npm/qoder/README.md /tmp/npm-qoder/
+          cp plugin/npm/qoder/package.json plugin/npm/qoder/README.md /tmp/npm-qoder/
           cp global-agent-behavior-constraints-qoder-*.zip global-agent-behavior-constraints-qoder-*.sha256 /tmp/npm-qoder/
-          cp LICENSE LICENSE-CC-BY-4.0.txt LICENSE-MIT.txt THIRD-PARTY-NOTICES.md /tmp/npm-qoder/
+          cp plugin/LICENSE plugin/LICENSE-CC-BY-4.0.txt plugin/LICENSE-MIT.txt plugin/THIRD-PARTY-NOTICES.md /tmp/npm-qoder/
       - name: 清理 JS 依赖
         run: rm -rf node_modules
       - name: 生成 SBOM
@@ -108,7 +108,7 @@ jobs:
           import re
           from pathlib import Path
 
-          version = json.loads(Path("package.json").read_text(encoding="utf-8"))["version"]
+          version = json.loads(Path("plugin/package.json").read_text(encoding="utf-8"))["version"]
           text = Path("CHANGELOG.md").read_text(encoding="utf-8")
           match = re.search(
               rf"^## \[{re.escape(version)}\][^\n]*\n(.*?)(?=^## \[|\Z)",
@@ -128,7 +128,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          version="$(node -p "require('./package.json').version")"
+          version="$(node -p "require('./plugin/package.json').version")"
           for p in dsh qoder; do
             pkg="@snowcore8/global-agent-behavior-constraints-$p"
             if npm view "$pkg@$version" version >/dev/null 2>&1; then
@@ -145,7 +145,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             global-agent-behavior-constraints-*.zip \
             global-agent-behavior-constraints-*.sha256 \
-            THIRD-PARTY-NOTICES.md \
+            plugin/THIRD-PARTY-NOTICES.md \
             sbom.spdx.json \
             --title "$GITHUB_REF_NAME" \
             --notes-file release-notes.md

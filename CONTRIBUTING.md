@@ -14,22 +14,23 @@
 
 | 内容 | 真源 | 生成物 |
 |---|---|---|
-| 全局智能体行为约束 | `rules/global-agent-behavior-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
-| skill | `skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、包内 `skills/` |
-| hooks | `shared/scripts/` | 仅 Qoder 包的 `scripts/`（`scripts/materialize.sh qoder` 复制） |
-| 包清单 | `plugins/qoder/.qoder-plugin/plugin.json`、根 `package.json`、`npm/qoder/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
+| 全局智能体行为约束 | `plugin/rules/global-agent-behavior-constraints.md` | 两端入口与包内 `rules/`；Qoder 项目入口前置表头，DSH `rules/` 无头；表头见 `scripts/rules-front-matter/` |
+| skill | `plugin/skills/<name>/SKILL.md` 与 `references/` | `.dsh/skills`、`.qoder/skills`、包内 `skills/` |
+| hooks | `plugin/shared/scripts/` | 仅 Qoder 包的 `scripts/`（`scripts/materialize.sh qoder` 复制） |
+| 包清单 | `plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/package.json`、`plugin/npm/qoder/package.json` | 由 `scripts/materialize.sh` 组装的安装包 |
 
 ## 仓库结构
 
 | 路径 | 作用 |
 |---|---|
-| `rules/`、`skills/`、`shared/` | 唯一真源：全局智能体行为约束、14 个编码 skill、hooks |
-| `plugins/{qoder,dsh}` | 两端清单、hooks 与 DSH 提供者 |
-| `npm/qoder` | 平台 zip 承载包清单 |
+| `plugin/rules/`、`plugin/skills/`、`plugin/shared/` | 唯一真源：全局智能体行为约束、14 个编码 skill、hooks |
+| `plugin/plugins/{qoder,dsh}` | 两端清单、hooks 与 DSH 提供者 |
+| `plugin/npm/qoder` | 平台 zip 承载包清单 |
 | `scripts/` | 组装、出包、校验、版本同步、基准与 Markdown 校验器 |
-| `docs/` | 内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册；由 `materialize.sh dsh` 复制进 DSH 包 |
+| `plugin/docs/` | 插件展示文档，仅 `DETAIL*.md` 与 `preview.svg`，由 `materialize.sh dsh` 复制进 DSH 包 |
+| `docs/` | 仓库维护文档：内容地图、提示词台账与写法、hook 与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/Release 工作流 |
-| `AGENTS.md`、`CONTRIBUTING.md` | 智能体项目指令与人类贡献约定 |
+| `AGENTS.md`、`CONTRIBUTING.md`、`package.json` | 智能体项目指令、人类贡献约定与仓库开发工具链清单 |
 
 ## 变更流程
 
@@ -49,10 +50,10 @@
 
 ## 新增或改名 skill
 
-1. 在 `skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 与目录名一致。
+1. 在 `plugin/skills/<name>/` 建立 `SKILL.md` 与 `references/`；frontmatter 的 `name` 与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的「skill 写法」与 [docs/prompt-style.md](docs/prompt-style.md) 组织：frontmatter 只留 `name` 与 `description`，正文写用途与触发时机、指令、输入输出示例与边界情况；主文件不超过 500 行，详细材料放 `references/` 并用一级相对路径链接引用。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-4. 全仓检索旧的 skill 数量（当前为 14）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugins/qoder/.qoder-plugin/plugin.json`、`package.json`、`plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
+4. 全仓检索旧的 skill 数量（当前为 14）并同步所有硬编码断言与说明，包括脚本断言、包清单、插件说明、仓库文档与测试；至少核对 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/package.json`、`plugin/plugins/{dsh,qoder}/README.md`、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；仅在需要两端项目级入口做本地联调时运行 `dev`，联调后清理生成目录；运行 `scripts/materialize.sh <包> <目录>` 验证安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 出包并核对 zip 内容。
 

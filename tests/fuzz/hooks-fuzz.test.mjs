@@ -5,7 +5,8 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SCRIPTS = join(REPO, 'shared', 'scripts');
+const PLUGIN = join(REPO, 'plugin');
+const SCRIPTS = join(PLUGIN, 'shared', 'scripts');
 const HOOKS = ['inject-constraints.js', 'inject-clock.js'];
 const ITERATIONS = 200;
 
@@ -50,7 +51,7 @@ test('hooks 对畸形输入静默且退出码为 0', () => {
       const result = spawnSync(process.execPath, [join(SCRIPTS, hook)], {
         input: payload,
         encoding: 'utf8',
-        env: { ...process.env, QODER_PLUGIN_ROOT: REPO },
+        env: { ...process.env, QODER_PLUGIN_ROOT: PLUGIN },
       });
       assert.equal(result.status, 0, `${hook} 收到畸形输入后退出码非 0`);
       if (result.stdout?.trim()) {

@@ -6,8 +6,8 @@ usage() {
   cat <<'EOF'
 用法: scripts/materialize.sh <qoder|dsh> <目标目录>
 
-Qoder 从 plugins/qoder 的清单与 hooks，加上顶层 skills/、rules/、shared/ 组装；
-DSH 从仓库根清单与 plugins/dsh，加上顶层 skills/、rules/ 组装。
+Qoder 从 plugin/plugins/qoder 的清单与 hooks，加上 plugin/ 下的 skills/、rules/、shared/ 组装；
+DSH 从 plugin/package.json 与 plugin/plugins/dsh，加上 plugin/ 下的 skills/、rules/ 组装。
 目标目录必须是新路径；产物自包含、无软链，供本地校验或打包使用。
 EOF
 }
@@ -29,11 +29,12 @@ while [ -L "$SCRIPT_SOURCE" ]; do
   esac
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
-if [ ! -d "$REPO_ROOT/skills" ] || [ ! -d "$REPO_ROOT/rules" ]; then
-  echo "仓库根目录无效: $REPO_ROOT" >&2
+PLUGIN_ROOT="$REPO_ROOT/plugin"
+if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
+  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
   exit 1
 fi
-PACKAGE="$REPO_ROOT/plugins/$1"
+PACKAGE="$PLUGIN_ROOT/plugins/$1"
 TARGET="$2"
 
 if [ "$1" = qoder ]; then
@@ -48,34 +49,34 @@ trap cleanup EXIT
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$REPO_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
+    "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
 }
 
 case "$1" in
   dsh)
-    # DSH bundle 的清单在仓库根，源码与 patch 在 plugins/dsh，skill/规则在根级目录
+    # DSH bundle 的清单在 plugin 根，源码与 patch 在 plugin/plugins/dsh
     mkdir -p "$BUILD/plugins/dsh"
-    cp "$REPO_ROOT/package.json" "$BUILD/package.json"
-    cp -a "$REPO_ROOT/plugins/dsh/src" "$BUILD/plugins/dsh/src"
-    cp "$REPO_ROOT/plugins/dsh/cordis.patch.yml" "$REPO_ROOT/plugins/dsh/README.md" "$BUILD/plugins/dsh/"
-    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
-    cp -a "$REPO_ROOT/locale" "$BUILD/locale"
-    cp -a "$REPO_ROOT/docs" "$BUILD/docs"
-    cp "$REPO_ROOT/icon.svg" "$BUILD/icon.svg"
+    cp "$PLUGIN_ROOT/package.json" "$BUILD/package.json"
+    cp -a "$PLUGIN_ROOT/plugins/dsh/src" "$BUILD/plugins/dsh/src"
+    cp "$PLUGIN_ROOT/plugins/dsh/cordis.patch.yml" "$PLUGIN_ROOT/plugins/dsh/README.md" "$BUILD/plugins/dsh/"
+    cp -a "$PLUGIN_ROOT/skills" "$BUILD/skills"
+    cp -a "$PLUGIN_ROOT/locale" "$BUILD/locale"
+    cp -a "$PLUGIN_ROOT/docs" "$BUILD/docs"
+    cp "$PLUGIN_ROOT/icon.svg" "$BUILD/icon.svg"
     mkdir -p "$BUILD/rules"
-    cp "$REPO_ROOT/rules/global-agent-behavior-constraints.md" "$BUILD/rules/global-agent-behavior-constraints.md"
-    cp "$REPO_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
+    cp "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md" "$BUILD/rules/global-agent-behavior-constraints.md"
+    cp "$PLUGIN_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
     ;;
   qoder)
     cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/README.md" "$BUILD/"
-    cp -a "$REPO_ROOT/skills" "$BUILD/skills"
+    cp -a "$PLUGIN_ROOT/skills" "$BUILD/skills"
     mkdir -p "$BUILD/rules"
     write_rules_entry qoder "$BUILD/rules/global-agent-behavior-constraints.md"
-    cp -a "$REPO_ROOT/shared/commands" "$BUILD/commands"
-    cp -a "$REPO_ROOT/shared/scripts" "$BUILD/scripts"
+    cp -a "$PLUGIN_ROOT/shared/commands" "$BUILD/commands"
+    cp -a "$PLUGIN_ROOT/shared/scripts" "$BUILD/scripts"
     ;;
 esac
-cp "$REPO_ROOT/LICENSE" "$REPO_ROOT/LICENSE-CC-BY-4.0.txt" "$REPO_ROOT/LICENSE-MIT.txt" "$REPO_ROOT/THIRD-PARTY-NOTICES.md" "$BUILD/"
+cp "$PLUGIN_ROOT/LICENSE" "$PLUGIN_ROOT/LICENSE-CC-BY-4.0.txt" "$PLUGIN_ROOT/LICENSE-MIT.txt" "$PLUGIN_ROOT/THIRD-PARTY-NOTICES.md" "$BUILD/"
 mv "$BUILD" "$TARGET"
 trap - EXIT
 echo "已组装: $1 -> $TARGET"

@@ -2,7 +2,7 @@
 
 本文件规定本仓库的安全责任、支持版本、漏洞报告与处置流程。
 
-本仓库是面向编码智能体的编码约束套件：一份全局智能体行为约束、14 个编码 skill，以及面向 Qoder 与 DeepSeek Harness 的两个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。本文件适用于本仓库的安全责任、支持版本、漏洞报告与处置流程，不替代全局智能体行为约束、编码 skill 或发布手册；处置中的授权与止损规则由 [rules/global-agent-behavior-constraints.md](rules/global-agent-behavior-constraints.md) 裁定，本文件不复制其条款。维护者为 SnowCore8。
+本仓库是面向编码智能体的编码约束套件：一份全局智能体行为约束、14 个编码 skill，以及面向 Qoder 与 DeepSeek Harness 的两个插件包。可执行部分为插件 hooks、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。本文件适用于本仓库的安全责任、支持版本、漏洞报告与处置流程，不替代全局智能体行为约束、编码 skill 或发布手册；处置中的授权与止损规则由 [plugin/rules/global-agent-behavior-constraints.md](plugin/rules/global-agent-behavior-constraints.md) 裁定，本文件不复制其条款。维护者为 SnowCore8。
 
 ## 安全责任
 
@@ -38,7 +38,7 @@
 
 ## 范围
 
-- 在范围内：`shared/scripts/` 的 hook 脚本（经 `scripts/materialize.sh` 复制到 Qoder 包的 `scripts/`）、`scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugins/dsh/src/` 的提供者代码、`plugins/qoder/hooks/` 的 hook 清单、`.github/workflows/` 的发布与校验流水线、发布制品。
+- 在范围内：`plugin/shared/scripts/` 的 hook 脚本（经 `scripts/materialize.sh` 复制到 Qoder 包的 `scripts/`）、`scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugin/plugins/dsh/src/` 的提供者代码、`plugin/plugins/qoder/hooks/` 的 hook 清单、`.github/workflows/` 的发布与校验流水线、发布制品。
 - 不在范围内：规范文本的合规性判断、第三方工具（Qoder、DeepSeek Harness）自身漏洞。
 
 ## 仓库自身的安全约束

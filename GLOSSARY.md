@@ -4,12 +4,12 @@
 
 | 术语 | 定义 |
 |---|---|
-| 全局智能体行为约束 | `rules/global-agent-behavior-constraints.md`：智能体在每个请求中必须遵守的约束 |
+| 全局智能体行为约束 | `plugin/rules/global-agent-behavior-constraints.md`：智能体在每个请求中必须遵守的约束 |
 | 规则域 | 全局智能体行为约束的七个主题：保密与隐私、授权、不可逆操作、诚实与报告、意图处理、表达与交互、编码约束总则 |
 | 编码约束 | 由 14 个编码 skill 管辖的代码、接口、数据、测试、构建制品与文档规则 |
 | 证据 | 可被复核的测试输出、构建日志、静态检查、扫描结果、diff 或审查结论 |
 | 验证 | 按改动范围运行项目配置的构建、测试、静态检查或扫描，并保留命令与退出码；本次不适用的检查说明原因并标注未运行 |
-| skill | `skills/<name>/` 下的编码规范包：SKILL.md 与 references，按需加载 |
+| skill | `plugin/skills/<name>/` 下的编码规范包：SKILL.md 与 references，按需加载 |
 | MCP | Model Context Protocol；外部工具与资源接入协议，工程规则见 `mcp-engineering` skill |
 | hook | 宿主在会话事件上执行的注入脚本，静默失败、不阻断会话 |
 | 真源 | 唯一权威的源文件；两端入口与发布包均由脚本从真源组装 |

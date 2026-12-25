@@ -16,19 +16,19 @@ import {
   SECTION_NAME,
   SECTION_ORDER,
   SOURCE,
-} from '../../plugins/dsh/src/constants.js'
-import { constraintsSection, sha256 } from '../../plugins/dsh/src/constraints.js'
+} from '../../plugin/plugins/dsh/src/constants.js'
+import { constraintsSection, sha256 } from '../../plugin/plugins/dsh/src/constraints.js'
 import {
   apply,
   inject,
   name,
   constraintsSection as reexportedConstraintsSection,
   parseSkill as reexportedParseSkill,
-} from '../../plugins/dsh/src/index.js'
-import { findPackageRoot, userInstructionFiles } from '../../plugins/dsh/src/paths.js'
-import { createSkillsProvider, parseSkill } from '../../plugins/dsh/src/skills.js'
+} from '../../plugin/plugins/dsh/src/index.js'
+import { findPackageRoot, userInstructionFiles } from '../../plugin/plugins/dsh/src/paths.js'
+import { createSkillsProvider, parseSkill } from '../../plugin/plugins/dsh/src/skills.js'
 
-const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..', 'plugin')
 
 async function temporaryDirectory(t, prefix) {
   const directory = await mkdtemp(path.join(os.tmpdir(), prefix))

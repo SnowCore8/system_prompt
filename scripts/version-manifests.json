@@ -1,8 +1,9 @@
 {
   "versionFiles": [
     "package.json",
-    "plugins/qoder/.qoder-plugin/plugin.json",
-    "npm/qoder/package.json",
+    "plugin/package.json",
+    "plugin/plugins/qoder/.qoder-plugin/plugin.json",
+    "plugin/npm/qoder/package.json",
     "package-lock.json"
   ]
 }
