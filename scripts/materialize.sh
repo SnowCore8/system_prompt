@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 从顶层真源组装自包含包：不依赖包内软链，复制 skills/rules/shared 内容并附双许可证。
+# 从 plugin/ 真源组装自包含包：不依赖包内软链，复制 skills/rules/shared 内容并附双许可证。
 set -euo pipefail
 
 usage() {

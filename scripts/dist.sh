@@ -6,7 +6,7 @@ usage() {
   cat <<'EOF'
 用法: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
 
-两个包分别是 plugins/qoder 与 plugins/dsh，版本以各自清单为准：
+两个包分别是 plugin/plugins/qoder 与 plugin/plugins/dsh，版本以各自清单为准：
 `.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（SemVer），
 输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
 

@@ -54,7 +54,7 @@
 - 加粗只用于关键结论、禁止项、失败后果与风险；不整段加粗，不用加粗强调普通要求。
 - 重写或改写规则、skill 与文档时删除被替代的旧内容；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存。
 - 说明性文档只写当前状态与事实；变更原因写入 [CHANGELOG.md](CHANGELOG.md)、提交消息或 PR；发布与迁移步骤按 [docs/release.md](docs/release.md) 保留迁移路径。
-- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`THIRD-PARTY-NOTICES.md`、`docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`plugin/THIRD-PARTY-NOTICES.md`、`plugin/docs/DETAIL*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
 
 ## 约束与文档
 
