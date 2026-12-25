@@ -1,6 +1,6 @@
 ---
 name: skill-review
-description: 用于审查 Qoder skill 包与插件集成质量。当需要检查 skill 结构、触发描述、渐进披露、证据与输出契约、脚本安全、跨 skill 冲突、插件清单/README/rules/hooks，或回读修改后的隐藏问题时使用；输出分级问题、证据与修复建议。不用于直接改写 skill、业务代码审查或运行时故障排查。
+description: 用于审查 Qoder skill 包与插件集成质量。当需要检查 skill 结构、触发描述、渐进披露、证据与输出契约、脚本安全、跨 skill 冲突、插件清单/README/rules/hooks，或回读修改后的隐藏问题时使用；输出分级问题、证据与修复建议。不用于从零编写 skill、业务代码审查或运行时故障排查。
 ---
 
 # Skill 审查

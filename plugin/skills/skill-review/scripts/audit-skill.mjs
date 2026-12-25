@@ -65,7 +65,9 @@ function collectFiles(root) {
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
-      if (entry.isDirectory()) {
+      if (entry.isSymbolicLink()) {
+        files.push({ path: full, directory: false, name: entry.name, symlink: true });
+      } else if (entry.isDirectory()) {
         files.push({ path: full, directory: true, name: entry.name });
         walk(full);
       } else {
@@ -152,7 +154,6 @@ function auditSkill(input, options) {
   if (!description) {
     add(result, 'error', '缺少 description');
   } else {
-    if (description.includes('\n')) add(result, 'error', 'description 必须为单行');
     if (description.length > 1024) add(result, 'error', 'description 超过 1024 字符');
     if (description.length < 50) add(result, 'warning', 'description 少于推荐的 50 字符');
     if (description.length > 300) add(result, 'warning', 'description 超过推荐的 300 字符');
@@ -175,7 +176,7 @@ function auditSkill(input, options) {
     const rel = toPosix(relative(root, resolved));
     linkTargets.add(rel);
     if (rel.startsWith('..') || isAbsolute(rel)) {
-      add(result, 'warning', `链接指向 skill 目录之外: ${raw}`);
+      add(result, 'warning', `链接指向 skill 目录之外，需确认为插件共享引用: ${raw}`);
     }
     if (!isFile(resolved)) {
       add(result, 'error', `链接目标不存在: ${raw}`);
@@ -186,7 +187,10 @@ function auditSkill(input, options) {
   const referenceFiles = files
     .filter(
       (item) =>
-        !item.directory && toPosix(relative(root, item.path)).startsWith('references/') && item.name.endsWith('.md'),
+        !item.directory &&
+        !item.symlink &&
+        toPosix(relative(root, item.path)).startsWith('references/') &&
+        item.name.endsWith('.md'),
     )
     .map((item) => toPosix(relative(root, item.path)));
   result.stats.references = referenceFiles.length;
@@ -195,7 +199,7 @@ function auditSkill(input, options) {
   }
 
   const scriptFiles = files.filter(
-    (item) => !item.directory && toPosix(relative(root, item.path)).startsWith('scripts/'),
+    (item) => !item.directory && !item.symlink && toPosix(relative(root, item.path)).startsWith('scripts/'),
   );
   result.stats.scripts = scriptFiles.length;
   for (const script of scriptFiles) {
@@ -214,6 +218,10 @@ function auditSkill(input, options) {
     if (isFile(join(root, extra))) add(result, 'error', `skill 根目录含无关文件: ${extra}`);
   }
   for (const item of files) {
+    if (item.symlink) {
+      add(result, 'error', `不允许的软链: ${toPosix(relative(root, item.path))}`);
+      continue;
+    }
     if (FORBIDDEN_NAMES.has(item.name))
       add(result, 'error', `不允许的敏感或临时文件: ${toPosix(relative(root, item.path))}`);
     if (item.directory && FORBIDDEN_DIRS.has(item.name))

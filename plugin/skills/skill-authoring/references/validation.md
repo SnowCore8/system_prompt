@@ -9,7 +9,7 @@
 - `SKILL.md` 具备 `## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`；需要时保留 `## 参考资料`。
 - 正文不超过 500 行；长规则表、多场景示例和详细标准在 `references/` 中；正文不复制引用全文。
 - 没有 README、CHANGELOG、安装指南等无关文件，没有空目录、临时文件、缓存或未标记 TODO/FIXME。
-- 引用与脚本链接指向真实文件；`references/` 使用 skill 内一级相对路径或明确声明的插件共享路径，不硬编码本机绝对路径。
+- 引用与脚本链接指向真实文件；`references/` 使用 skill 内一级相对路径或插件 README 明确声明的共享路径，不硬编码本机绝对路径。
 
 ## 触发与边界
 
@@ -46,7 +46,7 @@
 
 ## 命令与证据
 
-- 结构审计：`node <skill-root>/scripts/audit-skill.mjs <skill-dir> --strict --json`（本仓库 review skill 提供时）。
+- 结构审计：`node <skill-root>/scripts/audit-skill.mjs <skill-dir> --strict --json`（`skill-review` 提供时）。
 - Markdown 严格校验：`python3 scripts/mdcheck/check.py --strict <文件>`（项目提供时）。
 - 契约测试：`python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`（项目提供时）。
 - 组装与插件校验：`scripts/assemble.sh --check`、插件校验命令或项目全量校验（项目提供时）。
