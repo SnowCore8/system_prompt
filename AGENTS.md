@@ -11,7 +11,7 @@
 - 编码规则由 14 个 skill 唯一管辖；对应需求触发时必须加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
 - 两端保持一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆、保密与诚实红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
-- **skill 与 rules 使用社区公认 Claude Code skill/rules 写法与统一 spec 体例**：skill frontmatter 只留 `name` 与 `description`，平台 rules 表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；正文用祈使句或陈述句要点，无条文编号，references 渐进披露；规范文档包含定位、规范要求与验收。不引入项目私有编号、七节结构或其他变体。
+- **skill、rules 与命令的元数据字段对齐官方公开文档，正文体例为本仓库约定**：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 加载字段按宿主官方文档（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 按宿主命令文档（Qoder 为 `name`、`description`，`argument-hint` 属 Claude Code 字段）。正文体例见 [docs/prompt-style.md](docs/prompt-style.md)，不得把仓库体例写成官方标准，不引入项目私有编号、七节结构或其他变体。
 
 ## 真源与入口
 
@@ -34,7 +34,7 @@
 
 ## skill 写法
 
-- 始终使用社区公认 Claude Code skill 写法与统一 spec 体例；新写或改写 skill 与 rules 均不改用其他体例。
+- 始终遵循 [docs/prompt-style.md](docs/prompt-style.md) 的仓库正文体例，并让 skill、rules 与命令的字段分别对齐官方公开文档；新写或改写 skill、rules 或命令均不改用其他体例。
 - skill 真源为 `skills/<name>/SKILL.md` 与其 `references/`；目录名与 frontmatter `name` 一致。
 - skill frontmatter 只保留 `name` 与 `description`；`description` 写明管辖范围与触发条件，包含「当……时必须加载本 skill」，按 UTF-8 计不超过 1024 字节；14 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
 - `SKILL.md` 按序组织：`# 标题` → 概述（`**定位**：` 写明读者、失败后果与成功判据）→ `## 何时使用` → `## 核心规则`（开头声明硬约束与软偏好标记方式，`###` 主题小节含 `### 示例` 与 `### 不确定性处理`，末尾为 `### 验收`）→ `## 工作流程`（可选）→ `## 参考资料`。
