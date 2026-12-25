@@ -72,7 +72,7 @@ skill、rules 与命令的元数据字段以各自官方公开文档为准：ski
 
 - 仓库文档必须与脚本、清单、测试、工作流和实际实现一致；平台侧无法由仓库验证的配置写成当前状态，不写成强制事实。
 - 操作类文档把步骤写清顺序与命令；`CHANGELOG.md` 采用 Keep a Changelog 1.1.0，Release 说明由对应版本节生成。
-- `shared/commands/constraints-check.md` 的 `name`、`description` 对齐 Qoder 命令文档，`argument-hint` 是 Claude Code 命令字段且 Qoder 文档未定义；写明审查步骤、输出与验收，只审查不执行。
+- `shared/commands/constraints-check.md` 的 frontmatter 保留 `name` 与 `description`，对齐 Qoder 命令文档；写明审查步骤、输出与验收，只审查不执行。
 - README、插件与 npm 说明、术语表、内容地图与提示词台账按各自读者书写，安装命令、包内容、版本范围与 skill 数量必须与实际清单一致，不强制添加 `**定位**：` 或 `## 验收`。
 
 ## 语言与格式

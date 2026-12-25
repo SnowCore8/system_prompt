@@ -1,7 +1,6 @@
 ---
 name: constraints-check
 description: 依全局智能体行为约束与编码 skill 审查当前对话中的请求、方案或待执行命令
-argument-hint: [待审查的请求、方案或命令]
 ---
 
 # constraints-check

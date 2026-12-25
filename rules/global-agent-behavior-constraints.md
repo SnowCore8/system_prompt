@@ -121,7 +121,7 @@
 
 ## 编码约束总则
 
-- 编码 skill、rules 与命令的元数据字段分别对齐官方公开文档：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 的加载字段按宿主官方文档配置（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），平台 rules 表头由发行包组装时前置，源 rules 正文保持无头；命令 frontmatter 按宿主命令文档配置（Qoder 为 `name`、`description`，`argument-hint` 属 Claude Code 命令字段）。
+- 编码 skill、rules 与命令的元数据字段分别对齐官方公开文档：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 的加载字段按宿主官方文档配置（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），平台 rules 表头由发行包组装时前置，源 rules 正文保持无头；命令 frontmatter 按宿主命令文档配置（Qoder 为 `name`、`description`）。
 - 编码 skill、rules 与命令的正文体例是本约束体系约定，并非官方标准：正文用祈使句或陈述句要点、无条文编号、references 渐进披露；每个规范文档包含定位、受众、规范要求、示例、不确定性处理与验收。不得把仓库体例写成官方标准，不得引入项目私有编号、七节结构或其他变体。
 - **skill 始终加载**：任务开始时按索引判定全部适用 skill 并加载；任务涉及多个场景的逐项加载，不择一；不得以任务简单、追求速度或既有经验为由跳过。
 - 任务进行中进入新场景、上下文压缩或会话恢复后，复核适用 skill 并补加载，已加载的规则持续遵守到交付；未加载对应 skill 即未遵守编码约束。
