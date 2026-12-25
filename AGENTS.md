@@ -11,7 +11,7 @@
 - 编码规则由 14 个 skill 唯一管辖；对应需求触发时必须加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
 - 两端保持一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
 - 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆、保密与诚实红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
-- **skill、rules 与命令的元数据字段对齐官方公开文档，正文体例为本仓库约定**：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 加载字段按宿主官方文档（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 按宿主命令文档（Qoder 为 `name`、`description`，`argument-hint` 属 Claude Code 字段）。正文体例见 [docs/prompt-style.md](docs/prompt-style.md)，不得把仓库体例写成官方标准，不引入项目私有编号、七节结构或其他变体。
+- **skill、rules 与命令的元数据字段对齐官方公开文档，正文体例为本仓库约定**：skill frontmatter 按 Agent Skills 规范只留 `name` 与 `description`；平台 rules 加载字段按宿主官方文档（Claude Code 读取 `paths`，Qoder 读取 `trigger`、`alwaysApply`、`description`、`glob`、`paths`），表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 按宿主命令文档（Qoder 为 `name`、`description`）。正文体例见 [docs/prompt-style.md](docs/prompt-style.md)，不得把仓库体例写成官方标准，不引入项目私有编号、七节结构或其他变体。
 
 ## 真源与入口
 
