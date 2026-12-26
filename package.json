@@ -1,6 +1,6 @@
 {
   "name": "global-agent-behavior-constraints-repo",
-  "version": "12.1.1",
+  "version": "12.1.2",
   "private": true,
   "type": "module",
   "scripts": {
