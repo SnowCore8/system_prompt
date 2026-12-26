@@ -132,6 +132,37 @@ else
   skip "shellcheck not installed"
 fi
 
+echo "== embedded Python syntax =="
+if ! python3 - scripts <<'PY'
+import ast
+import sys
+from pathlib import Path
+
+errors = 0
+for script in sorted(Path(sys.argv[1]).glob("*.sh")):
+    lines = script.read_text(encoding="utf-8").split("\n")
+    i = 0
+    while i < len(lines):
+        if "<<'PY'" in lines[i]:
+            j = i + 1
+            block = []
+            while j < len(lines) and lines[j].strip() != "PY":
+                block.append(lines[j])
+                j += 1
+            try:
+                ast.parse("\n".join(block))
+            except SyntaxError as exc:
+                print(f"{script}:{i + 1}: SyntaxError at embedded line {exc.lineno}: {exc.msg}", file=sys.stderr)
+                errors += 1
+            i = j
+        i += 1
+if errors:
+    sys.exit(1)
+PY
+then
+  fail "embedded Python syntax"
+fi
+
 echo "== Python lint =="
 python3 -m ruff check . || fail "ruff"
 
