@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/global-agent-behavior-constraints-qoder",
-  "version": "12.0.0",
+  "version": "12.1.0",
   "description": "Qoder installer package carrying the global-agent-behavior-constraints plugin ZIP and its SHA-256 checksum.",
   "files": [
     "global-agent-behavior-constraints-qoder-*.zip",
