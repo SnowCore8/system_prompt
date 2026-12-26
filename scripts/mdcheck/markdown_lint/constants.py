@@ -1,12 +1,12 @@
-"""共享常量与正则。"""
+"""Shared constants and regular expressions."""
 
 import re
 
-DEPENDENCY = "markdown-it-py==4.3.0"  # 与仓库根 requirements-dev.txt 保持一致
+DEPENDENCY = "markdown-it-py==4.3.0"  # kept in sync with the repository root requirements-dev.txt
 
-ERROR = "错误"
-WARNING = "警告"
-SUGGESTION = "建议"
+ERROR = "Error"
+WARNING = "Warning"
+SUGGESTION = "Suggestion"
 
 LINK_DEF_RE = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*\S", re.MULTILINE)
 LINK_USE_RE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")

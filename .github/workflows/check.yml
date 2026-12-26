@@ -23,7 +23,7 @@ jobs:
         node: ['24']
     name: check (Python ${{ matrix.python }}, Node ${{ matrix.node }})
     steps:
-      # fetch-depth 0：gitleaks 需要完整历史做历史机密扫描。
+      # fetch-depth 0: gitleaks needs the full history for the historical secret scan.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
           fetch-depth: 0
@@ -36,13 +36,13 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
-      - name: 安装校验依赖
+      - name: Install validation dependencies
         run: python3 -m pip install --require-hashes -r requirements-dev.txt
-      - name: 安装 JS 开发依赖
+      - name: Install JS dev dependencies
         run: npm ci
-      - name: 确认 shellcheck 可用
+      - name: Confirm shellcheck is available
         run: shellcheck --version
-      - name: 机密扫描（gitleaks，含历史）
+      - name: Secret scan (gitleaks, including history)
         run: |
           curl -fsSL -o gitleaks.tar.gz \
             https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
@@ -50,9 +50,9 @@ jobs:
             | sha256sum -c -
           tar xzf gitleaks.tar.gz gitleaks
           ./gitleaks detect --no-banner --source .
-      # qoderclicn（Qoder CLI CN）不在 runner 镜像内，插件校验段会跳过；
-      # 发布前必须在装有 qoderclicn 的机器上运行 scripts/dist.sh。
-      - name: 全量校验
+      # qoderclicn (Qoder CLI CN) is not in the runner image, so the plugin validation section is skipped;
+      # before release, scripts/dist.sh must be run on a machine with qoderclicn installed.
+      - name: Full validation
         run: ./scripts/check.sh
 
   reproducible:
@@ -65,7 +65,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: '3.12'
-      - name: 跨时区重建并比对制品
+      - name: Rebuild across time zones and compare artifacts
         run: |
           TZ=UTC ./scripts/dist.sh --no-validate
           sha256sum global-agent-behavior-constraints-*.zip > /tmp/repro.sha256
@@ -80,7 +80,7 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
           node-version: '24'
-      - name: hook 冷启动预算
+      - name: hook cold-start budget
         run: node scripts/bench-hooks.mjs
 
   windows:
@@ -92,12 +92,12 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: 安装 JS 开发依赖
+      - name: Install JS dev dependencies
         run: npm ci
-      - name: JS lint 与格式
+      - name: JS lint and format
         run: npm run check:js
-      - name: JS 测试与覆盖率
+      - name: JS tests and coverage
         run: npm run coverage:js
-      - name: 组装校验
+      - name: Assembly check
         shell: bash
         run: bash scripts/assemble.sh --check

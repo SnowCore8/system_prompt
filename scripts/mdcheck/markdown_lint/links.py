@@ -1,4 +1,4 @@
-"""链接、图片与 HTML 相关的规则检测。"""
+"""Rule detection for links, images, and HTML."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from markdown_lint.text import collapse_label, github_slug, strip_inline_code
 
 
 def find_link_definitions(doc: Doc) -> tuple[dict[str, int], list[tuple[int, str]]]:
-    """返回（标签 -> 行号，重复定义列表）。"""
+    """Return (label -> line number, duplicate definition list)."""
     skip = doc.code_lines | doc.html_lines
     defined: dict[str, int] = {}
     duplicates: list[tuple[int, str]] = []
@@ -42,7 +42,7 @@ def find_link_definitions(doc: Doc) -> tuple[dict[str, int], list[tuple[int, str
 
 
 def find_used_link_labels(doc: Doc) -> set[str]:
-    """收集被真正用到的引用标签。"""
+    """Collect the reference labels that are actually used."""
     used: set[str] = set()
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -65,7 +65,7 @@ def find_used_link_labels(doc: Doc) -> set[str]:
 def find_undefined_link_refs(
     doc: Doc, defined: dict[str, int]
 ) -> list[tuple[int, str]]:
-    """找出标签未定义的 `[文字][标签]`。"""
+    """Find `[text][label]` whose label is undefined."""
     out: list[tuple[int, str]] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -82,7 +82,7 @@ def find_undefined_link_refs(
 
 
 def find_empty_link_definitions(doc: Doc) -> list[tuple[int, str]]:
-    """找出没有目标地址的链接定义。"""
+    """Find link definitions without a target address."""
     out: list[tuple[int, str]] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -95,7 +95,7 @@ def find_empty_link_definitions(doc: Doc) -> list[tuple[int, str]]:
         label = match.group(1).strip()
         rest = match.group(2).strip()
         if not label:
-            out.append((i, "空标签"))
+            out.append((i, "empty label"))
             continue
         if rest and rest != "<>":
             continue
@@ -106,7 +106,7 @@ def find_empty_link_definitions(doc: Doc) -> list[tuple[int, str]]:
 
 
 def is_external_link(target: str) -> bool:
-    """外链、锚点、协议相对地址不查本地存在性。"""
+    """External links, anchors, and protocol-relative addresses skip local existence checks."""
     return (
         not target
         or target.startswith(("#", "//"))
@@ -116,10 +116,10 @@ def is_external_link(target: str) -> bool:
 
 
 def find_unclosed_inline_html(doc: Doc) -> list[tuple[int, str]]:
-    """找只开未关的行内 HTML 标签。
+    """Find inline HTML tags that are opened but never closed.
 
-    只看解析器产出的 html_inline token：autolink 是 link token，占位符与
-    未知标签不在已知标签表里，都不会被误报。
+    Only looks at the html_inline tokens produced by the parser: autolinks are
+    link tokens, and placeholders and unknown tags are not in the known-tag table, so none are misreported.
     """
     skip = doc.code_lines | doc.html_lines
     open_tags: dict[str, list[int]] = {}
@@ -152,7 +152,7 @@ def find_unclosed_inline_html(doc: Doc) -> list[tuple[int, str]]:
 
 
 def check_anchors(doc: Doc) -> list[Finding]:
-    """校验页内锚点是否指向存在的标题或显式 id。"""
+    """Check that in-page anchors point to an existing heading or explicit id."""
     slugs: dict[str, int] = {}
     for heading in doc.headings:
         slug = github_slug(heading.text)
@@ -190,15 +190,15 @@ def check_anchors(doc: Doc) -> list[Finding]:
                 WARNING,
                 "MD-ANCHOR",
                 line_no,
-                f"页内锚点指向不存在的标题：{target}",
-                "锚点对不上时点击不跳转，读者停在原地，而 Markdown 不报错",
-                "改成实际标题的锚点（GitHub 规则：小写、空格换连字符、去标点）",
+                f"In-page anchor points to a nonexistent heading: {target}",
+                "When the anchor does not match, clicking does not jump and the reader stays in place, while Markdown reports no error",
+                "Change to the anchor of the actual heading (GitHub rules: lowercase, spaces to hyphens, punctuation removed)",
             )
         )
     return findings
 
 def find_definitions_without_space(doc: Doc) -> list[tuple[int, str]]:
-    """找冒号后直接写地址的链接定义。"""
+    """Find link definitions where the address directly follows the colon."""
     out: list[tuple[int, str]] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):

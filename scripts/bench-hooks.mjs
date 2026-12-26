@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * hook 冷启动延迟基准：以临时 HOME 运行用户提示提醒脚本，统计 p50/p95 并执行预算。
+ * Hook cold-start latency benchmark: runs the user prompt reminder script with a temporary HOME, reports p50/p95, and enforces the budget.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -27,11 +27,11 @@ try {
     const result = spawnSync(process.execPath, [SCRIPT], { input: PAYLOAD, env, cwd: home, encoding: 'utf8' });
     const elapsed = performance.now() - start;
     if (result.status !== 0) {
-      console.error(result.stderr || `hook 退出码 ${result.status}`);
+      console.error(result.stderr || `hook exited with status ${result.status}`);
       process.exit(1);
     }
     if (!String(result.stdout).includes('hookSpecificOutput')) {
-      console.error('hook 输出缺少 hookSpecificOutput');
+      console.error('hook output is missing hookSpecificOutput');
       process.exit(1);
     }
     durations.push(elapsed);
@@ -40,9 +40,11 @@ try {
   const pick = (ratio) => durations[Math.min(durations.length - 1, Math.floor(ratio * durations.length))];
   const p50 = pick(0.5);
   const p95 = pick(0.95);
-  console.log(`hook 冷启动 ${ITERATIONS} 次：p50=${p50.toFixed(1)}ms p95=${p95.toFixed(1)}ms 预算=${BUDGET_MS}ms`);
+  console.log(
+    `hook cold start ${ITERATIONS} runs: p50=${p50.toFixed(1)}ms p95=${p95.toFixed(1)}ms budget=${BUDGET_MS}ms`,
+  );
   if (p95 > BUDGET_MS) {
-    console.error(`超过预算：p95 ${p95.toFixed(1)}ms > ${BUDGET_MS}ms`);
+    console.error(`budget exceeded: p95 ${p95.toFixed(1)}ms > ${BUDGET_MS}ms`);
     process.exit(1);
   }
 } finally {

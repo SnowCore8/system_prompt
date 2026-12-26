@@ -17,7 +17,7 @@ const withoutCliMarkers = () => {
 };
 
 describe('inject-constraints.js', () => {
-  it('UserPromptSubmit 只输出固定提醒', async () => {
+  it('UserPromptSubmit outputs only the fixed reminder', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
       hook_event_name: 'UserPromptSubmit',
     });
@@ -25,7 +25,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('PreToolUse 在每次工具调用前输出固定提醒', async () => {
+  it('PreToolUse outputs the fixed reminder before every tool call', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
@@ -35,15 +35,15 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('其余事件不注入提醒', async () => {
+  it('other events do not inject the reminder', async () => {
     for (const hook_event_name of ['PostToolUse', 'Stop', 'SessionEnd']) {
       const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, { hook_event_name });
       assert.equal(code, 0, stderr);
-      assert.equal(stdout, '', `${hook_event_name} 不应注入提醒`);
+      assert.equal(stdout, '', `${hook_event_name} must not inject the reminder`);
     }
   });
 
-  it('SubagentStart 向子代理会话输出固定提醒', async () => {
+  it('SubagentStart outputs the fixed reminder to subagent sessions', async () => {
     const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
       hook_event_name: 'SubagentStart',
       agent_id: 'a1b2c3d4',
@@ -53,12 +53,12 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 在 CLI 环境注入约束全文（去掉 front matter）', async (t) => {
+  it('SessionStart injects the full constraints text in the CLI environment (front matter removed)', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '---\ntrigger: always_on\n---\n# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '---\ntrigger: always_on\n---\n# Body\n');
     for (const source of ['startup', 'compact']) {
       const { code, stdout, stderr } = await runHook(
         CONSTRAINTS_HOOK,
@@ -66,41 +66,45 @@ describe('inject-constraints.js', () => {
         { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
       );
       assert.equal(code, 0, stderr);
-      assert.equal(contextOf(stdout), '# 正文', `${source} 应注入约束全文`);
+      assert.equal(contextOf(stdout), '# Body', `${source} must inject the full constraints text`);
     }
   });
 
-  it('SessionStart 以 QODERCN_CLI 标记同样注入全文', async (t) => {
+  it('SessionStart also injects the full text with the QODERCN_CLI marker', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-cn-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODERCN_CLI: '1', QODER_PLUGIN_ROOT: dir } },
     );
     assert.equal(code, 0, stderr);
-    assert.equal(contextOf(stdout), '# 正文');
+    assert.equal(contextOf(stdout), '# Body');
   });
 
-  it('SessionStart 非 CLI 环境不注入全文', async (t) => {
+  it('SessionStart does not inject the full text in a non-CLI environment', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-ide-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# 正文\n');
+    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODER_PLUGIN_ROOT: dir } },
     );
     assert.equal(code, 0, stderr);
-    assert.equal(stdout, '', '桌面版由插件 rules 组件加载，不应重复注入');
+    assert.equal(
+      stdout,
+      '',
+      'the desktop version is loaded by the plugin rules component and must not be injected twice',
+    );
   });
 
-  it('SessionStart 无插件根时退回固定提醒', async () => {
+  it('SessionStart falls back to the fixed reminder when there is no plugin root', async () => {
     const env = withoutCliMarkers();
     delete env.QODER_PLUGIN_ROOT;
     const { code, stdout, stderr } = await runHook(
@@ -112,7 +116,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 插件根缺 rules 文件时退回固定提醒', async (t) => {
+  it('SessionStart falls back to the fixed reminder when the plugin root lacks the rules file', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-norules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const { code, stdout, stderr } = await runHook(
@@ -124,7 +128,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart 约束正文为空时退回固定提醒', async (t) => {
+  it('SessionStart falls back to the fixed reminder when the constraints body is empty', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-empty-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
@@ -139,7 +143,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('缺少插件根时提醒不受影响', async () => {
+  it('the reminder is unaffected when the plugin root is missing', async () => {
     const { code, stdout, stderr } = await runHook(
       CONSTRAINTS_HOOK,
       { hook_event_name: 'UserPromptSubmit' },
@@ -149,7 +153,7 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('经软链路径调用时仍输出提醒', async (t) => {
+  it('the reminder is still output when invoked through a symlink path', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-symlink-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const link = join(dir, 'inject-constraints-link.js');
@@ -160,22 +164,22 @@ describe('inject-constraints.js', () => {
   });
 });
 
-describe('约束注入配置', () => {
-  it('Qoder 在 SessionStart、UserPromptSubmit、PreToolUse、SubagentStart 调用 inject-constraints.js', () => {
+describe('constraints injection configuration', () => {
+  it('Qoder calls inject-constraints.js on SessionStart, UserPromptSubmit, PreToolUse, and SubagentStart', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QODER, 'utf-8'));
     const references = (groups) =>
       (groups || []).some((group) =>
         group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js'))),
       );
-    assert.equal(references(hooks.hooks.SessionStart), true, 'SessionStart 应调用 inject-constraints.js');
-    assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit 应调用 inject-constraints.js');
-    assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse 应调用 inject-constraints.js');
-    assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart 应调用 inject-constraints.js');
+    assert.equal(references(hooks.hooks.SessionStart), true, 'SessionStart must call inject-constraints.js');
+    assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit must call inject-constraints.js');
+    assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse must call inject-constraints.js');
+    assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart must call inject-constraints.js');
     const compactOnly = (hooks.hooks.SessionStart || []).filter((group) => group.matcher === 'compact');
-    assert.equal(compactOnly.length, 0, 'SessionStart 不应以 matcher 限定在 compact');
+    assert.equal(compactOnly.length, 0, 'SessionStart must not be restricted to compact by a matcher');
   });
 
-  it('Qoder 清单声明插件 rules 组件', () => {
+  it('the Qoder manifest declares the plugin rules component', () => {
     const manifest = JSON.parse(readFileSync(MANIFEST_QODER, 'utf-8'));
     assert.equal(manifest.rules, './rules/');
   });

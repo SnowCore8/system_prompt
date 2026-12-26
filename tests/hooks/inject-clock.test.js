@@ -10,7 +10,7 @@ import { CLOCK_HOOK, cleanup, contextOf, HOOKS_QODER, makeSandbox, runHook } fro
 const STAMP = String.raw`\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}\[.+\]`;
 
 /**
- * 建一个插件数据目录，并在测试结束时清理。
+ * Create a plugin data directory and clean it up after the test ends.
  *
  * @param {import('node:test').TestContext} t
  * @returns {string}
@@ -22,7 +22,7 @@ function dataDirFor(t) {
 }
 
 /**
- * 计算某个 session 的状态文件路径。
+ * Compute the state file path for a session.
  *
  * @param {string} dataDir
  * @param {string} sessionId
@@ -34,7 +34,7 @@ function statePath(dataDir, sessionId) {
 }
 
 /**
- * 读取状态文件内容。
+ * Read the state file content.
  *
  * @param {string} dataDir
  * @param {string} sessionId
@@ -45,7 +45,7 @@ function readState(dataDir, sessionId) {
 }
 
 /**
- * 直接写入状态文件，模拟跨窗口的会话状态。
+ * Write the state file directly to simulate session state across windows.
  *
  * @param {string} dataDir
  * @param {string} sessionId
@@ -57,7 +57,7 @@ function writeState(dataDir, sessionId, state) {
 }
 
 describe('inject-clock.js', () => {
-  it('Qoder 用户提交输出 DSH 三行读数并记录 turn/step', async (t) => {
+  it('a Qoder user submission outputs the three-line reading and records turn/step', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
@@ -86,7 +86,7 @@ describe('inject-clock.js', () => {
     assert.equal(state.lastTurnInjection, state.lastInjection);
   });
 
-  it('默认 10 分钟窗口内不再注入，但 turn/step 继续推进', async (t) => {
+  it('no injection within the default 10-minute window, but turn/step keeps advancing', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
@@ -119,7 +119,7 @@ describe('inject-clock.js', () => {
     assert.match(contextOf(first.stdout), /turn 1, step 1/);
   });
 
-  it('SE_TIME_REFRESH_MS=0 时每个合格步骤都注入并递增 step', async (t) => {
+  it('with SE_TIME_REFRESH_MS=0 every eligible step injects and step increments', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
@@ -138,7 +138,7 @@ describe('inject-clock.js', () => {
     }
   });
 
-  it('轮次首个读数被节流时，后续步骤报告 unavailable', async (t) => {
+  it('when the first reading of a turn is throttled, later steps report unavailable', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
@@ -161,11 +161,11 @@ describe('inject-clock.js', () => {
     assert.equal(lines[2], 'Elapsed since the preceding step context: unavailable.');
   });
 
-  it('无状态宿主每条提示都注入 turn 1、step 1 与 unavailable', async (t) => {
+  it('a stateless host injects turn 1, step 1, and unavailable on every prompt', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
-    // 没有 QODER_PLUGIN_DATA 时脚本不应写状态，也不做节流
+    // Without QODER_PLUGIN_DATA the script must not write state and must not throttle
     const env = box.env({ CLAUDE_PLUGIN_DATA: dataDir });
     const payload = { hook_event_name: 'UserPromptSubmit', session_id: 'stateless-session' };
 
@@ -179,7 +179,7 @@ describe('inject-clock.js', () => {
     assert.equal(existsSync(join(dataDir, 'clock')), false);
   });
 
-  it('SessionStart 与工具结果事件不注入时间', async (t) => {
+  it('SessionStart and tool-result events do not inject time', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const env = box.env({ QODER_PLUGIN_DATA: dataDirFor(t) });
@@ -191,11 +191,11 @@ describe('inject-clock.js', () => {
         { env },
       );
       assert.equal(code, 0);
-      assert.equal(stdout, '', `${event} 不应注入时间`);
+      assert.equal(stdout, '', `${event} must not inject time`);
     }
   });
 
-  it('SessionEnd 清理状态并退出 0', async (t) => {
+  it('SessionEnd cleans up state and exits 0', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const dataDir = dataDirFor(t);
@@ -214,7 +214,7 @@ describe('inject-clock.js', () => {
     assert.equal(existsSync(statePath(dataDir, 'cleanup')), false);
   });
 
-  it('非法 payload 与不支持的事件静默退出 0', async (t) => {
+  it('invalid payload and unsupported events exit silently with 0', async (t) => {
     const box = makeSandbox();
     t.after(() => cleanup(box));
     const env = box.env();
@@ -229,13 +229,13 @@ describe('inject-clock.js', () => {
   });
 });
 
-describe('时间注入配置', () => {
+describe('time injection configuration', () => {
   const references = (groups, script) =>
     (groups || []).some((group) =>
       group.hooks.some((hook) => [...(hook.args || []), hook.command || ''].some((entry) => entry.includes(script))),
     );
 
-  it('Qoder 只在用户提交与工具调用前调用 inject-clock.js', () => {
+  it('Qoder calls inject-clock.js only on user submission and before tool calls', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QODER, 'utf-8'));
     assert.equal(references(hooks.hooks.UserPromptSubmit, 'inject-clock.js'), true);
     assert.equal(references(hooks.hooks.PreToolUse, 'inject-clock.js'), true);

@@ -34,6 +34,7 @@ const pieces = [
   ',,,,',
   '{{{{',
   '\u0000\u0001',
+  // Kept CJK on purpose: this fuzz piece exercises multi-byte UTF-8 handling.
   '长期中文与 emoji 🚀 混合',
   'a'.repeat(4096),
 ];
@@ -44,7 +45,7 @@ function randomPayload() {
   return out.join(random() < 0.5 ? '' : ' ');
 }
 
-test('hooks 对畸形输入静默且退出码为 0', () => {
+test('hooks stay silent on malformed input and exit with code 0', () => {
   for (const hook of HOOKS) {
     for (let i = 0; i < ITERATIONS; i += 1) {
       const payload = randomPayload();
@@ -56,9 +57,9 @@ test('hooks 对畸形输入静默且退出码为 0', () => {
         encoding: 'utf8',
         env,
       });
-      assert.equal(result.status, 0, `${hook} 收到畸形输入后退出码非 0`);
-      assert.equal(result.stdout, '', `${hook} 收到畸形输入后不应输出 stdout`);
-      assert.equal(result.stderr, '', `${hook} 收到畸形输入后不应输出 stderr`);
+      assert.equal(result.status, 0, `${hook} exited with a non-zero status after malformed input`);
+      assert.equal(result.stdout, '', `${hook} must not write to stdout after malformed input`);
+      assert.equal(result.stderr, '', `${hook} must not write to stderr after malformed input`);
     }
   }
 });

@@ -1,73 +1,73 @@
-# 维护与决策
+# Maintenance and Decisions
 
-本文件规定本仓库的决策、审查与发布规则，适用于维护者对范围、编码审查、安全与发布事务的处理。日常流程与校验要求见 [CONTRIBUTING.md](CONTRIBUTING.md)；全局智能体行为约束与编码 skill 的规则由 `plugin/` 内的规则与 skill 裁定。维护者为 SnowCore8（仓库所有者）。
+This file specifies this repository's decision, review, and release rules, and applies to the maintainer's handling of scope, coding review, security, and release matters. For the day-to-day process and validation requirements, see [CONTRIBUTING.md](CONTRIBUTING.md); the rules of the global agent behavior constraints and the coding skills are adjudicated by the rules and skills inside `plugin/`. Maintainer: SnowCore8 (repository owner).
 
-## 适用范围
+## Scope of application
 
-本文件适用于本仓库的范围决定、编码审查、安全与发布事务，不替代全局智能体行为约束或编码 skill 的规则。决策、审查与发布结论写入提交消息、PR、变更日志或例外记录；无记录的结论不生效。
+This file applies to this repository's scope decisions, coding review, security, and release matters; it does not replace the global agent behavior constraints or the coding skill rules. Decision, review, and release conclusions are written into commit messages, PRs, the changelog, or exception records; conclusions without a record do not take effect.
 
-## 角色与决策权
+## Roles and decision authority
 
-本仓库单人维护，角色可以兼任；独立审查与自批限制不因兼任而取消，发布变更按「发布」节处理。
+This repository is maintained by a single person; roles may be held concurrently; the independent review and self-approval restrictions are not lifted by holding multiple roles, and release changes are handled per the Release section.
 
-| 角色 | 本仓库承担者 | 主要决定 | 记录位置 |
+| Role | Held by in this repository | Main decisions | Record location |
 |---|---|---|---|
-| 维护者 | SnowCore8 | 范围、优先级、发布与退出 | 提交消息、PR、变更日志 |
-| 编码审查 | 维护者；可邀请外部审查者 | 编码规则语义、边界与回归结论 | PR 记录、校验输出 |
-| 安全 / 合规 | 维护者 | 漏洞处置、依赖与许可证结论 | [SECURITY.md](SECURITY.md)、例外记录 |
-| 独立审查者 | 外部贡献者、用户或其他维护者 | 安全、凭据与不可逆操作的独立结论；发布变更在可得时审查 | PR 或提交记录 |
-| 人工批准者 | 维护者或用户 | 生产发布、不可逆操作与安全例外的逐次同意 | 提交或 PR 中的明确批准 |
+| Maintainer | SnowCore8 | Scope, priorities, release and retirement | Commit messages, PRs, changelog |
+| Coding review | Maintainer; external reviewers may be invited | Coding rule semantics, boundaries, and regression conclusions | PR records, validation output |
+| Security / compliance | Maintainer | Vulnerability handling, dependency and license conclusions | [SECURITY.md](SECURITY.md), exception records |
+| Independent reviewer | External contributors, users, or other maintainers | Independent conclusions on security, credentials, and irreversible operations; release changes reviewed when available | PR or commit records |
+| Human approver | Maintainer or user | Per-instance consent for production releases, irreversible operations, and security exceptions | Explicit approval in a commit or PR |
 
-智能体可以收集证据、起草检查清单，但不得代替人工批准生产发布、不可逆操作或安全例外，也不把用户的沉默解释为同意。
+Agents may collect evidence and draft checklists, but must not approve production releases, irreversible operations, or security exceptions on behalf of humans, and must not interpret the user's silence as consent.
 
-## 决策事项
+## Decision matters
 
-| 事项 | 决定者 | 最低证据 |
+| Matter | Decider | Minimum evidence |
 |---|---|---|
-| 全局智能体行为约束的语义变更 | 维护者 | 动机、影响范围、回滚方式、校验输出 |
-| skill 内容或边界调整 | 维护者 | 受影响 skill 清单、语义核对结论、校验输出 |
-| 装配、打包与 CI 变更 | 维护者 | 组装结果、包清单一致性、可回滚性说明 |
-| 版本与发布 | 维护者 | 发布检查单、`release` 工作流结果 |
-| 漏洞与泄露处置 | 按 [SECURITY.md](SECURITY.md) | 报告、影响范围、修复与披露记录 |
+| Semantic change to the global agent behavior constraints | Maintainer | Motivation, impact scope, rollback method, validation output |
+| Skill content or boundary adjustment | Maintainer | List of affected skills, semantic verification conclusion, validation output |
+| Assembly, packaging, and CI changes | Maintainer | Assembly result, package manifest consistency, rollbackability statement |
+| Version and release | Maintainer | Release checklist, `release` workflow result |
+| Vulnerability and leak handling | Per [SECURITY.md](SECURITY.md) | Report, impact scope, fix and disclosure record |
 
-## 审查
+## Review
 
-- 改动由维护者审查后合入；外部贡献或需要独立审查的变更通过 PR 记录审查。`.github/CODEOWNERS` 将全部路径指派给仓库所有者；分支保护当前未启用，审查依靠约定与 PR 记录。
-- 编码规则变更至少核对：规则可判定、交叉引用存在、无逐字重复；相关测试按改动范围运行，跨模块、共享配置、依赖或构建系统变更或交付前运行 `scripts/check.sh`。
-- 安全、凭据与不可逆操作变更须取得独立审查，审查结论不得由执行者自批；发布变更的授权与证据按「发布」节执行。
-- 当前没有常设的第二审查者。无法取得独立结论时，缩小变更范围或拆成可独立复核的批次；仍不可行时保持 Hold，不得以自检代替独立审查。发布变更不适用本条的 Hold 要求。
-- PR 模板要求粘贴 `scripts/check.sh` 的真实输出与退出码；未运行的验证写「未运行」。
-- 涉及全局智能体行为约束、插件清单、发布脚本或版本号的改动，审查时同时核对 [CHANGELOG.md](CHANGELOG.md) 是否同步。
-- 审查者发现自身缺少专业能力、时间或存在利益冲突时应当回避，不出具形式审查。
+- Changes are merged after maintainer review; external contributions or changes needing independent review are reviewed through PR records. `.github/CODEOWNERS` assigns all paths to the repository owner; branch protection is currently not enabled, and review relies on conventions and PR records.
+- Coding rule changes are checked at least for: rule decidability, cross-reference existence, no verbatim duplication; related tests are run per the change scope, and `scripts/check.sh` is run for cross-module, shared-configuration, dependency, or build-system changes or before delivery.
+- Security, credential, and irreversible operation changes must obtain independent review; the review conclusion must not be self-approved by the executor; release change authorization and evidence follow the Release section.
+- There is currently no standing second reviewer. When an independent conclusion cannot be obtained, narrow the change scope or split into batches that can be independently re-verified; if still infeasible, keep Hold; do not substitute self-check for independent review. The Hold requirement of this clause does not apply to release changes.
+- The PR template requires pasting the real output and exit code of `scripts/check.sh`; verifications not run are written as "not run".
+- Changes involving the global agent behavior constraints, plugin manifests, release scripts, or version numbers are checked during review for whether [CHANGELOG.md](CHANGELOG.md) is synced.
+- When a reviewer finds they lack the professional capability or time, or has a conflict of interest, they should recuse themselves and not issue a formal review.
 
-## 独立审查
+## Independent review
 
-安全、凭据与不可逆操作变更按下列顺序取得独立结论：
+Security, credential, and irreversible operation changes obtain independent conclusions in the following order:
 
-1. 由外部贡献者、用户或其他维护者出具审查结论，结论写入 PR 或提交记录。
-2. 无法取得独立结论时，缩小变更范围，或拆成可按同一证据独立复核的批次。
-3. 上述方式仍不可行时保持 Hold；不登记例外放行。
+1. An external contributor, user, or other maintainer issues the review conclusion, written into the PR or commit record.
+2. When an independent conclusion cannot be obtained, narrow the change scope, or split into batches that can be independently re-verified against the same evidence.
+3. When the above methods are still infeasible, keep Hold; do not register an exception release.
 
-发布变更不适用上述 Hold 流程：授权以维护者显式打 tag 与推送、且推送前 `scripts/check.sh` 通过为准；独立审查在可得时执行，不作为发布阻塞门禁。
+Release changes do not follow the above Hold process: authorization is based on the maintainer explicitly tagging and pushing, and `scripts/check.sh` passing before the push; independent review is performed when available and is not a release-blocking gate.
 
-## 发布
+## Release
 
-- 发布由维护者执行：版本、tag、出包、回滚与通告遵循 [docs/release.md](docs/release.md)。
-- 发布授权以维护者显式打 tag 与推送为准；一个明确的发布目标同意覆盖该版本 tag 推送与随后 `release` 工作流中的 npm publish 与 Release 创建。`release` environment 当前无保护规则，工作流未声明 `environment: release`；如需审批门禁，先配置 required reviewers，再在 `release.yml` 声明 environment。
-- 发布完成以 `release` 工作流成功为准；npm 包仓库索引延迟不作为发布条件，也不人工轮询确认。
-- 分支保护的目标是 `master` 要求 `check` 状态通过、禁止强推、要求线性历史，`v*` tag 受保护；当前未启用，由 `check` 工作流、CODEOWNERS 与 PR 模板约束。
-- 对外分发前完成：双许可证随包分发、制品校验和、构建来源证明（provenance 与 attestation）、安全报告渠道可达。
-- 发布后核对制品与附件、记录偏差，并把行动项写入后续变更请求。
-- 发布前确认发布授权、`scripts/check.sh`、tag 与工作流结果符合本节，并如实记录当前无分支保护与无第二审查者的状态。
+- Releases are performed by the maintainer: version, tag, packaging, rollback, and announcements follow [docs/release.md](docs/release.md).
+- Release authorization is based on the maintainer explicitly tagging and pushing; one explicit release objective consent covers that version's tag push and the subsequent npm publish and Release creation in the `release` workflow. The `release` environment currently has no protection rules, and the workflow does not declare `environment: release`; if an approval gate is needed, first configure required reviewers, then declare the environment in `release.yml`.
+- Release completion is based on the `release` workflow succeeding; npm package registry index delay is not a release condition, and no manual polling confirmation is done.
+- Branch protection targets requiring the `check` status to pass on `master`, forbidding force push, requiring linear history, and protecting `v*` tags; currently not enabled, constrained by the `check` workflow, CODEOWNERS, and the PR template.
+- Before external distribution, complete: dual license distributed with the package, artifact checksums, build provenance (provenance and attestation), security reporting channel reachable.
+- After release, verify artifacts and attachments, record deviations, and write action items into subsequent change requests.
+- Before release, confirm that release authorization, `scripts/check.sh`, the tag, and the workflow results conform to this section, and truthfully record the current state of no branch protection and no second reviewer.
 
-## 记录与升级
+## Records and escalation
 
-- 记录位置：规范语义与结构变更写入提交消息与 PR；可观察变更写入 [CHANGELOG.md](CHANGELOG.md)；流程与说明文档写当前事实，不写来源、日期或新旧对照；迁移与回滚步骤写在 CHANGELOG 与发布说明中。
-- 升级触发：关键依赖未确认、连续两次返工、证据冲突、出现安全或不可逆风险、角色缺位。
-- 升级记录至少写明：未解决项、已尝试方案、影响、可选决定、建议与最晚决定时间。等待决定期间停止受影响的工作，可以并行处理不受影响的事项。
-- 交付前确认决策者、证据与记录位置已写明，安全、凭据与不可逆操作变更已取得独立结论或保持 Hold；审查记录包含可复核的证据或明确批准的出处，不出现无记录的结论。
+- Record locations: normative semantic and structural changes are written into commit messages and PRs; observable changes are written into [CHANGELOG.md](CHANGELOG.md); process and documentation write current facts, not sources, dates, or old-new comparisons; migration and rollback steps are written in the CHANGELOG and release notes.
+- Escalation triggers: unconfirmed key dependencies, two consecutive rounds of rework, conflicting evidence, security or irreversible risk, role vacancy.
+- The escalation record states at least: unresolved items, tried approaches, impact, available decisions, recommendation, and the latest decision time. While waiting for a decision, stop the affected work; unaffected matters may proceed in parallel.
+- Before delivery, confirm that the decider, evidence, and record location are stated, and that security, credential, and irreversible operation changes have obtained independent conclusions or are kept on Hold; review records contain reviewable evidence or the source of explicit approval, and no conclusion without a record appears.
 
-## 不提供的文件
+## Files not provided
 
-- 不提供 `CODE_OF_CONDUCT.md` 与 issue 模板：仓库单人维护，外部贡献按 [CONTRIBUTING.md](CONTRIBUTING.md) 与 PR 模板受理，一般外部贡献不承诺响应时限；安全报告的目标时限见 [SECURITY.md](SECURITY.md)，属于尽力而为且不构成 SLA。
-- 不提供独立的安全响应团队：安全响应由维护者承担，流程见 [SECURITY.md](SECURITY.md)。
+- `CODE_OF_CONDUCT.md` and issue templates are not provided: the repository is maintained by a single person, external contributions are accepted per [CONTRIBUTING.md](CONTRIBUTING.md) and the PR template, and no response deadline is promised for general external contributions; target deadlines for security reports are in [SECURITY.md](SECURITY.md), best-effort and not an SLA.
+- No independent security response team is provided: security response is borne by the maintainer, process in [SECURITY.md](SECURITY.md).

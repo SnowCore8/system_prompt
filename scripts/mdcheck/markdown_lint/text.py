@@ -1,8 +1,8 @@
-"""行级文本工具：引用前缀、行内代码、单元格与标记计数。"""
+"""Line-level text utilities: quote prefixes, inline code, cells, and marker counting."""
 
 
 def strip_quote_prefix(line: str) -> str:
-    """去掉引用块的 `>` 前缀，用于按源文本比对围栏与表格。"""
+    """Strip the `>` prefix from blockquote lines, for comparing fences and tables against source text."""
     current = line
     while True:
         stripped = current.lstrip()
@@ -14,7 +14,7 @@ def strip_quote_prefix(line: str) -> str:
 
 
 def mask_inline_code(line: str) -> str:
-    """把行内代码替换为等长占位字符，用于强调边界判断。"""
+    """Replace inline code with same-length placeholder characters, for emphasis boundary detection."""
     out: list[str] = []
     fence = False
     for ch in line:
@@ -29,7 +29,7 @@ def mask_inline_code(line: str) -> str:
 
 
 def strip_inline_code(line: str) -> str:
-    """把行内代码替换成等长空白，保留列位置。"""
+    """Replace inline code with same-length whitespace, preserving column positions."""
     out: list[str] = []
     fence = False
     for ch in line:
@@ -44,7 +44,7 @@ def strip_inline_code(line: str) -> str:
 
 
 def split_row_cells(line: str) -> list[str]:
-    """按 GFM 规则拆表格行：只有未转义的管道才是分隔符，行尾管道不算单元格。"""
+    """Split a table row per GFM rules: only unescaped pipes are separators, and a trailing pipe does not count as a cell."""
     text = strip_quote_prefix(line).strip()
     if text.startswith("|"):
         text = text[1:]
@@ -73,12 +73,12 @@ def split_row_cells(line: str) -> list[str]:
 
 
 def count_row_cells(line: str) -> int:
-    """按 GFM 规则数一行的单元格数：只有未转义的管道才算分隔符。"""
+    """Count the cells of a line per GFM rules: only unescaped pipes count as separators."""
     return max(len(split_row_cells(line)), 1)
 
 
 def count_inline_backticks(line: str) -> int:
-    """数一行里未转义的反引号个数。"""
+    """Count the unescaped backticks in a line."""
     count = 0
     i = 0
     while i < len(line):
@@ -92,7 +92,7 @@ def count_inline_backticks(line: str) -> int:
 
 
 def count_marker(line: str, marker: str) -> int:
-    """数一行里未转义、未被更长标记吞掉的强调标记个数。"""
+    """Count the emphasis markers in a line that are unescaped and not swallowed by a longer marker."""
     count = 0
     i = 0
     while i < len(line):
@@ -113,7 +113,7 @@ def collapse_label(label: str) -> str:
 
 
 def github_slug(text: str) -> str:
-    """按 GitHub 规则把标题文字转成锚点。"""
+    """Convert heading text to an anchor per GitHub rules."""
     lowered = text.strip().lower()
     kept: list[str] = []
     for ch in lowered:

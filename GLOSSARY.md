@@ -1,18 +1,18 @@
-# 术语表
+# Glossary
 
-本表定义本套件统一使用的术语；各 skill 的术语口径以本表为准，规则、skill、文档、提交信息与审查结论使用同一术语。
+This table defines the terminology used consistently across this suite; each skill's terminology standard follows this table, and the rules, skills, documents, commit messages, and review conclusions use the same terms.
 
-| 术语 | 定义 |
+| Term | Definition |
 |---|---|
-| 全局智能体行为约束 | `plugin/` 内的规则文件：智能体在每个请求中必须遵守的约束 |
-| 规则域 | 全局智能体行为约束的七个主题：保密与隐私、授权、不可逆操作、诚实与报告、意图处理、表达与交互、编码约束总则 |
-| 编码约束 | 由 17 个 skill 管辖的代码、接口、数据、测试、构建制品、文档与 skill 工程规则 |
-| 证据 | 可被复核的测试输出、构建日志、静态检查、扫描结果、diff 或审查结论 |
-| 验证 | 按改动范围运行项目配置的构建、测试、静态检查或扫描，并保留命令与退出码；本次不适用的检查说明原因并标注未运行 |
-| skill | `plugin/` 内的 skill 目录：`SKILL.md` 与按需加载的 `references/`、`scripts/`、`assets/` |
-| MCP | Model Context Protocol；外部工具与资源接入协议，工程规则见 `user-mcp-engineering` skill |
-| hook | 宿主在会话事件上执行的注入脚本，静默失败、不阻断会话 |
-| 真源 | 唯一权威的源文件；两端入口与发布包均由脚本从真源组装 |
-| 默认风格 | 用户未在请求中明确表达的个人习惯或偏好，不构成约束 |
+| Global Agent Behavior Constraints | The rules file inside `plugin/`: the constraints an agent must follow in every request |
+| Rule domains | The seven themes of the Global Agent Behavior Constraints: confidentiality and privacy, authorization, irreversible operations, honesty and reporting, intent handling, expression and interaction, general coding constraints |
+| Coding constraints | The code, interface, data, test, build artifact, documentation, and skill engineering rules governed by the 17 skills |
+| Evidence | Reviewable test output, build logs, static checks, scan results, diffs, or review conclusions |
+| Verification | Running the project's configured builds, tests, static checks, or scans per the change scope, keeping commands and exit codes; checks not applicable to this change state the reason and are marked not run |
+| skill | A skill directory inside `plugin/`: `SKILL.md` plus the on-demand `references/`, `scripts/`, and `assets/` |
+| MCP | Model Context Protocol; the protocol for connecting external tools and resources; engineering rules are in the `user-mcp-engineering` skill |
+| hook | An injection script the host runs on session events; it fails silently and does not block the session |
+| Source of truth | The single authoritative source file; both ends' entries and the release packages are assembled from the source of truth by scripts |
+| Default style | Personal habits or preferences the user has not explicitly expressed in the request; does not constitute a constraint |
 
-新增概念先更新本表再引用；修改规则或 skill 术语时同步核对本表与术语口径，不出现同义多称或同名异义。
+New concepts update this table before being referenced; when modifying rule or skill terminology, check this table and the terminology standard in sync, avoiding synonym duplication or homonym ambiguity.

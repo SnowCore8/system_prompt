@@ -1,55 +1,55 @@
-# 安全策略
+# Security Policy
 
-本文件规定本仓库的安全责任、支持版本、漏洞报告与处置流程。
+This file specifies this repository's security responsibilities, supported versions, vulnerability reporting, and handling process.
 
-本仓库是面向编码智能体的编码约束套件：一份全局智能体行为约束、17 个 skill，以及面向 Qoder 与 DeepSeek Harness 的两个插件包。可执行部分为插件 hooks、skill 内脚本、DSH 提供者代码、Markdown 校验器与 `scripts/` 下的发布与校验脚本。本文件适用于本仓库的安全责任、支持版本、漏洞报告与处置流程，不替代全局智能体行为约束、编码 skill 或发布手册；处置中的授权与止损规则由 `plugin/` 内的规则裁定，本文件不复制其条款。维护者为 SnowCore8。
+This repository is a coding constraints suite for coding agents: one global agent behavior constraints file, 17 skills, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. This file applies to this repository's security responsibilities, supported versions, vulnerability reporting, and handling process; it does not replace the global agent behavior constraints, the coding skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`, and this file does not copy their clauses. Maintainer: SnowCore8.
 
-## 安全责任
+## Security responsibilities
 
-| 活动 | 安全责任 | 证据 |
+| Activity | Security responsibility | Evidence |
 |---|---|---|
-| 设计 | 完成威胁模型、依赖准入、许可证与隐私影响评估，固定密钥与权限策略 | 威胁模型、依赖结论、许可证明细 |
-| 构建 | 机密不入库、不入日志；错误与日志不泄露内部地址与个人信息 | diff、机密扫描结果、依赖审查 |
-| 验证 | 依赖漏洞、机密扫描、许可证、SBOM 与隐私检查；安全结论独立时方可合并 | 扫描输出、SBOM、安全结论 |
-| 发布 | 核对制品来源、校验和与包内容；发布过程不引入新凭据 | 发布记录、校验和、provenance、Release 附件 |
-| 运维 | 漏洞监测、补丁发布、事故响应与轮换 | 补丁记录、事故复盘、轮换确认 |
-| 退役 | 泄露复盘，更新威胁模型、运行手册与测试 | 复盘记录、行动项、轮换确认 |
+| Design | Complete the threat model, dependency admission, license and privacy impact assessment, and fix the key and permission policies | Threat model, dependency conclusions, license details |
+| Build | Secrets do not enter the repository or logs; errors and logs do not leak internal addresses or personal information | Diffs, secret scan results, dependency review |
+| Verification | Dependency vulnerabilities, secret scanning, licenses, SBOM, and privacy checks; merge only when the security conclusion is independent | Scan output, SBOM, security conclusion |
+| Release | Verify artifact provenance, checksums, and package contents; the release process introduces no new credentials | Release records, checksums, provenance, Release attachments |
+| Operations | Vulnerability monitoring, patch releases, incident response, and rotation | Patch records, incident reviews, rotation confirmation |
+| Retirement | Leak retrospective, updating the threat model, runbooks, and tests | Retrospective records, action items, rotation confirmation |
 
-确认泄露或漏洞正在被利用时，先按紧急例外止损，再保留证据并报告；调查结束前不继续操作，也不清理痕迹。
+When a confirmed leak or actively exploited vulnerability is found, first implement loss-stop per the emergency exception, then preserve evidence and report; do not continue operations or clean up traces before the investigation ends.
 
-## 支持的版本
+## Supported versions
 
-安全修复进入 `master` 最新提交，并按 SemVer 发布新的 patch 版本（版本规则与发布流程见 [docs/release.md](docs/release.md)）。仓库不维护其他版本分支；已发布版本的问题通过新版本修复，不复用已发布的版本号或重打同一个 tag。
+Security fixes land on the latest commit of `master`, and a new patch version is released per SemVer (see [docs/release.md](docs/release.md) for version rules and the release process). The repository does not maintain other version branches; issues in released versions are fixed by new versions, without reusing released version numbers or re-tagging the same tag.
 
-## 报告漏洞
+## Reporting vulnerabilities
 
-首选 GitHub 的私下漏洞报告：仓库页 Security → Report a vulnerability（仓库已启用该入口）。入口不可用时直接邮件联系维护者 snowcore8@gmail.com，不要开公开 issue，也不在其他公开渠道披露细节。报告请包含：受影响的文件或路径、复现步骤与所需环境、影响范围（例如任意命令执行、路径穿越、信息泄露）以及建议修复（如有）。
+Preferred: GitHub's private vulnerability reporting: the repository page Security → Report a vulnerability (the repository has this entry enabled). When the entry is unavailable, contact the maintainer directly by email at snowcore8@gmail.com; do not open a public issue, and do not disclose details on other public channels. Please include in the report: the affected files or paths, reproduction steps and the required environment, the impact scope (e.g. arbitrary command execution, path traversal, information disclosure), and a suggested fix (if any).
 
-报告中的个人信息与内部地址按最小必要原则处理，不在修复记录中复述。
+Personal information and internal addresses in the report are handled per the minimum necessary principle and are not restated in fix records.
 
-## 处理流程
+## Handling process
 
-- 目标时限：2 个工作日内确认收到，5 个工作日内给出初步评估，严重问题 7 个自然日内修复。单人维护下这些是尽力而为的目标，不构成 SLA；确认无法在目标内完成时说明进展与预计时间。
-- 修复与验证在发布前不公开细节，发布后再公开细节；默认协调披露期限为 90 天。
-- 修复本身按编码约束执行：记录影响与停止条件，保留验证证据，发布修复版本，完成复盘与行动项。
-- 处置期间不删除日志或证据；需要清理时先完成影响范围确认。
-- 文档内容的事实错误与措辞争议不属于安全漏洞，按普通变更请求处理。
-- 处置须符合时限目标、发布前不公开细节与协调披露要求；处理后完成复盘与行动项登记。
+- Target deadlines: acknowledge receipt within 2 working days, give a preliminary assessment within 5 working days, and fix critical issues within 7 calendar days. Under single-maintainer conditions these are best-effort targets and do not constitute an SLA; when it is confirmed that a target cannot be met, state the progress and the estimated time.
+- Fixes and verification do not disclose details before release, and disclose details after release; the default coordinated disclosure period is 90 days.
+- The fix itself follows the coding constraints: record the impact and stop conditions, keep verification evidence, release a fix version, and complete the retrospective and action items.
+- Do not delete logs or evidence during handling; when cleanup is needed, first complete the impact scope confirmation.
+- Factual errors and wording disputes in documentation content are not security vulnerabilities and are handled as ordinary change requests.
+- Handling must meet the deadline targets, non-disclosure of details before release, and coordinated disclosure requirements; after handling, complete the retrospective and register action items.
 
-## 范围
+## Scope
 
-- 在范围内：`plugin/` 内的 hook 脚本（经 `scripts/materialize.sh` 复制到 Qoder 包的 `scripts/`）、`plugin/skills/` 内的脚本（如 `plugin/skills/user-skill-review/scripts/audit-skill.mjs`）、`scripts/` 与 `scripts/mdcheck/` 下的脚本、`plugin/` 内的 DSH 提供者代码与 Qoder hook 清单、`.github/workflows/` 的发布与校验流水线、发布制品。
-- 不在范围内：规范文本的合规性判断、第三方工具（Qoder、DeepSeek Harness）自身漏洞。
+- In scope: the hook scripts inside `plugin/` (copied into the Qoder package's `scripts/` by `scripts/materialize.sh`), the scripts inside `plugin/skills/` (e.g. `plugin/skills/user-skill-review/scripts/audit-skill.mjs`), the scripts under `scripts/` and `scripts/mdcheck/`, the DSH provider code and Qoder hook manifests inside `plugin/`, the release and validation pipelines in `.github/workflows/`, and the release artifacts.
+- Out of scope: compliance judgments of specification text, and vulnerabilities of the third-party tools (Qoder, DeepSeek Harness) themselves.
 
-## 仓库自身的安全约束
+## The repository's own security constraints
 
-- 不保存密码、私钥、机密 API key、会话令牌或含凭据的连接串；示例与测试使用虚假值。
-- 受保护文件（`*.pem`、`*.key`、`.env`、`*.secret`、`credentials.*`）不纳入版本库；`.gitignore` 覆盖本地配置、数据库转储与宿主本地设置。
-- 注入内容会进入模型上下文，敏感内容不写入全局智能体行为约束与 skill；只安装可信来源的包并核对 SHA256。
-- 依赖新增需核验维护状况、已知漏洞、许可证兼容性与移除路径；缺少结论的依赖不进入发布。
+- Do not store passwords, private keys, secret API keys, session tokens, or connection strings containing credentials; examples and tests use fake values.
+- Protected files (`*.pem`, `*.key`, `.env`, `*.secret`, `credentials.*`) do not enter the repository; `.gitignore` covers local configuration, database dumps, and host local settings.
+- Injected content enters the model context, so sensitive content is not written into the global agent behavior constraints or the skills; install only packages from trusted sources and verify SHA256.
+- Adding a dependency requires verifying its maintenance status, known vulnerabilities, license compatibility, and removal path; a dependency without a conclusion does not enter the release.
 
-## 威胁模型
+## Threat model
 
-资产、信任边界、威胁、控制与残余风险见 [docs/threat-model.md](docs/threat-model.md)；每个安全相关变更与每次发布前复核，复核结论随验证证据保留。
+See [docs/threat-model.md](docs/threat-model.md) for assets, trust boundaries, threats, controls, and residual risk; review it before every security-related change and every release, and keep the review conclusion with the verification evidence.
 
-- 交付前确认安全相关变更已更新威胁模型、记录证据，未引入机密、内部地址或受保护文件；发布前确认制品来源、校验和、provenance 与安全报告渠道可达。
+- Before delivery, confirm that security-related changes have updated the threat model and recorded evidence, and have not introduced secrets, internal addresses, or protected files; before release, confirm that artifact provenance, checksums, provenance, and the security reporting channel are reachable.

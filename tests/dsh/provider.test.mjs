@@ -181,13 +181,13 @@ test('createSkillsProvider lists and loads skill definitions', async (t) => {
   const raw = [
     '---',
     'name: demo-skill',
-    'description: 演示用 skill',
-    'whenToUse: 需要演示时',
+    'description: demo skill',
+    'whenToUse: when a demo is needed',
     '---',
     '',
-    '# 演示',
+    '# Demo',
     '',
-    '正文内容。',
+    'Body content.',
     '',
   ].join('\n')
   await writeFile(skillFile, raw, 'utf8')
@@ -198,8 +198,8 @@ test('createSkillsProvider lists and loads skill definitions', async (t) => {
   assert.equal(candidates.length, 1)
   const [candidate] = candidates
   assert.equal(candidate.name, 'demo-skill')
-  assert.equal(candidate.description, '演示用 skill')
-  assert.equal(candidate.whenToUse, '需要演示时')
+  assert.equal(candidate.description, 'demo skill')
+  assert.equal(candidate.whenToUse, 'when a demo is needed')
   assert.equal(candidate.provider, PROVIDER)
   assert.equal(candidate.source, SOURCE)
   assert.equal(candidate.rank, RANK)
@@ -209,7 +209,7 @@ test('createSkillsProvider lists and loads skill definitions', async (t) => {
   assert.equal(candidate.path, skillFile)
   const definition = await provider.get(candidate)
   assert.ok(definition)
-  assert.equal(definition.content, '# 演示\n\n正文内容。')
+  assert.equal(definition.content, '# Demo\n\nBody content.')
   assert.equal(definition.path, skillFile)
   assert.equal(await provider.get({ locator: { file: path.join(skillDirectory, 'missing.md') } }), undefined)
 })
@@ -219,11 +219,11 @@ test('list marks discovery incomplete when a SKILL.md is malformed', async (t) =
   await mkdir(path.join(skillsRoot, 'valid-skill'))
   await writeFile(
     path.join(skillsRoot, 'valid-skill', 'SKILL.md'),
-    '---\nname: valid-skill\ndescription: 有效 skill\n---\n\n# 有效\n',
+    '---\nname: valid-skill\ndescription: valid skill\n---\n\n# Valid\n',
     'utf8',
   )
   await mkdir(path.join(skillsRoot, 'broken-skill'))
-  await writeFile(path.join(skillsRoot, 'broken-skill', 'SKILL.md'), '没有 frontmatter', 'utf8')
+  await writeFile(path.join(skillsRoot, 'broken-skill', 'SKILL.md'), 'no frontmatter', 'utf8')
   const provider = createSkillsProvider(skillsRoot)()
   const { candidates, complete } = await provider.list()
   assert.equal(complete, false)
@@ -241,15 +241,15 @@ test('list returns an empty array when the skills root is missing', async (t) =>
 
 test('parseSkill keeps frontmatter and invocation parsing', () => {
   const parsed = parseSkill(
-    '---\nname: demo-skill\ndescription: "演示用 skill"\nwhenToUse: 需要演示时\nuser-invocable: false\ndisable-model-invocation: true\n---\n\n# 演示\n\n',
+    '---\nname: demo-skill\ndescription: "demo skill"\nwhenToUse: when a demo is needed\nuser-invocable: false\ndisable-model-invocation: true\n---\n\n# Demo\n\n',
   )
   assert.ok(parsed)
   assert.equal(parsed.name, 'demo-skill')
-  assert.equal(parsed.description, '演示用 skill')
-  assert.equal(parsed.whenToUse, '需要演示时')
+  assert.equal(parsed.description, 'demo skill')
+  assert.equal(parsed.whenToUse, 'when a demo is needed')
   assert.deepEqual(parsed.invocation, { modelInvocable: false, userInvocable: false })
-  assert.equal(parsed.content, '# 演示')
-  assert.equal(parseSkill('没有 frontmatter'), undefined)
+  assert.equal(parsed.content, '# Demo')
+  assert.equal(parseSkill('no frontmatter'), undefined)
   assert.equal(parseSkill('---\nname: Bad_Name\ndescription: x\n---\n'), undefined)
   assert.equal(parseSkill('---\nname: demo-skill\ndescription: x\nuser-invocable: maybe\n---\n'), undefined)
   assert.equal(parseSkill('---\nname: demo-skill\ndescription:\n---\n'), undefined)
@@ -260,7 +260,7 @@ test('sha256 returns a stable hex digest', () => {
 })
 
 test('userInstructionFiles returns only the two user-level AGENTS.md candidates', () => {
-  // 期望值与实现同样经 path.resolve：win32 下解析根相对路径会补当前盘符，join 不会。
+  // The expected values go through path.resolve just like the implementation: on win32, resolving a root-relative path prepends the current drive letter, while join does not.
   assert.deepEqual(userInstructionFiles({ DSH_HOME: '/dsh-home', DSH_AGENTS_HOME: '/agents-home' }, '/home/tester'), [
     path.join(path.resolve('/dsh-home'), 'AGENTS.md'),
     path.join(path.resolve('/agents-home'), 'AGENTS.md'),
@@ -294,7 +294,7 @@ test('findPackageRoot walks up to the nearest package.json', async (t) => {
 })
 
 test('constraintsSection returns the stable section metadata', async (t) => {
-  const body = '# 元数据约束\n\nMARKER-dsh-metadata-8f1c\n'
+  const body = '# Metadata constraints\n\nMARKER-dsh-metadata-8f1c\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async () => {
     const section = constraintsSection(root)
@@ -307,7 +307,7 @@ test('constraintsSection returns the stable section metadata', async (t) => {
 })
 
 test('constraintsSection dedupes against a matching user AGENTS.md', async (t) => {
-  const body = '# 测试约束\n\nMARKER-dsh-dedupe-5e2d\n'
+  const body = '# Test constraints\n\nMARKER-dsh-dedupe-5e2d\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), body, 'utf8')
@@ -316,7 +316,7 @@ test('constraintsSection dedupes against a matching user AGENTS.md', async (t) =
 })
 
 test('constraintsSection dedupes across CRLF and trailing whitespace', async (t) => {
-  const body = '# 测试约束\n\nMARKER-dsh-dedupe-crlf-6b1f\n'
+  const body = '# Test constraints\n\nMARKER-dsh-dedupe-crlf-6b1f\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), `${body}\n`.replace(/\n/g, '\r\n'), 'utf8')
@@ -325,7 +325,7 @@ test('constraintsSection dedupes across CRLF and trailing whitespace', async (t)
 })
 
 test('constraintsSection dedupes against the DSH_AGENTS_HOME AGENTS.md', async (t) => {
-  const body = '# 测试约束\n\nMARKER-dsh-agents-home-7a3e\n'
+  const body = '# Test constraints\n\nMARKER-dsh-agents-home-7a3e\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ agentsHome }) => {
     await writeFile(path.join(agentsHome, 'AGENTS.md'), body, 'utf8')
@@ -429,14 +429,14 @@ test('apply skips the constraints section when a user AGENTS.md already has it',
 })
 
 test('constraintsSection preserves literal text including frontmatter and placeholders', async (t) => {
-  const body = '---\nname: x\n---\n\n正文 {{不存在的变量}}。\n'
+  const body = '---\nname: x\n---\n\nBody {{missing variable}}.\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async () => {
     const section = constraintsSection(root)
     assert.ok(section)
     assert.equal(section.interpolate, false)
-    // interpolate: false 下原文原样保留，包括 frontmatter 与 {{}} 占位符。
-    assert.match(section.text, /\{\{不存在的变量\}\}/u)
+    // With interpolate: false the raw text is preserved as-is, including frontmatter and {{}} placeholders.
+    assert.match(section.text, /\{\{missing variable\}\}/u)
     assert.match(section.text, /^---/u)
   })
 })

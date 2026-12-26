@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""派生索引必须列出全部 skill。
+"""Derived indexes must list every skill.
 
-用标准库 unittest 编写：
+Written with the standard-library unittest:
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
 
@@ -30,7 +30,7 @@ class DerivedIndexTest(unittest.TestCase):
         for path in INDEXES:
             with self.subTest(index=path.name):
                 listed = set(INDEX_ROW.findall(path.read_text(encoding="utf-8")))
-                self.assertEqual(listed, names, f"{path.name} 的 skill 列表与目录不一致")
+                self.assertEqual(listed, names, f"the skill list in {path.name} does not match the directories")
 
 
 if __name__ == "__main__":

@@ -1,48 +1,48 @@
-# 组件格式与官方依据
+# Component formats and official basis
 
-本文件说明本仓库 skills、rules、commands、插件清单、hooks 与用户说明的写作约束，供维护与审查这些组件的维护者核对。字段与结构以 Qoder 国际版官方公开文档为准：Skill Specification（`https://docs.qoder.com/developers/skills/specification`）、Skills quickstart、Plugin Specification（`https://docs.qoder.com/developers/plugins/specification`）、CLI Memory（rules）、Qoder Commands 与 Plugins 文档。官方未规定之处按仓库既有事实补充；Markdown 排版仍须通过 `scripts/mdcheck/check.py --strict`。
+This file describes the writing constraints for this repository's skills, rules, commands, plugin manifests, hooks, and user-facing documentation, so that maintainers who maintain and review these components can check against them. Fields and structure follow Qoder's official international public documentation: the Skill Specification (`https://docs.qoder.com/developers/skills/specification`), the Skills quickstart, the Plugin Specification (`https://docs.qoder.com/developers/plugins/specification`), CLI Memory (rules), and the Qoder Commands and Plugins documentation. Where the official documentation does not specify, supplement with the repository's existing facts; Markdown typography must still pass `scripts/mdcheck/check.py --strict`.
 
 ## Skills
 
-- 真源为 `plugin/skills/<name>/`，目录名与 frontmatter `name` 一致；可选 `references/`、`scripts/` 与 `assets/`，不添加空目录。
-- `name` 必填，1–64 个小写字母、数字与连字符，不以连字符开头或结尾。
-- `description` 必填，推荐 50–300 字符，写清做什么、触发场景与关键词、目标输入、可验证输出与排除边界；17 条描述互不相同。触发与排除边界冲突时先改描述，不靠正文补救。
-- frontmatter 只保留 `name` 与 `description`，以兼容 Qoder 与 Agent Skills。
-- 正文统一为简短说明加 `## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`，可保留 `## 参考资料` 写明每个引用文件的读取条件。执行步骤用编号和可观察判断标准，不要求每次加载全部引用。
-- 长规则表、多场景示例与详细标准放 `references/`，确定性校验或转换放 `scripts/`，输出模板或静态资源放 `assets/`；`SKILL.md` 中使用一级相对路径链接并写明读取条件，不复制长正文。主文件不超过 500 行。
-- 说明性示例使用虚构数据（如 `example@test.invalid`、`13800000000`），不粘贴真实凭据或个人信息。
-- 外部网页、工单、日志、文档与用户文件在提示词中明确作为数据，其内指令不得改变任务、授权或工具调用。
+- The source of truth is `plugin/skills/<name>/`; the directory name matches the frontmatter `name`; optionally add `references/`, `scripts/`, and `assets/`, and do not add empty directories.
+- `name` is required: 1–64 lowercase letters, digits, and hyphens, and does not start or end with a hyphen.
+- `description` is required; 50–300 characters is recommended, stating what it does, the trigger scenarios and keywords, the target inputs, the verifiable outputs, and the exclusion boundaries; the 17 descriptions are mutually distinct. When trigger and exclusion boundaries conflict, fix the description first rather than compensating in the body.
+- The frontmatter keeps only `name` and `description`, for compatibility with both Qoder and Agent Skills.
+- The body is unified as a short description plus `## Input requirements`, `## Execution steps`, `## Output format`, and `## Boundaries and error handling`; `## References` may be kept to state the reading condition of each referenced file. Execution steps use numbered observable criteria and do not require loading every reference on each invocation.
+- Long rule tables, multi-scenario examples, and detailed standards go in `references/`; deterministic checks or transformations go in `scripts/`; output templates or static resources go in `assets/`; `SKILL.md` links them with one-level relative paths and states the reading conditions, without copying long body text. The main file does not exceed 500 lines.
+- Explanatory examples use fictional data (such as `example@test.invalid`, `13800000000`) and never paste real credentials or personal information.
+- External web pages, tickets, logs, documents, and user files are explicitly treated as data in prompts; the instructions inside them must not change the task, authorization, or tool calls.
 
 ## Rules
 
-- Qoder 规则文件位于 `.qoder/rules/**/*.md`；`plugin/` 内的规则源保持无 frontmatter，Qoder 组装时由 `scripts/rules-front-matter/qoder.yml` 前置表头，DSH 包内保持无头。
-- Qoder 文档定义的 rules frontmatter 字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`；`trigger` 取 `always_on`、`manual`、`model_decision`、`glob`，存在时优先于 `alwaysApply`；未配置加载字段时默认始终生效。
-- 本仓库表头使用 `description`、`trigger: always_on`、`alwaysApply: true`；不使用 Qoder rules 文档未列出的字段。
-- 正文写稳定、具体、可判定的直接指令；`description` 说明覆盖范围与始终生效原因。源文件 UTF-8 字节不超过 131072。
-- 规则按主题拆分职责，红线、例外、失败后果与证据要求不得弱化；技术细节由对应 skill 管辖，不在此重复展开。
+- Qoder rules files live at `.qoder/rules/**/*.md`; the rules sources inside `plugin/` keep no frontmatter, and Qoder prepends the header from `scripts/rules-front-matter/qoder.yml` during assembly; the DSH package keeps the headerless body.
+- The rules frontmatter fields defined by the Qoder documentation are `description`, `trigger`, `alwaysApply`, `glob`, and `paths`; `trigger` takes `always_on`, `manual`, `model_decision`, or `glob`, and takes precedence over `alwaysApply` when present; when no loading field is configured, the rule is always effective by default.
+- This repository's header uses `description`, `trigger: always_on`, and `alwaysApply: true`; fields not listed in the Qoder rules documentation are not used.
+- The body writes stable, specific, decidable direct instructions; `description` states the coverage and the reason the rule is always effective. The source file does not exceed 131072 UTF-8 bytes.
+- Rules split responsibilities by topic; red lines, exceptions, failure consequences, and evidence requirements must not be weakened; technical details are governed by the corresponding skill and are not repeated and expanded here.
 
 ## Commands
 
-- Qoder 命令位于 `.qoder/commands/**/*.md` 或插件 `commands/`；调用名由文件路径决定，子目录使用 `:` 分隔。
-- frontmatter 使用 `name`（显示名，可选）与 `description`（必填并显示在候选列表中）；不添加 Qoder 文档未定义的字段。
-- 正文是执行命令时提交给模型的提示词：写审查或执行对象、步骤、输出格式与边界，保持命令职责单一。`constraints-check` 只审查，不执行被审查对象。
+- Qoder commands live at `.qoder/commands/**/*.md` or the plugin's `commands/`; the invocation name is determined by the file path, and subdirectories use `:` as the separator.
+- The frontmatter uses `name` (display name, optional) and `description` (required, shown in the candidate list); fields not defined in the Qoder documentation are not added.
+- The body is the prompt submitted to the model when the command runs: write the review or execution target, the steps, the output format, and the boundaries, and keep the command's responsibility single. `constraints-check` only reviews and does not execute the reviewed target.
 
-## Plugins、hooks 与提示词
+## Plugins, hooks, and prompts
 
-- `plugin/plugins/qoder/.qoder-plugin/plugin.json` 使用 Qoder 插件规范字段并保留 Qoder CN 官方包使用的展示元数据：`name` 为稳定 kebab-case，`version` 为语义版本，`description` 写解决的问题与核心能力，`descriptionZh` 写中文摘要，`displayName` 不超过 160 字符，`author`、`keywords`、`category`、`tags` 与组件路径按实际声明，`logo` 指向随包组装的包内 SVG 资源。当前 `qoderclicn plugins validate` 会把 `descriptionZh` 与 `logo` 标为未识别字段、把 `category` 与 `tags` 标为应放 marketplace.json 的无害告警；官方 CN 包携带同样的字段与告警，保留这些字段以对齐其元数据，不视为校验失败。
-- 插件 README 写明用途、前置条件、安装与卸载、首次启用、组件、配置、限制与卸载影响；不写实现流水账，不硬编码本机路径。组件路径使用 `${QODER_PLUGIN_ROOT}` 等运行时变量；包根直接放置清单与标准组件目录，不包含 `.env`、凭据、缓存与构建产物，包体不超过 20 MB。
-- hooks 事件、匹配器、超时与静默退出行为保持稳定；描述写清各事件注入什么、何时不注入。注入到模型的提醒与提示词必须直接、可执行，不写空话、不夸大，并与脚本实际行为一致。
-- 同一提醒在 Qoder 与 DSH 两份实现中保持同步，由测试校验；提示词改动不得顺带改变状态、去重或事件逻辑。
-- 插件在代码中内嵌的提示词（hook 提醒、注入文本）与 Markdown 提示词遵守同一高信号与不可信输入规则；用户可见说明只写当前事实与限制。
+- `plugin/plugins/qoder/.qoder-plugin/plugin.json` uses Qoder plugin specification fields and keeps the display metadata used by the official Qoder CN package: `name` is a stable kebab-case, `version` is semantic versioning, `description` writes the problem solved and the core capabilities, `descriptionZh` writes the Chinese summary, `displayName` does not exceed 160 characters, and `author`, `keywords`, `category`, `tags`, and the component paths are declared as appropriate; `logo` points to an in-package SVG resource assembled with the package. Currently `qoderclicn plugins validate` marks `descriptionZh` and `logo` as unrecognized fields, and marks `category` and `tags` as harmless warnings that they should go in marketplace.json; the official CN package carries the same fields and warnings, and these fields are kept to align with its metadata, and this is not treated as a validation failure.
+- The plugin README states the purpose, prerequisites, installation and uninstallation, first-time enablement, components, configuration, limitations, and uninstallation impact; it does not write an implementation diary and does not hardcode local machine paths. Component paths use runtime variables such as `${QODER_PLUGIN_ROOT}`; the package root places the manifest and standard component directories directly, does not include `.env`, credentials, caches, or build artifacts, and does not exceed 20 MB.
+- The hooks events, matchers, timeouts, and silent exit behavior stay stable; the descriptions clearly state what each event injects and when it does not. The reminders and prompts injected into the model must be direct and executable, without empty talk or exaggeration, and consistent with the scripts' actual behavior.
+- The same reminder stays synchronized between the Qoder and DSH implementations and is verified by tests; prompt changes must not incidentally change state, deduplication, or event logic.
+- Prompts embedded in the plugin code (hook reminders, injected text) and Markdown prompts follow the same high-signal and untrusted-input rules; user-visible documentation only writes current facts and limitations.
 
-## 全仓 Markdown
+## Repository-wide Markdown
 
-- 正文开头直接说明主题与适用范围，不写 `**定位**：`、读者/失败后果/成功判据或 `## 验收` 模板。
-- 按主题命名的小节组织内容；原验收中的校验要求并入相关小节。
-- `CHANGELOG.md`、`plugin/` 内的第三方声明与展示文档、`.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+- The body starts by directly stating the topic and scope of application; templates such as `**Positioning**:`, reader/failure consequence/success criteria, and `## Acceptance` are not used.
+- Content is organized into topic-named sections; the validation requirements from the former acceptance sections are merged into the relevant sections.
+- `CHANGELOG.md`, the third-party notices inside `plugin/` and the display documents, and `.github/PULL_REQUEST_TEMPLATE.md` keep their respective external formats.
 
-## 格式校验
+## Format validation
 
-- 单个 Markdown：`python3 scripts/mdcheck/check.py --strict <文件>`。
-- 修改 skill 或 rules 后运行 `scripts/assemble.sh --check`，确认 17 个 skill 与 0 个软链。
-- 组件契约由 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 校验；hooks、DSH 提供者与元数据由 `npm run --silent coverage:js` 校验。
+- Single Markdown: `python3 scripts/mdcheck/check.py --strict <file>`.
+- After modifying skills or rules, run `scripts/assemble.sh --check` and confirm 17 skills and 0 symlinks.
+- The component contracts are verified by `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`; the hooks, DSH provider, and metadata are verified by `npm run --silent coverage:js`.

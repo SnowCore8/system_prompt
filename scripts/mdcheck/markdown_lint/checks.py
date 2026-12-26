@@ -1,4 +1,4 @@
-"""格式校验主流程：汇总全部规则检测结果。"""
+"""Main format validation flow: aggregates all rule detection results."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ __all__ = ["check_anchors", "check_format"]
 
 
 def check_format(doc: Doc, base: Path) -> list[Finding]:
-    """校验 Markdown 格式，返回全部发现。"""
+    """Validate the Markdown format and return all findings."""
     findings: list[Finding] = []
 
     if doc.has_bom:
@@ -61,9 +61,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-BOM",
                 1,
-                "文件以 BOM 开头",
-                "BOM 会让部分编辑器或渲染器把首行标题当成普通文本",
-                "保存为无 BOM 的 UTF-8",
+                "File starts with a BOM",
+                "A BOM makes some editors or renderers treat the first-line heading as plain text",
+                "Save as UTF-8 without a BOM",
             )
         )
     if doc.mixed_eol_line:
@@ -72,9 +72,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-EOL",
                 doc.mixed_eol_line,
-                "混合使用 CRLF、LF 或 CR 换行",
-                "换行不一致会让 diff 噪声变大，部分工具还会按不同行尾处理",
-                "统一为 LF 换行",
+                "Mixed use of CRLF, LF, or CR line endings",
+                "Inconsistent line endings increase diff noise, and some tools handle different line endings differently",
+                "Unify to LF line endings",
             )
         )
 
@@ -85,9 +85,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-LEADING-BLANK",
                 leading_blank,
-                "文件开头有空行",
-                "首个内容块不在第 1 行会让行号与工具输出偏移，阅读与定位都多一层噪音",
-                "删除文件开头的空行",
+                "Blank line at the start of the file",
+                "Having the first content block not on line 1 shifts line numbers against tool output, adding noise for reading and locating",
+                "Delete the blank line at the start of the file",
             )
         )
     for line, names in find_invisible_chars(doc):
@@ -96,9 +96,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-INVISIBLE",
                 line,
-                "含不可见字符：" + "、".join(names),
-                "不可见字符让搜索、复制与 diff 结果不可预期，肉眼无法定位",
-                "改为普通空格或删除该字符",
+                "Contains invisible characters: " + ", ".join(names),
+                "Invisible characters make search, copy, and diff results unpredictable, and cannot be located by eye",
+                "Replace with a normal space or delete the character",
             )
         )
 
@@ -108,9 +108,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-LINK-DEF-NO-SPACE",
                 line,
-                f"链接定义冒号后缺空格：{label}",
-                "冒号后直接写地址虽然合法，但与同文件的其他定义写法不一致，批量替换与阅读都更易出错",
-                "在冒号后补一个空格",
+                f"Link definition missing a space after the colon: {label}",
+                "Writing the address directly after the colon is legal but inconsistent with other definitions in the same file, and is more error-prone for bulk replacement and reading",
+                "Add a space after the colon",
             )
         )
 
@@ -121,9 +121,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LINK-DEF-DUP",
                 line,
-                f"链接引用重复定义：{label}",
-                "同名定义前一条生效、后一条被忽略，改错位置时改动不会起作用",
-                "删掉多余的定义，只保留一条",
+                f"Duplicate link reference definition: {label}",
+                "For same-name definitions the first takes effect and later ones are ignored; editing the wrong place has no effect",
+                "Delete the extra definitions, keep only one",
             )
         )
     for line, label in find_empty_link_definitions(doc):
@@ -132,9 +132,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LINK-DEF-EMPTY",
                 line,
-                f"链接定义缺少地址：{label}",
-                "定义没有目标时引用它的链接不会成立，渲染器还可能原样显示方括号",
-                "补上目标地址：`[标签]: 地址`",
+                f"Link definition missing a target address: {label}",
+                "When a definition has no target, links referencing it do not resolve, and the renderer may display the brackets literally",
+                "Add the target address: `[label]: address`",
             )
         )
     for line, text in find_undefined_link_refs(doc, defined):
@@ -143,9 +143,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LINK-REF",
                 line,
-                f"链接引用的标签未定义：{text}",
-                "标签找不到定义时渲染器原样输出方括号，链接不成立",
-                "补一行 `[标签]: 地址`，或改成行内链接 `[文字](地址)`",
+                f"Link reference label is undefined: {text}",
+                "When a label has no definition, the renderer outputs the brackets literally and the link does not resolve",
+                "Add a line `[label]: address`, or change to an inline link `[text](address)`",
             )
         )
 
@@ -158,23 +158,23 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-LINK-DEF-UNUSED",
                 line,
-                f"链接定义未被引用：{label}",
-                "没人使用的定义只会增加维护负担，改地址时也不会有人发现",
-                "删掉这一行，或补上使用它的引用",
+                f"Link definition is not referenced: {label}",
+                "Unused definitions only add maintenance burden, and nobody notices when addresses change",
+                "Delete this line, or add a reference that uses it",
             )
         )
 
     for line, label, target, is_image in doc.links:
-        kind = "图片" if is_image else "链接"
+        kind = "image" if is_image else "link"
         if not label.strip():
             findings.append(
                 Finding(
                     WARNING,
                     "MD-LINK-EMPTY",
                     line,
-                    f"{kind}缺少文字：{target or '空地址'}",
-                    "没有文字的链接在页面上不可见，读者无法判断点向哪里",
-                    "补上链接文字；装饰性图片改用 alt 描述",
+                    f"{kind} missing text: {target or 'empty address'}",
+                    "A link without text is invisible on the page, and readers cannot tell where it points",
+                    "Add link text; use an alt description for decorative images",
                 )
             )
         elif label != label.strip():
@@ -183,9 +183,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     SUGGESTION,
                     "MD-LINK-TEXT-SPACE",
                     line,
-                    f"{kind}文字首尾有空白：{label.strip()}",
-                    "首尾空白会进入可点击区域，视觉上像排版错误",
-                    "删掉文字首尾的空白",
+                    f"{kind} text has leading or trailing whitespace: {label.strip()}",
+                    "Leading or trailing whitespace enters the clickable area and looks like a typesetting error",
+                    "Delete the leading or trailing whitespace of the text",
                 )
             )
         if not target.strip():
@@ -194,9 +194,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-LINK-EMPTY",
                     line,
-                    f"{kind}缺少地址：{label or '空文字'}",
-                    "空地址点击后没有任何反应，等于死链",
-                    "补上目标地址，或去掉链接语法只留文字",
+                    f"{kind} missing an address: {label or 'empty text'}",
+                    "An empty address does nothing when clicked, which is equivalent to a dead link",
+                    "Add the target address, or remove the link syntax and keep only the text",
                 )
             )
         elif not is_external_link(target) and not resolve_reference(target, base):
@@ -205,9 +205,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-LINK-TARGET",
                     line,
-                    f"{kind}目标不存在：{target}",
-                    "相对路径写错时渲染出来是死链，而 Markdown 不会报错",
-                    f"改成实际路径（基准目录 {base}），或改成外链",
+                    f"{kind} target does not exist: {target}",
+                    "A wrong relative path renders as a dead link, while Markdown reports no error",
+                    f"Change to the actual path (base directory {base}), or change to an external link",
                 )
             )
 
@@ -217,9 +217,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-INLINE-HTML",
                 line,
-                f"行内标签 <{name}> 没有闭合",
-                "标签不闭合时后续内容的样式会被它影响，而 Markdown 不报错",
-                f"补上 </{name}>，或删掉这个标签只留文字",
+                f"Inline tag <{name}> is not closed",
+                "When a tag is not closed, it affects the styling of subsequent content, while Markdown reports no error",
+                f"Add </{name}>, or delete the tag and keep only the text",
             )
         )
 
@@ -229,9 +229,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HTML-COMMENT",
                 line,
-                "行内 HTML 注释没有闭合",
-                "`<!--` 之后没有 `-->` 时注释内容会原样显示在页面上",
-                "补上 -->，或删掉这处注释",
+                "Inline HTML comment is not closed",
+                "When there is no `-->` after `<!--`, the comment content is displayed literally on the page",
+                "Add -->, or delete this comment",
             )
         )
 
@@ -242,9 +242,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 ERROR,
                 "MD-HTML-BLOCK",
                 line,
-                f"<{tag}> 块没有闭合",
-                f"未闭合的 <{tag}> 会一路吃到文件末尾，后面的标题与正文全部不渲染",
-                f"补上 </{tag}>",
+                f"<{tag}> block is not closed",
+                f"An unclosed <{tag}> swallows everything to the end of the file, and the following headings and body text are all not rendered",
+                f"Add </{tag}>",
             )
         )
 
@@ -254,9 +254,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LIST-SPACE",
                 line,
-                "列表标记后缺空格，不构成列表项",
-                "CommonMark 要求 `-`、`*`、`+`、`1.` 之后至少一个空格，否则整行按段落渲染",
-                "在标记后补一个空格",
+                "Missing a space after the list marker, so it does not form a list item",
+                "CommonMark requires at least one space after `-`, `*`, `+`, or `1.`; otherwise the whole line renders as a paragraph",
+                "Add a space after the marker",
             )
         )
 
@@ -266,9 +266,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LINK-SYNTAX",
                 line,
-                f"链接语法未生效，整段被当成文字：{snippet}",
-                "括号没闭合、地址含空格或标题引号没配对时整段退化成文字，页面显示方括号",
-                "检查圆括号与引号是否配对；地址含空格时用尖括号包住：`[文字](<my file.md>)`",
+                f"Link syntax did not take effect, the whole segment is treated as text: {snippet}",
+                "When parentheses are unclosed, the address contains spaces, or heading quotes are unmatched, the whole segment degrades to text and the page shows brackets",
+                "Check that parentheses and quotes are paired; when the address contains spaces, wrap it in angle brackets: `[text](<my file.md>)`",
             )
         )
 
@@ -278,9 +278,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-BLANK-RUN",
                 line,
-                "连续多个空行",
-                "一个空行已足够分段，多出的空行只是文件里的空洞，改动时容易误删或多删",
-                "删到只留一个空行",
+                "Multiple consecutive blank lines",
+                "One blank line is enough to separate paragraphs; extra blank lines are just holes in the file, easy to delete wrongly or too much when editing",
+                "Delete until only one blank line remains",
             )
         )
 
@@ -291,9 +291,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 ERROR,
                 "MD-FENCE",
                 start,
-                f"代码围栏未闭合（{mark * 3} {info}）",
-                "未闭合的围栏会把后续内容全部当成代码，标题与列表失效",
-                f"在围栏结束处补一行 {mark * 3}",
+                f"Unclosed code fence ({mark * 3} {info})",
+                "An unclosed fence treats all subsequent content as code, breaking headings and lists",
+                f"Add a line {mark * 3} at the end of the fence",
             )
         )
 
@@ -305,9 +305,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-FENCE-LANG",
                 start,
-                "代码围栏没有语言标记",
-                "没有语言标记时渲染器无法高亮，读者也难以判断代码类型",
-                "在围栏后补语言，如 ```python",
+                "Code fence has no language marker",
+                "Without a language marker the renderer cannot highlight, and readers cannot tell the code type",
+                "Add a language after the fence, e.g. ```python",
             )
         )
 
@@ -317,9 +317,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-FENCE-STYLE",
                 line,
-                f"代码围栏样式不一致：另用了 {mark * 3}",
-                "同一文件混用两种围栏会让源文件风格不统一",
-                "统一使用一种围栏：``` 或 ~~~",
+                f"Inconsistent code fence style: also used {mark * 3}",
+                "Mixing two fence styles in one file makes the source style inconsistent",
+                "Use one fence style consistently: ``` or ~~~",
             )
         )
 
@@ -329,9 +329,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-FENCE-INFO",
                 line,
-                f"代码围栏信息串含多个标记：{info}",
-                "信息串只写语言时高亮最稳定，多余参数会被部分渲染器当成语言名",
-                "只保留一个语言标记",
+                f"Code fence info string contains multiple markers: {info}",
+                "Highlighting is most stable when the info string contains only the language; extra parameters are treated as the language name by some renderers",
+                "Keep only one language marker",
             )
         )
     for line in find_indented_code_blocks(doc):
@@ -340,9 +340,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-CODE-INDENTED",
                 line,
-                "缩进式代码块",
-                "缩进式代码块无法标注语言，渲染器不做高亮，也容易与列表续行的缩进混淆",
-                "改为围栏代码块并标注语言（三个反引号加语言名）",
+                "Indented code block",
+                "Indented code blocks cannot be annotated with a language, the renderer does not highlight them, and they are easily confused with list continuation indentation",
+                "Change to a fenced code block and annotate the language (three backticks plus the language name)",
             )
         )
 
@@ -354,9 +354,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-HEAD-JUMP",
                     heading.line,
-                    f"标题层级跳跃 h{prev.level} → h{heading.level}",
-                    "跳级会让目录结构错乱，读者无法判断归属",
-                    f"改为 h{prev.level + 1}，或补齐中间层级",
+                    f"Heading level jump h{prev.level} → h{heading.level}",
+                    "Skipping levels disrupts the table of contents structure, and readers cannot tell the hierarchy",
+                    f"Change to h{prev.level + 1}, or fill in the intermediate levels",
                 )
             )
         prev = heading
@@ -368,9 +368,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HEAD-START",
                 heading.line,
-                f"首个标题是 h{heading.level}，不是 h1",
-                "整篇没有一级标题时，目录里缺少总的入口，后续层级也随之整体偏移",
-                "把首个标题改为 `#`，其余层级依次上调",
+                f"The first heading is h{heading.level}, not h1",
+                "When the whole document has no level-1 heading, the table of contents lacks a top-level entry, and subsequent levels shift accordingly",
+                "Change the first heading to `#`, and raise the remaining levels accordingly",
             )
         )
 
@@ -380,9 +380,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-HEAD-SETEXT",
                 heading.line,
-                f"下划线式标题：{heading.text}",
-                "下划线式标题与分隔线、front matter 难以区分，改写或移动时容易变成普通文字",
-                "改为 ATX 标题：# 标题",
+                f"Underline-style (setext) heading: {heading.text}",
+                "Underline-style headings are hard to distinguish from horizontal rules and front matter, and easily become plain text when rewritten or moved",
+                "Change to an ATX heading: # heading",
             )
         )
     for line, text in find_atx_closing_hashes(doc):
@@ -391,9 +391,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-HEAD-CLOSING",
                 line,
-                f"标题末尾带收尾 #：{text}",
-                "收尾 # 不参与渲染却会在复制或改写时残留，与标题文字混淆",
-                "删除标题末尾的 #",
+                f"Heading ends with closing #: {text}",
+                "Closing # does not render but remains when copying or rewriting, and is confused with the heading text",
+                "Delete the closing # at the end of the heading",
             )
         )
     extra_h1 = find_multiple_h1(doc)
@@ -403,9 +403,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HEAD-MULTI-H1",
                 extra_h1[0].line,
-                f"文件有 {len(extra_h1) + 1} 个一级标题",
-                "多个一级标题让目录与页内锚点无法确定唯一入口，读者也难以判断文档边界",
-                "保留一个一级标题，其余降为二级标题或拆分为多个文件",
+                f"The file has {len(extra_h1) + 1} level-1 headings",
+                "Multiple level-1 headings make it impossible for the table of contents and in-page anchors to determine a unique entry, and readers cannot tell the document boundary",
+                "Keep one level-1 heading, demote the rest to level-2 headings, or split into multiple files",
             )
         )
 
@@ -429,9 +429,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-TABLE-BROKEN",
                     run[0],
-                    f"这 {len(run)} 行像表格，但没有被解析成表格",
-                    "分隔行缺列、少横线或含非法字符时整张表退化成段落，竖线原样显示",
-                    "分隔行列数必须与表头一致，每列至少三个 -，例如 `| --- | --- |`",
+                    f"These {len(run)} lines look like a table but were not parsed as one",
+                    "When the separator row is missing columns, dashes, or contains illegal characters, the whole table degrades to a paragraph and the pipes are displayed literally",
+                    "The separator row must have the same number of columns as the header, each column at least three -, e.g. `| --- | --- |`",
                 )
             )
         run = []
@@ -445,9 +445,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-TABLE-COLS",
                     table.start,
-                    f"表格列数不一致：{cols}",
-                    "列数不匹配时多余单元格会被丢弃，渲染结果与源文件不符",
-                    f"统一为 {expected} 列，补齐或删掉多余单元格",
+                    f"Table column count is inconsistent: {cols}",
+                    "When the column count does not match, extra cells are dropped and the rendered result differs from the source",
+                    f"Unify to {expected} columns, add or remove the extra cells",
                 )
             )
 
@@ -457,9 +457,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-TABLE-HEADER-EMPTY",
                 line,
-                "表头存在空单元格",
-                "空表头渲染为空白列，读者无法判断该列含义，列数校验也难定位",
-                "补上列名，或删掉该列与对应分隔符",
+                "The header has empty cells",
+                "An empty header renders as a blank column, readers cannot tell what the column means, and column-count checks are hard to locate",
+                "Add the column name, or delete the column and its separator",
             )
         )
 
@@ -469,9 +469,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-INLINE-CODE",
                 line,
-                "行内代码的反引号没有配对",
-                "落单的 ` 会被渲染成字面量，后面的内容不会按代码样式显示",
-                "补齐反引号，或用转义 \\` 表示字面量",
+                "Inline code backticks are not paired",
+                "A lone ` is rendered as a literal, and the following content does not display as code",
+                "Pair the backticks, or use an escaped \\` for a literal",
             )
         )
 
@@ -481,9 +481,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 ERROR,
                 "MD-HTML-COMMENT",
                 doc.unclosed_html,
-                "HTML 注释没有闭合",
-                "未闭合的 <!-- 会一直吃到文件末尾，后面的标题和正文全部不渲染",
-                "在注释结束处补 -->",
+                "HTML comment is not closed",
+                "An unclosed <!-- swallows everything to the end of the file, and the following headings and body text are all not rendered",
+                "Add --> at the end of the comment",
             )
         )
 
@@ -493,9 +493,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-EMPHASIS-SPACE",
                 line,
-                f"强调标记内侧有空白：{marker}",
-                "标记与文字之间留空格时 CommonMark 不把它解析为强调，星号会原样显示",
-                "删除标记内侧的空格",
+                f"Whitespace inside emphasis markers: {marker}",
+                "When there is a space between the marker and the text, CommonMark does not parse it as emphasis, and the asterisks are displayed literally",
+                "Delete the whitespace inside the markers",
             )
         )
 
@@ -505,9 +505,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-EMPHASIS",
                 line,
-                f"强调标记 {marker} 没有配对",
-                "未配对的标记会原样显示成符号，读者看到的是星号而不是加粗",
-                f"补齐 {marker}，或用转义 \\{marker[0]} 表示字面量",
+                f"Emphasis markers {marker} are not paired",
+                "Unpaired markers are displayed as literal symbols; readers see asterisks instead of bold",
+                f"Pair the {marker}, or use an escaped \\{marker[0]} for a literal",
             )
         )
 
@@ -517,9 +517,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-EMPHASIS-STYLE",
                 line,
-                f"{label}样式不一致：另用了 {mark}",
-                "同一文件混用两种标记会让源文件风格不统一",
-                f"统一使用一种{label}标记",
+                f"Inconsistent {label} style: also used {mark}",
+                "Mixing two marker styles in one file makes the source style inconsistent",
+                f"Use one {label} marker style consistently",
             )
         )
 
@@ -529,9 +529,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HEAD-SPACE",
                 line,
-                "`#` 后缺空格，不构成标题",
-                "CommonMark 要求 # 后至少一个空格，否则整行按普通段落渲染，目录里不会出现",
-                "在 # 后补一个空格",
+                "Missing a space after the `#`, so it does not form a heading",
+                "CommonMark requires at least one space after #; otherwise the whole line renders as a normal paragraph and does not appear in the table of contents",
+                "Add a space after the #",
             )
         )
 
@@ -541,9 +541,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HEAD-MULTI-SPACE",
                 line,
-                "标题的 `#` 后有多个空格",
-                "多个空格不影响渲染，但同一文件里空格数不一致会让源文件显得随意",
-                "改为一个空格",
+                "The heading's `#` is followed by multiple spaces",
+                "Multiple spaces do not affect rendering, but an inconsistent space count in one file makes the source look careless",
+                "Change to one space",
             )
         )
 
@@ -553,9 +553,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-HEAD-INDENT",
                 line,
-                "标题前有缩进",
-                "标题缩进不参与列表层级，只会让源文件结构看起来不一致",
-                "把标题移到行首",
+                "The heading is indented",
+                "Heading indentation does not participate in list hierarchy, it only makes the source structure look inconsistent",
+                "Move the heading to the start of the line",
             )
         )
 
@@ -565,9 +565,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-QUOTE-SPACE",
                 line,
-                "引用标记后缺空格",
-                "`>text` 虽然能渲染，但和同文件里的 `> text` 不一致",
-                "在 > 后补一个空格",
+                "Missing a space after the quote marker",
+                "`>text` renders, but it is inconsistent with `> text` in the same file",
+                "Add a space after the >",
             )
         )
 
@@ -577,9 +577,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-HEAD-DUP",
                 line,
-                f"标题重名：{text}",
-                "同名标题的锚点冲突，目录和页内跳转只会落到第一个",
-                "改成可区分的标题，或把第二个降级为正文",
+                f"Duplicate heading: {text}",
+                "Same-name headings have conflicting anchors; the table of contents and in-page jumps only land on the first",
+                "Change to distinguishable headings, or demote the second to body text",
             )
         )
 
@@ -596,9 +596,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-HEAD-BLANK-AFTER",
                 heading.line,
-                "标题后缺少空行",
-                "标题紧接正文时源文件难读，部分目录生成器也会把后续内容并进标题",
-                "在标题后补一个空行",
+                "Missing a blank line after the heading",
+                "When a heading is immediately followed by body text, the source is hard to read, and some table-of-contents generators merge the following content into the heading",
+                "Add a blank line after the heading",
             )
         )
 
@@ -609,9 +609,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-HEAD-EMPTY",
                     heading.line,
-                    "标题为空",
-                    "空标题在目录里显示为空白行，读者无法判断这一节讲什么",
-                    "补上标题文字，或删掉这一行",
+                    "The heading is empty",
+                    "An empty heading shows as a blank line in the table of contents, and readers cannot tell what this section is about",
+                    "Add the heading text, or delete this line",
                 )
             )
 
@@ -629,9 +629,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-LIST-MARKER",
                     line,
-                    f"同段列表标记不一致：深度 {depth} 用了 {seen[0]} 与 {marker}",
-                    "不同的标记会被解析成并列的多个列表，间距与后续编号会断开",
-                    f"统一用 {seen[0]}",
+                    f"Inconsistent list markers in the same segment: depth {depth} uses {seen[0]} and {marker}",
+                    "Different markers are parsed into multiple parallel lists, and the spacing and subsequent numbering break",
+                    f"Use {seen[0]} consistently",
                 )
             )
         else:
@@ -643,9 +643,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-LIST-START",
                     line,
-                    f"有序列表从 {start} 开始编号",
-                    "改写或增删条目后编号与实际顺序不一致，读者会按编号理解优先级",
-                    "改为从 1 开始，或在正文里说明这是续接上一段编号",
+                    f"The ordered list starts numbering at {start}",
+                    "After rewriting or adding/removing items, the numbering does not match the actual order, and readers interpret priority by the numbering",
+                    "Change to start at 1, or explain in the body text that this continues the previous numbering",
                 )
             )
 
@@ -666,9 +666,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-LIST-EMPTY",
                     line,
-                    "列表项没有内容",
-                    "空列表项只渲染出一个符号，读者会以为是漏写",
-                    "补上内容，或删掉这一行",
+                    "The list item has no content",
+                    "An empty list item renders only a symbol, and readers will think something was omitted",
+                    "Add the content, or delete this line",
                 )
             )
 
@@ -678,9 +678,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LIST-ORDER",
                 line,
-                f"有序列表编号不连续：{previous} 之后是 {number}",
-                "编号跳跃会让读者按编号理解顺序，而渲染器仍按位置显示序号",
-                f"改为 {previous + 1}，或把新列表与上一段用正文或标题隔开",
+                f"Ordered list numbering is not continuous: {number} follows {previous}",
+                "Numbering jumps make readers interpret the order by the numbering, while the renderer still shows the sequence by position",
+                f"Change to {previous + 1}, or separate the new list from the previous segment with body text or a heading",
             )
         )
     for line in find_list_marker_extra_space(doc):
@@ -689,9 +689,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-LIST-SPACE-MULTI",
                 line,
-                "列表标记后用了多个空格",
-                "多个空格会改变列表内容的缩进基准，同级项看起来对齐而实际层级不同",
-                "改为一个空格",
+                "Multiple spaces after the list marker",
+                "Multiple spaces change the indentation baseline of the list content; sibling items look aligned but are at different actual levels",
+                "Change to one space",
             )
         )
     for line in find_task_checkbox_case(doc):
@@ -700,9 +700,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-TASK-CHECKBOX",
                 line,
-                "任务列表勾选标记用了大写 X",
-                "多数渲染器只识别小写 [x]，大写 [X] 可能不显示为已完成",
-                "改为小写 [x]",
+                "The task list check marker uses an uppercase X",
+                "Most renderers only recognize lowercase [x]; uppercase [X] may not show as completed",
+                "Change to lowercase [x]",
             )
         )
 
@@ -724,9 +724,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                         WARNING,
                         "MD-LIST-INDENT",
                         line,
-                        f"同级列表项缩进不一致：{sibling} 与 {indent}",
-                        "同级缩进不同时，解析器可能把后一项降为正文或提为上一级",
-                        f"统一为 {sibling} 空格",
+                        f"Sibling list items have inconsistent indentation: {sibling} and {indent}",
+                        "When sibling indentation differs, the parser may demote the later item to body text or promote it to the previous level",
+                        f"Unify to {sibling} spaces",
                     )
                 )
         indent_by_depth[depth] = indent
@@ -744,9 +744,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-LIST-INDENT",
                 i,
-                "缩进过深，这一行没被当成列表项",
-                "解析器把超过 4 空格的缩进并入上一项正文，列表结构丢失，- 号会原样显示",
-                "缩进减到 2–4 空格，或与前一项对齐",
+                "Indentation is too deep, this line was not treated as a list item",
+                "The parser merges indentation of more than 4 spaces into the previous item's body text, the list structure is lost, and the - sign is displayed literally",
+                "Reduce the indentation to 2–4 spaces, or align with the previous item",
             )
         )
 
@@ -759,9 +759,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-TRAILING-WS",
                     i,
-                    "行尾空白",
-                    "Markdown 中行尾两个空格是强制换行，多余空白会意外改变渲染",
-                    "删除行尾空白",
+                    "Trailing whitespace",
+                    "In Markdown, two trailing spaces force a line break; extra whitespace can unexpectedly change the rendering",
+                    "Delete the trailing whitespace",
                 )
             )
         if "\t" in line:
@@ -770,9 +770,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                     WARNING,
                     "MD-TAB",
                     i,
-                    "含制表符",
-                    "制表符宽度依渲染器而变，缩进会错位",
-                    "改为空格",
+                    "Contains tabs",
+                    "Tab width varies by renderer, and indentation will be misaligned",
+                    "Change to spaces",
                 )
             )
 
@@ -782,9 +782,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-BLANK-BEFORE-BLOCK",
                 line,
-                f"{label}前缺少空行",
-                "块紧接上一段时源文件难读，部分渲染器也可能把两块并在一起",
-                "在块前补一个空行",
+                f"Missing a blank line before the {label}",
+                "When a block directly follows the previous paragraph, the source is hard to read, and some renderers may merge the two blocks",
+                "Add a blank line before the block",
             )
         )
 
@@ -794,9 +794,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-BLANK-AFTER-BLOCK",
                 line,
-                f"{label}后直接接正文",
-                "块后没有空行时源文件难读，列表或引用还可能把下一行当成续行",
-                "在块后补一个空行",
+                f"Body text directly follows the {label}",
+                "When there is no blank line after a block, the source is hard to read, and a list or quote may treat the next line as a continuation",
+                "Add a blank line after the block",
             )
         )
 
@@ -806,9 +806,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 SUGGESTION,
                 "MD-HR-STYLE",
                 line,
-                f"分隔线样式不一致：另用了 {mark}",
-                "同一文件混用不同分隔线会让源文件风格不统一",
-                "统一使用一种分隔线：---、*** 或 ___",
+                f"Inconsistent horizontal rule style: also used {mark}",
+                "Mixing different horizontal rules in one file makes the source style inconsistent",
+                "Use one horizontal rule style consistently: ---, ***, or ___",
             )
         )
 
@@ -818,9 +818,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 WARNING,
                 "MD-FINAL-BLANK",
                 len(doc.raw),
-                "文件末尾有多余空行",
-                "文件已经以换行结尾，再留空行只会增加 diff 噪音",
-                "删掉末尾多余空行，只保留一个换行",
+                "The file has extra blank lines at the end",
+                "The file already ends with a newline; keeping a blank line only adds diff noise",
+                "Delete the extra trailing blank lines, keep only one newline",
             )
         )
 
@@ -830,9 +830,9 @@ def check_format(doc: Doc, base: Path) -> list[Finding]:
                 ERROR,
                 "MD-FINAL-NEWLINE",
                 len(doc.raw),
-                "文件末尾缺少换行",
-                "POSIX 文本约定要求文件以换行结尾，否则追加内容时与末行粘连",
-                "在文件末尾补一个换行",
+                "The file is missing a trailing newline",
+                "The POSIX text convention requires files to end with a newline; otherwise appended content sticks to the last line",
+                "Add a newline at the end of the file",
             )
         )
 

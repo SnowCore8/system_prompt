@@ -1,73 +1,73 @@
-# 智能体项目指令
+# Agent Project Instructions
 
-本文件是仓库的智能体项目指令，约束本仓库的智能体工作，规定仓库事实、真源与入口、编码变更、skill 写法、交互与校验要求。
+This file is the agent project instructions for this repository; it constrains agent work in this repository and specifies repository facts, the source of truth and entries, coding changes, skill writing, interaction, and verification requirements.
 
-本文件只适用于本仓库的智能体工作；全局智能体行为约束由宿主加载，两者冲突时以全局智能体行为约束为准。人类的贡献、维护与发布流程遵循 [CONTRIBUTING.md](CONTRIBUTING.md)、[GOVERNANCE.md](GOVERNANCE.md) 与 [docs/release.md](docs/release.md)，本文件不替代这些流程文件。
+This file only applies to agent work in this repository; the global agent behavior constraints are loaded by the host, and when the two conflict, the global agent behavior constraints prevail. Human contribution, maintenance, and release processes follow [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), and [docs/release.md](docs/release.md); this file does not replace those process files.
 
-## 仓库是什么
+## What the repository is
 
-- 本仓库是全局智能体行为约束插件包 **global-agent-behavior-constraints**：一份全局智能体行为约束 + 17 个 skill + hooks + scripts，一套真源（位于 `plugin/`），并配套仓库校验与发布工作流 `.github/workflows/`，分发到 Qoder 与 DSH 两端。
-- 全局智能体行为约束是项目内的最高行为准则，见 `plugin/` 目录中的规则文件：保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 17 个 skill 索引；其效力顺序以规则文件为准。
-- 编码与 skill 工程规则由 17 个 skill 管辖；对应需求触发时必须加载对应 skill，不得跳过。仓库只维护编码约束与工程工具。
-- 两端保持一致：同一真源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 分发，以 npm 包发布，带 provenance 与 SBOM，制品可复现、可验证。
-- 工程标准：校验先行，未经验证不得宣称完成；授权、不可逆、保密与诚实红线优先于进度；方案抉择按 正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全 依次权衡。
-- **skill、rules、commands 与插件按 Qoder 官方规范组织**：skill frontmatter 只留 `name` 与 `description`；`description` 写清功能、触发、输入、输出与排除边界，正文按输入要求、执行步骤、输出格式、边界与错误处理组织，详细材料放 `references/`，确定性校验或转换放 `scripts/`，模板放 `assets/`，按条件引用。Qoder rules 加载字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`，表头由 `scripts/rules-front-matter/qoder.yml` 组装时前置，源 rules 与 DSH rules 无头；命令 frontmatter 为 `name`、`description`，正文为可复用任务指令。插件清单、README、hooks 与注入提示遵守插件规范；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)。
+- This repository is the global agent behavior constraints plugin package **global-agent-behavior-constraints**: one global agent behavior constraints file + 17 skills + hooks + scripts, one source of truth (located in `plugin/`), accompanied by repository validation and release workflows `.github/workflows/`, distributed to both the Qoder and DSH ends.
+- The global agent behavior constraints are the highest behavior standard in the project; see the rules file in the `plugin/` directory: the five invariant groups of confidentiality, authorization, irreversibility, honesty, and intent, plus expression and interaction rules, general coding constraints, and the 17-skill index; its order of precedence follows the rules file.
+- Coding and skill engineering rules are governed by the 17 skills; the corresponding skill must be loaded when the corresponding need triggers; it must not be skipped. The repository only maintains coding constraints and engineering tools.
+- Both ends stay consistent: the same source of truth is distributed via `scripts/assemble.sh` and `scripts/materialize.sh`, published as npm packages, with provenance and SBOM; artifacts are reproducible and verifiable.
+- Engineering standards: validation first; completion must not be claimed without verification; authorization, irreversibility, confidentiality, and honesty red lines take precedence over progress; plan trade-offs are weighed in order: correctness → functional completeness → maintainability → observability → stability → performance → memory usage → compatibility → rollbackability → power consumption → security.
+- **Skills, rules, commands, and plugins are organized per the official Qoder specification**: skill frontmatter keeps only `name` and `description`; `description` states function, trigger, inputs, outputs, and exclusion boundaries; the body is organized by input requirements, execution steps, output format, and boundaries and error handling; detailed material goes in `references/`, deterministic checks or transformations in `scripts/`, templates in `assets/`, linked conditionally. Qoder rules loading fields are `description`, `trigger`, `alwaysApply`, `glob`, `paths`; the header is prepended at assembly by `scripts/rules-front-matter/qoder.yml`; source rules and DSH rules are headerless; command frontmatter is `name`, `description`; the body is a reusable task instruction. Plugin manifests, READMEs, hooks, and injection prompts follow the plugin specification; format basis in [docs/prompt-style.md](docs/prompt-style.md).
 
-## 真源与入口
+## Source of truth and entries
 
-- 唯一真源：插件包侧集中在 `plugin/` 目录，包含全局智能体行为约束、17 个 skill、hooks、两端插件清单与发布资源。
-- 两端入口由 `scripts/assemble.sh` 从 `plugin/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二份真源。
-- 平台前置表头位于 `scripts/rules-front-matter/`：Qoder rules 有头；DSH `rules/` 为无头正文；源全局智能体行为约束保持无头。
-- 发布包由 `scripts/materialize.sh` 从 `plugin/` 真源组装，不依赖也不提交软链。
-- **严禁将插件包与仓库内容混装，这是底线**：插件包侧（`plugin/` 目录整体）与仓库侧（`AGENTS.md`、`CONTRIBUTING.md`、`GOVERNANCE.md`、`SECURITY.md`、`GLOSSARY.md`、`README.md`、`CHANGELOG.md`、`docs/` 维护文档、`tests/`、`scripts/`、`.github/`、`package.json`、`package-lock.json` 与仓库构建配置）不得在同一提交中混装。同一逻辑单元的跨侧改动拆为插件包侧在前、仓库侧收尾的两个连续提交；仓库侧内部同一逻辑单元的源码、测试与必要文档同批提交；相关验证在每个逻辑单元完成时执行，全量校验按改动范围或交付前统一执行，不要求每个中间提交通过全量校验，也不因提交拆分停下询问。不得把项目规则写进插件包真源，也不得把插件规则写进项目指令。
+- Single source of truth: the plugin package side is concentrated in the `plugin/` directory, containing the global agent behavior constraints, the 17 skills, hooks, the two-end plugin manifests, and release resources.
+- Both ends' entries are generated by `scripts/assemble.sh` from `plugin/`: `.dsh/skills`, `.qoder/rules`, `.qoder/skills`; generated directories are not committed, and no second source of truth is hand-written.
+- Platform header tables are in `scripts/rules-front-matter/`: Qoder rules have headers; DSH `rules/` is headerless body; the source global agent behavior constraints stays headerless.
+- Release packages are assembled by `scripts/materialize.sh` from the `plugin/` source of truth, without relying on or committing symlinks.
+- **Mixing the plugin package with repository content is strictly forbidden; this is the bottom line**: the plugin package side (the entire `plugin/` directory) and the repository side (`AGENTS.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `GLOSSARY.md`, `README.md`, `CHANGELOG.md`, `docs/` maintenance documents, `tests/`, `scripts/`, `.github/`, `package.json`, `package-lock.json`, and repository build configuration) must not be mixed in the same commit. Cross-side changes of the same logical unit are split into two consecutive commits with the plugin package side first and the repository side last; within the repository side, source, tests, and necessary documentation of the same logical unit are committed in the same batch; related verification is executed when each logical unit completes, and full validation is executed uniformly per the change scope or before delivery; every intermediate commit is not required to pass full validation, and commit splitting does not stop to ask. Project rules must not be written into the plugin package source of truth, and plugin rules must not be written into project instructions.
 
-## 编码变更
+## Coding changes
 
-- 任务范围内工作连续执行到交付；只有命中全局智能体行为约束列举的关键决策点，或因上下文预算耗尽、工具强制超时等可观测平台限制确实无法在本轮完成时才停下，且先完成其余不受阻工作后集中提问，不只完成一部分就汇报。
-- 行动中在当前任务或所触及范围内发现影响当前目标或阻塞验证的劣质实现或逻辑单元缺陷（错误逻辑、矛盾规则、失效示例、失真实现等）时，主动修复，无需请求确认，并随本任务验证与提交，在交付中列明缺陷、修复与验证；与当前目标无关的劣质实现不混入本次改动，记录后另开任务或单独提交；触发关键决策点或不可逆操作时按全局智能体行为约束取得同意。
-- 每个变更先固定对象、范围与验收，再修改；计划和验收由智能体在任务内确定后立即实施，不等待用户批准；涉及代码时保留基线提交、复现步骤与验证命令。
-- 编码规则以对应 skill 为准；跨 skill 冲突按全局智能体行为约束的效力顺序裁定。
-- 条件不足时允许留下明显标记（如 `TODO`、`FIXME`），但必须在交付中显式告知位置、原因、影响与消解条件，条件满足后主动消解、补齐实现并补充验证。
-- 修改代码、配置、脚本或 skill 后，按改动范围运行相关的构建、测试与静态检查；仅跨模块、共享配置、依赖或构建系统变更，或交付前需要确认整体状态时运行全量 `scripts/check.sh`；未运行的验证写「未运行」。
-- 跨文件、跨阶段或预计超过五步的多步操作先列出全部步骤并逐项跟踪，待办状态在进展变化的当步刷新，与实际进展同步，不等到交付前批量补记；状态使用工具支持的未开始、进行中、完成、取消与阻塞，工具缺少某状态时按最接近状态记录并保留标注（阻塞项保持进行中并标注“[阻塞]”）；有专用待办工具时使用工具，没有时在回复中维护显式清单；清单是跟踪工具，不是等待批准的关卡，除关键决策点外照计划连续执行，不得以呈示计划或清单结束本轮；单项阻塞不得结束本轮，先完成其余未阻塞项再集中报告；最终回复前全部待办项已更新，存在未更新项不得交付。
-- 未取得用户明确同意，不得推送、打 tag、发布、写生产数据、轮换凭据或执行其他不可逆操作。
+- Work within task scope is executed continuously to delivery; only stop when hitting a critical decision point listed in the global agent behavior constraints, or when observable platform limitations such as context budget exhaustion or forced tool timeouts genuinely make it impossible to complete in this turn, and first complete the remaining unblocked work before asking questions collectively, not reporting after completing only part.
+- When, during action, you find a poor implementation or logical unit defect (wrong logic, contradictory rules, invalid examples, distorted implementation, etc.) affecting the current objective or blocking verification within the current task or the scope touched, fix it proactively without requesting confirmation, verify and commit with this task, and list the defect, fix, and verification in the delivery; poor implementations unrelated to the current objective are not mixed into this change, are recorded and then opened as a separate task or separate commit; when a critical decision point or irreversible operation is triggered, obtain consent per the global agent behavior constraints.
+- For each change, first fix the object, scope, and acceptance, then modify; plans and acceptance are determined by the agent within the task and implemented immediately, without waiting for user approval; when code is involved, keep the baseline commit, reproduction steps, and verification commands.
+- Coding rules follow the corresponding skill; cross-skill conflicts are adjudicated per the order of precedence of the global agent behavior constraints.
+- When conditions are insufficient, leaving obvious markers (such as `TODO`, `FIXME`) is allowed, but the location, reason, impact, and resolution conditions must be explicitly stated in the delivery; after conditions are met, proactively resolve the marker, complete the implementation, and add verification.
+- After modifying code, configuration, scripts, or skills, run the relevant builds, tests, and static checks per the change scope; only run the full `scripts/check.sh` for cross-module, shared-configuration, dependency, or build-system changes, or when confirming overall state before delivery; write "not run" for verifications not run.
+- For multi-step operations spanning files or phases or expected to exceed five steps, list all steps first and track them item by item; to-do status is refreshed at the step where progress changes, synced with actual progress, not batch-filled before delivery; status uses the not-started, in-progress, complete, cancelled, and blocked states supported by the tool; when the tool lacks a state, record per the closest state and keep the annotation (blocked items stay in progress and are annotated "[blocked]"); use a dedicated to-do tool when available, otherwise maintain an explicit list in the reply; the list is a tracking tool, not a gate waiting for approval; except for critical decision points, continue executing per plan, and do not end the turn by presenting a plan or list; a single blocked item must not end the turn, first complete the remaining unblocked items then report collectively; before the final reply all to-do items are updated; do not deliver while items remain unupdated.
+- Without the user's explicit consent, do not push, tag, release, write production data, rotate credentials, or perform other irreversible operations.
 
-## skill 写法
+## Skill writing
 
-- 始终按 Qoder 国际版 Skill Specification 与 Agent Skills 规范组织 skill，格式依据见 [docs/prompt-style.md](docs/prompt-style.md)；字段对齐官方公开文档，正文按官方推荐结构书写，不套用仓库自定模板。
-- skill 真源为 `plugin/` 下的 skill 目录；目录名与 frontmatter `name` 一致。
-- skill frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 个小写字母、数字或连字符，与目录名一致；`description` 50–300 字符，写清做什么、触发场景、输入、输出与排除边界，17 条互不相同。平台 rules 文件的表头由 `scripts/rules-front-matter/qoder.yml` 生成，不适用 skill frontmatter 的两字段限制。
-- `SKILL.md` 按四段组织：`## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`；可保留 `## 参考资料` 写明读取条件；主文件不超过 500 行。
-- 详细材料放在 `references/`，确定性校验或转换放 `scripts/`，输出模板放 `assets/`；`SKILL.md` 中以一级相对路径链接并写明读取条件，不复制长规则表、多场景示例或与引用重复的正文，示例使用虚构数据；不写历史性措辞（来源、取证日期、版本基线、历史沿革、新旧对照、迁移说明），迁移与回滚路径写在 CHANGELOG 与发布说明中。
-- rules 正文写稳定、具体、可判定的直接指令，红线、例外与证据要求不得弱化；命令正文写审查或执行对象、步骤、输出与边界；插件清单、README、hooks 与代码内嵌提示词按 [docs/prompt-style.md](docs/prompt-style.md) 的插件要求同步，不改变事件、状态与去重逻辑。
-- 仓库共 17 个 skill。新增或改名 skill 时同步 README 分组表、[docs/content-map.md](docs/content-map.md) 与 [docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓检索旧的 skill 数量，更新所有硬编码断言与说明（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与说明、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs` 等）。
+- Always organize skills per the Qoder international Skill Specification and Agent Skills specification; format basis in [docs/prompt-style.md](docs/prompt-style.md); fields align with official public documentation; the body follows the official recommended structure, without a repository-specific template.
+- The skill source of truth is the skill directories under `plugin/`; the directory name matches the frontmatter `name`.
+- Skill frontmatter keeps only `name` and `description`; `name` is 1–64 lowercase letters, digits, or hyphens, matching the directory name; `description` is 50–300 characters, stating what it does, trigger scenarios, inputs, outputs, and exclusion boundaries; the 17 descriptions are mutually distinct. The header of platform rules files is generated by `scripts/rules-front-matter/qoder.yml`; the two-field restriction on skill frontmatter does not apply.
+- `SKILL.md` is organized in four sections: `## Input requirements`, `## Execution steps`, `## Output format`, `## Boundaries and error handling`; `## References` may be kept to state reading conditions; the main file is at most 500 lines.
+- Detailed material goes in `references/`, deterministic checks or transformations in `scripts/`, output templates in `assets/`; `SKILL.md` links them with one-level relative paths and states reading conditions; do not copy long rule tables, multi-scenario examples, or body text duplicated with references; examples use fake data; do not write historical wording (sources, forensics dates, version baselines, historical evolution, old-new comparisons, migration notes); migration and rollback paths are written in the CHANGELOG and release notes.
+- Rules bodies write stable, specific, decidable direct instructions; red lines, exceptions, and evidence requirements are not weakened; command bodies write the review or execution object, steps, output, and boundaries; plugin manifests, READMEs, hooks, and inline prompts are synced per the plugin requirements in [docs/prompt-style.md](docs/prompt-style.md), without changing events, state, and deduplication logic.
+- The repository has 17 skills in total. When adding or renaming a skill, sync the README group table, [docs/content-map.md](docs/content-map.md), and [docs/prompt-inventory.md](docs/prompt-inventory.md), and search the whole repository for the old skill count, updating all hardcoded assertions and descriptions (at least including `scripts/dist.sh`, `scripts/check.sh`, `scripts/install-local.sh`, `scripts/assemble.sh`, the package manifests and descriptions under `plugin/`, `README.md`, `docs/threat-model.md`, `SECURITY.md`, and `tests/dsh/provider.test.mjs`).
 
-## 与用户交互
+## Interaction with the user
 
-- **与用户交互必须是自然语言对话**：用完整句子说明结论、依据、下一步与必要证据；不得以模板化清单、报告腔或口号式总结代替对话。清单、表格与代码块只在内容确需或用户明确要求时使用。
-- 能用一两句话说清的内容不写成结构化报告。
+- **Interaction with the user must be natural language conversation**: use complete sentences to state conclusion, basis, next steps, and necessary evidence; do not replace conversation with template lists, report tone, or slogan-style summaries. Use lists, tables, and code blocks only when the content genuinely requires or the user explicitly asks.
+- Content that can be said in one or two sentences is not written as a structured report.
 
-## 提示词与文档写法
+## Prompt and documentation writing
 
-- **禁止废话文学**：不写空话、套话、同义反复、空洞背景与无信息量总结；**删除后不改变理解的内容不得保留**。该要求适用于文档、规则、提交信息与最终回复。
-- 每个段落、列表项与引用块各占一行，段内不手工换行；不按字数折行，不拆断行内代码、链接、URL、表格与标识符。
-- 加粗只用于关键结论、禁止项、失败后果与风险；不整段加粗，不用加粗强调普通要求。
-- 重写或改写规则、skill 与文档时删除被替代的旧内容；**只要已经确定不再使用，即可自行清理，无需逐项确认**；不得让新旧内容并存。
-- 说明性文档只写当前状态与事实；变更原因写入 [CHANGELOG.md](CHANGELOG.md)、提交消息或 PR；发布与迁移步骤按 [docs/release.md](docs/release.md) 保留迁移路径。
-- 所有 Markdown 正文用直接说明与直接指令：开头直接说明主题与适用范围，不用 `**定位**：`、成功判据或 `## 验收` 模板；`CHANGELOG.md`、`plugin/` 内的第三方声明与展示文档、`.github/PULL_REQUEST_TEMPLATE.md` 保持各自外部格式。
+- **No filler writing**: do not write empty talk, boilerplate, tautology, hollow background, or uninformative summaries; **content whose removal does not change understanding must not be kept**. This requirement applies to documents, rules, commit messages, and final replies.
+- Each paragraph, list item, and blockquote occupies one line; no manual line breaks within a paragraph; no wrapping by character count; do not break inline code, links, URLs, tables, and identifiers.
+- Bold is only for key conclusions, prohibitions, failure consequences, and risks; do not bold entire paragraphs; do not use bold to emphasize ordinary requirements.
+- When rewriting or editing rules, skills, and documents, delete replaced old content; **once something is determined to no longer be used, you may clean it up on your own without item-by-item confirmation**; do not let old and new content coexist.
+- Explanatory documents only write current state and facts; change reasons are written in [CHANGELOG.md](CHANGELOG.md), commit messages, or PRs; release and migration steps keep migration paths per [docs/release.md](docs/release.md).
+- All Markdown bodies use direct explanation and direct instruction: state the topic and scope of application directly at the beginning; do not use templates such as `**Positioning**:`, success criteria, or `## Acceptance`; `CHANGELOG.md`, third-party notices inside `plugin/` and display documents, and `.github/PULL_REQUEST_TEMPLATE.md` keep their respective external formats.
 
-## 约束与文档
+## Constraints and documentation
 
-- 全局智能体行为约束以 UTF-8 字节计保持硬上限 128 KiB（131,072 字节）；超过时按主题把细节提取到对应 skill 的 `references/`。
-- 文档中的 skill 数量保持 17；根 README 与面向用户的仓库文档只通过 `plugin/` 目录入口引用插件包，不列插件内部路径；维护文档确需定位组件时使用 `plugin/` 内路径并说明其维护用途，不把维护文档放入插件包；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 说明、术语表和派生索引按各自读者书写。
+- The global agent behavior constraints stays within a hard cap of 128 KiB (131,072 bytes) counted in UTF-8 bytes; when exceeded, extract details by topic into the corresponding skill's `references/`.
+- The skill count in documents stays 17; the root README and user-facing repository documents only reference the plugin package through the `plugin/` directory entry, and do not list internal plugin paths; when maintenance documents genuinely need to locate components, use paths inside `plugin/` and state their maintenance purpose; do not put maintenance documents into the plugin package; relative links point to existing files. Component formats follow the official basis in [docs/prompt-style.md](docs/prompt-style.md); READMEs, plugin and npm descriptions, the glossary, and derived indexes are written for their respective readers.
 
-## 校验与交付
+## Validation and delivery
 
-- 不敷衍了事、不省略必要步骤、不逃避完整工作量、不半途而废，也不把棘手部分丢回用户；范围内该做完的工作必须做完整并附可复核证据。审查、复核、核对类任务必须覆盖声明的全部对象，**不得以关键词扫描、抽样或脚本结构检查冒充全文核对**；搜索只用于定位，规模过大时分批覆盖，无法覆盖全部时说明未覆盖范围，不得宣称已完成。
-- **修改后必须全量回读**：修改规则、skill、插件提示词、元数据或相关文档后，必须完整回读受影响文件及其引用，逐项排查规则丢失、旧约束残留、跨文件矛盾、触发条件与例外未闭合、失败路径缺口与表述漂移；不得以关键词检索、脚本校验或抽样替代完整回读。回读发现的问题修复并重新校验后再交付，回读未完成或未通过的，不得交付。
-- 单文件 Markdown 校验：`python3 scripts/mdcheck/check.py --strict <文件>`。
-- 组装校验：`scripts/assemble.sh --check`；修改 skill 或 rules 后运行 `--check`，`dev` 仅在需要项目级入口联调时手动运行。
-- 相关用例按改动范围选择：规则与 skill 改动运行 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 与 `scripts/assemble.sh --check`，Markdown 校验器改动运行 `tests/mdcheck`，hooks、DSH 提供者或脚本改动运行 `npm run --silent check:js`、对应的 `npm run --silent coverage:js` 或 `npm run --silent bench:hooks`；无需为每次修改重复运行全部用例。JS 工具链先运行 `npm ci`；安装已声明依赖与创建本地验证环境属于任务级预授权，直接执行，不等待批准。
-- **默认按逻辑单元拆分提交，无需许可，无需推送**：每个逻辑单元完成并通过相关验证后立即提交，不等用户要求；一个提交只承载一个逻辑单元；同一逻辑单元可以包含完成目标所需的源码、测试与必要文档；任务执行中发现的功能缺陷修复随本任务同批提交，并在提交说明中写明缺陷与验证；不同逻辑单元分开提交。提交信息使用 `type(scope): short description`，空行后写明修改原因，发布提交按 [docs/release.md](docs/release.md) 的格式例外；不提交生成目录、缓存、构建产物或调试残留；默认不推送，推送仍需明确同意；跨侧拆分的两个连续提交直接完成，不等待批准。
-- 发布、打 tag 与出包按 [docs/release.md](docs/release.md)，不自行发布；发布完成以 `release` 工作流成功为准。
-- 修改 skill 或 rules 后确认 skill 数量为 17、规则字节不超过 131072、`scripts/assemble.sh --check` 通过。
+- Do not cut corners, omit necessary steps, evade the full workload, abandon midway, or throw the tricky part back at the user; work in scope that must be done must be done completely with reviewable evidence. Review, verification, and double-check tasks must cover all declared objects; **do not pass off keyword scanning, sampling, or script structure checks as full-text reading and content verification**; search is only for locating; when the scale is too large, cover in batches; when full coverage is genuinely impossible, state the uncovered scope, and do not claim completion.
+- **Full re-read after modification**: after modifying rules, skills, plugin prompts, metadata, or related documents, completely re-read the affected files and their references, checking item by item for rule loss, old constraint residue, cross-file contradictions, unclosed trigger conditions and exceptions, failure path gaps, and expression drift; do not substitute keyword search, script validation, or sampling for full re-read. Problems found in re-read are fixed and re-validated before delivery; do not deliver while re-read is incomplete or not passed.
+- Single-file Markdown validation: `python3 scripts/mdcheck/check.py --strict <file>`.
+- Assembly validation: `scripts/assemble.sh --check`; run `--check` after modifying skills or rules; `dev` is only run manually when project-level entry integration is needed.
+- Related cases are selected per the change scope: rule and skill changes run `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` and `scripts/assemble.sh --check`; Markdown validator changes run `tests/mdcheck`; hooks, DSH provider, or script changes run `npm run --silent check:js`, the corresponding `npm run --silent coverage:js`, or `npm run --silent bench:hooks`; there is no need to repeat all cases for every modification. The JS toolchain runs `npm ci` first; installing declared dependencies and creating the local validation environment are task-level pre-authorizations, executed directly without waiting for approval.
+- **Default to splitting commits by logical unit, no permission needed, no push**: commit immediately after each logical unit is complete and passes relevant validation, without waiting for the user to ask; one commit carries only one logical unit; the same logical unit may include the source, tests, and necessary documentation needed to achieve the objective; commit functional defect fixes discovered during task execution in the same batch as this task, and state the defect and validation in the commit message; different logical units are committed separately. Commit messages use `type(scope): short description`, followed by a blank line and the reason for the change; release commits follow the format exception in [docs/release.md](docs/release.md); do not commit generated directories, caches, build artifacts, or debugging residue; no push by default, push still requires explicit consent; the two consecutive commits of cross-side splitting are completed directly, without waiting for approval.
+- Release, tagging, and packaging follow [docs/release.md](docs/release.md); do not release on your own; release completion is based on the `release` workflow succeeding.
+- After modifying skills or rules, confirm the skill count is 17, the rules bytes do not exceed 131072, and `scripts/assemble.sh --check` passes.

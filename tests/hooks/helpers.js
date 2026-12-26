@@ -1,5 +1,5 @@
 /**
- * hook 测试公共工具：临时沙箱、子进程执行与输出解析。
+ * Common helpers for hook tests: temporary sandbox, subprocess execution, and output parsing.
  */
 
 import { spawn } from 'node:child_process';
@@ -18,7 +18,7 @@ export const CLOCK_HOOK = join(SCRIPTS, 'inject-clock.js');
 export const HOOKS_QODER = join(PLUGIN, 'plugins', 'qoder', 'hooks', 'hooks.json');
 export const MANIFEST_QODER = join(PLUGIN, 'plugins', 'qoder', '.qoder-plugin', 'plugin.json');
 
-// 子进程环境里必须隔离的宿主变量，避免测试机上的 Qoder 配置影响断言
+// Host variables that must be isolated in the subprocess environment, so Qoder configuration on the test machine does not affect the assertions
 const ISOLATED_ENVS = [
   'QODER_PLUGIN_ROOT',
   'QODER_PLUGIN_DATA',
@@ -30,7 +30,7 @@ const ISOLATED_ENVS = [
 ];
 
 /**
- * 创建隔离的临时沙箱：HOME、Qoder 配置根都指向临时目录。
+ * Create an isolated temporary sandbox: HOME and the Qoder configuration root both point to the temporary directory.
  *
  * @returns {{ dir: string, config: string, env: (extra?: Record<string, string>) => Record<string, string | undefined> }}
  */
@@ -56,7 +56,7 @@ export function makeSandbox() {
 }
 
 /**
- * 删除沙箱目录。
+ * Remove the sandbox directory.
  *
  * @param {{ dir: string }} box
  */
@@ -65,7 +65,7 @@ export function cleanup(box) {
 }
 
 /**
- * 以子进程执行 hook 脚本并收集输出。
+ * Run a hook script as a subprocess and collect its output.
  *
  * @param {string} script
  * @param {unknown} payload
@@ -98,7 +98,7 @@ export function runHook(script, payload, { env = process.env, args = [], raw = f
 }
 
 /**
- * 解析 hook 输出中的 additionalContext。
+ * Parse additionalContext from the hook output.
  *
  * @param {string} stdout
  * @returns {string}

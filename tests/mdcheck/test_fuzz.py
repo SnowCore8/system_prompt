@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Markdown 校验器的确定性模糊测试：任意输入不得崩溃。"""
+"""Deterministic fuzz test for the Markdown validator: arbitrary input must not crash."""
 
 from __future__ import annotations
 
@@ -17,23 +17,23 @@ MD = check.load_markdown_it()
 BASE = Path(__file__).resolve().parents[2]
 
 PIECES = [
-    "# 标题\n\n正文。\n",
+    "# Title\n\nBody text.\n",
     "```python\nprint(1)\n```\n",
     "| a | b |\n|---|---|\n| 1 | 2 |\n",
-    "[链接](x.md) [引用][r]\n\n[r]: x.md\n",
-    "> 引用\n> 继续\n",
-    "- 列表\n  - 嵌套\n",
-    "![图](x.png)\n",
-    "<div>未闭合\n",
-    "<!-- 注释",
-    "**强调** ~~删除~~ `代码`\n",
+    "[Link](x.md) [Ref][r]\n\n[r]: x.md\n",
+    "> Quote\n> Continue\n",
+    "- List\n  - Nested\n",
+    "![Image](x.png)\n",
+    "<div>unclosed\n",
+    "<!-- comment",
+    "**emphasis** ~~deleted~~ `code`\n",
     "```",
     "\\\n",
-    "\t制表符行\n",
+    "\tTab line\n",
     "a" * 300,
     "\n\n\n\n",
-    "普通文本。\n",
-    "emoji 🚀 与中文标点：，。！\n",
+    "Plain text.\n",
+    "emoji 🚀 and punctuation: , . !\n",
 ]
 
 

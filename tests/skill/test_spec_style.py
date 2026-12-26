@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""rules 与 commands 的官方字段契约及旧模板清理校验。
+"""Official field contracts for rules and commands, plus legacy template cleanup checks.
 
-源规则保持无头；Qoder 表头只使用官方 rules 字段；命令 frontmatter 只使用 Qoder 命令字段；
-三类组件不再保留仓库自定的定位、核心规则、验收与不确定性处理模板。
-用标准库 unittest 编写：
+Source rules stay headerless; the Qoder header uses only official rules fields; command frontmatter uses only Qoder command fields;
+the three component types no longer keep the repository-specific positioning, core rules, acceptance, and uncertainty handling templates.
+Written with the standard-library unittest:
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
 
@@ -22,6 +22,8 @@ SKILLS = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
 REFERENCES = sorted((PLUGIN / "skills").glob("*/references/*.md"))
 RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}
 COMMAND_FIELDS = {"name", "description"}
+# Kept on purpose: these are the legacy Chinese template headings this test guards against,
+# so they must stay in Chinese to detect regressions to the old format.
 LEGACY_HEADINGS = (
     re.compile(r"^\*\*定位\*\*：", re.M),
     re.compile(r"^## 何时使用$", re.M),
@@ -75,30 +77,30 @@ def parse_frontmatter(path: Path) -> dict[str, str]:
 class ComponentContractTest(unittest.TestCase):
     def test_source_rules_headerless_and_bounded(self) -> None:
         text = RULES.read_text(encoding="utf-8")
-        self.assertFalse(text.startswith("---\n"), "源规则应保持无头")
-        self.assertLessEqual(len(text.encode("utf-8")), 131072, "源规则超过 128 KiB")
+        self.assertFalse(text.startswith("---\n"), "source rules must stay headerless")
+        self.assertLessEqual(len(text.encode("utf-8")), 131072, "source rules exceed 128 KiB")
 
     def test_qoder_rules_fields_are_official(self) -> None:
         fields = parse_frontmatter(QODER)
-        self.assertNotIn("name", fields, "Qoder rules 文档未定义 name")
-        self.assertTrue(set(fields) <= RULE_FIELDS, "qoder.yml 含非官方字段")
+        self.assertNotIn("name", fields, "the Qoder rules document must not define name")
+        self.assertTrue(set(fields) <= RULE_FIELDS, "qoder.yml contains non-official fields")
         self.assertEqual(fields.get("trigger"), "always_on")
         self.assertEqual(fields.get("alwaysApply"), "true")
         self.assertTrue(fields.get("description"))
 
     def test_command_frontmatter_is_official(self) -> None:
         fields = parse_frontmatter(COMMAND)
-        self.assertTrue(set(fields) <= COMMAND_FIELDS, "命令 frontmatter 含 Qoder 文档未定义字段")
-        self.assertTrue(fields.get("description"), "命令 description 必填")
+        self.assertTrue(set(fields) <= COMMAND_FIELDS, "command frontmatter contains fields undefined in the Qoder documentation")
+        self.assertTrue(fields.get("description"), "command description is required")
         if "name" in fields:
-            self.assertTrue(fields["name"], "命令 name 不得为空")
+            self.assertTrue(fields["name"], "command name must not be empty")
 
     def test_no_legacy_template_in_markdown(self) -> None:
         for path in markdown_files():
             text = path.read_text(encoding="utf-8")
             for pattern in LEGACY_HEADINGS:
                 with self.subTest(doc=path.relative_to(REPO), pattern=pattern.pattern):
-                    self.assertIsNone(pattern.search(text), "仍含仓库自定模板")
+                    self.assertIsNone(pattern.search(text), "still contains the repository-specific template")
 
 
 if __name__ == "__main__":

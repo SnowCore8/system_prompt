@@ -1,71 +1,71 @@
-# 发布手册
+# Release runbook
 
-本文件规定本仓库的版本规则、发布步骤、出包、观测、通告与回滚流程。
+This file defines the versioning rules, release steps, packaging, observability, notification, and rollback process for this repository.
 
-发布通过 `release` 工作流一次完成：校验、构建 zip、发布 npm 包、生成 SBOM 与构建来源证明、创建 GitHub Release。版本、tag、制品与 npm 包的事实以本文件为准，维护者为 SnowCore8。实际执行以 `.github/workflows/release.yml`、`scripts/dist.sh`、`scripts/install-local.sh` 与当前平台配置为准。
+A release is completed in one run of the `release` workflow: validation, building the zips, publishing the npm packages, generating the SBOM and build provenance, and creating the GitHub Release. Versions, tags, artifacts, and npm packages are governed by this file; the maintainer is SnowCore8. Actual execution is governed by `.github/workflows/release.yml`, `scripts/dist.sh`, `scripts/install-local.sh`, and the current platform configuration.
 
-## 发布原则
+## Release principles
 
-- 发布前 `scripts/check.sh` 必须通过；未运行的验证写「未运行」。
-- 发布到 npm 公共仓库、创建 Release 与推送 tag 都是不可逆操作：已发布的版本不能覆盖，已分发制品无法收回，只能靠弃用与新版本替代。
-- 打 tag、推送、npm publish 与创建 Release 前，必须取得用户或维护者的逐次明确同意。一个明确的发布目标同意覆盖该版本的 tag 推送以及随后 `release` 工作流中的 npm publish 与 Release 创建，不覆盖后续版本或其他环境。
-- 发布说明写明版本、变更范围、破坏性变更的迁移路径与受影响的使用者。
-- 版本清单与 CHANGELOG 分开提交：版本清单按跨侧边界拆为插件包侧在前、仓库侧收尾两个连续提交，CHANGELOG 属仓库侧另起提交。
+- `scripts/check.sh` must pass before release; verifications not run are written as "not run".
+- Publishing to the public npm registry, creating a Release, and pushing tags are irreversible operations: published versions cannot be overwritten, and distributed artifacts cannot be recalled; they can only be replaced by deprecation and a new version.
+- Before tagging, pushing, npm publish, and creating a Release, per-instance explicit consent from the user or maintainer must be obtained. Consent to one explicit release target covers that version's tag push and the subsequent npm publish and Release creation in the `release` workflow; it does not cover later versions or other environments.
+- Release notes state the version, the change scope, the migration path for breaking changes, and the affected users.
+- Version manifests and the CHANGELOG are committed separately: version manifests are split by the cross-side boundary into two consecutive commits, plugin package side first and repository side last; the CHANGELOG belongs to the repository side and gets its own commit.
 
-## 版本规则
+## Version rules
 
-- 五个文件的版本一致：根 `package.json`（仓库工具链）、`plugin/` 内的 DSH、Qoder 与 npm 承载体清单，以及 `package-lock.json` 的根版本。
-- 版本用 `node scripts/bump-version.mjs <version>` 一次修改；`scripts/check.sh` 校验一致，`scripts/dist.sh` 校验两包版本且不改写版本。
+- Five files carry the same version: the root `package.json` (repository toolchain), the DSH, Qoder, and npm carrier manifests inside `plugin/`, and the root version in `package-lock.json`.
+- The version is changed once with `node scripts/bump-version.mjs <version>`; `scripts/check.sh` checks consistency, and `scripts/dist.sh` checks the two package versions without rewriting them.
 
-| 变更 | 版本位 |
+| Change | Version bump |
 |---|---|
-| 规范正文或 skill 的语义不兼容变更、目录结构重组 | major |
-| 新增 skill、规则条目或兼容的能力扩展 | minor |
-| 错别字、链接、脚本缺陷与文档修正 | patch |
+| Semantically incompatible changes to the rules body or skills, directory structure reorganization | major |
+| New skills, rule entries, or compatible capability extensions | minor |
+| Typos, links, script defects, and documentation fixes | patch |
 
-## 发布前准备
+## Pre-release preparation
 
-1. 运行 `scripts/check.sh` 确认「全部通过」；插件校验在装有 `qoderclicn` 的机器上完成。
-2. 确定版本位，运行 `node scripts/bump-version.mjs <version>`，在 [CHANGELOG.md](../CHANGELOG.md) 顶部加对应版本节，写明变更范围、受影响的使用者、破坏性变更的迁移路径、回滚方式与已知问题。
-3. 确认工作区干净，生成目录未提交，`.gitignore` 覆盖本地配置与制品。
+1. Run `scripts/check.sh` and confirm "all passed"; plugin validation is completed on a machine with `qoderclicn` installed.
+2. Decide the version bump, run `node scripts/bump-version.mjs <version>`, and add the corresponding version section at the top of [CHANGELOG.md](../CHANGELOG.md), stating the change scope, affected users, migration path for breaking changes, rollback method, and known issues.
+3. Confirm the working tree is clean, generated directories are not committed, and `.gitignore` covers local configuration and artifacts.
 
-## 发布步骤
+## Release steps
 
-1. 提交版本清单：先提交插件包侧三份清单（`plugin/package.json`、`plugin/plugins/qoder/.qoder-plugin/plugin.json`、`plugin/npm/qoder/package.json`），再提交仓库侧根 `package.json` 与 `package-lock.json`；两个提交均不夹带 CHANGELOG。
-2. 提交 CHANGELOG 版本节为 `docs(changelog): <version>`；CHANGELOG 属仓库侧，与版本清单分开提交。
-3. 确认工作区干净，打注释 tag：`git tag -a v<version> -m "release <version>"`，分别推送 `git push origin master` 与 `git push origin v<version>`；tag 推送触发 `release` 工作流。
-4. `release` 工作流按当前 `release.yml` 执行：
-    - 重跑全量校验并校验 tag 与清单版本一致。
-    - 用 `scripts/dist.sh --no-validate --require-tag` 构建两个 zip 与 `.sha256`；CI runner 没有 `qoderclicn`，本地发布前需补跑插件校验。
-    - 组装两个 npm 包：DSH 由 `scripts/materialize.sh dsh` 生成；Qoder 包包含 `plugin/` 内的 npm 承载体清单、README、zip、`.sha256`、双许可证与第三方声明。
-    - 删除 `node_modules` 后生成 SBOM（SPDX 3.0.1 JSON-LD，Syft v1.57.2）并校验 `@context` 与 `specVersion`；生成并验证构建来源证明。
-    - 由 `CHANGELOG.md` 对应版本节生成 Release 说明；版本节缺失或为空时在 npm 发布前失败。含「破坏性变更」时说明前部会加迁移提示。
-    - 用 `NPM_TOKEN` 以 `--provenance` 发布 DSH 与 Qoder 两个 npm 包；同版本已存在时跳过。
-    - 创建 GitHub Release，附上两个 zip、`.sha256`、`THIRD-PARTY-NOTICES.md` 与 SBOM。
-    - `release.yml` 未声明 `environment: release`；GitHub 的 `release` environment 当前没有保护规则，tag 推送后工作流直接发布。需要审批门禁时先在平台配置 required reviewers，再在 workflow 声明 environment。
-5. 下载两个 zip 与对应 `.sha256` 核对：`for p in qoder dsh; do sha256sum -c "global-agent-behavior-constraints-$p-<version>.sha256"; done`；用 `gh attestation verify <文件> --repo SnowCore8/system_prompt` 核对构建来源证明。
-6. npm 是唯一发布通道；GitHub Packages 不是发布目标。
-7. 发布完成后运行 `scripts/install-local.sh <version>` 预演，确认后加 `--apply`；脚本安装本机国际版 `qodercli` 与国内版 `qoderclicn`，并删除两侧该插件的旧版本缓存，只保留最新版。
+1. Commit the version manifests: first commit the three plugin package side manifests (`plugin/package.json`, `plugin/plugins/qoder/.qoder-plugin/plugin.json`, `plugin/npm/qoder/package.json`), then commit the repository side root `package.json` and `package-lock.json`; neither commit carries the CHANGELOG.
+2. Commit the CHANGELOG version section as `docs(changelog): <version>`; the CHANGELOG belongs to the repository side and is committed separately from the version manifests.
+3. Confirm the working tree is clean, create the annotated tag: `git tag -a v<version> -m "release <version>"`, and push `git push origin master` and `git push origin v<version>` separately; the tag push triggers the `release` workflow.
+4. The `release` workflow runs per the current `release.yml`:
+    - Re-run the full validation and check that the tag and manifest versions match.
+    - Build the two zips and `.sha256` with `scripts/dist.sh --no-validate --require-tag`; the CI runner has no `qoderclicn`, so plugin validation must be run locally before a local release.
+    - Assemble the two npm packages: DSH is generated by `scripts/materialize.sh dsh`; the Qoder package contains the npm carrier manifest inside `plugin/`, the README, the zip, `.sha256`, both licenses, and the third-party notices.
+    - After removing `node_modules`, generate the SBOM (SPDX 3.0.1 JSON-LD, Syft v1.57.2) and check `@context` and `specVersion`; generate and verify the build provenance.
+    - Generate the Release notes from the corresponding CHANGELOG version section; fail before npm publish when the version section is missing or empty. When breaking changes are included, a migration note is added at the front of the notes.
+    - Publish the DSH and Qoder npm packages with `--provenance` using `NPM_TOKEN`; skip when the same version already exists.
+    - Create the GitHub Release, attaching the two zips, `.sha256`, `THIRD-PARTY-NOTICES.md`, and the SBOM.
+    - `release.yml` does not declare `environment: release`; GitHub's `release` environment currently has no protection rules, and the workflow publishes directly after the tag push. When an approval gate is needed, configure required reviewers on the platform first, then declare the environment in the workflow.
+5. Download the two zips and their `.sha256` files and check: `for p in qoder dsh; do sha256sum -c "global-agent-behavior-constraints-$p-<version>.sha256"; done`; verify the build provenance with `gh attestation verify <file> --repo SnowCore8/system_prompt`.
+6. npm is the only publication channel; GitHub Packages is not a release target.
+7. After the release, run `scripts/install-local.sh <version>` as a rehearsal, then add `--apply` after confirming; the script installs the international `qodercli` and the domestic `qoderclicn` on this machine, and removes the old-version caches of this plugin on both sides, keeping only the latest version.
 
-## 发布完成判定
+## Release completion criteria
 
-- `release` 工作流成功即视为发布完成：校验、构建、npm publish、SBOM 与 GitHub Release 在同一次运行中完成。
-- npm 包附带 provenance，Release 附件带构建来源证明；均可从 GitHub attestations 页面复核。
-- 不人工轮询 npm registry；索引传播延迟不属于发布失败。同版本 npm 包已存在时工作流跳过发布步骤。
-- 工作流失败时按回滚节处理，并在变更记录中写明失败步骤与后续动作。
+- A release is considered complete when the `release` workflow succeeds: validation, build, npm publish, SBOM, and GitHub Release complete in the same run.
+- The npm packages carry provenance, and the Release attachments carry build provenance; both can be re-checked from the GitHub attestations page.
+- Do not poll the npm registry manually; index propagation delay is not a release failure. When an npm package of the same version already exists, the workflow skips the publish step.
+- When the workflow fails, handle it per the rollback section and record the failed step and follow-up actions in the change record.
 
-## 出包
+## Packaging
 
-- `scripts/dist.sh` 只出包，不改写版本；构建归一 mtime、按名称排序并使用 `zip -X`，同一版本同一 tag 的制品可复现；制品名 `global-agent-behavior-constraints-<包名>-<版本>.zip`。
-- 默认要求工作区干净；`--allow-dirty` 放行并在文件名加 `-dirty`；浅克隆直接拒绝。
-- `--require-tag` 要求 HEAD 正好带有 `v<version>` 注释 tag；按 tag ref 检出被改写为轻量 tag 时脚本会回查远端 tag 对象。
-- 默认用 `qoderclicn` 校验组装后的 Qoder 包，缺失时失败；`--no-validate` 跳过校验，CI 发布流水线用它换取可重复构建，发布前须在本地补跑校验。
-- 每个包只保留最新制品与校验和；zip 与 `.sha256` 不纳入版本库。
-- CI 的 `reproducible` 任务在 UTC 与 Asia/Shanghai 两个时区重建同一提交并比对 SHA256。
+- `scripts/dist.sh` only packages and does not rewrite versions; the build normalizes mtime, sorts by name, and uses `zip -X`, so artifacts of the same version and tag are reproducible; the artifact name is `global-agent-behavior-constraints-<package name>-<version>.zip`.
+- A clean working tree is required by default; `--allow-dirty` allows it and adds `-dirty` to the file name; shallow clones are rejected outright.
+- `--require-tag` requires HEAD to carry exactly the `v<version>` annotated tag; when a tag-ref checkout is rewritten into a lightweight tag, the script re-queries the remote tag object.
+- By default the assembled Qoder package is validated with `qoderclicn`, failing when missing; `--no-validate` skips validation, and the CI release pipeline uses it in exchange for reproducible builds; validation must be run locally before release.
+- Each package keeps only the latest artifact and checksum; zips and `.sha256` files are not committed to the repository.
+- The CI `reproducible` job rebuilds the same commit in the UTC and Asia/Shanghai time zones and compares the SHA256.
 
-## npm zip 直链安装
+## npm zip direct-link installation
 
-Qoder 的 HTTPS 直链安装走 npm CDN，URL 必须以 `.zip` 结尾：
+Qoder's HTTPS direct-link installation goes through the npm CDN, and the URL must end with `.zip`:
 
 ```bash
 qoderclicn plugins install \
@@ -73,39 +73,39 @@ qoderclicn plugins install \
   --scope user
 ```
 
-`plugin/` 内的 npm 承载体发布同版本 zip、`.sha256`、双许可证、`THIRD-PARTY-NOTICES.md`、README 与 `package.json`；zip 与 `.sha256` 与 Release 附件一致。DSH bundle 为 `@snowcore8/global-agent-behavior-constraints-dsh`。
+The npm carrier inside `plugin/` publishes the same-version zip, `.sha256`, both licenses, `THIRD-PARTY-NOTICES.md`, README, and `package.json`; the zip and `.sha256` match the Release attachments. The DSH bundle is `@snowcore8/global-agent-behavior-constraints-dsh`.
 
-## 观测
+## Observability
 
-- 观测对象是工作流步骤、制品与 Release 附件，不是 npm 索引的可见性。
-- 发布后核对：两个 zip 与校验和齐全、SBOM 为 SPDX 3.0.1、Release 说明可读、两包版本一致。
-- 核对 Release 附件与 npm 包的 provenance/attestation 可验证。
-- 仓库不收集使用遥测；安装问题与行为异常来自使用者报告，按 [SECURITY.md](../SECURITY.md) 或普通变更请求处理。
+- What is observed is the workflow steps, artifacts, and Release attachments, not the visibility of the npm index.
+- Post-release checks: the two zips and checksums are complete, the SBOM is SPDX 3.0.1, the Release notes are readable, and the two package versions match.
+- Check that the provenance/attestation of the Release attachments and npm packages is verifiable.
+- The repository does not collect usage telemetry; installation problems and behavior anomalies come from user reports and are handled per [SECURITY.md](../SECURITY.md) or an ordinary change request.
 
-## 通告
+## Notification
 
-- Release 说明由 CHANGELOG 版本节生成，写明版本、变更范围、破坏性变更的迁移路径与受影响的使用者。
-- CHANGELOG 版本节只记录可观察变更。
-- 弃用先通告后移除：写明弃用版本、替代方案与移除窗口。
+- The Release notes are generated from the CHANGELOG version section, stating the version, the change scope, the migration path for breaking changes, and the affected users.
+- The CHANGELOG version section records only observable changes.
+- Deprecation is notified before removal: state the deprecated version, the alternative, and the removal window.
 
-## 回滚
+## Rollback
 
-- 发布内容有误时先发新的 patch 版本修复，不复用已发布的版本号或重打同一个 tag。
-- 已发布的 tag 与 Release 不可变：不删除或移动它们。确需撤回时发布新的 patch 版本并停止支持当前版本。
-- 发布失败时在发布前删除尚未对外引用的 tag，修复后重新发布；已发布后不再删除。
-- 安全问题的撤回与披露节奏按 [SECURITY.md](../SECURITY.md) 处理。
+- When released content is wrong, fix it with a new patch version first; do not reuse a published version number or recreate the same tag.
+- Published tags and Releases are immutable: do not delete or move them. When withdrawal is truly necessary, release a new patch version and stop supporting the current version.
+- When a release fails, delete the tag not yet referenced externally before release, and re-release after fixing; do not delete after release.
+- The withdrawal and disclosure rhythm for security issues follows [SECURITY.md](../SECURITY.md).
 
-## 发布检查单
+## Release checklist
 
-- [ ] `scripts/check.sh` 通过
-- [ ] 版本清单与 tag 一致（`node scripts/bump-version.mjs <version>`）
-- [ ] 版本清单提交与 CHANGELOG 提交分开，未混装插件包与仓库内容
-- [ ] CHANGELOG 已加版本节，破坏性变更写明迁移路径
-- [ ] 工作区干净，`scripts/dist.sh --require-tag` 通过
-- [ ] 打 tag、推送、npm publish 与创建 Release 已取得逐次同意
-- [ ] `release` 工作流成功（含 npm publish 与 GitHub Release）
-- [ ] 本机两个 CLI 已安装新版本，旧缓存已清理（`scripts/install-local.sh <version> --apply`）
-- [ ] Release 附件包含 zip、`.sha256`、`plugin/` 内的第三方声明与 SPDX 3.0.1 SBOM
-- [ ] npm 包带 provenance，Release 附件带构建来源证明
-- [ ] `reproducible` 任务通过（跨时区重建一致）
-- [ ] 失败或回滚时记录失败步骤、处理动作与后续版本，确认未复用已发布版本号或移动已发布 tag
+- [ ] `scripts/check.sh` passes
+- [ ] Version manifests match the tag (`node scripts/bump-version.mjs <version>`)
+- [ ] Version manifest commit and CHANGELOG commit are separate; plugin package and repository content are not mixed
+- [ ] A CHANGELOG version section is added, and breaking changes state the migration path
+- [ ] The working tree is clean, and `scripts/dist.sh --require-tag` passes
+- [ ] Per-instance consent is obtained for tagging, pushing, npm publish, and creating the Release
+- [ ] The `release` workflow succeeds (including npm publish and GitHub Release)
+- [ ] Both CLIs on this machine have the new version installed, and old caches are cleaned (`scripts/install-local.sh <version> --apply`)
+- [ ] The Release attachments include the zips, `.sha256`, the third-party notices inside `plugin/`, and the SPDX 3.0.1 SBOM
+- [ ] The npm packages carry provenance, and the Release attachments carry build provenance
+- [ ] The `reproducible` job passes (cross-timezone rebuild matches)
+- [ ] On failure or rollback, record the failed step, handling actions, and follow-up version, and confirm no published version number was reused or published tag moved

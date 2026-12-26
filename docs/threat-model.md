@@ -1,61 +1,61 @@
-# 威胁模型
+# Threat model
 
-本文件说明本仓库及发布制品的资产、信任边界、威胁与控制，作为编码变更与发布的安全依据。
+This file describes the assets, trust boundaries, threats, and controls of this repository and its release artifacts, as the security basis for coding changes and releases.
 
-本文件适用于编码变更与发布的安全复核，维护者为 SnowCore8。处置流程与报告渠道见 [SECURITY.md](../SECURITY.md)，本文件不替代逐条威胁建模、专业安全评审或扫描证据。
+This file applies to security review of coding changes and releases; the maintainer is SnowCore8. The handling process and reporting channel are in [SECURITY.md](../SECURITY.md); this file does not replace item-by-item threat modeling, professional security review, or scan evidence.
 
-## 在编码变更中的位置
+## Position in coding changes
 
-| 环节 | 本文件的作用 | 边界 |
+| Stage | Role of this file | Boundary |
 |---|---|---|
-| 设计 | 变更前确认资产、边界与受影响控制 | 不替代逐条威胁建模与专业安全评审 |
-| 验证 | 核对控制仍在、残余风险已记录 | 不替代扫描输出与测试证据 |
-| 发布 | 发布前复核制品、凭据与下载路径 | 不替代发布检查单与校验和核对 |
+| Design | Confirm assets, boundaries, and affected controls before a change | Does not replace item-by-item threat modeling and professional security review |
+| Verification | Check that controls still hold and residual risks are recorded | Does not replace scan output and test evidence |
+| Release | Review artifacts, credentials, and download paths before release | Does not replace the release checklist and checksum verification |
 
-## 资产
+## Assets
 
-| 资产 | 位置 | 为什么重要 |
+| Asset | Location | Why it matters |
 |---|---|---|
-| 全局智能体行为约束与 17 个 skill | `plugin/` 内的规则与 skill | 进入模型上下文，直接决定智能体行为 |
-| hook 与 DSH 提供者代码 | `plugin/` 内的 hooks 与提供者 | 在用户机器上以用户权限执行 |
-| 发布制品 | 两个 zip、两个 npm 包、SBOM 与 SHA256 | 用户安装的对象；被替换即等于代码被替换 |
-| 发布凭据 | GitHub Actions secrets、npm token | 可发布或改写制品 |
-| 用户本地状态 | 插件数据目录下的时钟状态文件 | 含会话标识哈希、turn、step 与两次读数时间，不含对话内容 |
+| Global agent behavior constraints and the 17 skills | Rules and skills in `plugin/` | They enter the model context and directly determine agent behavior |
+| Hook and DSH provider code | Hooks and providers in `plugin/` | They run on the user's machine with user privileges |
+| Release artifacts | Two zips, two npm packages, the SBOM, and SHA256 | The object users install; replacing them equals replacing the code |
+| Release credentials | GitHub Actions secrets, npm token | Can publish or overwrite artifacts |
+| User local state | Clock state file under the plugin data directory | Contains a session identifier hash, turn, step, and two reading times; no conversation content |
 
-## 信任边界
+## Trust boundaries
 
-1. 贡献者与维护者 → 仓库：写入并审查全局智能体行为约束、skill、hook 与脚本。
-2. 仓库 → CI：GitHub Actions 校验、组装与发布。
-3. CI → 制品：`scripts/dist.sh` 生成 zip 与校验和，`release` 工作流发布 npm 包与 Release 附件。
-4. 制品 → 用户机器：经 npm、GitHub Release 与插件安装进入用户环境。
-5. 宿主 → hook：hook 经 stdin 接收 JSON payload。
-6. hook → 模型上下文：在会话启动、提示提交、工具调用前、子代理启动与压缩后恢复时注入文本。
+1. Contributor and maintainer → repository: write and review the global agent behavior constraints, skills, hooks, and scripts.
+2. Repository → CI: GitHub Actions validation, assembly, and release.
+3. CI → artifacts: `scripts/dist.sh` generates the zips and checksums; the `release` workflow publishes the npm packages and Release attachments.
+4. Artifacts → user machine: enter the user environment through npm, GitHub Release, and plugin installation.
+5. Host → hook: the hook receives the JSON payload through stdin.
+6. Hook → model context: inject text at session start, prompt submission, before tool calls, subagent start, and post-compaction restore.
 
-## 威胁与控制
+## Threats and controls
 
-| 编号 | 威胁 | 路径 | 控制 | 残余风险 |
+| ID | Threat | Path | Control | Residual risk |
 |---|---|---|---|---|
-| T1 | 全局智能体行为约束或 skill 被篡改，模型行为被劫持 | 提交、PR、安装包 | `CODEOWNERS` 全路径指派与审查约定；唯一真源与脚本组装；发布前 `scripts/check.sh`；zip 结构校验；npm provenance 与构建来源证明 | 单人维护；制品签名仍未启用 |
-| T2 | 制品被替换或降级 | npm、Release、下载链路 | HTTPS；发布 SHA256；SBOM；包内清单版本校验；可复现构建；npm provenance 与构建来源证明 | 用户需自行核对校验和；registry 与 CDN 不受本仓库控制 |
-| T3 | hook 收到恶意或畸形输入 | stdin payload | 仅 `JSON.parse`，无 `eval`、无子进程、无网络；非对象载荷直接返回；异常静默且退出码为 0；超时 10 秒 | 宿主自身漏洞不在范围内 |
-| T4 | 路径穿越或软链 | 组装、zip、hook 读取 | 组装与包内零软链；zip 校验拒绝软链与缓存；读取限于固定文件名，状态写入限于插件数据目录 | 环境变量可指向任意目录，按用户输入处理 |
-| T5 | 凭据泄露 | 提交、日志、CI | gitleaks 全历史扫描（下载二进制按固定 SHA256 校验）；敏感文件忽略与检查；仓库不保存密钥 | token 权限与轮换依赖人工操作 |
-| T6 | 依赖供应链投毒 | pip、npm、GitHub Actions | 版本固定与哈希锁定；`pip-audit`；Dependabot；Action 按 SHA 固定；npm 锁文件 | 上游 0day 与投毒仍可能发生 |
-| T7 | 注入内容膨胀或降级 | 会话启动与压缩后注入 | 压缩后恢复触发重新注入约束全文；Qoder CLI 由 SessionStart 读取包内规则并去掉表头后注入；提醒在用户提交、工具调用前与子代理启动时注入，时间在用户提交与工具调用前注入 | 用户须手动读取全局智能体行为约束 |
-| T8 | 本地状态泄露 | 插件数据目录 | 状态文件仅含 session 哈希、turn、step 与两次读数时间，按 session 分文件；无网络调用 | 目录权限由宿主管理 |
-| T9 | 发布管线滥用 | tag、workflow、secrets | tag 与版本清单一致性校验；发布工作流仅授予 contents、id-token 与 attestations；npm publish 带 provenance；发布前重跑全量校验 | 维护者账号被攻破时无可信第三方阻断 |
+| T1 | Global agent behavior constraints or a skill is tampered with and model behavior is hijacked | Commit, PR, installation package | `CODEOWNERS` full-path assignment and review convention; single source of truth and script assembly; `scripts/check.sh` before release; zip structure validation; npm provenance and build provenance | Single maintainer; artifact signing is not yet enabled |
+| T2 | Artifact is replaced or downgraded | npm, Release, download chain | HTTPS; published SHA256; SBOM; in-package manifest version check; reproducible builds; npm provenance and build provenance | Users must verify checksums themselves; the registry and CDN are not controlled by this repository |
+| T3 | Hook receives malicious or malformed input | stdin payload | Only `JSON.parse`, no `eval`, no subprocess, no network; non-object payloads return directly; exceptions are silent with exit code 0; 10-second timeout | Host vulnerabilities are out of scope |
+| T4 | Path traversal or symlink | Assembly, zip, hook reading | Zero symlinks in assembly and in-package; zip validation rejects symlinks and caches; reading is limited to fixed file names; state writing is limited to the plugin data directory | Environment variables can point to arbitrary directories and are treated as user input |
+| T5 | Credential leak | Commit, log, CI | gitleaks full-history scan (downloaded binary checked against a fixed SHA256); sensitive file ignore and check; the repository stores no keys | Token permissions and rotation depend on manual operation |
+| T6 | Dependency supply-chain poisoning | pip, npm, GitHub Actions | Version pinning and hash locking; `pip-audit`; Dependabot; actions pinned by SHA; npm lockfile | Upstream 0day and poisoning can still happen |
+| T7 | Injected content bloats or degrades | Session start and post-compaction injection | Post-compaction restore triggers re-injection of the full constraints; Qoder CLI reads the in-package rules at SessionStart, removes the header, then injects; the reminder is injected at user submission, before tool calls, and at subagent start; the time reading is injected at user submission and before tool calls | Users must read the global agent behavior constraints manually |
+| T8 | Local state leak | Plugin data directory | The state file only contains the session hash, turn, step, and two reading times, stored per session in separate files; no network calls | Directory permissions are managed by the host |
+| T9 | Release pipeline abuse | tag, workflow, secrets | Tag and version manifest consistency check; the release workflow is granted only contents, id-token, and attestations; npm publish with provenance; full validation re-run before release | When the maintainer account is compromised there is no trusted third-party blocking |
 
-## 信任假设
+## Trust assumptions
 
-- 宿主 CLI 与 Node 运行时可信；本仓库不防御宿主自身漏洞或已失陷的用户环境。
-- 用户安装本仓库发布的包，并自行核对 SHA256；npm 与 GitHub 的传输层可信。
-- `QODER_PLUGIN_ROOT`、`QODER_PLUGIN_DATA`、`DSH_HOME`、`DSH_AGENTS_HOME` 视为用户可控的路径输入；`QODER_CLI`/`QODERCN_CLI` 控制 Qoder CLI 是否注入全文，`SE_TIME_REFRESH_MS` 控制时间读数节流。
-- 注入内容只来自包内文件与用户自己的规则文件。
+- The host CLI and Node runtime are trusted; this repository does not defend against host vulnerabilities or already-compromised user environments.
+- Users install the packages published by this repository and verify SHA256 themselves; the npm and GitHub transport layers are trusted.
+- `QODER_PLUGIN_ROOT`, `QODER_PLUGIN_DATA`, `DSH_HOME`, and `DSH_AGENTS_HOME` are treated as user-controllable path inputs; `QODER_CLI`/`QODERCN_CLI` control whether the Qoder CLI injects the full text, and `SE_TIME_REFRESH_MS` controls time reading throttling.
+- Injected content comes only from in-package files and the user's own rules files.
 
-## 复核与更新
+## Review and updates
 
-- 每个安全相关变更、新增 hook、改变注入路径、新增依赖或新增环境变量时更新本文件。
-- 每次发布前复核 T1、T2、T5、T9 的控制是否仍然成立。
-- 所有者：维护者；记录位置：本文件与 [SECURITY.md](../SECURITY.md)。
-- 安全相关变更交付前核对受影响资产、信任边界、控制与残余风险已更新，并留存复核结论；每次发布前确认 T1、T2、T5、T9 控制成立，且本文件与 `SECURITY.md`、发布检查单一致。
-- 新增 hook、环境变量或依赖时确认对应威胁路径与控制已写入本文件，测试覆盖相关控制。
+- Update this file for every security-related change, new hook, changed injection path, new dependency, or new environment variable.
+- Before each release, review whether the controls for T1, T2, T5, and T9 still hold.
+- Owner: the maintainer; record location: this file and [SECURITY.md](../SECURITY.md).
+- Before delivering a security-related change, check that the affected assets, trust boundaries, controls, and residual risks are updated, and keep the review conclusion; before each release, confirm the T1, T2, T5, and T9 controls hold and that this file is consistent with `SECURITY.md` and the release checklist.
+- When adding a hook, environment variable, or dependency, confirm the corresponding threat path and control are written into this file, and tests cover the relevant control.

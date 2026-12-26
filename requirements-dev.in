@@ -1,5 +1,5 @@
-# 直接开发依赖；仓库本身无构建步骤，运行时无其他依赖。
-# requirements-dev.txt 由本文件生成，不手工编辑；用最低支持的 Python 3.12 生成：
+# Direct development dependencies; the repository itself has no build step and no other runtime dependencies.
+# requirements-dev.txt is generated from this file and must not be edited by hand; generate it with the minimum supported Python 3.12:
 #   python3 -m pip install pip-tools
 #   python3 -m piptools compile --generate-hashes --allow-unsafe --output-file requirements-dev.txt requirements-dev.in
 markdown-it-py==4.3.0

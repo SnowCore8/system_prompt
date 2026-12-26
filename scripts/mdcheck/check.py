@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Markdown 格式校验入口：实现位于 markdown_lint 包，本文件保留兼容导出。
+"""Markdown format validation entry point: the implementation lives in the markdown_lint package; this file keeps the compatibility exports.
 
-用法：python3 check.py [--strict] <目标文件>
-退出码：0 无错误；1 有错误；2 参数、依赖或文件问题。
+Usage: python3 check.py [--strict] <target file>
+Exit codes: 0 no errors; 1 errors present; 2 argument, dependency, or file problem.
 """
 
 from markdown_lint.checks import check_anchors, check_format

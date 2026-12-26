@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""user-skill-review 审计脚本的契约测试。
+"""Contract tests for the user-skill-review audit script.
 
-用标准库 unittest 与 Node 验证退出码、JSON 输出及结构问题检测：
+Verified with the standard-library unittest and Node: exit codes, JSON output, and structure problem detection:
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
 
@@ -18,11 +18,11 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 SCRIPT = REPO / "plugin" / "skills" / "user-skill-review" / "scripts" / "audit-skill.mjs"
 NODE = shutil.which("node")
-VALID_DESCRIPTION = "用于演示审计脚本的能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。"
+VALID_DESCRIPTION = "Used to demonstrate the audit script's capabilities. Load when validating structure, references, and script checks; outputs results and gaps. Not used for ordinary tasks or business implementation."
 VALID_BODY = (
-    "# 演示\n\n## 输入要求\n\n- 输入。\n\n## 执行步骤\n\n1. 执行。\n\n"
-    "## 输出格式\n\n- 输出。\n\n## 边界与错误处理\n\n- 处理错误。\n\n"
-    "## 参考资料\n\n- [guide.md](references/guide.md)\n"
+    "# Demo\n\n## Input requirements\n\n- Input.\n\n## Execution steps\n\n1. Execute.\n\n"
+    "## Output format\n\n- Output.\n\n## Boundaries and error handling\n\n- Handle errors.\n\n"
+    "## References\n\n- [guide.md](references/guide.md)\n"
 )
 
 
@@ -40,7 +40,7 @@ def write_skill(root: Path, name: str, description: str, body: str = "", extra: 
     return skill
 
 
-@unittest.skipUnless(NODE, "需要 node")
+@unittest.skipUnless(NODE, "node is required")
 class SkillAuditScriptTest(unittest.TestCase):
     def run_audit(self, *args: str) -> tuple[int, dict]:
         completed = subprocess.run(
@@ -57,10 +57,10 @@ class SkillAuditScriptTest(unittest.TestCase):
             skill = write_skill(
                 Path(tmp),
                 "demo-skill",
-                "用于演示审计脚本的能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。",
-                "# 演示\n\n## 输入要求\n\n- 输入。\n\n## 执行步骤\n\n1. 执行。\n\n## 输出格式\n\n- 输出。\n\n## 边界与错误处理\n\n- 处理错误。\n\n## 参考资料\n\n- [guide.md](references/guide.md)\n- [audit.mjs](scripts/audit.mjs)\n",
+                "Used to demonstrate the audit script's capabilities. Load when validating structure, references, and script checks; outputs results and gaps. Not used for ordinary tasks or business implementation.",
+                "# Demo\n\n## Input requirements\n\n- Input.\n\n## Execution steps\n\n1. Execute.\n\n## Output format\n\n- Output.\n\n## Boundaries and error handling\n\n- Handle errors.\n\n## References\n\n- [guide.md](references/guide.md)\n- [audit.mjs](scripts/audit.mjs)\n",
                 {
-                    "references/guide.md": "# 指南\n",
+                    "references/guide.md": "# Guide\n",
                     "scripts/audit.mjs": "#!/usr/bin/env node\n",
                 },
             )
@@ -77,25 +77,25 @@ class SkillAuditScriptTest(unittest.TestCase):
             skill = write_skill(
                 Path(tmp),
                 "bad-skill",
-                "太短",
-                "# 缺少章节\n\n- [missing.md](references/missing.md)\n",
-                {"README.md": "多余文件\n"},
+                "Too short",
+                "# Missing sections\n\n- [missing.md](references/missing.md)\n",
+                {"README.md": "Extra file\n"},
             )
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
             errors = " ".join(data["skills"][0]["errors"])
             warnings = " ".join(data["skills"][0]["warnings"])
-            self.assertIn("缺少章节", warnings)
-            self.assertIn("链接目标不存在", errors)
-            self.assertIn("无关文件", errors)
-            self.assertIn("description 少于", warnings)
+            self.assertIn("Missing section", warnings)
+            self.assertIn("Link target does not exist", errors)
+            self.assertIn("unrelated file", errors)
+            self.assertIn("description is below", warnings)
 
     def test_detects_missing_frontmatter(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             skill = root / "wrong-name"
             skill.mkdir()
-            (skill / "SKILL.md").write_text("# 没有 frontmatter\n", encoding="utf-8")
+            (skill / "SKILL.md").write_text("# No frontmatter\n", encoding="utf-8")
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
             self.assertIn("frontmatter", data["skills"][0]["errors"][0])
@@ -107,7 +107,7 @@ class SkillAuditScriptTest(unittest.TestCase):
                 "demo-skill",
                 VALID_DESCRIPTION,
                 VALID_BODY,
-                {"references/guide.md": "# 指南\n"},
+                {"references/guide.md": "# Guide\n"},
             )
             expected = len((skill / "SKILL.md").read_text(encoding="utf-8").splitlines())
             code, data = self.run_audit(str(skill))
@@ -120,18 +120,18 @@ class SkillAuditScriptTest(unittest.TestCase):
             skill = write_skill(
                 root,
                 "demo-skill",
-                "用于演示审计脚本的软链检查能力。当需要验证结构、引用与脚本检查时使用；输出结果与缺口。不用于普通任务或业务实现。",
-                "# 演示\n\n## 输入要求\n\n- 输入。\n\n## 执行步骤\n\n1. 执行。\n\n## 输出格式\n\n- 输出。\n\n## 边界与错误处理\n\n- 处理错误。\n",
+                "Used to demonstrate the audit script's symlink check capability. Load when validating structure, references, and script checks; outputs results and gaps. Not used for ordinary tasks or business implementation.",
+                "# Demo\n\n## Input requirements\n\n- Input.\n\n## Execution steps\n\n1. Execute.\n\n## Output format\n\n- Output.\n\n## Boundaries and error handling\n\n- Handle errors.\n",
             )
             target = root / "outside.md"
-            target.write_text("外部文件\n", encoding="utf-8")
+            target.write_text("External file\n", encoding="utf-8")
             try:
                 os.symlink(target, skill / "linked.md")
             except OSError as error:
-                self.skipTest(f"当前平台无法创建软链: {error}")
+                self.skipTest(f"cannot create symlink on this platform: {error}")
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
-            self.assertIn("不允许的软链", " ".join(data["skills"][0]["errors"]))
+            self.assertIn("Symlink not allowed", " ".join(data["skills"][0]["errors"]))
 
     def test_detects_arbitrary_root_entries_and_empty_dirs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -141,18 +141,18 @@ class SkillAuditScriptTest(unittest.TestCase):
                 VALID_DESCRIPTION,
                 VALID_BODY,
                 {
-                    "references/guide.md": "# 指南\n",
-                    "notes.txt": "多余文件\n",
-                    "notes/keep.txt": "多余目录\n",
+                    "references/guide.md": "# Guide\n",
+                    "notes.txt": "Extra file\n",
+                    "notes/keep.txt": "Extra directory\n",
                 },
             )
             (skill / "assets" / "empty").mkdir(parents=True)
             code, data = self.run_audit(str(skill))
             self.assertEqual(code, 1)
             errors = " ".join(data["skills"][0]["errors"])
-            self.assertIn("无关文件: notes.txt", errors)
-            self.assertIn("无关目录: notes", errors)
-            self.assertIn("存在空目录: assets/empty", errors)
+            self.assertIn("unrelated file: notes.txt", errors)
+            self.assertIn("unrelated directory: notes", errors)
+            self.assertIn("Empty directory exists: assets/empty", errors)
 
     def test_detects_broken_reference_links(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,12 +161,12 @@ class SkillAuditScriptTest(unittest.TestCase):
                 "demo-skill",
                 VALID_DESCRIPTION,
                 VALID_BODY,
-                {"references/guide.md": "# 指南\n\n[缺失](missing.md)\n"},
+                {"references/guide.md": "# Guide\n\n[Missing](missing.md)\n"},
             )
             code, data = self.run_audit(str(Path(tmp) / "demo-skill"))
             self.assertEqual(code, 1)
             self.assertIn(
-                "references/guide.md: 链接目标不存在: missing.md",
+                "references/guide.md: Link target does not exist: missing.md",
                 " ".join(data["skills"][0]["errors"]),
             )
 
@@ -177,12 +177,12 @@ class SkillAuditScriptTest(unittest.TestCase):
                 "demo-skill",
                 VALID_DESCRIPTION,
                 VALID_BODY,
-                {"references/guide.md": "# 指南\n\nTODO: 补充说明\n"},
+                {"references/guide.md": "# Guide\n\nTODO: add explanation\n"},
             )
             code, data = self.run_audit(str(Path(tmp) / "demo-skill"), "--strict")
             self.assertEqual(code, 1)
             self.assertIn(
-                "存在未完成的 TODO/FIXME 标记: references/guide.md",
+                "Unfinished TODO/FIXME marker: references/guide.md",
                 " ".join(data["skills"][0]["warnings"]),
             )
 
@@ -194,7 +194,7 @@ class SkillAuditScriptTest(unittest.TestCase):
                 VALID_DESCRIPTION,
                 VALID_BODY,
                 {
-                    "references/guide.md": "# 指南\n\n`// TODO(owner): 示例`\n\n```js\n// FIXME: 示例\n```\n",
+                    "references/guide.md": "# Guide\n\n`// TODO(owner): example`\n\n```js\n// FIXME: example\n```\n",
                 },
             )
             code, data = self.run_audit(str(Path(tmp) / "demo-skill"), "--strict")
@@ -211,7 +211,7 @@ class SkillAuditScriptTest(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 2)
         self.assertEqual(completed.stdout, "")
-        self.assertIn("用法", completed.stderr)
+        self.assertIn("Usage", completed.stderr)
         helped = subprocess.run(
             [NODE, str(SCRIPT), "--help"],
             capture_output=True,
@@ -220,7 +220,7 @@ class SkillAuditScriptTest(unittest.TestCase):
             check=False,
         )
         self.assertEqual(helped.returncode, 0)
-        self.assertIn("用法", helped.stdout)
+        self.assertIn("Usage", helped.stdout)
         self.assertEqual(helped.stderr, "")
 
 

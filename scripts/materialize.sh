@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# 从 plugin/ 真源组装自包含包：不依赖包内软链，复制 skills/rules/shared 内容并附双许可证。
+# Assemble a self-contained package from the plugin/ source of truth: no in-package symlinks, copies skills/rules/shared content, and ships both licenses.
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
-用法: scripts/materialize.sh <qoder|dsh> <目标目录>
+Usage: scripts/materialize.sh <qoder|dsh> <target directory>
 
-Qoder 从 plugin/plugins/qoder 的清单、hooks、assets 与 README，加上 plugin/ 下的 skills/、rules/、shared/ 组装；
-DSH 从 plugin/package.json 与 plugin/plugins/dsh，加上 plugin/ 下的 skills/、rules/ 组装。
-目标目录必须是新路径；产物自包含、无软链，供本地校验或打包使用。
+Qoder is assembled from the plugin/plugins/qoder manifest, hooks, assets, and README, plus skills/, rules/, and shared/ under plugin/;
+DSH is assembled from plugin/package.json and plugin/plugins/dsh, plus skills/ and rules/ under plugin/.
+The target directory must be a new path; the artifact is self-contained and symlink-free, for local validation or packaging.
 EOF
 }
 
@@ -31,16 +31,16 @@ done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 PLUGIN_ROOT="$REPO_ROOT/plugin"
 if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
-  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
+  echo "invalid plugin directory: $PLUGIN_ROOT" >&2
   exit 1
 fi
 PACKAGE="$PLUGIN_ROOT/plugins/$1"
 TARGET="$2"
 
 if [ "$1" = qoder ]; then
-  [ -d "$PACKAGE" ] || { echo "包不存在: $PACKAGE" >&2; exit 1; }
+  [ -d "$PACKAGE" ] || { echo "package does not exist: $PACKAGE" >&2; exit 1; }
 fi
-[ ! -e "$TARGET" ] || { echo "目标已存在: $TARGET" >&2; exit 1; }
+[ ! -e "$TARGET" ] || { echo "target already exists: $TARGET" >&2; exit 1; }
 mkdir -p "$(dirname "$TARGET")"
 BUILD="$(mktemp -d "${TARGET}.tmp.XXXXXX")"
 cleanup() { rm -rf "$BUILD"; }
@@ -54,7 +54,7 @@ write_rules_entry() {
 
 case "$1" in
   dsh)
-    # DSH bundle 的清单在 plugin 根，源码与 patch 在 plugin/plugins/dsh
+    # The DSH bundle manifest is at the plugin root; the source and patch are at plugin/plugins/dsh
     mkdir -p "$BUILD/plugins/dsh"
     cp "$PLUGIN_ROOT/package.json" "$BUILD/package.json"
     cp -a "$PLUGIN_ROOT/plugins/dsh/src" "$BUILD/plugins/dsh/src"
@@ -79,4 +79,4 @@ esac
 cp "$PLUGIN_ROOT/LICENSE" "$PLUGIN_ROOT/LICENSE-CC-BY-4.0.txt" "$PLUGIN_ROOT/LICENSE-MIT.txt" "$PLUGIN_ROOT/THIRD-PARTY-NOTICES.md" "$BUILD/"
 mv "$BUILD" "$TARGET"
 trap - EXIT
-echo "已组装: $1 -> $TARGET"
+echo "assembled: $1 -> $TARGET"

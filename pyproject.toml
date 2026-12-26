@@ -1,4 +1,4 @@
-# Python 工具链配置：只约束仓库内脚本与校验器，不作打包用途。
+# Python toolchain configuration: constrains only the repository scripts and validators; not used for packaging.
 [tool.ruff]
 target-version = "py312"
 extend-exclude = [".venv"]

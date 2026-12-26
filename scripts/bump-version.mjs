@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 同步发布清单与 package-lock 的版本；不修改 CHANGELOG，不提交或打 tag。
+ * Synchronize the versions of the release manifests and package-lock; does not modify CHANGELOG, and does not commit or tag.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const version = process.argv[2];
 if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error('用法: node scripts/bump-version.mjs <major.minor.patch>');
+  console.error('Usage: node scripts/bump-version.mjs <major.minor.patch>');
   process.exit(2);
 }
 

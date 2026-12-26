@@ -1,41 +1,41 @@
-# 全局智能体行为约束
+# Global Agent Behavior Constraints
 
-本套件面向编码智能体，提供一份全局智能体行为约束、17 个 skill，以及 hooks 与 Qoder、DSH 两端插件包。全局智能体行为约束管授权、保密、不可逆、诚实、意图、表达与交互；skill 管代码、接口、数据、测试、构建制品、文档与 skill 工程。
+This suite is for coding agents: it provides one global agent behavior constraints file, 17 skills, plus hooks and the two-end plugin packages for Qoder and DSH. The global agent behavior constraints govern authorization, confidentiality, irreversibility, honesty, intent, expression, and interaction; the skills govern code, interfaces, data, tests, build artifacts, documentation, and skill engineering.
 
-维护者：SnowCore8。
+Maintainer: SnowCore8.
 
-## 组成
+## Composition
 
-| 组件 | 内容 | 载体 |
+| Component | Content | Carrier |
 |---|---|---|
-| 全局智能体行为约束 | 保密、授权、不可逆、诚实与意图五组不变量，加表达与交互规则、编码约束总则与 17 个 skill 索引 | `plugin/` 内的规则文件（≤128 KiB；Qoder 项目入口前置表头；Qoder 由插件 rules 与 `SessionStart` hook 注入） |
-| skill | 17 个 skill，覆盖代码、契约、质量、安全、文档与 skill 工程 | `plugin/` 内的 skill 目录 |
-| hooks | 约束全文注入、提醒、时间注入与状态清理 | `plugin/` 内的 hooks |
-| 插件包 | Qoder、DSH 两端清单、hooks 与 DSH 提供者 | `plugin/` 内的两端插件与发布清单 |
+| Global Agent Behavior Constraints | The five invariant groups of confidentiality, authorization, irreversibility, honesty, and intent, plus expression and interaction rules, general coding constraints, and the 17-skill index | The rules file inside `plugin/` (≤128 KiB; Qoder project entries are prepended with a header; Qoder is injected by the plugin rules and the `SessionStart` hook) |
+| Skills | 17 skills covering code, contracts, quality, security, documentation, and skill engineering | The skill directories inside `plugin/` |
+| Hooks | Full constraints injection, reminders, time injection, and state cleanup | The hooks inside `plugin/` |
+| Plugin packages | Qoder and DSH two-end manifests, hooks, and the DSH provider | The two-end plugins and release manifests inside `plugin/` |
 
-## skill 分组
+## Skill groups
 
-全局智能体行为约束只保留不可跳过的判定与证据要求；编码细节与 skill 工程由 17 个 skill 管辖。
+The global agent behavior constraints keep only the non-skippable determinations and evidence requirements; coding details and skill engineering are governed by the 17 skills.
 
-| 分组 | skill |
+| Group | Skills |
 |---|---|
-| 结构与契约 | `user-architecture-design`、`user-project-structure`、`user-api-data` |
-| 代码质量 | `user-code-style`、`user-naming`、`user-comments`、`user-implementation` |
-| 质量属性 | `user-concurrency`、`user-performance`、`user-testing-quality`、`user-debugging` |
-| 交付文档 | `user-documentation` |
-| 智能体工程 | `user-prompt-creator`、`user-prompt-review`、`user-mcp-engineering` |
-| Skill 工程 | `user-skill-creator`、`user-skill-review` |
+| Structure and contracts | `user-architecture-design`, `user-project-structure`, `user-api-data` |
+| Code quality | `user-code-style`, `user-naming`, `user-comments`, `user-implementation` |
+| Quality attributes | `user-concurrency`, `user-performance`, `user-testing-quality`, `user-debugging` |
+| Delivery documentation | `user-documentation` |
+| Agent engineering | `user-prompt-creator`, `user-prompt-review`, `user-mcp-engineering` |
+| Skill engineering | `user-skill-creator`, `user-skill-review` |
 
-每个 skill 的职责边界见其描述与正文。
+Each skill's responsibility boundary is in its description and body.
 
-## 安装
+## Installation
 
-| 平台 | 方式 |
+| Platform | Method |
 |---|---|
-| Qoder | 使用 `qoderclicn`（CN）或 `qodercli`（国际版）执行 `plugins install <zip URL> --scope user`，或解压后按目录安装 |
-| DSH | 使用 `pnpm dsh plugin --profile web add @snowcore8/global-agent-behavior-constraints-dsh@<version>`；安装后在 **Plugins** 页或 `plugin_manager install_bundle` 中选中 bundle |
+| Qoder | Use `qoderclicn` (CN) or `qodercli` (international) to run `plugins install <zip URL> --scope user`, or install by directory after extraction |
+| DSH | Use `pnpm dsh plugin --profile web add @snowcore8/global-agent-behavior-constraints-dsh@<version>`; after installation, select the bundle on the **Plugins** page or via `plugin_manager install_bundle` |
 
-Qoder 的 npm zip 直链（URL 必须以 `.zip` 结尾）：
+Qoder's npm zip direct link (the URL must end with `.zip`):
 
 ```bash
 qoderclicn plugins install \
@@ -43,10 +43,10 @@ qoderclicn plugins install \
   --scope user
 ```
 
-Qoder 的全局智能体行为约束全文由插件 rules 组件（Qoder IDE，系统提示词）与 `SessionStart` hook（Qoder CLI，会话上下文）注入，两路互斥。Qoder CLI 在 `UserPromptSubmit` 与 `PreToolUse` 注入提醒与时间读数，在 `SubagentStart` 注入提醒；Qoder IDE 只由 rules 组件加载。需要系统提示词级注入时，把组装产物中的 `.qoder/rules/global-agent-behavior-constraints.md`（已带 `trigger: always_on` 与 `alwaysApply: true` 表头）放入项目 `.qoder/rules/` 或 `~/.qoder/rules/`。
+Qoder's full global agent behavior constraints text is injected by the plugin rules component (Qoder IDE, system prompt) and the `SessionStart` hook (Qoder CLI, session context); the two paths are mutually exclusive. Qoder CLI injects the reminder and time reading on `UserPromptSubmit` and `PreToolUse`, and the reminder on `SubagentStart`; Qoder IDE loads only via the rules component. When system-prompt-level injection is needed, place `.qoder/rules/global-agent-behavior-constraints.md` from the assembled output (already carrying the `trigger: always_on` and `alwaysApply: true` header) into the project's `.qoder/rules/` or `~/.qoder/rules/`.
 
-安装后确认 Qoder IDE 已加载 Rules 组件、Qoder CLI 由 `SessionStart` 注入全文；DSH 在 Plugins 页启用 bundle 后开新会话确认约束 section 与用户消息提醒已注入。
+After installation, confirm that Qoder IDE has loaded the Rules component and that Qoder CLI has injected the full text via `SessionStart`; for DSH, enable the bundle on the Plugins page and open a new session to confirm the constraints section and the user message reminder are injected.
 
-## 许可
+## License
 
-文档与规范正文采用 CC BY 4.0，代码与配置采用 MIT；许可证文本位于 `plugin/` 目录。
+Documentation and normative text use CC BY 4.0; code and configuration use MIT; license texts are located in the `plugin/` directory.

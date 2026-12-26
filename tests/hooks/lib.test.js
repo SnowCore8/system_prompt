@@ -16,13 +16,13 @@ import {
   timezoneName,
 } from '../../plugin/shared/scripts/lib/time.js';
 
-/** 计算测试用 sha256 摘要。 */
+/** Compute the sha256 digest used by tests. */
 function sha256(data) {
   return createHash('sha256').update(data).digest('hex');
 }
 
 /**
- * 建一个测试用临时目录，并在测试结束时清理。
+ * Create a temporary directory for tests and clean it up after the test ends.
  *
  * @param {import('node:test').TestContext} t
  * @returns {string}
@@ -34,7 +34,7 @@ function tempDir(t) {
 }
 
 describe('time.formatDuration', () => {
-  it('按 d/h/m/s 组合且秒始终存在', () => {
+  it('combines d/h/m/s with seconds always present', () => {
     assert.equal(formatDuration(0), '0s');
     assert.equal(formatDuration(1000), '1s');
     assert.equal(formatDuration(65_000), '1m 5s');
@@ -44,16 +44,16 @@ describe('time.formatDuration', () => {
   });
 });
 
-describe('time 文本格式', () => {
+describe('time text formatting', () => {
   const now = new Date(2026, 0, 2, 3, 4, 5);
   const stamp = formatTimestamp(now);
 
-  it('formatTimestamp 精确到秒并带数值偏移与时区名', () => {
+  it('formatTimestamp is second-precision with numeric offset and zone name', () => {
     assert.match(stamp, /^2026-01-02T03:04:05[+-]\d{2}:\d{2}\[.+\]$/);
     assert.ok(stamp.endsWith(`[${timezoneName(now) || 'UTC'}]`));
   });
 
-  it('renderBrowserTimeZone 三种策略与 DSH 措辞一致', () => {
+  it('renderBrowserTimeZone matches the DSH wording for all three strategies', () => {
     assert.equal(
       renderBrowserTimeZone({ kind: 'resolved', timeZone: 'Asia/Shanghai' }),
       'Browser time zone for this request: Asia/Shanghai. ' +
@@ -71,7 +71,7 @@ describe('time 文本格式', () => {
     );
   });
 
-  it('formatClockText 三行，step 1 的基线是模型可见消息', () => {
+  it('formatClockText has three lines; the step 1 baseline is the model-visible message', () => {
     const text = formatClockText({ now, turn: 3, step: 1, previous: now.getTime() - 65_000 });
     const lines = text.split('\n');
     assert.equal(lines.length, 3);
@@ -83,18 +83,18 @@ describe('time 文本格式', () => {
     assert.equal(lines[2], 'Elapsed since the preceding model-visible message: 1m 5s.');
   });
 
-  it('formatClockText 后续 step 的基线是本轮上一次读数', () => {
+  it("formatClockText uses this turn's previous reading as the baseline for later steps", () => {
     const text = formatClockText({ now, turn: 3, step: 2, previous: now.getTime() - 1000 });
     assert.match(text, /^Time sampled while preparing turn 3, step 2: /m);
     assert.match(text, /Elapsed since the preceding step context: 1s\.$/);
   });
 
-  it('formatClockText 无基线时报告 unavailable', () => {
+  it('formatClockText reports unavailable when there is no baseline', () => {
     const text = formatClockText({ now, turn: 1, step: 1, previous: null });
     assert.match(text, /Elapsed since the preceding model-visible message: unavailable\.$/);
   });
 
-  it('无效 TZ 回退到系统时区', () => {
+  it('an invalid TZ falls back to the system zone', () => {
     const saved = process.env.TZ;
     process.env.TZ = 'Invalid/Zone';
     try {
@@ -114,7 +114,7 @@ describe('time 文本格式', () => {
 describe('hook.isMain', () => {
   const original = process.argv[1];
 
-  it('没有入口参数时为 false', () => {
+  it('false when there is no entry argument', () => {
     process.argv[1] = '';
     try {
       assert.equal(isMain(import.meta.url), false);
@@ -123,7 +123,7 @@ describe('hook.isMain', () => {
     }
   });
 
-  it('非法 metaUrl 时为 false', () => {
+  it('false for an invalid metaUrl', () => {
     process.argv[1] = fileURLToPath(import.meta.url);
     try {
       assert.equal(isMain('not a url'), false);
@@ -132,7 +132,7 @@ describe('hook.isMain', () => {
     }
   });
 
-  it('入口等于当前模块时为 true', () => {
+  it('true when the entry equals the current module', () => {
     process.argv[1] = fileURLToPath(import.meta.url);
     try {
       assert.equal(isMain(import.meta.url), true);
@@ -141,7 +141,7 @@ describe('hook.isMain', () => {
     }
   });
 
-  it('经软链路径调用时仍判定为入口', (t) => {
+  it('still recognized as the entry when invoked through a symlink path', (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-ismain-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const real = join(dir, 'entry.js');
@@ -158,14 +158,14 @@ describe('hook.isMain', () => {
 });
 
 describe('state.createClockState', () => {
-  it('无 dataDir 或 sessionId 时返回 null', (t) => {
+  it('returns null when dataDir or sessionId is missing', (t) => {
     const dir = tempDir(t);
     assert.equal(createClockState({ dataDir: undefined, sessionId: 's1' }), null);
     assert.equal(createClockState({ dataDir: dir, sessionId: '' }), null);
     assert.equal(createClockState({ dataDir: dir, sessionId: 42 }), null);
   });
 
-  it('按 session 计算路径并支持写入、读取与清理', (t) => {
+  it('computes the path per session and supports writing, reading, and clearing', (t) => {
     const dir = tempDir(t);
     const state = createClockState({ dataDir: dir, sessionId: 'session-1' });
     assert.ok(state);
@@ -185,7 +185,7 @@ describe('state.createClockState', () => {
     assert.equal(state.load(), null);
   });
 
-  it('状态内容非法时按无状态处理', (t) => {
+  it('invalid state content is treated as no state', (t) => {
     const dir = tempDir(t);
     const state = createClockState({ dataDir: dir, sessionId: 'session-bad' });
     assert.ok(state);
@@ -201,7 +201,7 @@ describe('state.createClockState', () => {
     assert.equal(state.load(), null);
   });
 
-  it('写入失败时静默退化', (t) => {
+  it('degrades silently when writing fails', (t) => {
     const dir = tempDir(t);
     const blocker = join(dir, 'not-a-dir');
     writeFileSync(blocker, 'x', 'utf-8');
@@ -213,7 +213,7 @@ describe('state.createClockState', () => {
     assert.equal(state.load(), null);
   });
 
-  it('清理不存在的状态时静默', (t) => {
+  it('clearing nonexistent state is silent', (t) => {
     const dir = tempDir(t);
     const state = createClockState({ dataDir: dir, sessionId: 'session-clear' });
     assert.ok(state);

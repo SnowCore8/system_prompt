@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# 分别打包 Qoder、DeepSeek Harness 两个包；版本取各包清单并强制一致。
+# Package the Qoder and DeepSeek Harness packages separately; the version comes from each package manifest and is forced to match.
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
-用法: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
+Usage: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
 
-两个包分别是 plugin/plugins/qoder 与 plugin/plugins/dsh，版本以各自清单为准：
-`.qoder-plugin/plugin.json`、`package.json` 的 version 必须一致（X.Y.Z），
-输出 global-agent-behavior-constraints-<包名>-<版本>.zip 与对应 .sha256。
+The two packages are plugin/plugins/qoder and plugin/plugins/dsh; the version comes from each package manifest:
+the versions in `.qoder-plugin/plugin.json` and `package.json` must match (X.Y.Z),
+and it outputs global-agent-behavior-constraints-<package name>-<version>.zip and the corresponding .sha256.
 
-Qoder 包源包含清单、hooks、assets 与 README；两包都由 scripts/materialize.sh 从 plugin/ 下的
-skills/、rules/ 与 shared/ 组装成自包含目录，不依赖软链；Qoder 的 plugins validate 针对组装后的目录运行。
+The Qoder package source includes the manifest, hooks, assets, and README; both packages are assembled by scripts/materialize.sh
+from skills/, rules/, and shared/ under plugin/ into self-contained directories, without depending on symlinks; Qoder's plugins validate runs against the assembled directory.
 
-默认要求工作区干净；--allow-dirty 放行并在文件名加 -dirty。浅克隆直接拒绝。
---require-tag 要求 HEAD 正好带有 v<version> 注释 tag，发布流水线用它出包。
-每个包会附上双许可证、归一 mtime 与权限、按名称排序并用 zip -X 构建，产物可复现；
-默认还用 qoderclicn 校验组装后的 Qoder 包，缺失时失败，可用 --no-validate 跳过
-（CI 发布流水线没有 qoderclicn，用跳过换取可重复构建，发布前须在本地校验）。
-每个包只保留最新一个制品；构建新版本时删除同包的旧 zip 与 .sha256。
+By default a clean working tree is required; --allow-dirty allows it and adds -dirty to the file name. Shallow clones are rejected outright.
+--require-tag requires HEAD to carry exactly an annotated v<version> tag; the release pipeline uses it for packaging.
+Each package ships both licenses, with normalized mtime and permissions, sorted by name, and built with zip -X, so the artifact is reproducible;
+by default it also validates the assembled Qoder package with qoderclicn, failing when missing; --no-validate skips it
+(the CI release pipeline has no qoderclicn, trading the skip for reproducible builds; validate locally before releasing).
+Each package keeps only the latest artifact; building a new version deletes the same package's older zip and .sha256.
 EOF
 }
 
@@ -48,23 +48,23 @@ REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 PLUGIN_ROOT="$REPO_ROOT/plugin"
 cd "$REPO_ROOT"
 if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
-  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
+  echo "invalid plugin directory: $PLUGIN_ROOT" >&2
   exit 1
 fi
 
 for tool in git python3 node zip; do
   command -v "$tool" >/dev/null 2>&1 || {
-    echo "缺少命令: $tool" >&2
+    echo "missing command: $tool" >&2
     exit 1
   }
 done
 
 COMMIT="$(git rev-parse --short HEAD 2>/dev/null)" || {
-  echo "无法读取 commit id：不是 git 仓库或尚无提交" >&2
+  echo "cannot read commit id: not a git repository or no commits yet" >&2
   exit 1
 }
 if [ "$(git rev-parse --is-shallow-repository 2>/dev/null || echo false)" = "true" ]; then
-  echo "浅克隆无法可靠引用 tag：请先 git fetch --unshallow" >&2
+  echo "a shallow clone cannot reliably reference tags: run git fetch --unshallow first" >&2
   exit 1
 fi
 
@@ -84,9 +84,9 @@ paths = {
 versions = {name: json.loads(path.read_text(encoding="utf-8")).get("version") for name, path in paths.items()}
 for name, version in versions.items():
     if not re.fullmatch(r"\d+\.\d+\.\d+", str(version or "")):
-        sys.exit(f"{name} 的 version 不是 X.Y.Z: {version!r}")
+        sys.exit(f"{name} version is not X.Y.Z: {version!r}")
 if len(set(versions.values())) != 1:
-    sys.exit(f"版本不一致: {versions}")
+    sys.exit(f"version mismatch: {versions}")
 print(next(iter(versions.values())))
 PY
 )"
@@ -94,19 +94,19 @@ PY
 if [ "$REQUIRE_TAG" -eq 1 ]; then
   TAG="$(git describe --exact-match --tags HEAD 2>/dev/null || true)"
   if [ "$TAG" != "v$VERSION" ]; then
-    echo "--require-tag: HEAD 的 tag 为 '${TAG:-无}'，期望 v$VERSION" >&2
+    echo "--require-tag: HEAD tag is '${TAG:-none}', expected v$VERSION" >&2
     exit 1
   fi
   TAG_TYPE="$(git cat-file -t "refs/tags/$TAG" 2>/dev/null || true)"
   if [ "$TAG_TYPE" != "tag" ]; then
-    # actions/checkout 按 tag ref 检出时会把注释 tag 改写为轻量 tag；回查远端 tag 对象。
+    # actions/checkout rewrites an annotated tag into a lightweight tag when checking out by tag ref; re-query the remote tag object.
     REMOTE_TAG_ID="$(git ls-remote origin "refs/tags/$TAG" 2>/dev/null | awk '{print $1}')"
     REMOTE_TAG_TYPE=""
     if [ -n "$REMOTE_TAG_ID" ]; then
       REMOTE_TAG_TYPE="$(git cat-file -t "$REMOTE_TAG_ID" 2>/dev/null || true)"
     fi
     if [ "$REMOTE_TAG_TYPE" != "tag" ]; then
-      echo "--require-tag: $TAG 不是注释 tag；按 docs/release.md 使用 git tag -a" >&2
+      echo "--require-tag: $TAG is not an annotated tag; use git tag -a per docs/release.md" >&2
       exit 1
     fi
   fi
@@ -116,11 +116,11 @@ DIRTY="$(git status --porcelain --untracked-files=normal || true)"
 SUFFIX=""
 if [ -n "$DIRTY" ]; then
   if [ "$ALLOW_DIRTY" -ne 1 ]; then
-    echo "工作区有未提交改动：先提交，或显式使用 --allow-dirty 打包" >&2
+    echo "the working tree has uncommitted changes: commit first, or explicitly use --allow-dirty to package" >&2
     exit 1
   fi
   SUFFIX="-dirty"
-  echo "工作区有未提交改动，文件名标记 -dirty" >&2
+  echo "the working tree has uncommitted changes; the file name is marked -dirty" >&2
 fi
 
 verify_zip() {
@@ -150,18 +150,18 @@ with zipfile.ZipFile(path) as zf:
 problems = []
 for item in required:
     if item not in names:
-        problems.append(f"缺少 {item}")
+        problems.append(f"missing {item}")
 if embedded_version != version:
-    problems.append(f"包内版本 {embedded_version!r} 与 {version} 不一致")
+    problems.append(f"embedded version {embedded_version!r} does not match {version}")
 skills = [entry for entry in names if entry.count("/") == 2 and entry.endswith("/SKILL.md")]
 if len(skills) != 17:
-    problems.append(f"skill 数量为 {len(skills)}，期望 17")
+    problems.append(f"skill count is {len(skills)}, expected 17")
 for info in infos:
     mode = (info.external_attr >> 16) & 0o170000
     if mode == 0o120000:
-        problems.append(f"包含未解引用的软链: {info.filename}")
+        problems.append(f"contains an unresolved symlink: {info.filename}")
     if info.filename.endswith(".pyc") or "__pycache__" in info.filename:
-        problems.append(f"包含 Python 缓存: {info.filename}")
+        problems.append(f"contains Python cache: {info.filename}")
 
 allowed = {
     "qoder": (".qoder-plugin/", "hooks/", "rules/", "skills/", "commands/", "scripts/", "assets/", "README.md", "LICENSE", "THIRD-PARTY-NOTICES.md"),
@@ -172,12 +172,12 @@ for entry in names:
     if not permitted and entry.endswith("/"):
         permitted = any(prefix.startswith(entry) for prefix in allowed)
     if not permitted:
-        problems.append(f"不属于该包的内容: {entry}")
+        problems.append(f"content not belonging to this package: {entry}")
     if "/test_" in entry or entry.endswith(".test.mjs") or "__pycache__" in entry:
-        problems.append(f"包含开发测试: {entry}")
+        problems.append(f"contains development tests: {entry}")
 if problems:
-    sys.exit("zip 结构校验失败:\n- " + "\n- ".join(problems))
-print(f"{name}: zip 结构校验通过（{len(names)} 个条目）")
+    sys.exit("zip structure validation failed:\n- " + "\n- ".join(problems))
+  print(f"{name}: zip structure validation passed ({len(names)} entries)")
 PY
 }
 
@@ -190,11 +190,11 @@ retain() {
       continue
     fi
     rm -f "$old" "${old%.zip}.sha256"
-    echo "已删除较旧制品: $(basename "$old")" >&2
+    echo "deleted older artifact: $(basename "$old")" >&2
   done < <(ls -1t "$REPO_ROOT"/global-agent-behavior-constraints-"$name"-*.zip 2>/dev/null || true)
 }
 
-# 自检失败时 EXIT trap 不在函数作用域内运行，局部变量那时已消失；用全局变量承载临时目录。
+# When self-check fails, the EXIT trap does not run inside the function scope and local variables are already gone; use global variables to carry the temporary directories.
 STAGE_DIR=""
 BUILD_DIR=""
 
@@ -226,7 +226,7 @@ build_one() {
 
   if [ "$VALIDATE" -eq 1 ] && [ "$name" = "qoder" ]; then
     if ! command -v qoderclicn >/dev/null 2>&1; then
-      echo "插件校验失败: 未找到 qoderclicn；安装后重试，或显式使用 --no-validate 跳过" >&2
+      echo "plugin validation failed: qoderclicn not found; install it and retry, or explicitly use --no-validate to skip" >&2
       exit 1
     fi
     qoderclicn plugins validate "$STAGE_DIR/pkg"
@@ -240,7 +240,7 @@ build_one() {
   else
     (cd "$REPO_ROOT" && shasum -a 256 "$(basename "$out")") > "$sums"
   fi
-  echo "已生成 $(basename "$out") 与 $(basename "$sums")"
+  echo "generated $(basename "$out") and $(basename "$sums")"
 
   rm -rf "$STAGE_DIR" "$BUILD_DIR"
   STAGE_DIR=""
@@ -252,4 +252,4 @@ for package in qoder dsh; do
   build_one "$package"
 done
 
-echo "版本 $VERSION（commit $COMMIT）；两个包已生成于 $REPO_ROOT"
+echo "version $VERSION (commit $COMMIT); both packages generated in $REPO_ROOT"

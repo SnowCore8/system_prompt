@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# 安装本地发布制品到两个 Qoder CLI，并清理 global-agent-behavior-constraints 的旧版本缓存。
+# Install local release artifacts into the two Qoder CLIs and clean up the old-version caches of global-agent-behavior-constraints.
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
-用法: scripts/install-local.sh <version> [--apply] [--zip <path>] [--sha256 <path>]
+Usage: scripts/install-local.sh <version> [--apply] [--zip <path>] [--sha256 <path>]
 
-默认 dry-run：校验制品、两个 CLI 的清单与缓存，打印将安装和删除的内容，不改动文件。
---apply 才安装到 qodercli 与 qoderclicn，并删除两侧 global-agent-behavior-constraints 的旧版本缓存。
+Default dry-run: validate the artifact, the manifests and caches of the two CLIs, print what would be installed and removed, and change no files.
+Only --apply installs into qodercli and qoderclicn, and removes the old-version caches of global-agent-behavior-constraints on both sides.
 
-<version> 必须是 X.Y.Z；默认读取仓库根的 global-agent-behavior-constraints-qoder-<version>.zip
-与对应的 .sha256（先运行 scripts/dist.sh --require-tag）。
-环境变量: QODER_CLI_BIN、QODER_CN_CLI_BIN、QODER_CLI_HOME、QODER_CN_CLI_HOME。
+<version> must be X.Y.Z; by default it reads global-agent-behavior-constraints-qoder-<version>.zip
+and the corresponding .sha256 from the repository root (run scripts/dist.sh --require-tag first).
+Environment variables: QODER_CLI_BIN, QODER_CN_CLI_BIN, QODER_CLI_HOME, QODER_CN_CLI_HOME.
 EOF
 }
 
 die() {
-  echo "错误: $*" >&2
+  echo "error: $*" >&2
   exit 1
 }
 
@@ -35,12 +35,12 @@ while [ "$#" -gt 0 ]; do
       shift
       ;;
     --zip)
-      [ "$#" -ge 2 ] || die "--zip 需要路径"
+      [ "$#" -ge 2 ] || die "--zip requires a path"
       ZIP="$2"
       shift 2
       ;;
     --sha256)
-      [ "$#" -ge 2 ] || die "--sha256 需要路径"
+      [ "$#" -ge 2 ] || die "--sha256 requires a path"
       SHA="$2"
       shift 2
       ;;
@@ -53,7 +53,7 @@ while [ "$#" -gt 0 ]; do
       exit 2
       ;;
     *)
-      [ -z "$VERSION" ] || die "多余参数: $1"
+      [ -z "$VERSION" ] || die "unexpected argument: $1"
       VERSION="$1"
       shift
       ;;
@@ -63,7 +63,7 @@ done
   usage >&2
   exit 2
 }
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version 必须是 X.Y.Z: $VERSION"
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "version must be X.Y.Z: $VERSION"
 
 SCRIPT_SOURCE="${BASH_SOURCE[0]}"
 while [ -L "$SCRIPT_SOURCE" ]; do
@@ -83,8 +83,8 @@ if [ -z "$SHA" ]; then
     *) SHA="$ZIP.sha256" ;;
   esac
 fi
-[ -f "$ZIP" ] || die "缺少制品: $ZIP（先运行 scripts/dist.sh --require-tag）"
-[ -f "$SHA" ] || die "缺少校验和: $SHA"
+[ -f "$ZIP" ] || die "missing artifact: $ZIP (run scripts/dist.sh --require-tag first)"
+[ -f "$SHA" ] || die "missing checksum: $SHA"
 ZIP_DIR="$(cd "$(dirname "$ZIP")" >/dev/null 2>&1 && pwd)"
 ZIP="$ZIP_DIR/$(basename "$ZIP")"
 SHA="$ZIP_DIR/$(basename "$SHA")"
@@ -97,18 +97,18 @@ QODER_CN_CLI_HOME="${QODER_CN_CLI_HOME:-$HOME/.qoder-cn}"
 resolve_bin() {
   local bin="$1"
   if [[ "$bin" == */* ]]; then
-    [ -x "$bin" ] || die "找不到可执行文件: $bin"
+    [ -x "$bin" ] || die "executable not found: $bin"
     printf '%s\n' "$bin"
   else
-    command -v "$bin" 2>/dev/null || die "缺少命令: $bin"
+    command -v "$bin" 2>/dev/null || die "missing command: $bin"
   fi
 }
 
 QODER_CLI="$(resolve_bin "$QODER_CLI_BIN")"
 QODER_CN_CLI="$(resolve_bin "$QODER_CN_CLI_BIN")"
 
-command -v python3 >/dev/null 2>&1 || die "缺少命令: python3"
-command -v sha256sum >/dev/null 2>&1 || die "缺少命令: sha256sum"
+command -v python3 >/dev/null 2>&1 || die "missing command: python3"
+command -v sha256sum >/dev/null 2>&1 || die "missing command: sha256sum"
 
 EXTRACT_DIR=""
 BACKUP_DIR=""
@@ -123,33 +123,33 @@ cleanup() {
     if [ "$SUCCESS" -eq 1 ]; then
       rm -rf "$BACKUP_DIR"
     else
-      echo "已保留清单备份: $BACKUP_DIR" >&2
+      echo "kept manifest backup: $BACKUP_DIR" >&2
     fi
   fi
   exit "$status"
 }
 trap cleanup EXIT
 
-note "校验制品: $(basename "$ZIP")"
+note "validating artifact: $(basename "$ZIP")"
 (
   cd "$ZIP_DIR"
   sha256sum -c "$(basename "$SHA")" >/dev/null
-) || die "SHA256 校验失败"
+) || die "SHA256 verification failed"
 
 EXTRACT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/qoder-install-local.XXXXXX")"
 PKG_DIR="$EXTRACT_DIR/pkg"
 mkdir -p "$PKG_DIR"
-python3 -m zipfile -e "$ZIP" "$PKG_DIR" || die "解压失败"
-[ -z "$(find "$PKG_DIR" -type l -print -quit)" ] || die "包内包含软链"
-[ -f "$PKG_DIR/.qoder-plugin/plugin.json" ] || die "包内缺少 .qoder-plugin/plugin.json"
+python3 -m zipfile -e "$ZIP" "$PKG_DIR" || die "extraction failed"
+[ -z "$(find "$PKG_DIR" -type l -print -quit)" ] || die "the package contains symlinks"
+[ -f "$PKG_DIR/.qoder-plugin/plugin.json" ] || die ".qoder-plugin/plugin.json missing from the package"
 PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$PKG_DIR/.qoder-plugin/plugin.json")"
-[ "$PKG_VERSION" = "$VERSION" ] || die "包内版本 $PKG_VERSION 与目标 $VERSION 不一致"
+[ "$PKG_VERSION" = "$VERSION" ] || die "embedded version $PKG_VERSION does not match target $VERSION"
 for required in rules/global-agent-behavior-constraints.md hooks/hooks.json; do
-  [ -f "$PKG_DIR/$required" ] || die "包内缺少 $required"
+  [ -f "$PKG_DIR/$required" ] || die "$required missing from the package"
 done
-[ -d "$PKG_DIR/skills" ] || die "包内缺少 skills"
+[ -d "$PKG_DIR/skills" ] || die "skills missing from the package"
 SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-[ "$SKILL_COUNT" = "17" ] || die "包内 skill 数量为 $SKILL_COUNT，期望 17"
+[ "$SKILL_COUNT" = "17" ] || die "in-package skill count is $SKILL_COUNT, expected 17"
 
 cache_root() {
   printf '%s\n' "$1/plugins/cache/local/global-agent-behavior-constraints"
@@ -180,13 +180,13 @@ key = "global-agent-behavior-constraints@local"
 
 
 def fail(message):
-    print(f"清单错误: {message}", file=sys.stderr)
+    print(f"manifest error: {message}", file=sys.stderr)
     sys.exit(1)
 
 
 def version_tuple(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d+\.\d+\.\d+", value):
-        fail(f"版本非法: {value!r}")
+        fail(f"invalid version: {value!r}")
     return tuple(int(part) for part in value.split("."))
 
 
@@ -205,29 +205,29 @@ def valid_path(entry, version):
 if not manifest.exists():
     if mode == "precheck":
         sys.exit(0)
-    fail(f"缺少 {manifest}")
+    fail(f"missing {manifest}")
 
 data = json.loads(manifest.read_text(encoding="utf-8"))
 plugins = data.get("plugins")
 if not isinstance(plugins, dict):
-    fail("plugins 不是对象")
+    fail("plugins is not an object")
 entries = plugins.get(key, [])
 if not isinstance(entries, list):
-    fail(f"{key} 不是数组")
+    fail(f"{key} is not an array")
 
 target_entries = []
 old_entries = []
 for entry in entries:
     if not isinstance(entry, dict):
-        fail(f"{key} 包含非对象条目")
+        fail(f"{key} contains a non-object entry")
     version = entry.get("version")
     version_tuple(version)
     if version_tuple(version) > version_tuple(target):
-        fail(f"{key} 包含更高版本 {version}")
+        fail(f"{key} contains a higher version {version}")
     if entry.get("scope") != "user":
-        fail(f"{key} 的 {version} 不是 user scope")
+        fail(f"{key} {version} is not user scope")
     if not valid_path(entry, version):
-        fail(f"{key} 的 {version} 安装路径异常")
+        fail(f"{key} {version} has an abnormal install path")
     if version == target:
         target_entries.append(entry)
     else:
@@ -237,9 +237,9 @@ if mode == "precheck":
     print("\n".join(entry["version"] for entry in entries))
     sys.exit(0)
 if mode != "prune":
-    fail(f"未知模式 {mode}")
+    fail(f"unknown mode {mode}")
 if len(target_entries) != 1:
-    fail(f"{key} 的目标版本 {target} 条目数为 {len(target_entries)}，期望 1")
+    fail(f"{key} target version {target} has {len(target_entries)} entries, expected 1")
 
 if old_entries:
     plugins[key] = target_entries
@@ -255,17 +255,17 @@ list_cache_versions() {
   local home="$1" root dir name
   root="$(cache_root "$home")"
   [ -e "$root" ] || return 0
-  [ ! -L "$root" ] || die "缓存目录是软链: $root"
-  [ -d "$root" ] || die "缓存路径不是目录: $root"
+  [ ! -L "$root" ] || die "cache directory is a symlink: $root"
+  [ -d "$root" ] || die "cache path is not a directory: $root"
   for dir in "$root"/*; do
     [ -e "$dir" ] || continue
     if [ ! -d "$dir" ] || [ -L "$dir" ]; then
-      die "缓存条目不是普通目录: $dir"
+      die "cache entry is not a regular directory: $dir"
     fi
     name="$(basename "$dir")"
-    [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "缓存目录名不是版本: $dir"
+    [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "cache directory name is not a version: $dir"
     if version_gt "$name" "$VERSION"; then
-      die "缓存中存在比目标更新的版本 $name: $dir"
+      die "the cache contains a version newer than the target: $name ($dir)"
     fi
     printf '%s\n' "$name"
   done
@@ -273,10 +273,10 @@ list_cache_versions() {
 
 install_cli() {
   local bin="$1" label="$2" out path
-  note "[$label] 安装 $VERSION"
+  note "[$label] installing $VERSION"
   if ! out="$("$bin" plugins install "$PKG_DIR" --scope user --json 2>&1)"; then
     printf '%s\n' "$out" >&2
-    die "[$label] 安装失败"
+    die "[$label] installation failed"
   fi
   if ! path="$(printf '%s' "$out" | python3 -c '
 import json, sys
@@ -289,9 +289,9 @@ if data.get("ok") is not True or data.get("pluginId") != "global-agent-behavior-
 print(data.get("path", ""))
 ' "$VERSION")"; then
     printf '%s\n' "$out" >&2
-    die "[$label] 安装输出不是预期的 JSON"
+    die "[$label] install output is not the expected JSON"
   fi
-  note "[$label] 已安装: ${path:-$VERSION}"
+  note "[$label] installed: ${path:-$VERSION}"
 }
 
 cleanup_cache() {
@@ -303,12 +303,12 @@ cleanup_cache() {
     name="$(basename "$dir")"
     [ "$name" = "$VERSION" ] && continue
     if version_gt "$name" "$VERSION"; then
-      die "[$label] 缓存中存在更高版本 $name，拒绝删除"
+      die "[$label] the cache contains a higher version $name; refusing to remove"
     fi
     if grep -RslI --exclude-dir=cache -- "global-agent-behavior-constraints/$name" "$home/plugins" >/dev/null 2>&1; then
-      die "[$label] 仍有配置引用旧版本 $name，停止清理"
+      die "[$label] configuration still references the old version $name; stopping cleanup"
     fi
-    note "[$label] 删除旧缓存: $dir"
+    note "[$label] removing old cache: $dir"
     rm -rf -- "$dir"
   done
 }
@@ -318,63 +318,63 @@ assert_installed() {
   root="$(cache_root "$home")"
   dir="$root/$VERSION"
   if [ ! -d "$dir" ] || [ -L "$dir" ]; then
-    die "[$label] 缺少缓存目录: $dir"
+    die "[$label] cache directory missing: $dir"
   fi
-  [ -f "$dir/.qoder-plugin/plugin.json" ] || die "[$label] 缓存缺少插件清单"
+  [ -f "$dir/.qoder-plugin/plugin.json" ] || die "[$label] cache is missing the plugin manifest"
   PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$dir/.qoder-plugin/plugin.json")"
-  [ "$PKG_VERSION" = "$VERSION" ] || die "[$label] 缓存版本 $PKG_VERSION 与目标不一致"
+  [ "$PKG_VERSION" = "$VERSION" ] || die "[$label] cache version $PKG_VERSION does not match the target"
   for required in rules/global-agent-behavior-constraints.md hooks/hooks.json; do
-    [ -f "$dir/$required" ] || die "[$label] 缓存缺少 $required"
+    [ -f "$dir/$required" ] || die "[$label] cache is missing $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-  [ "$count" = "17" ] || die "[$label] 缓存 skill 数量为 $count，期望 17"
+  [ "$count" = "17" ] || die "[$label] cache skill count is $count, expected 17"
   return 0
 }
 
 assert_only_version() {
   local home="$1" label="$2" root dir name found=0
   root="$(cache_root "$home")"
-  [ -d "$root" ] || die "[$label] 缺少缓存目录: $root"
+  [ -d "$root" ] || die "[$label] cache directory missing: $root"
   for dir in "$root"/*; do
     [ -e "$dir" ] || continue
     name="$(basename "$dir")"
-    [ "$name" = "$VERSION" ] || die "[$label] 清理后仍有旧版本: $name"
+    [ "$name" = "$VERSION" ] || die "[$label] old version still present after cleanup: $name"
     if [ ! -d "$dir" ] || [ -L "$dir" ]; then
-      die "[$label] 缓存条目不是普通目录: $dir"
+      die "[$label] cache entry is not a regular directory: $dir"
     fi
     found=1
   done
-  [ "$found" -eq 1 ] || die "[$label] 缓存中没有 $VERSION"
+  [ "$found" -eq 1 ] || die "[$label] $VERSION not found in the cache"
 }
 
 assert_list() {
   local bin="$1" label="$2" out
-  out="$("$bin" plugins list 2>&1)" || die "[$label] plugins list 失败"
-  printf '%s\n' "$out" | grep -Fq "global-agent-behavior-constraints@local v$VERSION" || die "[$label] 未列出 global-agent-behavior-constraints@local v$VERSION"
+  out="$("$bin" plugins list 2>&1)" || die "[$label] plugins list failed"
+  printf '%s\n' "$out" | grep -Fq "global-agent-behavior-constraints@local v$VERSION" || die "[$label] global-agent-behavior-constraints@local v$VERSION not listed"
 }
 
 precheck_home() {
   local home="$1" label="$2" versions
-  note "[$label] 清单: $(manifest_path "$home")"
+  note "[$label] manifest: $(manifest_path "$home")"
   if [ -f "$(manifest_path "$home")" ]; then
     versions="$(manifest_state precheck "$home")"
-    note "[$label] 已登记版本: ${versions:-无}"
+    note "[$label] registered versions: ${versions:-none}"
   else
-    note "[$label] 尚无插件清单"
+    note "[$label] no plugin manifest yet"
   fi
   versions="$(list_cache_versions "$home")"
-  note "[$label] 缓存版本: ${versions:-无}"
+  note "[$label] cache versions: ${versions:-none}"
 }
 
-note "目标版本: $VERSION"
+note "target version: $VERSION"
 note "Qoder CLI: $QODER_CLI"
 note "Qoder CN CLI: $QODER_CN_CLI"
 precheck_home "$QODER_CLI_HOME" "qodercli"
 precheck_home "$QODER_CN_CLI_HOME" "qoderclicn"
 
 if [ "$APPLY" -eq 0 ]; then
-  note "[dry-run] 将安装到两个 CLI，并删除 global-agent-behavior-constraints 的非 $VERSION 缓存；未改动任何文件"
-  note "[dry-run] 确认后重新运行并加 --apply"
+  note "[dry-run] would install into both CLIs and remove global-agent-behavior-constraints caches other than $VERSION; no files changed"
+  note "[dry-run] rerun with --apply after confirming"
   exit 0
 fi
 
@@ -385,7 +385,7 @@ for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
     cp -- "$manifest" "$BACKUP_DIR/$(basename "$home")-$(basename "$manifest")"
   fi
 done
-note "清单备份: $BACKUP_DIR"
+note "manifest backup: $BACKUP_DIR"
 
 install_cli "$QODER_CLI" "qodercli"
 install_cli "$QODER_CN_CLI" "qoderclicn"
@@ -397,7 +397,7 @@ for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
   esac
   pruned="$(manifest_state prune "$home")"
   if [ -n "$pruned" ]; then
-    note "[$label] 清理旧清单条目: $pruned"
+    note "[$label] pruned old manifest entries: $pruned"
   fi
   cleanup_cache "$home" "$label"
   assert_installed "$home" "$label"
@@ -407,4 +407,4 @@ done
 assert_list "$QODER_CLI" "qodercli"
 assert_list "$QODER_CN_CLI" "qoderclicn"
 SUCCESS=1
-note "完成：两个 CLI 均为 global-agent-behavior-constraints@local $VERSION，旧版本缓存已清理"
+note "done: both CLIs have global-agent-behavior-constraints@local $VERSION; old-version caches removed"

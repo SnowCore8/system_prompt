@@ -1,5 +1,5 @@
 ---
-description: 为任何任务设定保密、授权、不可逆、诚实与意图红线，以及表达规则、编码总则与 skill 索引；每个会话必须始终生效
+description: Defines confidentiality, authorization, irreversibility, honesty, and intent red lines for any task, plus expression rules, general coding constraints, and the skill index; must always be effective in every session
 trigger: always_on
 alwaysApply: true
 ---

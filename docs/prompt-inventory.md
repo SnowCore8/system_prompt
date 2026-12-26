@@ -1,25 +1,25 @@
-# 提示词台账
+# Prompt Inventory
 
-17 个 skill 的触发条件索引，用于核对触发覆盖、冲突与排除边界。本表手工维护，触发真源是各 skill 的 frontmatter `description` 与正文；`tests/skill/test_derived_indexes.py` 校验本表与内容地图包含全部 skill 名称。
+Trigger condition index for the 17 skills, used to check trigger coverage, conflicts, and exclusion boundaries. This table is maintained manually; the source of truth for triggers is each skill's frontmatter `description` and body; `tests/skill/test_derived_indexes.py` checks that this table and the content map list every skill name.
 
-| skill | 触发与排除摘要 |
+| skill | Trigger and exclusion summary |
 |---|---|
-| `user-api-data` | 定义端点、事件、资源、错误码、分页、幂等、授权边界、schema 迁移或数据保留时；输出契约变更、兼容判断与迁移验证。不用于接口位置与依赖方向、存储索引性能或一般命名 |
-| `user-architecture-design` | 划定模块边界、分层、依赖方向、数据流，选择或替换框架，编写或推翻 ADR 决策记录时；输出边界与依赖变更、接缝和决策记录。不用于实现步序、提交拆分、接口形状或目录命名 |
-| `user-code-style` | 缺少 formatter/linter 配置，依赖或锁文件失控，配置层级不清，或错误与日志策略缺失时；输出配置、变更与校验结果。不用于模块分层、目录包边界、命名或生成代码手工修补 |
-| `user-comments` | 统一或清理行内注释、文档注释、文件头、标记、弃用声明、法律头、工具指令与被注释代码时；输出注释变更、归属与 lint 结果。不用于单纯重构、提交拆分或日志格式 |
-| `user-concurrency` | 存在共享可变状态、锁顺序风险、竞态，或需要选择同步原语、并发模型与并发测试时；输出不变量、同步方案与覆盖缺口。不用于无共享数据、测试分层、性能预算或代码风格 |
-| `user-debugging` | 出现崩溃、错误结果、超时或行为不符预期，需要复现、查根因、验证修复时；输出缺陷报告、根因、完整修复与回归证据。不用于重构、移植与提交拆分（归 user-implementation），也不用于性能优化、竞态建模、日志格式或测试分层 |
-| `user-documentation` | 编写、重构或同步 README、设计文档、教程、操作指南、运行手册、变更记录与文档站，维护 ADR 与设计文档页面的存放和互引，或校验链接示例、归档页面时；输出页面变更与验证。不用于源码注释、API 契约细节、日志文案或 ADR 决策与模板规则 |
-| `user-implementation` | 判断一次改动属于修复还是重构、拆分提交、保持增量可运行、选择重构手法、移植代码或完成检查时；输出提交拆分、等价变换与验证。不用于缺陷定位与根因分析（归 user-debugging）、架构边界、测试策略、代码风格或命名 |
-| `user-mcp-engineering` | 选择 MCP 传输、定义工具契约、设计错误语义、审查注册安全、搭建契约测试或规划版本时；输出工具契约、安全边界与测试。不用于提示词写法、面向人的 API 分页幂等或一般命名 |
-| `user-naming` | 命名不一致、含义模糊、同义名称、跨层冲突，或需要重命名并核对引用时；输出名称、形态依据与引用更新。不用于公开入口可见性、逻辑分层或注释文档措辞 |
-| `user-performance` | 建立性能基准、设定目标、定位延迟吞吐内存瓶颈、选择缓存或索引、审查优化时；输出基准、剖析证据、前后数据与取舍。不用于并发正确性、测试阈值或索引 schema 迁移 |
-| `user-project-structure` | 调整目录、包或工作区边界，配置导入规则与构建图，确定公开入口、生成目录或结构检查时；输出边界变更与检查结果。不用于逻辑分层、模块内布局、命名或测试阈值 |
-| `user-prompt-creator` | 创建、改写或维护运行时提示词、常驻指令、输出契约、few-shot、工具检索指令、注入防线及评测时；输出提示词、契约、示例与评测证据。不用于审查现有提示词（归 user-prompt-review）、普通文档写作、代码注释、业务实现或 skill 包结构、触发边界与资源组织（归 user-skill-creator 与 user-skill-review） |
-| `user-prompt-review` | 审查运行时提示词、常驻指令、输出契约、few-shot、工具检索指令、注入防线及评测，检查结构、约束冲突、不可信输入隔离、退化与回归证据时；输出分级问题、证据与修复建议。不用于从零编写或改写提示词（归 user-prompt-creator）、普通文档写作、代码注释、业务实现或 skill 包结构审查（归 user-skill-review） |
-| `user-skill-creator` | 新建或修改 skill、设计触发与排除边界、组织 SKILL.md 与 references/scripts/assets、拆分流程时；输出 skill 文件、触发用例与验证记录。不用于业务代码、工具集成开发、普通文档写作或通用提示词写法（归 user-prompt-creator） |
-| `user-skill-review` | 审查 skill 结构、触发描述、渐进披露、证据与输出契约、准入闸门、脚本安全或跨 skill 冲突，或回读修改后的隐藏问题时；输出准入结论、证据等级、分级问题与修复建议。不用于从零编写 skill、业务代码审查、运行时故障排查或通用提示词写法与审查（归 user-prompt-creator 与 user-prompt-review） |
-| `user-testing-quality` | 设计测试层级、质量阈值、覆盖率、静态分析、本地 CI 对齐或处理不稳定测试时；输出测试方案、阈值与验证范围。不用于 API 契约设计、代码异味重构或缺陷根因诊断 |
+| `user-api-data` | Use to design, change, or review API and data persistence: endpoints, events, resources, errors, pagination, idempotency, authorization, schema migration, retention. Outputs contract changes, compatibility judgments, verification results. Not used for interface placement or dependency direction. |
+| `user-architecture-design` | Use to set module boundaries, layering, dependency direction, data flow, framework choice, and ADRs. Outputs boundary and dependency changes, testable seams, decision records. Not used for implementation order, commit splitting, interface shape, or directory naming. |
+| `user-code-style` | Use to establish or fix code formatting, file layout, dependencies, configuration, error handling, and logging rules. Outputs configuration, changes, verification results. Not used for module layering, package boundaries, naming, or generated-code patching. |
+| `user-comments` | Use to agree on and review code comments, doc comments, file headers, markers, deprecation notices, legal headers, tool directives, and commented-out code. Outputs comment changes, marker ownership, and lint results. Not used for plain refactoring, commit splitting, or log format rules. |
+| `user-concurrency` | Use to handle shared state, data races, sync primitives, deadlocks, async and concurrency models, and concurrency testing. Outputs state and invariants, synchronization plans, and detection coverage gaps. Not used for single-threaded processing, test layering, performance budgets, or code style. |
+| `user-debugging` | Use to locate and fix program defects. When crashes, wrong results, timeouts, or unexpected behavior occur. Outputs defect reports, root causes, and regression evidence. Not used for refactoring, porting, commit splitting, performance, or test layering. |
+| `user-documentation` | Use to write, refactor, or sync READMEs, design docs, tutorials, guides, and runbooks. When assigning fact authority, maintaining ADRs, updating docs with code, and archiving stale pages. Outputs page changes and verification results. Not used for source comments, API contracts, logs, or ADR rules. |
+| `user-implementation` | Use to plan and execute code changes and refactoring. When judging fix vs refactor, keeping increments runnable, and migrating implementations. Outputs commit splits, equivalent transformations, and verification evidence. Not used for root-cause analysis, architecture, tests, style, or naming. |
+| `user-mcp-engineering` | Use to design, implement, or review MCP servers and tools. When choosing stdio or Streamable HTTP, defining tool naming and schema, and designing error semantics. Outputs tool contracts, security boundaries, and test results. Not used for caller prompts, API pagination, or identifiers. |
+| `user-naming` | Use to give files, directories, packages, types, functions, variables, APIs, and databases consistent names. When naming is inconsistent, vague, or colliding and renaming and checking references. Outputs names, rationale, and reference updates. Not used for visibility, layering, or comments. |
+| `user-performance` | Use to establish performance benchmarks. When reproducing latency, throughput, or memory problems and setting SLOs or budgets. Outputs benchmarks, profiling evidence, before/after data, and trade-offs. Not used for concurrency correctness, test thresholds, or index migrations. |
+| `user-project-structure` | Use to delineate physical structure. When adjusting package boundaries, configuring import rules, deciding the public surface, and wiring structure checks. Outputs boundary changes, import updates, and check results. Not used for logical layering, in-module layout, name forms, or test thresholds. |
+| `user-prompt-creator` | Use to write or maintain runtime prompts, resident instructions, output contracts, few-shot examples, and tool and retrieval instructions. When writing a prompt and fixing degradation. Outputs prompts, contracts, examples, and evidence. Not used for prompt review, code, or skill packages. |
+| `user-prompt-review` | Use to review runtime prompts, resident instructions, output contracts, and few-shot examples. When checking prompt structure, conflicts, isolation, and regression evidence. Outputs graded findings, evidence, and fixes. Not used for prompt writing, code, or skill packages. |
+| `user-skill-creator` | Use to write or modify Qoder skill packages. When creating a skill, designing trigger and exclusion boundaries, and organizing SKILL.md with references/scripts/assets. Outputs skill files, trigger use cases, and validation records. Not used for business code, tool integration, docs, or prompts. |
+| `user-skill-review` | Use to review Qoder skill packages. When checking skill structure, triggers, progressive disclosure, evidence, admission gates, script security, and cross-skill conflicts. Outputs admission conclusion, evidence level, findings, and fixes. Not used for writing skills or prompts. |
+| `user-testing-quality` | Use to design test layers, quality thresholds, coverage, and static analysis. When the project lacks a test strategy, needs thresholds, must align CI, and configures static checks. Outputs test plans, thresholds, and verification scope. Not used for API contracts, refactoring, or defect diagnosis. |
 
-修改 skill 的 description 或正文时同步更新本表，并运行相关测试；仅在跨模块、共享配置、依赖或构建系统变更，或交付前需要确认整体状态时运行 `scripts/check.sh`。
+When changing a skill's description or body, update this table and run the relevant tests; run `scripts/check.sh` only for cross-module, shared-configuration, dependency, or build-system changes, or when confirming overall state before delivery.

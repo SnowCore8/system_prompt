@@ -1,11 +1,11 @@
-"""本地文件路径解析：引用目标是否存在。"""
+"""Local file path resolution: whether the reference target exists."""
 
 from pathlib import Path
 from urllib.parse import unquote
 
 
 def safe_exists(path: Path) -> bool:
-    """文件系统层查存在，OSError 一律按不存在处理。"""
+    """Check existence at the filesystem level; OSError is always treated as nonexistent."""
     try:
         return path.exists()
     except (OSError, ValueError):
@@ -13,7 +13,7 @@ def safe_exists(path: Path) -> bool:
 
 
 def resolve_reference(ref: str, base: Path) -> bool:
-    """把引用解析成本地路径并查存在性。"""
+    """Resolve a reference to a local path and check its existence."""
     target = ref.split("#", 1)[0].split("?", 1)[0].strip()
     if not target:
         return True

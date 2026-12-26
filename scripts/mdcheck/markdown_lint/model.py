@@ -1,4 +1,4 @@
-"""文档结构模型：基于 markdown-it token 流的 Markdown 结构视图。"""
+"""Document structure model: a Markdown structure view based on the markdown-it token stream."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ class Table:
 
 
 class Doc:
-    """基于 markdown-it token 流的 Markdown 结构视图。"""
+    """A Markdown structure view based on the markdown-it token stream."""
 
     def __init__(self, text: str, md) -> None:
         self.text = text
@@ -82,7 +82,7 @@ class Doc:
 
     @staticmethod
     def _find_mixed_eol_line(text: str) -> int | None:
-        """返回第一处与首行不同的换行所在行号；没有混合时返回 None。"""
+        """Return the line number of the first line ending that differs from the first line; return None when there is no mixing."""
         endings: list[str] = []
         for line in text.splitlines(keepends=True):
             if line.endswith("\r\n"):
@@ -103,7 +103,7 @@ class Doc:
         return None
 
     def _detect_front_matter(self) -> set[int]:
-        """识别文件开头的 YAML front matter，返回其行号集合。"""
+        """Detect the YAML front matter at the start of the file and return its line-number set."""
         if len(self.raw) < 3 or self.raw[0].strip() != "---":
             return set()
         end = None
@@ -121,7 +121,7 @@ class Doc:
         return set(range(1, end + 2))
 
     def _inline_text(self, i: int) -> str:
-        """取行内 token 的全部可见文字，标题里的强调与链接也要计入。"""
+        """Get all visible text of an inline token, including emphasis and links inside headings."""
         if i >= len(self.tokens):
             return ""
         token = self.tokens[i]
@@ -221,7 +221,7 @@ class Doc:
             i += 1
 
     def _scan_links(self, token) -> None:
-        """收集行内链接与图片，供链接格式校验使用。"""
+        """Collect inline links and images for link format validation."""
         line = token.map[0] + 1 if token.map else 0
         if not line or line in self.code_lines or line in self.html_lines:
             return
@@ -245,7 +245,7 @@ class Doc:
                 )
 
     def _scan_inline(self, i: int) -> None:
-        """校验反引号与强调标记是否配对，按解析器没消化的标记判断。"""
+        """Check whether backticks and emphasis markers are paired, judging by the markers the parser did not consume."""
         token = self.tokens[i]
         if not token.map:
             return
@@ -310,11 +310,9 @@ class Doc:
             self.list_marker_space.append(i)
 
     def _find_broken_links(self) -> None:
-        """找没被解析成链接的 `[文字](` 与 `![文字](`。
+        """Find `[text](` and `![text](` that were not parsed as links.
 
-        markdown-it 只给出段落的行范围，不给每个链接的行号，所以按
-        段落（inline token）聚合原文匹配数再与已解析数比较；否则多行段落
-        里第二行之后的合法链接会被误报。
+        markdown-it only gives the line range of a paragraph, not the line number of each link, so aggregate the raw-text match count per paragraph (inline token) and compare it with the parsed count; otherwise valid links after the second line of a multi-line paragraph would be misreported.
         """
         ranges: list[tuple[int, int, int]] = []
         for token in self.tokens:
@@ -350,7 +348,7 @@ class Doc:
                 self.broken_links.append((line, self.raw[line - 1].strip()[:40]))
 
     def _find_unclosed_html(self) -> None:
-        """找未闭合的 HTML 注释、raw-text 块与行内注释。"""
+        """Find unclosed HTML comments, raw-text blocks, and inline comments."""
         raw_tags = ("script", "style", "pre", "textarea")
         for token in self.tokens:
             if token.type != "html_block" or not token.map:
@@ -385,7 +383,7 @@ class Doc:
 
     @property
     def content_lines(self) -> list[tuple[int, str]]:
-        """非空且不在代码块、HTML 块与 front matter 内的行。"""
+        """Non-empty lines that are not inside code blocks, HTML blocks, or front matter."""
         skip = self.code_lines | self.html_lines
         return [
             (i, line)

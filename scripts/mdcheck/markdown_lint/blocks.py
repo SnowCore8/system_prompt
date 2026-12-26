@@ -1,4 +1,4 @@
-"""块级结构规则检测：空行、块间距、标题、引用、围栏、强调与分隔线。"""
+"""Block-level structure rule detection: blank lines, block spacing, headings, quotes, fences, emphasis, and horizontal rules."""
 
 from __future__ import annotations
 
@@ -13,25 +13,25 @@ from markdown_lint.text import (
 )
 
 BLOCK_BEFORE_LABELS = {
-    "heading_open": "标题",
-    "fence": "代码块",
-    "blockquote_open": "引用块",
-    "bullet_list_open": "列表",
-    "ordered_list_open": "列表",
-    "table_open": "表格",
+    "heading_open": "heading",
+    "fence": "code block",
+    "blockquote_open": "blockquote",
+    "bullet_list_open": "list",
+    "ordered_list_open": "list",
+    "table_open": "table",
 }
 
 BLOCK_AFTER_LABELS = {
-    "fence": "代码块",
-    "bullet_list_open": "列表",
-    "ordered_list_open": "列表",
-    "table_open": "表格",
-    "blockquote_open": "引用块",
+    "fence": "code block",
+    "bullet_list_open": "list",
+    "ordered_list_open": "list",
+    "table_open": "table",
+    "blockquote_open": "blockquote",
 }
 
 
 def find_long_blank_runs(doc: Doc, limit: int = 2) -> list[int]:
-    """连续多个空行；代码块与 HTML 块里的空行不算。"""
+    """Multiple consecutive blank lines; blank lines inside code blocks and HTML blocks do not count."""
     out: list[int] = []
     run = 0
     skip = doc.code_lines | doc.html_lines
@@ -46,7 +46,7 @@ def find_long_blank_runs(doc: Doc, limit: int = 2) -> list[int]:
 
 
 def find_blocks_without_blank_before(doc: Doc) -> list[tuple[int, str]]:
-    """找顶层块前缺少空行的情况。"""
+    """Find top-level blocks missing a blank line before them."""
     out: list[tuple[int, str]] = []
     skip = doc.front_matter | doc.code_lines | doc.html_lines
     for token in doc.tokens:
@@ -69,7 +69,7 @@ def find_blocks_without_blank_before(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_blocks_without_blank_after(doc: Doc) -> list[tuple[int, str]]:
-    """找顶层块后直接接正文的情况。"""
+    """Find top-level blocks with body text directly after them."""
     out: list[tuple[int, str]] = []
     skip = doc.front_matter | doc.code_lines | doc.html_lines
     for token in doc.tokens:
@@ -92,7 +92,7 @@ def find_blocks_without_blank_after(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_headings_with_extra_space(doc: Doc) -> list[int]:
-    """找 `#` 后用了多个空格的标题。"""
+    """Find headings that use multiple spaces after the `#`."""
     out: list[int] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -105,7 +105,7 @@ def find_headings_with_extra_space(doc: Doc) -> list[int]:
 
 
 def find_indented_headings(doc: Doc) -> list[int]:
-    """找顶层标题前的 1–3 空格缩进。"""
+    """Find 1–3 space indentation before top-level headings."""
     out: list[int] = []
     for token in doc.tokens:
         if token.type != "heading_open" or token.level != 0 or not token.map:
@@ -117,7 +117,7 @@ def find_indented_headings(doc: Doc) -> list[int]:
 
 
 def find_quote_marker_space(doc: Doc) -> list[int]:
-    """找 `>` 后没有空格的引用行。"""
+    """Find quote lines with no space after the `>`."""
     out: list[int] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -132,7 +132,7 @@ def find_quote_marker_space(doc: Doc) -> list[int]:
 
 
 def find_fence_style_mismatch(doc: Doc) -> list[tuple[int, str]]:
-    """找同一文件里混用的反引号与波浪号围栏。"""
+    """Find backtick and tilde fences mixed within the same file."""
     marks: dict[str, int] = {}
     for token in doc.tokens:
         if token.type != "fence" or not token.map:
@@ -146,17 +146,17 @@ def find_fence_style_mismatch(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_emphasis_style_mismatch(doc: Doc) -> list[tuple[int, str, str]]:
-    """找同一文件里混用的斜体或粗体标记。"""
-    groups: dict[str, dict[str, int]] = {"斜体": {}, "粗体": {}}
+    """Find italic or bold markers mixed within the same file."""
+    groups: dict[str, dict[str, int]] = {"italic": {}, "bold": {}}
     for token in doc.tokens:
         if token.type != "inline" or not token.map:
             continue
         line = token.map[0] + 1
         for child in token.children or []:
             if child.type == "em_open" and child.markup:
-                groups["斜体"].setdefault(child.markup, line)
+                groups["italic"].setdefault(child.markup, line)
             elif child.type == "strong_open" and child.markup:
-                groups["粗体"].setdefault(child.markup, line)
+                groups["bold"].setdefault(child.markup, line)
     out: list[tuple[int, str, str]] = []
     for label, marks in groups.items():
         if len(marks) <= 1:
@@ -169,7 +169,7 @@ def find_emphasis_style_mismatch(doc: Doc) -> list[tuple[int, str, str]]:
 
 
 def find_hr_style_mismatch(doc: Doc) -> list[tuple[int, str]]:
-    """找同一文件里混用的分隔线样式。"""
+    """Find horizontal rule styles mixed within the same file."""
     marks: dict[str, int] = {}
     for token in doc.tokens:
         if token.type != "hr" or not token.map:
@@ -185,7 +185,7 @@ def find_hr_style_mismatch(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_emphasis_spacing(doc: Doc) -> list[tuple[int, str]]:
-    """找强调标记内侧留空白的行，这种写法不会渲染成强调。"""
+    """Find lines with whitespace inside emphasis markers; this writing does not render as emphasis."""
     out: list[tuple[int, str]] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -217,12 +217,12 @@ def find_emphasis_spacing(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_setext_headings(doc: Doc) -> list[Heading]:
-    """找下划线式（setext）标题。"""
+    """Find underline-style (setext) headings."""
     return [heading for heading in doc.headings if heading.markup in ("=", "-")]
 
 
 def find_atx_closing_hashes(doc: Doc) -> list[tuple[int, str]]:
-    """找 ATX 标题末尾的收尾井号。"""
+    """Find closing hashes at the end of ATX headings."""
     out: list[tuple[int, str]] = []
     for heading in doc.headings:
         if not 0 < heading.line <= len(doc.raw):
@@ -237,7 +237,7 @@ def find_atx_closing_hashes(doc: Doc) -> list[tuple[int, str]]:
 
 
 def find_multiple_h1(doc: Doc) -> list[Heading]:
-    """找除第一个之外的一级标题；引用块里的标题不算文档标题。"""
+    """Find level-1 headings other than the first; headings inside quote blocks do not count as document titles."""
     out: list[Heading] = []
     seen = False
     for heading in doc.headings:
@@ -250,12 +250,12 @@ def find_multiple_h1(doc: Doc) -> list[Heading]:
 
 
 def find_indented_code_blocks(doc: Doc) -> list[int]:
-    """找缩进式代码块的起始行。"""
+    """Find the starting lines of indented code blocks."""
     return list(doc.indented_code)
 
 
 def find_fence_info_issues(doc: Doc) -> list[tuple[int, str]]:
-    """找信息串含多个标记的代码围栏。"""
+    """Find code fences whose info string contains multiple markers."""
     return [
         (start, info)
         for start, _end, info in doc.fences
@@ -264,7 +264,7 @@ def find_fence_info_issues(doc: Doc) -> list[tuple[int, str]]:
 
 
 def _ordered_item(line: str) -> tuple[int, int, str] | None:
-    """解析行首的有序列表标记，返回（缩进、编号、分隔符）。"""
+    """Parse the ordered list marker at the start of a line; return (indent, number, separator)."""
     stripped = line.lstrip(" ")
     indent = len(line) - len(stripped)
     digits = 0
@@ -278,7 +278,7 @@ def _ordered_item(line: str) -> tuple[int, int, str] | None:
 
 
 def find_ordered_list_mismatch(doc: Doc) -> list[tuple[int, int, int]]:
-    """找编号跳跃或重复的有序列表项；全用 1 的写法不报。"""
+    """Find ordered list items with jumping or repeated numbers; the style using all 1s is not reported."""
     out: list[tuple[int, int, int]] = []
     skip = doc.code_lines | doc.html_lines
     last: dict[int, tuple[int, str]] = {}
@@ -302,7 +302,7 @@ def find_ordered_list_mismatch(doc: Doc) -> list[tuple[int, int, int]]:
 
 
 def find_list_marker_extra_space(doc: Doc) -> list[int]:
-    """找列表标记后用了两个及以上空格的行。"""
+    """Find lines that use two or more spaces after a list marker."""
     out: list[int] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -329,7 +329,7 @@ def find_list_marker_extra_space(doc: Doc) -> list[int]:
 
 
 def find_task_checkbox_case(doc: Doc) -> list[int]:
-    """找使用大写 X 的任务列表勾选标记。"""
+    """Find task list check markers using an uppercase X."""
     out: list[int] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):
@@ -357,7 +357,7 @@ def find_task_checkbox_case(doc: Doc) -> list[int]:
 
 
 def find_table_empty_header(doc: Doc) -> list[int]:
-    """找表头含空单元格的表格。"""
+    """Find tables whose header contains empty cells."""
     out: list[int] = []
     for table in doc.tables:
         if not 0 < table.start <= len(doc.raw):
@@ -369,22 +369,22 @@ def find_table_empty_header(doc: Doc) -> list[int]:
 
 
 def find_leading_blank(doc: Doc) -> int | None:
-    """找文件开头的空行。"""
+    """Find blank lines at the start of the file."""
     if doc.text.strip() and doc.raw and not doc.raw[0].strip():
         return 1
     return None
 
 
 INVISIBLE_CHARS = (
-    (chr(0x00A0), "不换行空格"),
-    (chr(0x200B), "零宽空格"),
-    (chr(0x00AD), "软连字符"),
-    (chr(0x2060), "词连接符"),
+    (chr(0x00A0), "non-breaking space"),
+    (chr(0x200B), "zero-width space"),
+    (chr(0x00AD), "soft hyphen"),
+    (chr(0x2060), "word joiner"),
 )
 
 
 def find_invisible_chars(doc: Doc) -> list[tuple[int, list[str]]]:
-    """找正文里肉眼不可见的字符；代码块与 HTML 块不查。"""
+    """Find characters invisible to the eye in body text; code blocks and HTML blocks are not checked."""
     out: list[tuple[int, list[str]]] = []
     skip = doc.code_lines | doc.html_lines
     for i, line in enumerate(doc.raw, 1):

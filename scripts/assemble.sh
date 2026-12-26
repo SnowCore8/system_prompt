@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 从 plugin/ 真源组装两端项目级入口；开发目录不提交，避免软链与复制漂移。
+# Assemble project-level entries for both ends from the plugin/ source of truth; generated directories are not committed, avoiding symlink and copy drift.
 set -euo pipefail
 
 usage() {
   cat <<'EOF'
-用法: scripts/assemble.sh [dev|qoder|--check]
+Usage: scripts/assemble.sh [dev|qoder|--check]
 
-dev     生成 .dsh/skills、.qoder/rules、.qoder/skills；
-        这些目录被 .gitignore 忽略，不提交。
-qoder   生成 plugin/plugins/qoder 的 skills/rules/commands/scripts，供 Qoder 本地市场使用；
-        生成目录被 .gitignore 忽略，不提交。
---check 在临时目录组装并校验 17 个 skill、Qoder rules 入口与零软链，不改工作区。
+dev     generates .dsh/skills, .qoder/rules, .qoder/skills;
+        these directories are ignored by .gitignore and not committed.
+qoder   generates skills/rules/commands/scripts for plugin/plugins/qoder, for the Qoder local marketplace;
+        generated directories are ignored by .gitignore and not committed.
+--check assembles into a temporary directory and validates 17 skills, the Qoder rules entry, and zero symlinks; does not modify the workspace.
 EOF
 }
 
@@ -28,7 +28,7 @@ PLUGIN_ROOT="$REPO_ROOT/plugin"
 MODE="${1:-dev}"
 
 if [ ! -d "$PLUGIN_ROOT/skills" ] || [ ! -d "$PLUGIN_ROOT/rules" ]; then
-  echo "插件侧目录无效: $PLUGIN_ROOT" >&2
+  echo "invalid plugin directory: $PLUGIN_ROOT" >&2
   exit 1
 fi
 
@@ -44,10 +44,10 @@ check_rules_entry() {
   lines="$(wc -l < "$snippet" | tr -d '[:space:]')"
   expected="$(cat "$snippet")"
   actual="$(head -n "$lines" "$file")"
-  [ "$actual" = "$expected" ] || { echo "$file 缺少 $platform front matter" >&2; exit 1; }
+  [ "$actual" = "$expected" ] || { echo "$file is missing the $platform front matter" >&2; exit 1; }
   expected="$(cat "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md")"
   body="$(tail -n +$((lines + 1)) "$file")"
-  [ "$body" = "$expected" ] || { echo "$file 正文与 plugin/rules/global-agent-behavior-constraints.md 不一致" >&2; exit 1; }
+  [ "$body" = "$expected" ] || { echo "$file body does not match plugin/rules/global-agent-behavior-constraints.md" >&2; exit 1; }
 }
 
 assemble_into() {
@@ -72,23 +72,23 @@ assemble_qoder_local() {
 check_assembly() {
   local root="$1" expected actual dir name front
   expected="$(find "$PLUGIN_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
-  [ "$expected" -eq 17 ] || { echo "源 skill 数量 $expected，期望 17" >&2; exit 1; }
+  [ "$expected" -eq 17 ] || { echo "source skill count is $expected, expected 17" >&2; exit 1; }
   actual="$(find "$root/.dsh/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
-  [ "$actual" -eq "$expected" ] || { echo "组装后 skill 数量 $actual，期望 $expected" >&2; exit 1; }
+  [ "$actual" -eq "$expected" ] || { echo "assembled skill count is $actual, expected $expected" >&2; exit 1; }
   if [ -n "$(find "$root/.dsh" "$root/.qoder" -type l -print -quit)" ]; then
-    echo "组装结果包含软链" >&2
+    echo "assembly result contains symlinks" >&2
     exit 1
   fi
   for dir in "$root/.dsh/skills"/*; do
     [ -d "$dir" ] || continue
     name="$(basename "$dir")"
-    [ -f "$dir/SKILL.md" ] || { echo "缺少 $name/SKILL.md" >&2; exit 1; }
+    [ -f "$dir/SKILL.md" ] || { echo "missing $name/SKILL.md" >&2; exit 1; }
     front="$(sed -n 's/^name:[[:space:]]*//p' "$dir/SKILL.md" | head -n 1 | tr -d '\r')"
-    [ "$front" = "$name" ] || { echo "$name 的 frontmatter name 为 '$front'" >&2; exit 1; }
+    [ "$front" = "$name" ] || { echo "$name frontmatter name is '$front'" >&2; exit 1; }
   done
-  [ -f "$root/.qoder/rules/global-agent-behavior-constraints.md" ] || { echo "Qoder rules 缺失" >&2; exit 1; }
+  [ -f "$root/.qoder/rules/global-agent-behavior-constraints.md" ] || { echo "Qoder rules is missing" >&2; exit 1; }
   check_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
-  echo "组装校验通过：$actual 个 skill，0 个软链"
+  echo "assembly check passed: $actual skills, 0 symlinks"
 }
 
 case "$MODE" in
@@ -98,7 +98,7 @@ case "$MODE" in
     ;;
   qoder)
     assemble_qoder_local
-    echo "Qoder 本地市场包已生成：plugin/plugins/qoder（生成目录不提交）"
+    echo "Qoder local marketplace package generated: plugin/plugins/qoder (generated directories are not committed)"
     ;;
   --check)
     tmp="$(mktemp -d)"
