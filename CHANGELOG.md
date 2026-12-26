@@ -2,6 +2,18 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [12.1.2] - 2026-12-27
+
+### Fixed (12.1.2)
+
+- The release workflow's breaking-change detection now keys on the dedicated `### Breaking Changes` section heading instead of a substring match on the changelog body, so a release whose prose merely mentions "breaking changes" no longer receives the false-positive header.
+
+### Migration and Rollback (12.1.2)
+
+- Migration: no changes to package names, paths, hook events, skill counts, or the installed plugin content; the fix affects the release workflow only.
+- Rollback: revert to 12.1.1 and reinstall the corresponding version; published versions do not reuse version numbers, and fixes are released as new patch versions.
+- Known issues: none.
+
 ## [12.1.1] - 2026-12-26
 
 ### Fixed (12.1.1)
