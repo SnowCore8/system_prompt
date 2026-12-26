@@ -1,7 +1,7 @@
 {
   "name": "global-agent-behavior-constraints",
   "displayName": "Global Agent Behavior Constraints",
-  "version": "12.1.1",
+  "version": "12.1.2",
   "description": "Adds persistent behavior constraints and 17 skills to Qoder, with a review command and hook reminders that keep authorization, secrecy, irreversibility, honesty, and completion boundaries.",
   "author": {
     "name": "SnowCore8"
