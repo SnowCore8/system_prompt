@@ -2,6 +2,21 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [12.1.0] - 2026-12-26
+
+### Changed (12.1.0)
+
+- The normative text now exists in one English copy: the global agent behavior constraints, the 17 skills, the hooks reminders, the `constraints-check` command body, the Qoder and DSH plugin manifests, and the READMEs were translated from Chinese to English with the established terminology; constraint semantics, rule determinations, and the order of precedence are unchanged.
+- Removed the self-referential preambles that only re-listed each document's own section structure from the rules file, the skill references, and the root and docs Markdown; substantive scope, order-of-precedence, and cross-reference statements are kept as direct statements.
+- Removed the Chinese localization: `plugin/locale/zh.json`, `plugin/docs/DETAIL.zh.md`, and the Qoder manifest's `descriptionZh` field are removed, so the DSH bundle and Qoder plugin display English only; the CJK alternatives in `audit-skill.mjs` and the legacy-heading checks in the tests stay on purpose to recognize legacy Chinese headings.
+- The validation scripts, tests, and docs no longer require the removed localization files; the CHANGELOG format links point to the English Keep a Changelog and SemVer specifications.
+
+### Breaking Changes and Migration (12.1.0)
+
+- No breaking changes to the rule semantics, skill invocation names, hook events, package names, or zip layout. The user-visible change is the display language: the packages are English-only now, so users who relied on the Chinese locale see English text; the constraint content is semantically identical.
+- Rollback: revert to 12.0.0 and reinstall the corresponding version; published versions do not reuse version numbers, and fixes are released as new patch versions.
+- Known issues: none.
+
 ## [12.0.0] - 2026-12-25
 
 ### Changed (12.0.0)
