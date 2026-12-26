@@ -1,8 +1,6 @@
 # Contribution and Maintenance Conventions
 
-This file is the human contributor and maintenance convention for the repository; it specifies change scope, source of truth, process, skill maintenance, and validation requirements. This convention does not enter the model context; for agent project instructions see [AGENTS.md](AGENTS.md); the two are separate.
-
-This file only constrains this repository's maintenance work; when it conflicts with the global agent behavior constraints, the global agent behavior constraints prevail. Maintainer: SnowCore8 (repository owner); review and release authorization per [GOVERNANCE.md](GOVERNANCE.md).
+This convention does not enter the model context; for agent project instructions see [AGENTS.md](AGENTS.md); the two are separate. When this convention conflicts with the global agent behavior constraints, the global agent behavior constraints prevail. Maintainer: SnowCore8 (repository owner); review and release authorization per [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Scope and priority
 

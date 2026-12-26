@@ -30,14 +30,7 @@ test('manifest exports and ships the display resources', async () => {
     './icon': './icon.svg',
     './package.json': './package.json',
   })
-  for (const required of [
-    'plugins/dsh',
-    'locale',
-    'docs/DETAIL.md',
-    'docs/DETAIL.zh.md',
-    'docs/preview.svg',
-    'icon.svg',
-  ]) {
+  for (const required of ['plugins/dsh', 'locale', 'docs/DETAIL.md', 'docs/preview.svg', 'icon.svg']) {
     assert.ok(manifest.files.includes(required))
   }
   for (const relative of [
@@ -53,7 +46,6 @@ test('qoder manifest declares the renamed plugin identity', async () => {
   const manifest = await readJson('plugin/plugins/qoder/.qoder-plugin/plugin.json')
   assert.equal(manifest.name, 'global-agent-behavior-constraints')
   assert.equal(manifest.displayName, 'Global Agent Behavior Constraints')
-  assert.ok(typeof manifest.descriptionZh === 'string' && manifest.descriptionZh.trim().length > 0)
   assert.equal(manifest.category, 'Coding')
   assert.ok(
     Array.isArray(manifest.tags) &&
@@ -67,7 +59,7 @@ test('qoder manifest declares the renamed plugin identity', async () => {
 })
 
 test('locales declare display text and localized detail documents', async () => {
-  const details = { en: 'docs/DETAIL.md', zh: 'docs/DETAIL.zh.md' }
+  const details = { en: 'docs/DETAIL.md' }
   for (const language of Object.keys(details)) {
     const locale = await readJson(`plugin/locale/${language}.json`)
     assert.ok(locale.meta.title.trim().length > 0)

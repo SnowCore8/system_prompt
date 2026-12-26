@@ -238,9 +238,6 @@ if not (qdir / "rules" / "global-agent-behavior-constraints.md").is_file():
     problems.append("Qoder package is missing rules/global-agent-behavior-constraints.md")
 if qoder.get("rules") != "./rules/":
     problems.append("the Qoder plugin does not declare the rules component")
-description_zh = qoder.get("descriptionZh")
-if not isinstance(description_zh, str) or not description_zh.strip():
-    problems.append("the Qoder plugin is missing descriptionZh")
 if not isinstance(qoder.get("category"), str) or not qoder["category"].strip():
     problems.append("the Qoder plugin is missing category")
 tags = qoder.get("tags")
@@ -308,7 +305,7 @@ if exports.get("./icon") != "./icon.svg":
     problems.append("the DSH bundle is missing the ./icon export")
 if exports.get("./locale/*.json") != "./locale/*.json":
     problems.append("the DSH bundle is missing the ./locale/*.json export")
-for required in ("plugins/dsh", "locale", "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg", "icon.svg"):
+for required in ("plugins/dsh", "locale", "docs/DETAIL.md", "docs/preview.svg", "icon.svg"):
     if required not in (dsh.get("files") or []):
         problems.append(f"the DSH bundle files does not include {required}")
 svg_limits = {"icon.svg": (36, 256 * 1024), "docs/preview.svg": (640, 5 * 1024 * 1024)}
@@ -329,7 +326,7 @@ for relative, (width, limit) in svg_limits.items():
     for marker in ("<script", "<text", "<foreignObject", "<style", "<image", " onload="):
         if marker in svg:
             problems.append(f"DSH bundle {relative} contains the disallowed {marker}")
-for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")):
+for language, expected in (("en", "docs/DETAIL.md"),):
     locale_file = plugin_root / "locale" / f"{language}.json"
     if not locale_file.is_file():
         problems.append(f"the DSH bundle is missing locale/{language}.json")
@@ -352,8 +349,8 @@ for language, expected in (("en", "docs/DETAIL.md"), ("zh", "docs/DETAIL.zh.md")
     lines = [line for line in detail.read_text(encoding="utf-8").splitlines() if line.strip()]
     if len(lines) != 1 or not lines[0].startswith("![") or "](preview.svg)" not in lines[0]:
         problems.append(f"DSH bundle {expected} must be a single preview.svg image line")
-for relative in ("icon.svg", "locale/en.json", "locale/zh.json",
-                 "docs/DETAIL.md", "docs/DETAIL.zh.md", "docs/preview.svg"):
+for relative in ("icon.svg", "locale/en.json",
+                 "docs/DETAIL.md", "docs/preview.svg"):
     if not (dsh_dir / relative).is_file():
         problems.append(f"DSH package is missing {relative}")
 if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 17:

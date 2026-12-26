@@ -1,8 +1,6 @@
 # Threat model
 
-This file describes the assets, trust boundaries, threats, and controls of this repository and its release artifacts, as the security basis for coding changes and releases.
-
-This file applies to security review of coding changes and releases; the maintainer is SnowCore8. The handling process and reporting channel are in [SECURITY.md](../SECURITY.md); this file does not replace item-by-item threat modeling, professional security review, or scan evidence.
+The maintainer is SnowCore8. The handling process and reporting channel are in [SECURITY.md](../SECURITY.md); this file does not replace item-by-item threat modeling, professional security review, or scan evidence.
 
 ## Position in coding changes
 

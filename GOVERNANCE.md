@@ -1,6 +1,6 @@
 # Maintenance and Decisions
 
-This file specifies this repository's decision, review, and release rules, and applies to the maintainer's handling of scope, coding review, security, and release matters. For the day-to-day process and validation requirements, see [CONTRIBUTING.md](CONTRIBUTING.md); the rules of the global agent behavior constraints and the coding skills are adjudicated by the rules and skills inside `plugin/`. Maintainer: SnowCore8 (repository owner).
+For the day-to-day process and validation requirements, see [CONTRIBUTING.md](CONTRIBUTING.md); the rules of the global agent behavior constraints and the coding skills are adjudicated by the rules and skills inside `plugin/`. Maintainer: SnowCore8 (repository owner).
 
 ## Scope of application
 

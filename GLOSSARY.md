@@ -1,6 +1,6 @@
 # Glossary
 
-This table defines the terminology used consistently across this suite; each skill's terminology standard follows this table, and the rules, skills, documents, commit messages, and review conclusions use the same terms.
+Each skill's terminology standard follows this table; the rules, skills, documents, commit messages, and review conclusions use the same terms.
 
 | Term | Definition |
 |---|---|

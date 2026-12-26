@@ -39,7 +39,6 @@ EXTERNAL_FORMAT = {
     "CHANGELOG.md",
     "plugin/THIRD-PARTY-NOTICES.md",
     "plugin/docs/DETAIL.md",
-    "plugin/docs/DETAIL.zh.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
 }
 SKIP_DIRS = {".git", ".venv", "node_modules", ".dsh", ".qoder"}

@@ -1,8 +1,6 @@
 # Security Policy
 
-This file specifies this repository's security responsibilities, supported versions, vulnerability reporting, and handling process.
-
-This repository is a coding constraints suite for coding agents: one global agent behavior constraints file, 17 skills, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. This file applies to this repository's security responsibilities, supported versions, vulnerability reporting, and handling process; it does not replace the global agent behavior constraints, the coding skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`, and this file does not copy their clauses. Maintainer: SnowCore8.
+This repository is a coding constraints suite for coding agents: one global agent behavior constraints file, 17 skills, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. It does not replace the global agent behavior constraints, the coding skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`. Maintainer: SnowCore8.
 
 ## Security responsibilities
 

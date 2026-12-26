@@ -1,8 +1,6 @@
 # Agent Project Instructions
 
-This file is the agent project instructions for this repository; it constrains agent work in this repository and specifies repository facts, the source of truth and entries, coding changes, skill writing, interaction, and verification requirements.
-
-This file only applies to agent work in this repository; the global agent behavior constraints are loaded by the host, and when the two conflict, the global agent behavior constraints prevail. Human contribution, maintenance, and release processes follow [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), and [docs/release.md](docs/release.md); this file does not replace those process files.
+These instructions apply only to agent work in this repository. The global agent behavior constraints are loaded by the host; when the two conflict, the global agent behavior constraints prevail. Human contribution, maintenance, and release processes follow [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), and [docs/release.md](docs/release.md); those process files are separate.
 
 ## What the repository is
 

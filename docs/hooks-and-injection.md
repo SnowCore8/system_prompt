@@ -1,8 +1,6 @@
 # Hooks and injection
 
-This file describes the hook events, injection timing, deduplication, and failure semantics on both the Qoder and DSH ends.
-
-This document describes the hook implementation in `plugin/` and the same set of scripts in the Qoder package's `scripts/`; it applies to checking the injection behavior in the Qoder hook list, DSH provider, and documentation inside `plugin/`; the actual behavior is governed by the implementation in `plugin/` and the host configuration.
+The actual behavior is governed by the implementation in `plugin/` and the host configuration.
 
 ## Events and injection
 

@@ -1,6 +1,6 @@
 # Changelog
 
-This file records the observable changes of this project, organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/lang/zh-CN/spec/v2.0.0.html).
+Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
 ## [12.0.0] - 2026-12-25
 

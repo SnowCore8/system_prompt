@@ -1,7 +1,5 @@
 # Release runbook
 
-This file defines the versioning rules, release steps, packaging, observability, notification, and rollback process for this repository.
-
 A release is completed in one run of the `release` workflow: validation, building the zips, publishing the npm packages, generating the SBOM and build provenance, and creating the GitHub Release. Versions, tags, artifacts, and npm packages are governed by this file; the maintainer is SnowCore8. Actual execution is governed by `.github/workflows/release.yml`, `scripts/dist.sh`, `scripts/install-local.sh`, and the current platform configuration.
 
 ## Release principles
