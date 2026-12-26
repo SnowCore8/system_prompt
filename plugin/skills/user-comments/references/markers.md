@@ -1,30 +1,30 @@
-# 标记
+# Markers
 
-本文件规定 `TODO`、`FIXME`、`HACK`、`NOTE` 与 `WARNING` 的必填内容与检索写法，避免缺失内容或移除条件的标记成为虚假信号并长期滞留。完成后确认每个标记都写全必填项且完成后被删除。
+This file defines the required content and searchable form of `TODO`, `FIXME`, `HACK`, `NOTE`, and `WARNING`, avoiding markers missing content or removal conditions becoming false signals that linger long-term. After completion, confirm that every marker carries all required items and is deleted when done.
 
-标记让注释可被工具检索：`TODO`、`FIXME`、`HACK`、`NOTE` 与 `WARNING` 各有固定含义与必填内容，缺失内容的标记属于虚假信号。
+Markers make comments searchable by tools: `TODO`, `FIXME`, `HACK`, `NOTE`, and `WARNING` each have a fixed meaning and required content, and a marker missing content is a false signal.
 
-## 规则
+## Rules
 
-- `TODO` 表示计划内工作，必须写明原因、动作与移除触发条件。
-- `FIXME` 表示已知缺陷，必须写明原因、错误行为与移除触发条件；`HACK` 表示有意捷径，必须写明原因、捷径内容与移除触发条件。
-- `TODO`、`FIXME` 与 `HACK` 在项目有负责人机制时必须标明负责人，有工单系统时必须关联 issue：`// TODO(maria): v1 clients still call this shim; drop it after v2 ships (#512).`
-- `NOTE` 与 `WARNING` 表示上下文或隐患，必须按条件、后果、必需动作的顺序说明；未指明动作的警告无法让读者行动。
-- 所有标记必须遵循项目的拼写，全文统一为同一种写法；**裸的“以后修复”不属于标记，属于遗漏**。
-- issue 引用必须使用平台可解析的语法：`#123`、`owner/repo#123` 或完整链接。
-- 所标记的工作完成时，必须在同一次变更中删除标记；长期不动的标记是虚假信号，必须完成或清理。
-- 未就绪标记必须在交付时说明位置、原因、影响与消解条件；条件满足后必须主动消解、补齐实现并验证。
+- `TODO` means planned work and must state the reason, the action, and the removal trigger.
+- `FIXME` means a known defect and must state the reason, the wrong behavior, and the removal trigger; `HACK` means an intentional shortcut and must state the reason, the shortcut content, and the removal trigger.
+- `TODO`, `FIXME`, and `HACK` must mark the owner when the project has an owner mechanism and link the issue when a ticket system exists: `// TODO(maria): v1 clients still call this shim; drop it after v2 ships (#512).`
+- `NOTE` and `WARNING` mean context or hazard and must state condition, consequence, and required action in that order; a warning without a stated action cannot make the reader act.
+- All markers must follow the project's spelling, uniform repo-wide; **a bare "fix later" is not a marker, it is an omission**.
+- Issue references must use platform-parseable syntax: `#123`, `owner/repo#123`, or a full link.
+- When the marked work is done, the marker must be deleted in the same change; a marker untouched for a long time is a false signal and must be completed or cleaned up.
+- Not-ready markers must state location, reason, impact, and resolution condition in the delivery; once the condition is met they must be actively resolved, the implementation completed, and verified.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `// TODO(maria): v1 clients still call this shim; drop it after v2 ships (#512).` | 写明原因、动作、负责人、移除触发条件与 issue |
-| 差 | `// TODO: fix later` | 缺少原因、动作与移除触发条件；有负责人机制或工单系统时也未标注负责人与 issue |
-| 好 | `// WARNING: on timeout the partial batch is dropped; retry the batch.` | 写明条件、后果与动作 |
-| 差 | `// WARNING: be careful` | 只有警示，缺少条件、后果与动作 |
+| Good | `// TODO(maria): v1 clients still call this shim; drop it after v2 ships (#512).` | States reason, action, owner, removal trigger, and issue |
+| Bad | `// TODO: fix later` | Missing reason, action, and removal trigger; also no owner or issue when a mechanism or ticket system exists |
+| Good | `// WARNING: on timeout the partial batch is dropped; retry the batch.` | States condition, consequence, and action |
+| Bad | `// WARNING: be careful` | Only a warning, missing condition, consequence, and action |
 
-## 边界情况
+## Boundary cases
 
-- 负责人、工单号或移除触发条件无法确定时，必须向用户确认或显式标注待确认，不得编造负责人或工单号。
-- 项目标记拼写未约定时，必须沿用仓库现有拼写；无现有用法时在仓库内统一一种并记录选择。
+- When the owner, ticket number, or removal trigger cannot be determined, confirm with the user or mark it explicitly as pending confirmation; do not fabricate owners or ticket numbers.
+- When the project's marker spelling is not agreed, follow the repository's existing spelling; when there is no existing usage, unify one form within the repository and record the choice.

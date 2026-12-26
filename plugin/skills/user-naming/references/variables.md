@@ -1,31 +1,31 @@
-# 变量、参数与常量命名
+# Variable, Parameter, and Constant Naming
 
-本文件规定名称形态与长度，避免名称编码类型或实现细节、长度与作用域不匹配，以及常量缺少单位导致换算错误。完成后确认名称用名词且符合作用域长度、常量带必需单位，且不出现类型前缀与魔法值。
+This file defines name forms and length, avoiding names encoding types or implementation details, length mismatching scope, and constants missing units causing conversion errors. After completion, confirm names are nouns matching scope length, constants carry required units, and no type prefixes or magic values appear.
 
-## 命名形态
+## Name forms
 
-- 变量与参数必须使用名词（布尔值按布尔命名规则）；动词命名**不得用于**变量与参数。
-- 名称长度必须随作用域变化：局部变量默认一到两个词，公开 API 默认两到四个词；超出默认值是允许的，但必须说明偏离理由。
-- 长名称优先于含糊名称。
-- 集合必须使用复数（`users`），映射必须把键写进名称（`usersById`，不用 `userMap`）。
-- 布尔值必须使用肯定的 `is`/`has`/`can`/`should` 加形容词。
-- 常量大小写必须遵循宿主语言约定，如 Python、Java 的 UPPER_SNAKE_CASE。
-- 带量纲的常量必须在名称中带单位，如 `DEFAULT_TIMEOUT_MS`、`MAX_UPLOAD_MB`；无量纲计数如 `MAX_RETRIES` 不带伪单位。
-- **不得使用魔法值**：魔法值指含义或单位无法从名称、类型或上下文直接判断的裸字面量；应提取为具名常量或由类型承载。
+- Variables and parameters must use nouns (booleans follow the boolean naming rule); verb naming **must not be used for** variables and parameters.
+- Name length must vary with scope: local variables default to one or two words, public APIs to two to four; exceeding the default is allowed but the deviation reason must be stated.
+- Long names are preferred over vague ones.
+- Collections must use plurals (`users`), and maps must write the key into the name (`usersById`, not `userMap`).
+- Booleans must use the affirmative `is`/`has`/`can`/`should` plus an adjective.
+- Constant casing must follow the host language convention, such as UPPER_SNAKE_CASE in Python and Java.
+- Dimensional constants must carry the unit in the name, e.g. `DEFAULT_TIMEOUT_MS`, `MAX_UPLOAD_MB`; dimensionless counts like `MAX_RETRIES` carry no pseudo-unit.
+- **Do not use magic values**: a magic value is a bare literal whose meaning or unit cannot be judged directly from the name, type, or context; it should be extracted into a named constant or carried by a type.
 
-## 禁止形态
+## Forbidden forms
 
-- **不得编码类型**：禁用匈牙利命名法与 `obj`、`str`、`arr`、`list` 后缀；单位、范围或含义无法由类型表达时，后缀只承载这些（`timeout_ms`、`amount_cents`）。
-- 除循环索引和泛型参数等语言惯例可以短之外，**避免单字母与双字母名称、省略元音的写法与辅音连缀**。
+- **Do not encode types**: Hungarian notation and `obj`, `str`, `arr`, `list` suffixes are forbidden; when the unit, range, or meaning cannot be expressed by a type, the suffix carries only those (`timeout_ms`, `amount_cents`).
+- Apart from language idioms such as loop indices and generic parameters being allowed to be short, **avoid single- and two-letter names, dropped-vowel spellings, and consonant clusters**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `usersById`、`isExpired`、`DEFAULT_TIMEOUT_MS`、`amount_cents` | 名词与肯定布尔，常量带量纲单位 |
-| 差 | `fetchUsers` 作为参数、`userMap`、`strName`、`TIMEOUT` | 动词命名、未写明映射键、类型前缀、缺单位 |
-| 边界 | 循环 `for (int i = 0; i < n; i++)` | 单字母名称属于语言惯例允许的例外 |
+| Good | `usersById`, `isExpired`, `DEFAULT_TIMEOUT_MS`, `amount_cents` | Noun and affirmative boolean; constant carries its dimensional unit |
+| Bad | `fetchUsers` as a parameter, `userMap`, `strName`, `TIMEOUT` | Verb naming, map key not stated, type prefix, missing unit |
+| Boundary | Loop `for (int i = 0; i < n; i++)` | Single-letter names are the language-idiom exception |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定常量是否带量纲或某值是否属于魔法值时，先查上下文与项目配置；仍无法确认的，在交付中标注假设并请用户确认，**不得默认判定通过**。
+- When it cannot be determined whether a constant is dimensional or whether a value is a magic value, check the context and project configuration first; when still unconfirmable, mark the assumption in the delivery and ask the user to confirm; **do not default to passing**.

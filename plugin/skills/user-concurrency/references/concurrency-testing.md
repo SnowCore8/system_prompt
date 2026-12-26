@@ -1,37 +1,37 @@
-# 并发测试
+# Concurrency Testing
 
-本文件规定以竞争检测器、压力测试与模型检查暴露并发缺陷的手段及其证据边界，避免以普通测试通过误判并发正确。完成后确认检测器输出与覆盖缺口都有记录且压力测试失败可复现。
+This file defines the means of exposing concurrency defects with race detectors, stress testing, and model checking, and their evidence boundaries, avoiding misjudging concurrency correctness from an ordinary passing test. After completion, confirm that detector output and coverage gaps are recorded and that a stress-test failure is reproducible.
 
-并发缺陷具有概率性：同一交错本次通过、下次崩溃，普通测试不探索交错，无法证明并发正确；本文件规定使竞争在测试中暴露的手段及其边界。
+Concurrency defects are probabilistic: the same interleaving passes this time and crashes next time; an ordinary test does not explore interleavings and cannot prove concurrency correctness; this file defines the means of exposing races in tests and their boundaries.
 
-## 规则
+## Rules
 
-- 涉及共享状态的测试，在运行期竞态检测器可用的语言中必须启用检测器：Go 用 `go test -race`，C/C++ 用 ThreadSanitizer，Rust 在可用时用 ThreadSanitizer 等运行期检测器；Miri 仅作为受限路径的动态未定义行为检查，不能替代运行期检测器。
-- 检测器不可用或不能覆盖目标路径时，必须以压力测试、模型检查、静态工具与审查替代，并记录原因与覆盖缺口；检测器未运行时，**不得声称不存在数据竞争**。
-- 压力测试提高交错覆盖：同一操作并发运行大量迭代，采用不同线程数与随机调度；随机失败必须打印种子与输入。
-- 确定性必须靠注入而非偶然：向关键点注入延迟、栅栏与屏障，或记录并重放调度，使失败可以复现。
-- 复杂锁顺序或协议在工具与模型可用时必须以 Loom、TLA+ 等模型检查补充；结论限定于所建模型与有限状态范围；无法建模或工具不可用时必须记录覆盖缺口，并以压力测试、静态检查与审查替代。
-- 失败的并发测试属于缺陷而非噪声；生产竞态导致的不稳定测试必须按缺陷修复，**不得重试或跳过**。
+- Tests involving shared state must enable the detector in languages where a runtime race detector is available: Go uses `go test -race`, C/C++ use ThreadSanitizer, and Rust uses runtime detectors such as ThreadSanitizer when available; Miri is only a dynamic undefined-behavior check for constrained paths and cannot replace a runtime detector.
+- When the detector is unavailable or cannot cover the target paths, substitute stress testing, model checking, static tools, and review, and record the reason and coverage gap; when the detector has not run, **do not claim that no data race exists**.
+- Stress testing raises interleaving coverage: run the same operation concurrently for many iterations, with varied thread counts and random scheduling; a random failure must print the seed and inputs.
+- Determinism must come from injection, not chance: inject delays, fences, and barriers at key points, or record and replay scheduling, so failures are reproducible.
+- Complex lock orders or protocols must be supplemented with model checking such as Loom or TLA+ when the tools and models are available; conclusions are limited to the modeled scope and finite state space; when modeling is impossible or the tool is unavailable, record the coverage gap and substitute stress testing, static checks, and review.
+- A failing concurrency test is a defect, not noise; a flaky test caused by a production race must be fixed as a defect; **do not retry or skip it**.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 检测器只覆盖已执行的交错；通过不等于正确，仅是对该段执行历史的证明。
-- 检测器通过不构成充分证明；必须说明未覆盖的交错，并用压力测试与模型检查扩大覆盖。
-- 以“测试通过”作为并发正确的证明不可接受；以 sleep 稳定时序同样无效。
+- A detector only covers executed interleavings; a pass is not correctness, only a proof of that execution history.
+- A passing detector is not sufficient proof; uncovered interleavings must be stated and coverage expanded with stress testing and model checking.
+- Using "the test passed" as proof of concurrency correctness is unacceptable; stabilizing timing with sleep is equally invalid.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | CI 中运行 `go test -race` | 竞争会在运行期被检测 |
-| 差 | 并发测试仅运行普通模式 | 竞争不会被检测 |
-| 好 | 以压力测试提高交错覆盖 | 概率性竞争更易被检出 |
-| 差 | 并发路径仅运行一次 | 概率性竞争未被检出 |
-| 好 | 注入延迟使失败可以复现 | 时序可控且失败可重放 |
-| 差 | 以 sleep 稳定时序 | 时序仍不确定 |
-| 差 | 随机失败未打印种子与输入 | 无法复现失败 |
+| Good | Run `go test -race` in CI | Races are detected at runtime |
+| Bad | Concurrency tests run only in ordinary mode | Races are not detected |
+| Good | Raise interleaving coverage with stress testing | Probabilistic races are more likely to be detected |
+| Bad | Run a concurrency path only once | A probabilistic race goes undetected |
+| Good | Inject delays so the failure is reproducible | Timing is controllable and the failure is replayable |
+| Bad | Stabilize timing with sleep | Timing is still uncertain |
+| Bad | A random failure prints no seed or inputs | The failure cannot be reproduced |
 
-## 边界情况
+## Boundary cases
 
-- 检测器不可用或未覆盖目标路径时，必须记录原因与覆盖缺口并标注未验证，不得把测试通过当作并发正确。
-- 无法建立模型检查模型时，必须记录范围外状态与替代证据，不得把结论外推到未建模路径。
+- When the detector is unavailable or does not cover the target paths, record the reason and coverage gap and mark it unverified; do not treat a passing test as concurrency correctness.
+- When a model checking model cannot be built, record out-of-scope state and substitute evidence; do not extrapolate conclusions to unmodeled paths.

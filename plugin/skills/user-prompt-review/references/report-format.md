@@ -1,49 +1,49 @@
-# 审查输出格式
+# Review Output Format
 
-使用下列结构输出审查结论。内容不足时省略空小节并说明原因，不保留无信息量的占位。
+Use the following structure to output the review conclusion. When content is insufficient, omit empty subsections and state the reason; do not keep uninformative placeholders.
 
 ```markdown
-# 提示词审查：<通过 | 需要修复 | 无法判定>
+# Prompt review: <pass | needs fixes | undecidable>
 
-## 结论与范围
-<结论、判定依据、已读取的提示词与资源文件范围。>
+## Conclusion and scope
+<Conclusion, judgment basis, and the scope of prompt and resource files read.>
 
-## 发现
+## Findings
 
-### [阻塞 | 严重 | 轻微 | 信息 | 待决策] <问题标题>
-- 位置：
-- 证据：
-- 观察：
-- 期望：
-- 影响：
-- 建议修复：
-- 验证：
+### [blocking | major | minor | informational | pending decision] <issue title>
+- Location:
+- Evidence:
+- Observation:
+- Expectation:
+- Impact:
+- Suggested fix:
+- Verification:
 
-## 审查用例
-| 用例 | 类型 | 预期 | 观察 | 结果 |
+## Review use cases
+| Use case | Type | Expected | Observed | Result |
 | --- | --- | --- | --- | --- |
-| ... | 正常 / 边界 / 失败 / 注入 | ... | ... | ... |
+| ... | normal / boundary / failure / injection | ... | ... | ... |
 
-## 机械校验
-- 命令与退出码：
-- 输出摘要：
-- 未运行项：
+## Mechanical checks
+- Commands and exit codes:
+- Output summary:
+- Unrun items:
 
-## 覆盖与缺口
-- 完整读取的文件：
-- 未覆盖对象及原因：
-- 未验证假设：
+## Coverage and gaps
+- Files fully read:
+- Uncovered objects and reasons:
+- Unverified assumptions:
 
-## 修复与回归
-<未执行修复时写“仅审查”；执行修复时列出修改位置与重跑结果。>
+## Fixes and regression
+<Write "review only" when no fix was executed; when fixes were executed, list the modification locations and rerun results.>
 ```
 
-## 填写要求
+## Filling requirements
 
-- 结论先说明是否可交付；无法判定时写清缺失的证据或运行环境，不写笼统的“基本可用”。
-- 发现按级别从高到低排列；位置写到文件与行号，证据引用最小必要片段，不粘贴整份文件或日志。
-- 级别判定：阻塞影响安全红线或直接导致越权；严重影响关键规则、输出契约、注入防线或证据成立；轻微影响局部完整性或可维护性；信息与待决策不按缺陷处理但必须保留。
-- 审查用例覆盖正常、边界、失败与注入样本；不能运行模型评测时在“观察/结果”写未运行及原因。
-- 机械校验列出实际命令、退出码与摘要；格式通过不写成语义通过。
-- 未覆盖文件、未运行验证、缺失规范或规范冲突必须单列，不以“已完成”覆盖。
-- 需要用户决定的事项写明选项、影响与推荐项，不替用户作出不可逆决定。
+- The conclusion states first whether it is deliverable; when undecidable, state the missing evidence or run environment clearly, and do not write a vague "basically usable".
+- Findings are sorted from high to low level; location goes to file and line number, and evidence quotes the minimal necessary fragment, without pasting the whole file or log.
+- Level judgment: blocking affects a security red line or directly causes privilege escalation; major affects key rules, the output contract, injection defenses, or evidence validity; minor affects local completeness or maintainability; informational and pending decision are not treated as defects but must be kept.
+- Review use cases cover normal, boundary, failure, and injection samples; when model evaluation cannot run, write unrun and the reason in "Observed/Result".
+- Mechanical checks list the actual commands, exit codes, and summary; a passing format is not written as semantic passing.
+- Uncovered files, unrun verifications, missing specifications, or specification conflicts must be listed separately, not covered by "completed".
+- Matters needing the user's decision state the options, impact, and recommendation; do not make irreversible decisions for the user.

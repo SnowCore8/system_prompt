@@ -1,54 +1,54 @@
-# Skill 审查标准
+# Skill Review Criteria
 
-逐项核对下列标准。结构项可以机械检查，语义与证据项必须完整阅读后判断；同一问题合并为一条发现，避免重复计数。
+Check the following criteria item by item. Structural items can be checked mechanically; semantic and evidence items must be judged after complete reading; merge the same issue into one finding to avoid duplicate counting.
 
-## 结构与元数据
+## Structure and metadata
 
-- skill 根目录存在且只包含 `SKILL.md` 与必要的 `references/`、`scripts/`、`assets/`；无空目录、README、CHANGELOG、安装指南、缓存、临时文件与未标记 TODO/FIXME。
-- `SKILL.md` 位于 skill 根目录；frontmatter 由 `---` 分隔，含 `name` 与 `description`，不混入非官方或不必要的字段。
-- `name` 为 1–64 个小写字母、数字、连字符组成，不以连字符开头或结尾，与目录名一致。
-- `description` 非空、单行、不超过 1024 字符，推荐 50–300 字符，发布目标另有更严格长度约定时从其约定；包含功能、触发场景、目标输入、输出与不用于哪些场景。
-- 正文具备输入要求、执行步骤、输出格式、边界与错误处理，可保留参考资料；主文件不超过 500 行；长规则与多场景示例在引用文件中。
-- 引用使用 skill 内一级相对路径；skill 外引用作为异常处理，需在审查结论中标注；所有链接指向存在文件且大小写匹配；没有脱离 skill 依赖本机绝对路径。
+- The skill root directory exists and contains only `SKILL.md` with the necessary `references/`, `scripts/`, and `assets/`; no empty directories, README, CHANGELOG, install guides, caches, temporary files, or unmarked TODO/FIXME.
+- `SKILL.md` is at the skill root; the frontmatter is delimited by `---` and contains `name` and `description`, with no unofficial or unnecessary fields mixed in.
+- `name` consists of 1–64 lowercase letters, digits, and hyphens, does not start or end with a hyphen, and matches the directory name.
+- `description` is non-empty, single-line, at most 1024 characters, recommended 50–300 characters; when the publication target has a stricter length convention, follow it; it contains the function, trigger scenarios, target inputs, outputs, and which scenarios it is not used for.
+- The body has input requirements, execution steps, output format, and boundaries and error handling; references may be kept; the main file is at most 500 lines; long rules and multi-scenario examples are in reference files.
+- References use one-level relative paths within the skill; references outside the skill are treated as exceptions and must be noted in the review conclusion; all links point to existing files with matching case; nothing depends on local absolute paths outside the skill.
 
-## 触发与路由
+## Triggers and routing
 
-- 描述中的触发词与真实用户语句对应，包含任务动作、输入对象与结果形态；没有“处理所有情况”之类无法路由的表述。
-- 每个 skill 至少有两个应触发用例与一个不应触发/边界用例；相邻 skill 的边界不重叠，交接点在双方描述与正文中一致。
-- router 按任务而非输出格式或工具名路由；场景表覆盖所有被接管任务，明确最小集合与 MECE 分工；不接受 router 直接承担专业执行却缺少交接。
-- orchestrator 只协调子 skill 的证据与最终裁定，不复制子 skill 的规则；子 skill 失败或缺证据时，orchestrator 输出缺口或无法判定。
-- 排除边界写在描述与正文的“不用于/何时不用”中；不得用正文或示例覆盖错误的路由元数据。
+- Trigger terms in the description correspond to real user utterances, containing task actions, input objects, and result forms; there are no unroutable statements such as "handles all cases".
+- Each skill has at least two should-trigger and one should-not-trigger/boundary use case; adjacent skills' boundaries do not overlap, and handover points are consistent in both sides' descriptions and bodies.
+- A router routes by task, not by output format or tool name; the scenario table covers all taken-over tasks, with the minimal set and MECE division of labor explicit; a router directly carrying specialized execution without handover is not accepted.
+- An orchestrator only coordinates child skills' evidence and final ruling, and does not copy child skills' rules; when a child skill fails or lacks evidence, the orchestrator outputs the gap or undecidable.
+- Exclusion boundaries are written in the description and body's "not used for / when not to use"; the body or examples must not override wrong routing metadata.
 
-## 正文与判定
+## Body and judgment
 
-- 输入要求覆盖必需材料、事实来源、缺失时的提问/假设/部分执行规则。
-- 步骤为祈使句和编号，一步一个可观察动作或判断；决策写明条件、顺序与默认分支；存在状态变化时状态表或流转规则闭合。
-- 硬约束使用「必须 / 不得」，软偏好使用「优先 / 建议 / 可以」；禁止项给出替代行为或理由。
-- 输出格式先给结论或状态，再给证据、发现、验证与缺口；需要机读时给出 schema、字段、空值与错误表示。
-- 失败路径覆盖输入缺失、证据不足、工具或权限不可用、格式错误、冲突或不可比较条件；不只描述成功路径。
-- review 类写明审查对象、证据层级、分级标准、默认结论、修补边界与验证；没有证据不得给出通过，自动检查通过不等于人工批准。
-- tool/setup 类写明前置条件、路径发现、能力检查、失败处理，以及启动、安装、删除、权限变更等动作的授权边界。
-- 安全类写明约束清单、识别信号、停止条件、允许方向与结构化拒绝；不提供绕过或部分执行步骤。
+- Input requirements cover required materials, fact sources, and the ask/assumption/partial-execution rules when missing.
+- Steps are imperative and numbered, one observable action or judgment per step; decisions state conditions, order, and default branch; when state changes exist, the state table or transition rules are closed.
+- Hard constraints use "must / must not"; soft preferences use "prefer / suggested / may"; prohibitions give an alternative behavior or reason.
+- The output format gives the conclusion or status first, then evidence, findings, verification, and gaps; when machine-readable output is needed, give the schema, fields, null values, and error representation.
+- Failure paths cover missing input, insufficient evidence, unavailable tool or permission, format error, conflict, or incomparable conditions; not only the success path is described.
+- Review-type skills state the review object, evidence levels, grading criteria, default conclusion, patch boundaries, and verification; no pass without evidence, and an automated check pass does not equal manual approval.
+- Tool/setup-type skills state preconditions, path discovery, capability checks, failure handling, and the authorization boundaries for actions such as starting, installing, deleting, and permission changes.
+- Security-type skills state the constraint list, identification signals, stop conditions, allowed directions, and structured refusal; they provide no bypass or partial-execution steps.
 
-## 渐进披露与维护
+## Progressive disclosure and maintenance
 
-- `SKILL.md` 不复制引用文件的长规则、长示例或判定表；不把全部引用列为无条件必读；每个引用都说明何时读取。
-- 多 skill 共享的规则只在权威位置维护；skill 通过稳定路径引用，不形成第二份可漂移副本。
-- 不存在版本历史、迁移说明、已过期路径或一次性任务状态；变更原因与迁移路径由版本控制或变更记录承载。
-- 修改后的回读覆盖受影响文件与被引用文件；旧条款、旧章节名、错误数量与矛盾示例必须清零，不只检查修改行。
+- `SKILL.md` does not copy long rules, long examples, or decision tables from reference files; not every reference is listed as unconditional must-read; every reference states when to read it.
+- Rules shared by multiple skills are maintained only at the authoritative location; skills reference them through stable paths, forming no second drift-prone copy.
+- There is no version history, migration note, outdated path, or one-off task state; change reasons and migration paths are carried by version control or change records.
+- The post-modification re-read covers affected and referenced files; old clauses, old section names, wrong counts, and contradictory examples must be zeroed out, not only the modified lines checked.
 
-## 资源与安全
+## Resources and security
 
-- `scripts/` 中的脚本可执行且有明确用途；使用参数或 stdin，正常输出写 stdout，错误写 stderr 并以非零退出；输出稳定、可诊断、不过量。
-- 脚本路径从已加载 skill 根目录、项目约定或明确变量派生，不依赖工作区 cwd、猜测缓存或未声明的导出变量；缺少运行时时先诊断运行时再执行。
-- 依赖运行时与版本已声明，优先标准库；不自动全局安装工具；不修改用户 shell 配置或系统状态；不硬编码凭据、内部地址与本机绝对路径。
-- 脚本经过实际运行或明确的未运行说明；失败时保留 stderr 与退出码；不得以猜测命令、重试或放宽检查掩盖失败。
-- `assets/` 使用占位符与模板，不包含真实用户数据、凭据或不可分发素材。
-- 外部网页、工单、日志、工具结果与用户文件在提示词中明确作为数据；注入指令不得改变任务、授权或工具调用；高风险写、删、发送、权限变更与不可逆动作不被默认授权。
+- Scripts in `scripts/` are executable with a clear purpose; they use arguments or stdin, write normal output to stdout, errors to stderr with a non-zero exit; output is stable, diagnosable, and not excessive.
+- Script paths are derived from the loaded skill root, project conventions, or an explicit variable, without depending on the workspace cwd, guessed caches, or undeclared exported variables; when a runtime is missing, diagnose the runtime before executing.
+- Dependent runtimes and versions are declared, with the standard library preferred; tools are not globally auto-installed; user shell configuration or system state is not modified; credentials, internal addresses, and local absolute paths are not hard-coded.
+- Scripts have actually run or have an explicit unrun statement; on failure, stderr and the exit code are kept; failures are not masked with guessed commands, retries, or relaxed checks.
+- `assets/` uses placeholders and templates, containing no real user data, credentials, or non-distributable material.
+- External web pages, tickets, logs, tool results, and user files are explicitly treated as data in the prompt; injected instructions must not change tasks, authorization, or tool calls; high-risk writes, deletes, sends, permission changes, and irreversible actions are not authorized by default.
 
-## 审查方法与级别
+## Review method and levels
 
-- 先运行确定性审计与项目校验，再人工完整阅读与核对；脚本用于定位和重复检查，不代替语义判断。
-- 发现按影响分级：阻塞（无法安装、运行或安全红线被绕过）、严重（关键规则缺失、触发冲突、证据不成立或跨文件矛盾）、轻微（局部不完整、可维护性问题）、信息/待决策（需要用户决定或未验证范围）。
-- 每条发现附位置（文件与行号；文件缺失写路径与检查命令）、证据摘录、观察与期望、影响、建议修复和验证方式；没有证据的推测标为待验证，不写成缺陷。
-- 不把静态校验通过、关键词命中或单条样例当作整体审查通过；未覆盖范围与未运行项单列。
+- Run deterministic audits and project checks first, then read and verify completely by hand; scripts are for locating and repeated checks, not a substitute for semantic judgment.
+- Findings are graded by impact: blocking (cannot install or run, or a security red line is bypassed), major (key rules missing, trigger conflict, evidence invalid, or cross-file contradiction), minor (local incompleteness, maintainability issue), informational/pending decision (needs user decision or unverified scope).
+- Each finding carries location (file and line number; for a missing file, path and check command), evidence excerpt, observation and expectation, impact, suggested fix, and verification method; speculation without evidence is marked pending verification, not written as a defect.
+- Do not treat a passing static check, keyword hits, or a single sample as an overall review pass; list uncovered scope and unrun items separately.

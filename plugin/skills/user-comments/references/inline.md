@@ -1,35 +1,35 @@
-# 行内与块注释
+# Inline and Block Comments
 
-本文件规定行内与块注释的内容、位置与格式，避免注释复述代码、脱离对象或过度密集而误导后续读者。完成后确认每条注释只补充代码本身无法恢复的信息且位置与所指代码一致。
+This file defines the content, placement, and format of inline and block comments, avoiding comments that restate code, detach from their object, or become so dense that they mislead later readers. After completion, confirm that each comment only adds information the code itself cannot recover and that its placement matches the code it refers to.
 
-行内注释解释紧邻代码的非显而易见原因，块注释说明一个代码块的整体约束；两者都只写读者无法从代码本身恢复的信息。
+Inline comments explain the non-obvious reason next to code; block comments explain the overall constraints of a code section; both only carry information the reader cannot recover from the code itself.
 
-## 内容
+## Content
 
-- 注释必须解释原因而非复述行为；`// increment i` 这类复述优先通过重命名标识符或改进代码消除。
-- 注释必须记录不显而易见的内容：外部约束、变通做法、unsafe 不变量、意外边界与实测性能界限；跳过语言教程与熟悉内容。
-- 每条注释只承载一个想法，必须写成完整句子；描述用现在时陈述行为，指令用祈使式。
-- 需要注释解释形状的代码块优先提取为独立函数；超过一段的设计说明必须移入文档并以链接引用，不得复制进代码。
-- 注释密度由内容的意外程度而非行数决定；注释密度均匀的文件与没有注释的文件同样难读，每条注释都是维护负担。
-- 行尾注释只用于简短的行内说明；**不得使用 ASCII 艺术、横幅分隔线与对齐填充**。
+- A comment must explain the reason, not restate the behavior; a restatement like `// increment i` is preferably eliminated by renaming the identifier or improving the code.
+- A comment must record what is not obvious: external constraints, workarounds, unsafe invariants, unexpected boundaries, and measured performance limits; skip language tutorials and familiar content.
+- Each comment carries only one idea and must be written as a complete sentence; descriptions state behavior in the present tense, directives use the imperative.
+- A code block that needs a comment to explain its shape is preferably extracted into a function of its own; a design note longer than one paragraph must move into documentation and be linked, not copied into code.
+- Comment density is decided by how unexpected the content is, not by line count; a file with uniform comment density is as hard to read as one with no comments, and every comment is a maintenance burden.
+- Trailing comments are only for short inline notes; **ASCII art, banner separators, and alignment padding must not be used**.
 
-## 位置与格式
+## Placement and format
 
-- 行内注释必须放在所解释行的上方或旁边，缩进与该行相同。
-- 块注释必须放在所解释代码块之前，块与所解释代码之间空一行。
-- 注释必须符合项目所用语言的句式大小写与标点规范，行宽遵守项目的 `<line-width>` 配置（未配置时按项目 formatter 默认值；仍无法确定时采用 100 并标注假设）。
+- An inline comment must sit above or beside the line it explains, indented the same as that line.
+- A block comment must sit before the code block it explains, with one blank line between the comment and the explained code.
+- Comments must follow the sentence case and punctuation conventions of the language the project uses, and line width obeys the project's `<line-width>` configuration (when unconfigured use the project formatter default; when still undeterminable adopt 100 and mark the assumption).
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `# Retry once: the gateway resets idle connections.` | 说明代码未表达的原因 |
-| 差 | `# increment i` | 复述代码已表达的行为 |
-| 好 | `/* The vendor caps a batch at 500 items. */` | 块注释说明外部约束 |
-| 差 | 装饰边框包裹的整段描述 | 线条不承载信息，增加维护负担 |
-| 边界 | 引用上游英文错误原文，但解释用项目声明的注释语言 | 引用原文保留，说明语言仍统一 |
+| Good | `# Retry once: the gateway resets idle connections.` | Explains the reason the code does not express |
+| Bad | `# increment i` | Restates behavior the code already expresses |
+| Good | `/* The vendor caps a batch at 500 items. */` | Block comment states an external constraint |
+| Bad | A whole-paragraph description wrapped in a decorative border | Lines carry no information and add maintenance burden |
+| Boundary | Quoting an upstream English error verbatim, but the explanation uses the project's declared comment language | The quote stays verbatim; the explanation language stays uniform |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断某段注释是否仍表达当前代码的原因时，必须核对代码与提交记录并以代码为准；无法核实的标注未验证，不得保留猜测性注释。
-- 项目行宽配置不明时，必须使用项目既有 formatter 配置；无配置时标注假设并采用 100 列，并在交付说明该假设。
+- When unable to judge whether a comment still expresses the current code's reason, cross-check the code and commit history and treat the code as authoritative; mark unverifiable ones as unverified, and do not keep a speculative comment.
+- When the project line-width configuration is unknown, use the project's existing formatter configuration; when there is none, mark the assumption and adopt 100 columns, and state the assumption in the delivery.

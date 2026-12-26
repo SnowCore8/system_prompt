@@ -1,31 +1,31 @@
-# 物理导入与构建图
+# Physical Import and Build Graph
 
-本文件规定依赖图记录、别名与深层导入检查以及失败输出，避免循环或反向依赖被隐藏、深层导入绕过公开面，以及校验失败信息无法定位违反的边。完成后确认依赖图同时记录运行与开发依赖、别名不隐藏深层导入、违规边输出包含边与文件位置。
+This file defines dependency-graph recording, alias and deep-import checks, and failure output, avoiding cycles or reverse dependencies being hidden, deep imports bypassing the public surface, and validation-failure output unable to locate the violating edge. After completion, confirm the dependency graph records both runtime and development dependencies, aliases do not hide deep imports, and violating-edge output includes the edge and file location.
 
-## 依赖图
+## Dependency graph
 
-- 必须以模块与包为节点绘制物理导入与构建依赖，标记循环、反向依赖、跨层边与深层导入。
-- 运行依赖与开发依赖必须分开记录；循环与反向边的架构判定归 `user-architecture-design`，本 skill 阻断已判定的违规边。
-- 依赖声明与导入必须一致：应用与包只依赖 manifest 声明的包；开发、peer 与可选依赖按用途声明。
+- Physical import and build dependencies must be drawn with modules and packages as nodes, marking cycles, reverse dependencies, cross-layer edges, and deep imports.
+- Runtime and development dependencies must be recorded separately; the architectural judgment of cycles and reverse edges belongs to `user-architecture-design`, and this skill blocks edges already judged in violation.
+- Dependency declarations and imports must agree: applications and packages depend only on manifest-declared packages; dev, peer, and optional dependencies are declared by purpose.
 
-## 别名与深层导入
+## Aliases and deep imports
 
-- 路径别名与导入规则必须纳入同一检查；**别名不得隐藏对内部子路径的深层导入**。
-- 跨包相对路径**不得使用**；跨模块共享状态必须经显式契约传递，**不得以全局变量或共享可变文件绕过**。
+- Path aliases and import rules must be included in the same check; **aliases must not hide deep imports of internal subpaths**.
+- Cross-package relative paths **must not be used**; cross-module shared state must be passed through an explicit contract; **do not bypass it with global variables or shared mutable files**.
 
-## 检查输出
+## Check output
 
-- 校验失败信息必须指出违反的边、涉及的文件与修复方式；无法指出位置的校验不构成验证。
-- 存量违规必须以接缝逐步收紧：**新代码不得新增违规边**，存量边必须登记并限期消除。
+- Validation-failure output must point out the violating edge, the files involved, and the fix; validation that cannot point out the location does not constitute verification.
+- Pre-existing violations must be tightened gradually at the seam: **new code must not add violating edges**, and existing edges must be registered and eliminated by a deadline.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 依赖图标记 `orders -> billing` 为合法跨层边，别名只映射公开入口 | 声明与导入一致且别名不放行深层导入 |
-| 差 | 用 `@internal` 别名指向 `billing/internal/price` 且未纳入导入检查 | 路径别名隐藏深层导入 |
-| 边界 | 存量违规边登记 `legacy/orders -> billing/internal` 并限期消除 | 允许接缝收紧，但不允许新代码新增 |
+| Good | The dependency graph marks `orders -> billing` as a legal cross-layer edge, and aliases map only public entries | Declarations and imports agree, and aliases do not let deep imports through |
+| Bad | An `@internal` alias points to `billing/internal/price` and is not included in the import check | The path alias hides a deep import |
+| Boundary | Register the pre-existing violating edge `legacy/orders -> billing/internal` and eliminate it by a deadline | Seam tightening is allowed, but new code adding edges is not |
 
-## 边界情况
+## Boundary cases
 
-- 构建图或 manifest 缺失、与导入不一致时，先列出声明与导入差异并标注未验证项，**不得凭目录猜测依赖方向**。
+- When the build graph or manifest is missing or inconsistent with imports, list the declaration-vs-import differences first and mark the unverified items; **do not guess dependency direction from directories**.

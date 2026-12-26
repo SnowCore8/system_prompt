@@ -1,32 +1,32 @@
-# 调试工具纪律
+# Debugging Tool Discipline
 
-本文件规定三类工具的适用范围与清理要求，避免工具越界使用淹没关键信号或答非所问。完成后确认提交 diff 无临时日志与断点且工具使用对应明确假设。
+This file defines the applicable scope and cleanup requirements for the three tool categories, avoiding out-of-scope tool use drowning key signals or answering the wrong question. After completion, confirm the committed diff has no temporary logs or breakpoints and tool use corresponds to an explicit hypothesis.
 
-日志、调试器与 profiler 各有适用范围；超出范围将淹没信号或答非所问。
+Logs, debuggers, and profilers each have an applicable scope; exceeding it drowns signals or answers the wrong question.
 
-## 规则
+## Rules
 
-- 临时诊断日志必须用后移除，不得带入提交；日志的结构、分级与可关闭性归 `user-code-style`。
-- 调试器用于验证假设与检查状态，**不得替代推理**；不得在代码中遗留断点。
-- profiler 只回答“慢在何处、内存去向何处”，不回答正确性问题；性能剖析归 `user-performance`。
-- 并发竞态的复现与推理由 `user-concurrency` 管辖；本 skill 只提供通用的复现与二分方法。
+- Temporary diagnostic logs must be removed after use and must not enter the commit; log structure, levels, and turn-off capability belong to `user-code-style`.
+- The debugger is for verifying hypotheses and checking state; **it must not replace reasoning**; do not leave breakpoints in the code.
+- A profiler only answers "where it is slow and where memory goes", not correctness questions; performance profiling belongs to `user-performance`.
+- Reproducing and reasoning about concurrency races is governed by `user-concurrency`; this skill only provides the general reproduction and bisection methods.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 工具选择：怀疑状态错误用调试器验证假设；怀疑路径范围用日志与插桩二分；怀疑慢用 profiler。
-- 以重试或忽略掩盖缺陷不属于修复；必须记录失败并按本流程定位，重试仅用于已证实的基础设施错误。
+- Tool choice: suspect wrong state, verify the hypothesis with a debugger; suspect path scope, bisect with logs and instrumentation; suspect slowness, use a profiler.
+- Masking a defect with retry or ignoring it is not a fix; the failure must be recorded and located per this process; retry is only for confirmed infrastructure errors.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 先提出假设再以调试器验证 | 工具服务于假设验证 |
-| 差 | 以单步跟踪替代推理 | 仅观察现象，未形成根因假设 |
-| 好 | 结构化、分级、可关闭的临时日志 | 关键线索不被淹没 |
-| 差 | 噪声日志淹没关键线索 | 信号不可见且拖慢系统 |
-| 差 | 以重试或忽略掩盖缺陷 | 根因未处理，缺陷在别处复现 |
+| Good | Proposing a hypothesis first, then verifying with the debugger | The tool serves hypothesis verification |
+| Bad | Replacing reasoning with step-through tracing | Only observing the symptom, no root cause hypothesis formed |
+| Good | Structured, leveled, turn-off-able temporary logs | Key clues are not drowned |
+| Bad | Noise logs drowning key clues | The signal is invisible and the system is slowed |
+| Bad | Masking a defect with retry or ignoring it | The root cause is untreated and the defect reappears elsewhere |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定问题属于状态、路径还是性能时，必须先以最小复现缩小范围再选择工具，并标注当前假设。
-- 临时日志或断点无法移除时不得提交，必须在交付说明披露位置、原因与未提交状态。
+- When it cannot be determined whether the problem is state, path, or performance, first narrow the scope with a minimal reproduction before choosing a tool, and mark the current hypothesis.
+- When a temporary log or breakpoint cannot be removed, do not commit; disclose the location, reason, and uncommitted state in the delivery note.

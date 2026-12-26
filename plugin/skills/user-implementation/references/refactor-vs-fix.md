@@ -1,30 +1,30 @@
-# 重构与修复的判定与分离
+# Fix Versus Refactor Judgment and Separation
 
-本文件规定修复与重构的判定标准、分离提交与证明要求，避免把行为变更伪装成重构，或用拿不出失败转通过证据的改动冒称修复。完成后确认判定结论基于可观察行为，且修复与重构分属不同提交。
+This file defines the fix-versus-refactor criteria, separate commits, and proof requirements, avoiding disguising behavior changes as refactoring, or passing off a change with no fails-to-passes evidence as a fix. After completion, confirm the judgment conclusion is based on observable behavior, and fixes and refactors belong to different commits.
 
-## 判定标准
+## Criteria
 
-- 可观察行为包括 API 与返回结构、错误语义、输出、副作用与性能特征。
-- 上述任一项变化的，必须按行为变更处理，不构成重构。
-- 测试通过只是必要条件：测试未覆盖当前行为的，必须先补特征测试锁定现状。
-- 补齐特征测试后仍无法判定的，必须按行为变更处理。
-- 提交类型是判定结果，不是判定原因：必须先判定行为，再选择 `refactor` 或 `fix`/`feat`；**不得为使用 refactor 而变更行为**。
+- Observable behavior includes API and return structures, error semantics, output, side effects, and performance characteristics.
+- Any change of the above must be treated as a behavior change and does not constitute a refactor.
+- Passing tests are only a necessary condition: when tests do not cover current behavior, add characterization tests to lock the status quo first.
+- When judgment is still impossible after characterization tests are added, treat it as a behavior change.
+- The commit type is the judgment result, not the judgment reason: judge the behavior first, then choose `refactor` or `fix`/`feat`; **do not change behavior in order to use refactor**.
 
-## 分离纪律
+## Separation discipline
 
-- 判定必须先行：动手前按上述标准确定这次改动是修复还是重构，再选提交类型。
-- 修复必须可证明：修复提交附“修复前失败、修复后通过”的测试或可复现步骤；**证明不了的不得称修复**。
-- 修复与重构必须分别提交；先修后重构或先重构后修由依赖决定，**不得混在同一提交**。
-- 重构必须不改变外部行为且保持既有测试通过；既有测试因重构而必须改动的，按 `references/techniques.md` 的安全手法处理。
-- 重构与缺陷修复同时出现时，次序由依赖决定；无论先后，修复必须附证明，重构必须保持外部行为不变。
+- Judgment must come first: before acting, determine by the above criteria whether this change is a fix or a refactor, then choose the commit type.
+- A fix must be provable: the fix commit carries a fails-before, passes-after test or reproducible steps; **what cannot be proven must not be called a fix**.
+- Fixes and refactors must be committed separately; fix-then-refactor or refactor-then-fix is decided by dependency; **they must not be mixed in the same commit**.
+- A refactor must not change external behavior and must keep existing tests passing; when existing tests must change because of the refactor, handle it with the safe techniques in `references/techniques.md`.
+- When a refactor and a defect fix appear together, the order is decided by dependency; regardless of order, the fix must carry proof and the refactor must keep external behavior unchanged.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | “重命名变量”单独一个 `refactor` 提交 | 仅含等价变换，范围单一 |
-| 差 | 修复金额取整缺陷时顺带重命名与格式化 | 无法分辨哪项改动修复了缺陷 |
-| 边界 | 修复附失败转通过的测试，另开提交提取重复分支 | 证明与等价变换各自可回退 |
+| Good | "Rename variable" as a separate `refactor` commit | Only contains equivalent transformations and a single scope |
+| Bad | Renaming and formatting incidentally while fixing an amount-rounding defect | Cannot distinguish which change fixed the defect |
+| Boundary | The fix carries a fails-to-passes test, and a separate commit extracts duplicate branches | Proof and equivalent transformation are each rollbackable |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某项行为是否可观察或是否变化时，必须先补特征测试或按行为变更处理，并在交付说明标注未决依据。
-- 无法为修复构造修复前失败的测试或可复现步骤时，必须标注「未证明」与阻塞条件，不得称其为修复。
+- When it cannot be confirmed whether a behavior is observable or changed, add characterization tests first or treat it as a behavior change, and note the pending basis in the delivery note.
+- When a fails-before test or reproducible steps cannot be constructed for a fix, mark "unproven" and the blocking condition; do not call it a fix.

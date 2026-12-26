@@ -1,30 +1,30 @@
-# 常驻指令文件的效力与分工
+# Resident Instruction File Effectiveness and Division of Labor
 
-界定常驻指令文件与项目文档、skill、运行时提示词及工具契约的效力边界与拆分方式，避免规则复制、层级冲突与常驻正文膨胀。完成后确认每条规则只在唯一权威处维护且常驻正文按删除标准保留。
+This file delineates the effectiveness boundaries and splitting method between the resident instruction file and project documentation, skills, runtime prompts, and tool contracts, avoiding rule duplication, hierarchy conflicts, and resident-text bloat. After completion, confirm every rule is maintained in one authoritative location only and the resident text is kept per the deletion standard.
 
-## 效力边界
+## Effectiveness boundary
 
-- 常驻指令文件每个会话都加载，变更立即生效；因此每一行都要按“是否会阻止具体错误”的标准保留。
-- 效力顺序依全局智能体行为约束执行；指令文件不得放宽更高层，冲突时按更高层实施并记录偏离。
-- 项目文件只提供事实（构建命令、目录结构、默认风格），不提供豁免；与全局智能体行为约束冲突时以全局智能体行为约束为准并记录。
-- 同一层级的两项强制规则无法同时满足时，按全局智能体行为约束选择风险更低或更严格的一项执行并在交付记录冲突；只有选择会改变对象或造成不可逆后果时才报告用户裁决；存在可同时满足的解读时按默认自主推进执行，不得以潜在冲突为由停工。
+- The resident instruction file loads in every session and takes effect immediately; therefore every line is kept per the "does it prevent a specific error" standard.
+- The order of precedence follows the Global Agent Behavior Constraints; the instruction file must not relax a higher level, and on conflict implement per the higher level and record the deviation.
+- Project files provide only facts (build commands, directory structure, default style), not exemptions; on conflict with the Global Agent Behavior Constraints, the Global Agent Behavior Constraints prevail and it is recorded.
+- When two mandatory rules at the same level cannot be satisfied simultaneously, follow the Global Agent Behavior Constraints and choose the lower-risk or stricter one to implement, recording the conflict in the delivery; report for the user's ruling only when the choice would change the object or cause an irreversible consequence; when an interpretation satisfying both exists, proceed by default autonomously and do not stop for a potential conflict.
 
-## 分工与拆分
+## Division of labor and splitting
 
-- 与项目文档的分工：指令部分依本 skill，说明部分依 `user-documentation`。
-- 与 skill 的分工：按需加载的领域规则放 skill，指令文件只放常驻生效的入口与例外，不复制 skill 正文。
-- 与运行时提示词的分工：一次性任务提示词按本 skill「目标、受众与结构」「输出契约与结构化输出」编写；交付响应写法见 `references/output-contract.md`，指令文件以引用指向，不复制正文。
-- 与工具契约的分工：工具的命名、schema 与错误语义在 `user-mcp-engineering` 维护；指令文件只写“何时用哪个已确认的工具”。
-- 拆分顺序：先把长文档改为链接，再把仅部分任务用到的细节移入 skill，最后按删除标准压缩常驻正文。
-- 项目路径、命令与阈值写成占位符或项目配置引用；无法在多项目间共用的内容不进入常驻正文。
+- Division with project documentation: the instruction part follows this skill, and the explanatory part follows `user-documentation`.
+- Division with skills: on-demand loaded domain rules go into skills; the instruction file holds only the always-in-effect entries and exceptions, and does not copy skill text.
+- Division with runtime prompts: one-off task prompts are written per this skill's "goal, audience, and structure" and "output contract and structured output"; for delivery response writing see `references/output-contract.md`, and the instruction file points to it by reference, not copying the text.
+- Division with tool contracts: tool naming, schema, and error semantics are maintained in `user-mcp-engineering`; the instruction file only writes "when to use which confirmed tool".
+- Splitting order: first turn long documents into links, then move details used by only some tasks into skills, and finally compress the resident text per the deletion standard.
+- Project paths, commands, and thresholds are written as placeholders or project configuration references; content that cannot be shared across projects does not enter the resident text.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | AGENTS 写「测试命令：`<test-command>`；架构约定见 `docs/architecture.md`」 | 只放常驻事实并链接细节，读者可定位 |
-| 差 | 把 `user-api-data` 的错误信封规则整段复制进 AGENTS | 规则双份维护，skill 更新后必然漂移 |
+| Good | AGENTS writes "test command: `<test-command>`; for architecture conventions see `docs/architecture.md`" | Holds only resident facts and links details; the reader can locate them |
+| Bad | Copying `user-api-data`'s error-envelope rules wholesale into AGENTS | Rules maintained in duplicate inevitably drift after the skill updates |
 
-## 边界情况
+## Boundary cases
 
-- 项目事实归属不清时先查现有文档与配置，仍不确定的标注假设并按更高层效力处理，不复制规则。
+- When project-fact ownership is unclear, check the existing documentation and configuration first; when still uncertain, mark the assumption and handle per the higher level of effectiveness; do not copy rules.

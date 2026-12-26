@@ -1,35 +1,35 @@
-# 小步提交与提交拆分
+# Small-Step Commits and Commit Splitting
 
-本文件规定小步提交的拆分粒度、测试附带、提交说明与提交前自检，避免一次大提交掩盖行为变化，或无关改动与修复混在一起无法单独回退。完成后确认每条提交只对应一个意图且可独立回退。
+This file defines the split granularity, test attachment, commit notes, and pre-commit self-check of small-step commits, avoiding one large commit masking behavior changes, or unrelated changes mixing with a fix so they cannot be rolled back separately. After completion, confirm each commit corresponds to one intent and is independently rollbackable.
 
-## 拆分纪律
+## Splitting discipline
 
-- 一个逻辑单元一次提交；逻辑单元指一个意图对应的完整改动集，不含无关改动，例如一个缺陷、一次重构或一个功能点。
-- 提交说明必须能用一句话说清“为什么改”，说不出即未达到拆分粒度。
-- 逻辑单元完成并通过相关验证后必须立即提交，不等待用户要求；用户明确要求暂不提交或仓库规范禁止提交时除外。
-- 行为变更提交必须附带对应测试；重构提交保持既有测试不变并运行相关测试。
-- 开发过程中只运行与改动相关的用例；跨模块、共享配置、依赖或构建系统变更，或交付前需要确认整体状态时，才运行完整测试 `<test-command>`（未配置时按项目现有测试入口执行，无法确认时标注未运行），并在交付说明中写明所运行范围。
-- 修复与重构的判定见 `references/refactor-vs-fix.md`。
-- 任务执行中发现且影响目标的功能缺陷可以随本任务同批提交，提交说明写明缺陷、修复与验证。
-- 顺带的重构、格式化与无关问题必须记录进交付说明，不夹带进当前提交，也不因此中断当前任务。
-- 重构提交只含保持行为等价的变换，diff 中**不得出现行为变更**。
-- 重构提交中的每项变换必须能说明等价依据与反向手法或回退方式。
-- 每一步之后必须运行与改动相关的测试并保持相关套件通过；**禁止一次大规模改动之后再行修复**。
-- 每一步都必须能独立解释“结构如何变了、行为为何没变”；全量套件按全局智能体行为约束的「验证按范围」执行。
+- One logical unit per commit; a logical unit means the complete change set for one intent, excluding unrelated changes, such as one defect, one refactoring, or one feature point.
+- The commit note must state "why the change" in one sentence; if it cannot, the split granularity is not met.
+- Commit immediately after a logical unit is complete and passes relevant verification, without waiting for the user's request; except when the user explicitly requests not committing or repository rules forbid it.
+- Behavior-change commits must carry the corresponding tests; refactor commits keep existing tests unchanged and run the relevant tests.
+- During development, only run the cases relevant to the change; only run the full test `<test-command>` (when unconfigured, use the project's existing test entry; when it cannot be confirmed, mark it unrun) for cross-module, shared configuration, dependency, or build-system changes, or before delivery when the overall state must be confirmed, and state the run scope in the delivery note.
+- Fix-versus-refactor judgment is in `references/refactor-vs-fix.md`.
+- Functional defects found during task execution that affect the goal may be committed in the same batch as this task, with the defect, fix, and verification stated in the commit note.
+- Incidental refactoring, formatting, and unrelated issues must be recorded in the delivery note, not smuggled into the current commit, and must not interrupt the current task.
+- A refactor commit contains only behavior-preserving transformations; **no behavior change may appear in the diff**.
+- Every transformation in a refactor commit must be able to state its equivalence basis and inverse technique or rollback method.
+- After every step, run the tests relevant to the change and keep the relevant suite passing; **do not make one large change and fix it afterward**.
+- Every step must be able to independently explain "how the structure changed and why behavior did not"; the full suite follows the Global Agent Behavior Constraints' "verification by scope".
 
-## 提交说明与自检
+## Commit notes and self-check
 
-- 提交说明必须写改动原因与影响，不写“改了几个文件”之类的活动描述；标题格式由 `user-naming` 裁定。
-- 提交前必须检查调试残留、生成产物、机密与无关格式化；本地配置与临时文件**不得进入提交**。
-- 已推送的提交有问题时，未取得逐次明确同意的必须以新提交修复；取得同意后按用户要求执行。
+- The commit note must state the reason and impact of the change, not activity descriptions like "changed a few files"; the title format is adjudicated by `user-naming`.
+- Before committing, check debug residue, generated artifacts, secrets, and unrelated formatting; local configuration and temporary files **must not enter the commit**.
+- When a pushed commit has problems, fix it with a new commit without per-instance explicit consent; after consent, execute as the user requests.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `fix(rates): 币种缺失时返回 RATE_MISSING` 单独成提交 | 一句话说清为什么，范围可复核 |
-| 差 | 修复币种缺陷时顺带重命名三个文件 | 同一提交含多个意图，缺陷部分无法单独回退 |
-| 边界 | 同一修复同时改动行为并批量重命名内部辅助函数 | 重命名保持行为等价，须拆成修复提交与重构提交，不能因服务于同一修复意图合并 |
+| Good | `fix(rates): return RATE_MISSING when currency is missing` as a separate commit | States why in one sentence and the scope is auditable |
+| Bad | Renaming three files incidentally while fixing a currency defect | One commit carries multiple intents; the defect part cannot be rolled back separately |
+| Boundary | The same fix changes behavior and batch-renames internal helper functions | Renaming preserves behavior equivalence; it must be split into a fix commit and a refactor commit, not merged because it serves the same fix intent |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断改动包含哪些逻辑单元时，必须按最小可回退意图拆分并标注假设；仍无法判断时向用户确认。
-- 仓库提交规范与立即提交要求冲突时，优先遵守仓库规范，并在交付说明记录该冲突。
+- When it cannot be judged which logical units a change contains, split by minimal rollbackable intent and mark the assumption; when still unjudgable, confirm with the user.
+- When repository commit rules conflict with the immediate-commit requirement, follow the repository rules first and record the conflict in the delivery note.

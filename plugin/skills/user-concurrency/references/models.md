@@ -1,38 +1,38 @@
-# 异步与并发模型
+# Async and Concurrency Models
 
-本文件规定各模型的适用边界与执行流状态记录要求，避免阻塞调用进入事件循环或模型边界不清。完成后确认事件循环内无阻塞操作且每个回调的线程与可访问状态都可回答。
+This file defines the applicable boundaries of each model and the execution-flow state recording requirements, avoiding blocking calls entering an event loop or unclear model boundaries. After completion, confirm there are no blocking operations inside the event loop and that each callback's thread and accessible state are answerable.
 
-模型决定何者在何时被调度、阻塞发生于何处；模型选择错误，将使阻塞扩散到不应阻塞之处，或使共享状态失去清晰边界。
+The model decides what is scheduled when and where blocking occurs; a wrong model choice spreads blocking to places that should not block, or leaves shared state without a clear boundary.
 
-## 规则
+## Rules
 
-- 线程是抢占式调度的执行流，共享同一进程内存；适用于 CPU 密集任务与独立的阻塞任务；线程数量必须以可并行资源数量为上限，**不得无界创建**。
-- 协程与 async/await 是协作式调度，在显式等待点让出；适用于大量 I/O 密集、低时延任务。
-- 事件循环是单线程调度器，把回调与异步任务排队执行；**不得阻塞**：同步阻塞 I/O、长时间计算与持锁的慢操作均不得进入事件循环。
-- 线程池隔离阻塞任务与 CPU 任务：必须把阻塞 I/O 与长计算交给工作线程，事件循环只做调度与快速路径；池大小与任务类型匹配，并必须设定队列上限与拒绝策略。
-- 模型之间必须有明确边界：跨线程共享用锁或消息传递；同一线程内以 await 交替的协程不会产生数据竞争，但共享状态仍可能在 await 点之间被交错修改，必须以不变量与单次原子更新处理。
-- 记录每个执行流可以访问的状态：“该回调在哪个线程运行、可以访问什么”必须可回答。
+- A thread is a preemptively scheduled execution flow sharing the same process memory; suited to CPU-bound tasks and independent blocking tasks; the thread count must be capped by the number of parallelizable resources; **do not create them without bound**.
+- Coroutines and async/await are cooperatively scheduled, yielding at explicit wait points; suited to large amounts of I/O-bound, low-latency tasks.
+- The event loop is a single-threaded scheduler that queues callbacks and async tasks; **it must not be blocked**: synchronous blocking I/O, long computation, and slow operations holding locks must not enter the event loop.
+- A thread pool isolates blocking tasks from CPU tasks: blocking I/O and long computation must go to worker threads, and the event loop only does scheduling and fast paths; the pool size matches the task type, and a queue cap and rejection policy must be set.
+- There must be an explicit boundary between models: cross-thread sharing uses locks or message passing; coroutines alternating within the same thread via await produce no data races, but shared state may still be interleaved between await points and must be handled with invariants and single atomic updates.
+- Record which state each execution flow can access: "which thread does this callback run on, and what can it access" must be answerable.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 并发属于结构（任务拆成可独立推进的执行流，单核可通过交错实现），并行属于执行（多任务真正同时运行，需要多核）；单核可以实现并发，无法实现并行。
-- 引入并发的理由必须可判定：响应性、吞吐或资源利用至少一项；无此三者的，**不得引入**。
-- 收益依据目标硬件上的测量，不依据直觉；加锁、切换与内存同步均有成本。
-- 并发不解决单线程算法低效：必须先优化算法与数据结构，再考虑并发化。
+- Concurrency is structure (tasks split into execution flows that can advance independently; a single core achieves it through interleaving), parallelism is execution (multiple tasks truly running at once, requiring multiple cores); a single core can achieve concurrency but not parallelism.
+- The reason for introducing concurrency must be decidable: responsiveness, throughput, or resource utilization, at least one of the three; without them, **do not introduce concurrency**.
+- Benefits are based on measurements on the target hardware, not intuition; locking, switching, and memory synchronization all have costs.
+- Concurrency does not solve a single-threaded algorithm's inefficiency: optimize the algorithm and data structure first, then consider concurrency.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | I/O 密集采用 async/协程 | 等待点在 I/O 边界，不占用线程 |
-| 差 | 在事件循环内同步阻塞 I/O | 一个调用使全部任务停滞 |
-| 差 | 以协程执行长时间 CPU 计算 | 协作式让出点之间无法抢占 |
-| 好 | CPU 密集按核数确定线程池 | 线程不超可并行资源 |
-| 差 | 无界创建线程 | 上下文切换与内存耗尽 |
-| 差 | 未记录回调运行在哪个线程 | 共享状态无从审查 |
+| Good | I/O-bound work uses async/coroutines | Wait points are at I/O boundaries and occupy no threads |
+| Bad | Synchronous blocking I/O inside the event loop | One call stalls all tasks |
+| Bad | Running long CPU computation in coroutines | No preemption between cooperative yield points |
+| Good | CPU-bound work sizes the thread pool by core count | Threads do not exceed parallelizable resources |
+| Bad | Creating threads without bound | Context switching and memory exhaustion |
+| Bad | Not recording which thread a callback runs on | Shared state cannot be audited |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定回调运行在哪个线程或可访问哪些状态时，必须按事件循环规则标注假设并验证，不得默认视为单线程无竞争。
-- 目标硬件上没有并发收益测量时，不得仅凭直觉引入并发，必须标注待测量。
-- 语言运行时的调度模型与上述分类不一致时，必须以运行时官方文档为准并记录差异。
+- When it cannot be determined which thread a callback runs on or which state it can access, mark assumptions per the event loop rules and verify; do not default to assuming single-threaded and race-free.
+- When there is no measured concurrency benefit on the target hardware, do not introduce concurrency by intuition alone; mark it pending measurement.
+- When the language runtime's scheduling model does not match the classification above, the runtime's official documentation prevails and the difference is recorded.

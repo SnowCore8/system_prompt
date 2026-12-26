@@ -1,27 +1,27 @@
-# 模块与组件边界
+# Module and Component Boundaries
 
-本文件规定模块拆分判据、耦合类型与接口最小化，避免边界错误让一次改动牵动多个互不相关模块或模块间直接读取内部结构。完成后确认每个模块有唯一变更理由且只经公开入口交互。
+This file defines module-splitting criteria, coupling types, and interface minimization, avoiding wrong boundaries letting one change ripple through multiple unrelated modules or modules directly reading each other's internal structure. After completion, confirm that every module has a single reason to change and interacts only through public entry points.
 
-## 变更理由
+## Reasons to change
 
-- 一个模块必须只有一个变更理由；判据是同一模块总是因两个不同理由而变化时，边界划定错误，必须拆分。
-- 模块内的一切必须服务于同一理由；模块内任意两个元素不因同一理由而变，视为内聚不足。
-- 一个组件承载多个职责时，拆分优先于合并。
+- A module must have only one reason to change; the criterion is that when the same module always changes for two different reasons, the boundary is drawn wrong and must be split.
+- Everything inside a module must serve the same reason; any two elements inside a module that do not change for the same reason indicate insufficient cohesion.
+- When one component carries multiple responsibilities, splitting takes precedence over merging.
 
-## 耦合与接口
+## Coupling and interfaces
 
-- 模块之间必须仅通过最小接口交互；优先数据耦合与接口耦合，**禁止直接读取对方内部结构**。
-- 接口必须仅暴露调用方实际需要的入口；**内部类型、实体与存储细节不得越过边界**。
-- 去掉接口内任意方法，若没有仓库内调用方或已发布契约依据，该方法属于过宽，必须移除。
+- Modules must interact only through minimal interfaces; prefer data coupling and interface coupling, **and prohibit directly reading the other side's internal structure**.
+- An interface must expose only the entry points callers actually need; **internal types, entities, and storage details must not cross the boundary**.
+- If removing any method from an interface leaves no in-repository caller or published-contract basis, that method is overly broad and must be removed.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `Billing` 仅含计价与开票 | 一个变更理由，改动边界清晰 |
-| 差 | `Account` 同时含资料、订单与计费 | 三个理由互相牵动 |
-| 边界 | 模块间只传契约值对象与抽象 | 不传内部实体，迁移不波及双方 |
+| Good | `Billing` contains only pricing and invoicing | One reason to change; the change boundary is clear |
+| Bad | `Account` contains profile, orders, and billing at once | Three reasons pulling on each other |
+| Boundary | Modules pass only contract value objects and abstractions | Internal entities are not passed, so migration does not affect both sides |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某方法的调用方是否在仓库内或已发布契约中时，必须检索导入与调用点；仍无法确认时，必须按过宽接口处理并标注证据范围。
+- When it cannot be confirmed whether a method's callers are in the repository or in a published contract, search imports and call sites; when still unconfirmable, treat the interface as overly broad and mark the evidence scope.

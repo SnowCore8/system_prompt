@@ -1,34 +1,34 @@
-# 文档：教程与操作指南
+# Documentation: Tutorials and How-To Guides
 
-本文件规定四类页面的定位与写法差异，避免读者分不清页面类型、步骤无法自检，或在解释页里寻找操作步骤。完成后确认每页类型明确、步骤可独立验证，且可生成的参考内容不留手写副本。
+This file defines the positioning and writing differences among the four page types, avoiding readers confusing page types, steps not being self-checkable, or looking for operating steps in explanation pages. After completion, confirm every page's type is clear, steps can be independently verified, and generatable reference content keeps no handwritten copy.
 
-## 教程
+## Tutorials
 
-- 页面类型遵循 Diátaxis 的教程、操作指南、参考与解释四类：教程面向学习者按步骤完成一个示例，操作指南面向实践者快速到达一个目标。
-- 教程开头必须写明预期结果与前提，随后是编号步骤，结尾给出最终结果与下一步。
-- 教程每一步必须可独立验证：读者能判断自己是否做对；步骤顺序即读者执行顺序。
-- 教程只教受支持的路径；变体与替代方案必须放到指南或参考，不打断主线。
+- Page types follow Diátaxis's four types: tutorial, how-to guide, reference, and explanation; a tutorial faces the learner completing one example step by step, and a how-to guide faces the practitioner reaching a goal quickly.
+- A tutorial must state the expected result and prerequisites at the start, followed by numbered steps, ending with the final result and next steps.
+- Every tutorial step must be independently verifiable: the reader can judge whether they did it right; the step order is the reader's execution order.
+- Tutorials only teach supported paths; variants and alternatives must go into guides or reference without interrupting the main line.
 
-## 操作指南
+## How-to guides
 
-- 每篇指南只回答一个任务，必须写齐目标、前提、步骤、验证与常见失败五项。
-- 指南必须把受支持的路径放在最前并标明；其余选项列在后方并注明取舍。
-- 每个命令必须写明工作目录与变量，能复制后直接运行；**截图不得替代命令**。
+- Each guide answers only one task, and must completely state the goal, prerequisites, steps, verification, and common failures — five items.
+- The guide must put the supported path first and mark it; other options are listed later with trade-offs noted.
+- Every command must state the working directory and variables, and be directly runnable after copying; **screenshots must not replace commands**.
 
-## 参考与解释
+## Reference and explanation
 
-- 参考页必须穷尽而精确地列出选项、默认值与约束。
-- 参考页在版本化、跨平台或分受众时必须写明适用版本、平台与受众。
-- 可生成的参考页必须由源数据生成；**不手写可自动生成的参考页**。
-- 解释页回答“为什么如此运作”，承载模型与权衡；读者只需答案时不得引导到解释页。
+- Reference pages must list options, default values, and constraints exhaustively and precisely.
+- Versioned, cross-platform, or audience-split reference pages must state the applicable version, platform, and audience.
+- Generatable reference pages must be generated from source data; **do not handwrite generatable reference pages**.
+- Explanation pages answer "why it works this way" and carry the model and trade-offs; when the reader only needs an answer, do not lead them to an explanation page.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 教程开头：“完成后 `<workspace>/demo` 下出现 `out.json`；前提是 Node.js 22 与只读令牌”，每步附检查命令 | 读者能逐步自检并知道何时完成 |
-| 差 | 教程开头罗列三种备选架构，主线步骤穿插“也可以用 Y” | 变体打断主线，学习者不知该跟随哪条路径 |
-| 边界 | 参考页由 `schema.json` 生成参数表，页面顶部只写生成命令 | 可生成内容不手写，避免与源数据漂移 |
+| Good | The tutorial opens: "after completion, `out.json` appears under `<workspace>/demo`; prerequisites are Node.js 22 and a read-only token", each step with a check command | Readers can self-check step by step and know when it is done |
+| Bad | The tutorial opens by listing three alternative architectures, with "you could also use Y" interspersed in the main steps | Variants interrupt the main line and the learner does not know which path to follow |
+| Boundary | The reference page generates its parameter table from `schema.json`; the page top only states the generation command | Generatable content is not handwritten, avoiding drift from source data |
 
-## 边界情况
+## Boundary cases
 
-- 页面所属 Diátaxis 类型或读者任务不明确时，必须先向用户确认或标注假设，不得把教程写成参考清单。
-- 项目支持版本、平台或生成源无法确认时，必须标注「未验证」并写明需补充的信息，不得自行编造版本号。
+- When the page's Diátaxis type or the reader task is unclear, confirm with the user or mark the assumption first; do not write a tutorial as a reference list.
+- When supported versions, platforms, or generation sources cannot be confirmed, mark "unverified" and state the information to be supplemented; do not fabricate version numbers.

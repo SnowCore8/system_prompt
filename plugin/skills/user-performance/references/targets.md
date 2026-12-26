@@ -1,29 +1,29 @@
-# 性能目标与预算
+# Performance Targets and Budgets
 
-本文件规定目标阈值与口径，避免无停止条件的优化、口径不可比的指标，以及暂定假设被冒充为项目承诺。完成后确认优化开始前存在带阈值与口径的目标或已标注假设的暂定目标，且达成情况有书面证据。
+This file defines target thresholds and definitions, avoiding optimization without a stopping condition, incomparable metric definitions, and provisional assumptions passed off as project commitments. After completion, confirm a target with thresholds and definitions, or a provisional target with the assumption marked, exists before optimization starts, and achievement has written evidence.
 
-## 目标与预算
+## Targets and budgets
 
-- 必须先定目标或暂定目标再优化：阈值与口径（如 p95 延迟 ≤ 100ms、每秒 ≥ 1000 请求）来自项目承诺或 SLO；无目标的先建基准并提出标注假设的暂定目标。
-- 目标与预算必须写明口径：明确 p50/p95/p99、平均值或峰值、稳态或突发；同一指标的不同口径不可比；内存预算写明峰值常驻或总分配。
-- 预算约束资源，不束缚正确性：正确性问题的修复优先于性能。
-- 默认优化对象限于未达标的路径；已达标路径的例外仅限用户明确要求。
+- A target or provisional target must be set before optimizing: thresholds and definitions (such as p95 latency ≤ 100ms, ≥ 1000 requests per second) come from project commitments or SLOs; when there is no target, establish a benchmark first and propose a provisional target with the assumption marked.
+- Targets and budgets must state their definitions: specify p50/p95/p99, average or peak, steady state or burst; different definitions of the same metric are not comparable; memory budgets state peak resident or total allocation.
+- Budgets constrain resources, not correctness: fixing correctness problems takes precedence over performance.
+- By default, optimization targets are limited to paths missing the target; exceptions for qualifying paths only when the user explicitly requests them.
 
-## 判定与边界
+## Judgment and boundaries
 
-- 暂定目标必须标注假设，不构成项目承诺。
-- 仅当目标会改变范围、预算或验收标准且无法从上下文推定时，才请求确认。
-- 「更快」「不应过慢」不构成目标；无法测量的阈值不构成预算。
-- 例外实施必须保留基准、预期收益说明与回退方式。
+- Provisional targets must have the assumption marked and do not constitute project commitments.
+- Request confirmation only when the target would change scope, budget, or acceptance criteria and cannot be inferred from context.
+- "Faster" and "should not be too slow" do not constitute targets; an unmeasurable threshold does not constitute a budget.
+- Exception implementations must keep the benchmark, an expected-benefit statement, and the rollback method.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 写明「p95 登录延迟 ≤ 200ms」后再优化；内存预算写为「峰值常驻 ≤ 512MB」 | 有停止条件且可测 |
-| 差 | 以「让登录更快一点」为起点改代码；仅写「内存不应过高」 | 无法判定何时停止或是否达标 |
-| 边界 | 无项目 SLO 时先建基准并提出「p95 ≤ 250ms（暂定假设）」 | 标注假设的暂定目标，不得冒充承诺 |
+| Good | Optimize only after stating "p95 login latency ≤ 200ms"; the memory budget is stated as "peak resident ≤ 512MB" | There is a stopping condition and it is measurable |
+| Bad | Starting code changes with "make login a bit faster"; writing only "memory should not be too high" | It cannot be judged when to stop or whether the target is met |
+| Boundary | With no project SLO, establish a benchmark first and propose "p95 ≤ 250ms (provisional assumption)" | A provisional target with the assumption marked; do not pass it off as a commitment |
 
-## 边界情况
+## Boundary cases
 
-- 项目承诺、SLO 或预算无法从上下文确认时，先提出标注假设的暂定目标或向用户确认，**不得默认按最宽松解释执行**。
+- When project commitments, SLOs, or budgets cannot be confirmed from context, propose a provisional target with the assumption marked first or confirm with the user; **do not default to executing under the loosest interpretation**.

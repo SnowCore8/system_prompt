@@ -1,10 +1,9 @@
-本仓库采用双许可证，按文件类型划分：
+This repository uses a dual license, divided by file type:
 
-- 文档与规范正文：CC BY 4.0，全文见 LICENSE-CC-BY-4.0.txt。
-  适用真源与发布包内的 `rules/`、`skills/` 下的 Markdown 文档、`docs/`、`commands/`、`locale/`、`icon.svg`、`plugins/qoder/assets/`、`assets/`、`README.md`、
-  `THIRD-PARTY-NOTICES.md` 与各插件说明类 Markdown。
-- 代码、脚本与配置：MIT，全文见 LICENSE-MIT.txt。
-  适用真源与发布包内的 `scripts/`、`shared/scripts/`、`skills/**/scripts/`、`plugins/*/hooks/`、`plugins/*/src/` 与各包清单及配置。
+- Documentation and normative text: CC BY 4.0, full text in LICENSE-CC-BY-4.0.txt.
+  Applies to the Markdown documents under `rules/` and `skills/`, plus `docs/`, `commands/`, `locale/`, `icon.svg`, `plugins/qoder/assets/`, `assets/`, `README.md`, `THIRD-PARTY-NOTICES.md`, and the descriptive Markdown of each plugin, in both the source of truth and the release packages.
+- Code, scripts, and configuration: MIT, full text in LICENSE-MIT.txt.
+  Applies to `scripts/`, `shared/scripts/`, `skills/**/scripts/`, `plugins/*/hooks/`, `plugins/*/src/`, and all package manifests and configuration, in both the source of truth and the release packages.
 
 
 Copyright (c) 2026 SnowCore8

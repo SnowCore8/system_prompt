@@ -1,7 +1,7 @@
 /**
- * 时间格式化：与 DSH `time-context` 同构的三行读数、秒精度时间戳与耗时。
+ * Time formatting: the three-line reading isomorphic to DSH `time-context`, a second-precision timestamp, and elapsed time.
  *
- * 时区依次取 TZ（经 Intl 校验）、Intl 系统时区、/etc/timezone，最后用 UTC 整点偏移兜底。
+ * The time zone is taken in order from TZ (validated via Intl), the Intl system time zone, /etc/timezone, and finally a whole-hour UTC offset as fallback.
  */
 
 import { readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ export function currentTime() {
 }
 
 /**
- * 解析当前请求应使用的时区名。
+ * Parse the time zone name to use for the current request.
  *
  * @param {Date} now
  * @returns {string}
@@ -25,11 +25,11 @@ export function timezoneName(now) {
         timeZone: tz,
         timeZoneName: 'longOffset',
       });
-      // 无效时区会在此抛异常
+      // An invalid time zone throws here
       formatter.format(now);
       return tz;
     } catch {
-      // 无效时区，继续尝试其他方式
+      // Invalid time zone; keep trying other sources
     }
   }
 
@@ -39,7 +39,7 @@ export function timezoneName(now) {
       return resolved;
     }
   } catch {
-    // 忽略
+    // Ignore
   }
 
   try {
@@ -48,7 +48,7 @@ export function timezoneName(now) {
       return etcTimezone;
     }
   } catch {
-    // 忽略
+    // Ignore
   }
 
   const offset = -now.getTimezoneOffset();
@@ -61,7 +61,7 @@ export function timezoneName(now) {
 }
 
 /**
- * 把毫秒耗时格式化为 `1d 2h 3m 4s` 形式。
+ * Format a millisecond elapsed time as `1d 2h 3m 4s`.
  *
  * @param {number} elapsedMs
  * @returns {string}
@@ -88,7 +88,7 @@ export function formatDuration(elapsedMs) {
 }
 
 /**
- * 创建指定时区的时间戳格式器；时区不可用时退回进程时区。
+ * Create a timestamp formatter for the given time zone; fall back to the process time zone when the zone is unavailable.
  *
  * @param {string} zone
  * @returns {Intl.DateTimeFormat}
@@ -112,7 +112,7 @@ function timestampFormatter(zone) {
 }
 
 /**
- * 用给定格式器渲染秒精度时间戳，形如 `2026-12-01T10:20:30+08:00[Asia/Shanghai]`。
+ * Render a second-precision timestamp with the given formatter, shaped like `2026-12-01T10:20:30+08:00[Asia/Shanghai]`.
  *
  * @param {Date} now
  * @param {Intl.DateTimeFormat} formatter
@@ -128,7 +128,7 @@ function formatTimestampWith(now, formatter, zone) {
 }
 
 /**
- * 生成带数值偏移与 IANA 时区的秒精度时间戳。
+ * Generate a second-precision timestamp with a numeric offset and IANA time zone.
  *
  * @param {Date} now
  * @returns {string}
@@ -140,7 +140,7 @@ export function formatTimestamp(now) {
 }
 
 /**
- * 浏览器时区策略行；措辞与 DSH `time-context` 一致。
+ * Browser time zone policy line; wording matches DSH `time-context`.
  *
  * @param {{ kind: 'resolved', timeZone: string } | { kind: 'mixed', timeZones: string[] } | { kind: 'missing' }} context
  * @returns {string}
@@ -165,9 +165,9 @@ export function renderBrowserTimeZone(context) {
 }
 
 /**
- * 生成与 DSH `time-context` 同构的三行读数。
+ * Generate the three-line reading isomorphic to DSH `time-context`.
  *
- * 第一行带 turn 与 step；耗时基线在 step 1 取上一条模型可见消息，其余 step 取上一次读数。
+ * The first line carries turn and step; the elapsed baseline takes the preceding model-visible message at step 1, and the previous reading at other steps.
  *
  * @param {{ now: Date, turn: number, step: number, previous: number | null }} options
  * @returns {string}

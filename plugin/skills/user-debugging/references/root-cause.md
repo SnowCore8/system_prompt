@@ -1,35 +1,35 @@
-# 根因分析
+# Root Cause Analysis
 
-本文件规定根因分析方法和同类路径修复要求，避免只修症状或在输入特例上打补丁让缺陷在另一条件下重现。完成后确认修复说明区分根因与触发条件并列出已修复的同类路径。
+This file defines the root cause analysis method and the same-class path fix requirement, avoiding fixing only symptoms or patching input special cases so the defect reappears under another condition. After completion, confirm the fix note distinguishes the root cause from the trigger condition and lists the same-class paths fixed.
 
-根因指导致缺陷的代码缺陷，触发条件指使缺陷显现的输入；只修症状，缺陷将在另一条件下重现。
+The root cause is the code defect that causes the defect; the trigger condition is the input that makes the defect manifest; fixing only the symptom lets the defect reappear under another condition.
 
-## 规则
+## Rules
 
-- 必须以“五个为什么”自现象追问至根因：每次回答后继续追问，直至落到代码缺陷或数据缺陷；停留于某一输入特例的属于触发条件。
-- 必须区分根因与触发条件：除零的根因是缺少保护，触发条件是缺失汇率；修复必须补保护，不得仅对缺失汇率作特判。
-- 同一问题的第二个补丁再次失败时，必须停止打补丁并回到定位步骤；结构性根因的重构成本低于叠加补丁。
-- 同一根因的其它触发路径必须一并修复：只修当前入口而留下同类路径，属于按触发点打补丁。
-- 仅修症状的，必须说明根因不可修复或暂不具备修复条件的理由，并记录为遗留跟踪项；任务范围内可逆的缓解直接实施并在交付披露，命中全局关键决策点时按全局授权规则取得同意。
+- Use "five whys" to press from the symptom to the root cause: after each answer, keep asking until landing on a code defect or data defect; stopping at some input special case is a trigger condition.
+- The root cause and the trigger condition must be distinguished: the root cause of a division by zero is missing protection, and the trigger condition is a missing exchange rate; the fix must add the protection, not merely special-case the missing rate.
+- When a second patch for the same problem fails again, stop patching and return to the location steps; the refactoring cost of a structural root cause is lower than stacking patches.
+- Other trigger paths of the same root cause must be fixed together: fixing only the current entry and leaving same-class paths is patching by trigger point.
+- For symptom-only fixes, the reason that the root cause cannot be fixed or fixing conditions are not yet available must be stated and recorded as a tracked item; a reversible mitigation within the task scope is implemented directly and disclosed in the delivery; when hitting a global critical decision point, obtain consent per the global authorization rules.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 超出授权、成本属于申请授权或排期的依据，不构成自动放行；**默认不因兼容性放弃修复**，兼容旧版仅在用户明确要求时作为约束。
-- 未记录的仅修症状视为未完成。
-- 同一根因比较多个修复方案时，每个方案必须针对不同根因假设或不同实现路径，不得把连续叠补丁当作不同方案。
+- Beyond authorization, cost is the basis for requesting authorization or scheduling, not automatic release; **by default do not abandon the fix for compatibility** — backward compatibility is a constraint only when the user explicitly requires it.
+- An unrecorded symptom-only fix counts as incomplete.
+- When comparing multiple fix options for the same root cause, each option must target a different root cause hypothesis or implementation path; do not treat consecutively stacked patches as different options.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 修复除零保护并补回归测试 | 根因是缺少保护 |
-| 差 | 仅对缺失汇率作特判 | 同一缺陷在另一币种重现 |
-| 好 | 第二个补丁失败即回到根因定位 | 避免掩盖根因 |
-| 差 | 持续叠加补丁 | 成本上升且根因仍在 |
-| 好 | 仅修症状时记录理由并跟踪 | 遗留项可追踪 |
-| 差 | 吞掉异常并当作已修复 | 缺陷被隐藏，在别处复现 |
+| Good | Fix the division-by-zero protection and add a regression test | The root cause is missing protection |
+| Bad | Only special-case the missing rate | The same defect reappears with another currency |
+| Good | Returning to root cause location as soon as the second patch fails | Avoids masking the root cause |
+| Bad | Continuously stacking patches | Cost rises and the root cause remains |
+| Good | Recording the reason and tracking when fixing only the symptom | The tracked item stays traceable |
+| Bad | Swallowing the exception and treating it as fixed | The defect is hidden and reappears elsewhere |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断某条路径是否与根因同源时，必须先列出触发路径并逐条验证，标注假设，不得漏查同类路径。
-- 根因不可修复或暂不具备条件时，必须记录理由与遗留跟踪项，不得吞掉异常冒充已修复。
+- When it cannot be judged whether a path shares the root cause, first list the trigger paths and verify them one by one, marking assumptions; do not miss same-class paths.
+- When the root cause cannot be fixed or conditions are not yet available, record the reason and the tracked item; do not swallow the exception and pass it off as fixed.

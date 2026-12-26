@@ -1,28 +1,28 @@
-# 错误语义
+# Error Semantics
 
-本文件规定结构化错误、失败路径与日志脱敏，避免调用方无法按类别处理失败、凭猜测默认值做决定，或错误信息泄漏内部细节。完成后确认每个失败返回稳定错误代码与调用方可执行信息，且诊断细节只留在日志。
+This file defines structured errors, failure paths, and log redaction, avoiding callers unable to handle failures by category, deciding on guessed defaults, or error messages leaking internal details. After completion, confirm every failure returns a stable error code and caller-actionable information, and diagnostic details stay only in logs.
 
-## 结构化错误
+## Structured errors
 
-- **失败必须返回结构化错误**：稳定错误代码、面向调用方的一句话信息与可选的结构化数据。
-- 错误代码必须按类别分组（参数、状态、权限、不可用），**不得按内部异常类型暴露**。
-- 部分完成必须报告哪些完成、哪些未完成，**不得返回成功结果掩盖失败**；伪造成功使调用方无法正确处理。
+- **Failure must return a structured error**: a stable error code, a one-sentence caller-facing message, and optional structured data.
+- Error codes must be grouped by category (parameter, state, permission, unavailable); **do not expose internal exception types**.
+- Partial completion must report what completed and what did not; **do not return a success result masking failure**; faking success leaves the caller unable to handle it correctly.
 
-## 失败路径与日志
+## Failure paths and logs
 
-- 信息不足时必须返回缺失字段，**不得猜默认值**；猜测默认值会让调用方基于错误数据决策。
-- 权限不足时必须说明需要什么权限，**不得静默返回空结果**。
-- 错误信息写给调用方，不得含堆栈、内部路径、主机名或凭据；诊断细节写服务器日志并带关联标识；泄露内部细节会增加攻击面。
-- 工具必须按实际依赖写明失败路径：参数错、状态不对，以及确有外部依赖或超时约束时，依赖不可用与超时分别返回什么。
-- 日志不得落请求中的机密与个人信息；审计需要时只记录脱敏摘要。
+- When information is insufficient, the missing field must be returned; **do not guess defaults**; guessing defaults makes the caller decide on wrong data.
+- When permission is insufficient, state what permission is needed; **do not silently return an empty result**.
+- Error messages are written for the caller and must not contain stack traces, internal paths, hostnames, or credentials; diagnostic details go to server logs with a correlation identifier; leaking internal details expands the attack surface.
+- Tools must state failure paths per their actual dependencies: wrong parameter, wrong state, and — when there genuinely is an external dependency or timeout constraint — what dependency-unavailable and timeout return respectively.
+- Logs must not record secrets and personal information from requests; when auditing requires it, record only a redacted summary.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `{"error":{"code":"PARAM_MISSING","message":"缺少字段 repo","details":{"field":"repo"}}}` | 代码可分、信息可读、缺失字段明确 |
-| 差 | `{"error":"TypeError: Cannot read properties of undefined at /srv/app/index.js:88"}` | 暴露内部异常与路径，调用方无法按类别处理 |
-| 边界 | 批量删除 15 条，12 条成功、3 条无权限，返回 `PARTIAL_FAILURE` 并逐项列出 | 部分完成如实报告，不伪造整体成功 |
+| Good | `{"error":{"code":"PARAM_MISSING","message":"Missing field repo","details":{"field":"repo"}}}` | The code is categorizable, the message readable, and the missing field explicit |
+| Bad | `{"error":"TypeError: Cannot read properties of undefined at /srv/app/index.js:88"}` | Exposes internal exception and path; the caller cannot handle it by category |
+| Boundary | Batch-deleting 15 items, 12 succeed and 3 lack permission; return `PARTIAL_FAILURE` and list item by item | Partial completion reported truthfully, without faking overall success |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定某失败属于参数错、状态还是权限类别时，必须先核对输入与服务器状态并标注假设，不得归入“不可用”兜底。
-- 无法确认错误详情是否含敏感信息时，必须按含敏感信息处理并脱敏，**不得将原始异常直接返回调用方**。
+- When it cannot be determined whether a failure is a parameter, state, or permission category, check the input and server state first and mark the assumption; do not dump it into an "unavailable" fallback.
+- When it cannot be confirmed whether error details contain sensitive information, treat them as containing sensitive information and redact; **do not return the raw exception to the caller**.

@@ -1,39 +1,39 @@
-# 全局智能体行为约束（Qoder 插件）
+# Global Agent Behavior Constraints (Qoder Plugin)
 
-为 Qoder 会话提供一份常驻行为约束、17 个 skill、`constraints-check` 审查命令与 hooks 提醒。插件不连接外部服务，不保存凭据，不包含 MCP 服务器或可执行的服务端组件。
+Provides Qoder sessions with a standing set of behavior constraints, 17 skills, the `constraints-check` review command, and hook reminders. The plugin does not connect to external services, does not store credentials, and contains no MCP server or executable server component.
 
-## 前置条件
+## Prerequisites
 
-- 使用支持插件组件与 hooks 的 Qoder IDE 或 Qoder CLI。
-- hooks 通过 `node` 运行包内脚本，宿主环境需提供可执行的 `node`。
-- 无需外部账号、API key、网络访问或额外运行时依赖。
+- Use a Qoder IDE or Qoder CLI that supports plugin components and hooks.
+- Hooks run the packaged scripts through `node`; the host environment must provide an executable `node`.
+- No external account, API key, network access, or extra runtime dependency is needed.
 
-## 安装与卸载
+## Install and uninstall
 
-- 安装：`qoderclicn plugins install <zip URL> --scope user`；国际版使用 `qodercli plugins install <zip URL> --scope user`，也可传入本地目录路径。
-- 卸载：`qoderclicn plugins uninstall global-agent-behavior-constraints --scope user`；国际版将命令中的 `qoderclicn` 换成 `qodercli`。
+- Install: `qoderclicn plugins install <zip URL> --scope user`; the international edition uses `qodercli plugins install <zip URL> --scope user`, and a local directory path can also be passed.
+- Uninstall: `qoderclicn plugins uninstall global-agent-behavior-constraints --scope user`; for the international edition, replace `qoderclicn` with `qodercli` in the command.
 
-## 首次启用
+## First-time enablement
 
-1. 安装并启用插件，确认组件列表中包含 `rules/`、17 个 skill、`constraints-check` 命令与 hooks。
-2. 在 Qoder IDE 新会话中确认规则已加载；在 Qoder CLI 新会话中确认 `SessionStart` 已注入约束全文。
-3. 运行一次 `/constraints-check` 或提一个普通编码请求，确认 skill 可按 `description` 触发且命令只审查不执行。
+1. Install and enable the plugin, and confirm the component list contains `rules/`, the 17 skills, the `constraints-check` command, and the hooks.
+2. In a new Qoder IDE session confirm the rules are loaded; in a new Qoder CLI session confirm the `SessionStart` hook injected the full constraints.
+3. Run `/constraints-check` once or make an ordinary coding request, and confirm skills trigger by `description` and the command only reviews, never executes.
 
-## 组件
+## Components
 
-- 规则：`rules/global-agent-behavior-constraints.md` 规定保密、授权、不可逆、诚实与意图红线，以及表达规则、编码总则与 skill 索引。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` hook 注入同一正文，二者不重复注入。
-- skills：`skills/` 提供 17 个 skill，按各自 `description` 自动或通过 `/skill-name` 加载；每个 skill 以 `SKILL.md` 为入口，详细规则与资源在 `references/`、`scripts/`、`assets/`。
-- 命令：`constraints-check` 审查当前请求、方案或待执行命令，输出结论、命中规则、证据缺口与合规补救方式，不执行被审查对象。
-- hooks：`SessionStart` 注入约束全文；`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 注入完成纪律提醒；`UserPromptSubmit` 与 `PreToolUse` 另注入时间读数；`SessionEnd` 清理时间状态。提醒与时间注入相互独立。
+- Rules: `rules/global-agent-behavior-constraints.md` specifies the confidentiality, authorization, irreversibility, honesty, and intent red lines, plus expression rules, general coding constraints, and the skill index. Qoder IDE loads it through the plugin rules component; Qoder CLI injects the same body through the `SessionStart` hook, and the two do not inject twice.
+- Skills: `skills/` provides the 17 skills, loaded automatically by their `description` or through `/skill-name`; each skill takes `SKILL.md` as its entry, with detailed rules and resources in `references/`, `scripts/`, and `assets/`.
+- Command: `constraints-check` reviews the current request, plan, or command pending execution and outputs the conclusion, the rules hit, evidence gaps, and compliant remediation; it never executes the object under review.
+- Hooks: `SessionStart` injects the full constraints; `UserPromptSubmit`, `PreToolUse`, and `SubagentStart` inject the completion discipline reminder; `UserPromptSubmit` and `PreToolUse` also inject the time reading; `SessionEnd` cleans up time state. Reminder and time injection are independent of each other.
 
-## 配置与限制
+## Configuration and limitations
 
-- 时间读数默认同一会话至少间隔 10 分钟，可用 `SE_TIME_REFRESH_MS` 调整，设为 `0` 时每个合格步骤都注入。
-- 包内 rules 文件读取失败或无 `QODER_PLUGIN_ROOT` 时，hook 退回固定提醒；任何 hook 异常静默退出，不阻断会话。
-- hook 注入的是会话上下文，优先级低于系统提示词；需要系统提示词级规则时，使用项目或用户级 `.qoder/rules/` 加载同一规则。
-- 插件没有设置页；启用或停用插件会同时启用或停用其 rules、skills、命令与 hooks。停用后新会话不再注入，已有会话中的上下文不会自动撤回。
-- 卸载插件不会影响 Qoder 本身或外部系统；本插件不签发 OAuth 授权，也不存在需要远端吊销的凭据。
+- Time readings are at least 10 minutes apart within the same session by default; adjust with `SE_TIME_REFRESH_MS`; when set to `0`, every qualifying step gets an injection.
+- When the packaged rules file cannot be read or `QODER_PLUGIN_ROOT` is missing, the hook falls back to the fixed reminder; any hook exception exits silently and does not block the session.
+- What the hooks inject is session context, with lower precedence than the system prompt; when system-prompt-level rules are needed, load the same rules through project- or user-level `.qoder/rules/`.
+- The plugin has no settings page; enabling or disabling the plugin also enables or disables its rules, skills, command, and hooks. After disabling, new sessions are no longer injected, and context already in existing sessions is not withdrawn automatically.
+- Uninstalling the plugin does not affect Qoder itself or external systems; this plugin issues no OAuth authorization, and there are no credentials requiring remote revocation.
 
-## 安装后确认
+## Post-install confirmation
 
-确认 Qoder IDE 加载 Rules 组件、Qoder CLI 由 `SessionStart` hook 注入约束全文；若重复注入或未注入，检查宿主标记、rules 组件配置与 `QODER_PLUGIN_ROOT`。若 skill 未触发，先核对 `description` 中的任务关键词与排除边界。
+Confirm that Qoder IDE loads the Rules component and that Qoder CLI injects the full constraints through the `SessionStart` hook; for duplicate or missing injection, check the host markers, the rules component configuration, and `QODER_PLUGIN_ROOT`. If a skill does not trigger, first check the task keywords and exclusion boundaries in its `description`.

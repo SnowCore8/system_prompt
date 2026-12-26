@@ -1,32 +1,32 @@
-# 优化纪律
+# Optimization Discipline
 
-本文件规定优化变更的可归因性、可复现性与可回退性，避免一次变更混入多个因素导致收益无法归因，以及未重测即宣称收益或无效改动被保留。完成后确认每次优化只对应一个可说明的变量、附重测结果，并在无法证明更优时已回退。
+This file defines the attributability, reproducibility, and rollbackability of optimization changes, avoiding one change mixing multiple factors so the benefit cannot be attributed, and claiming benefit without re-measuring or keeping an ineffective change. After completion, confirm every optimization corresponds to one explainable variable, carries re-measurement results, and was rolled back when it could not be proven better.
 
-## 纪律
+## Discipline
 
-- 一次仅变更一处：每次变更只变动一个因素，改完立即用同一套基准重测。
-- 一处依赖另一处方能生效的，作为一组落地，记录依赖关系并保持可归因、可回退；其余同时变更多处的，收益无法归因。
-- 变更后必须用同一套基准重测并记录；**未重测即声称有收益属于编造**。
-- 必须保存优化前基线结果，优化后与基线对比。
-- 保留门限以旧实现为基线：目标指标稳定更优即可保留，微弱收益不构成回退理由。
-- 无法证明更优的改动必须回退；边界场景按正确性、复杂度与可维护性论证保留并记录不可测原因与替代证据。
-- 保留的优化必须记录收益幅度、测量证据与代价评估；任一其他维度显著恶化的不保留。
-- 优化必须以证据归因：改动必须对应剖析结果中的热点，边界场景可用代码路径、复杂度或确定性推理替代；没有证据支撑的改写**不得称为优化，也不得宣称收益**；行为未变的按重构处理，行为变化的按行为变更处理。
+- Change one thing at a time: each change varies one factor, and re-measure immediately with the same benchmark set after the change.
+- When one place only takes effect together with another, land them as a group, record the dependency, and keep attribution and rollback possible; changing several places at once makes the benefit unattributable.
+- After a change, re-measure with the same benchmark set and record it; **claiming benefit without re-measuring is fabrication**.
+- The pre-optimization baseline results must be kept, and the optimized result compared against the baseline.
+- The retention threshold uses the old implementation as the baseline: keep it when the target metric is stably better; a marginal benefit is not a reason to roll back.
+- A change that cannot be proven better must be rolled back; boundary scenarios argue retention by correctness, complexity, and maintainability, recording the unmeasurable reason and substitute evidence.
+- A retained optimization must record the benefit magnitude, measurement evidence, and cost assessment; do not retain one where any other dimension significantly worsens.
+- Optimization must have evidence attribution: the change must correspond to a hotspot in the profiling results; boundary scenarios may substitute code paths, complexity, or deterministic reasoning; a rewrite without supporting evidence **must not be called an optimization, and no benefit may be claimed**; unchanged behavior is treated as a refactor, and changed behavior as a behavior change.
 
-## 判定与边界
+## Judgment and boundaries
 
-- 一次变更仅涉及一个逻辑点且其余内容不变，判为合规。
-- 前后数字均留档，供审查与回退。
-- 回退必须通过新增 `revert` 提交完成，说明被回退的提交与原因；回退后重跑基准，确认数字回到原基线。
+- A change involving only one logical point with everything else unchanged is judged compliant.
+- Keep both the before and after numbers on file for review and rollback.
+- Rollback must be done with a new `revert` commit stating the reverted commit and the reason; after rollback, rerun the benchmark and confirm the numbers return to the original baseline.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 变更连接池大小，重测并记录前后 p95；测量无收益即回退改动 | 可归因、保持整洁 |
-| 差 | 一次变更序列化、连接池与索引三处，且无效改动以「未造成损害」为由保留 | 收益来源不明，误导后续判断 |
-| 边界 | 序列化改动依赖连接池配置先落地，作为一组记录依赖并对组合前后重测 | 依赖已记录，仍保持可归因、可回退 |
+| Good | Change the connection pool size, re-measure, and record the before/after p95; roll back when the measurement shows no benefit | Attributable and kept clean |
+| Bad | Change serialization, connection pool, and index in one change, and keep the ineffective change on the grounds that it "did no harm" | The benefit source is unknown and it misleads later judgment |
+| Boundary | The serialization change depends on the connection pool configuration landing first; record it as a group with the dependency and re-measure around the combination | The dependency is recorded and attribution and rollback still hold |
 
-## 边界情况
+## Boundary cases
 
-- 前后基准条件不一致或未记录样本量时，结论必须标为「未验证，需复测」；无法重测的，**不得宣称收益**。
+- When the before/after benchmark conditions are inconsistent or the sample size is not recorded, the conclusion must be marked "unverified, needs re-measurement"; when it cannot be re-measured, **do not claim benefit**.

@@ -1,46 +1,46 @@
-# API 契约
+# API Contract
 
-本文件规定契约先行、破坏性变更检出、消费方适配与版本边界，避免契约漂移、破坏性变更未经检出流入发布版本或消费方被静默破坏。完成后确认每次契约变更都能指出 IDL diff、检查结果与消费方更新记录。
+This file defines contract-first practice, breaking-change detection, consumer adaptation, and version boundaries, avoiding contract drift, breaking changes flowing into released versions undetected, or consumers being silently broken. After completion, confirm that every contract change can point to an IDL diff, check result, and consumer update record.
 
-## 契约先行与生成
+## Contract-first and generation
 
-- 契约指仓库之外的代码与调用方可见的接口定义；机器可读定义（OpenAPI、protobuf、GraphQL SDL、JSON Schema 或等价 IDL）必须与服务一并提交，其 diff 作为 API 变更审查依据。
-- **绕过 IDL 的手工编辑属于漂移**，必须在同一次变更中修复。
-- 项目具备契约工具时，必须把 lint 与 diff 检查纳入项目校验入口，并把规则文件与工具版本入库。
-- **不得以忽略规则静默通过破坏性发现**。
-- 没有对应契约工具时，必须记录人工核对的范围与结果。
-- 无法在 IDL 中表达的语义约束与条件存在，必须写进契约文档并显式测试。
+- A contract is the interface definition visible to code and callers outside the repository; the machine-readable definition (OpenAPI, protobuf, GraphQL SDL, JSON Schema, or equivalent IDL) must be committed together with the service, and its diff serves as the basis for API change review.
+- **Hand editing that bypasses the IDL is drift** and must be fixed in the same change.
+- When the project has contract tooling, lint and diff checks must be part of the project verification entry point, and the rules file and tool versions are committed to the repository.
+- **Breaking findings must not be silently passed by ignoring rules.**
+- When no corresponding contract tool exists, the manual verification scope and result must be recorded.
+- Semantic constraints and conditional existence that cannot be expressed in the IDL must be written into the contract document and explicitly tested.
 
-## 破坏性变更检出
+## Breaking-change detection
 
-- 契约 diff 必须在合并前对比最近已发布版本：protobuf 用 `buf breaking --against`，OpenAPI 用 `oasdiff breaking`；没有对应工具时，必须按字段清单比对并记录结果。
-- 生成物差异必须在项目现有的校验入口中比较工作树并失败；没有此类入口时，必须记录同源重新生成后的 diff 结果。
-- 检查名称与运行方式归 `user-testing-quality`。
-- 尚无已发布版本时，必须以当前契约字段清单建立首版基线并记录，作为后续 diff 的比较起点。
-- 可选字段、新操作与新错误码属于兼容变更；删除或重命名字段、可选改必填、收窄类型或扩展封闭枚举属于破坏性变更，经证明并非破坏性的除外。
-- 破坏性的判定证据必须来自消费方清单与针对真实客户端的契约测试；**缺字段被使用的证据不等于字段未被使用**。
+- The contract diff must compare against the latest released version before merging: protobuf uses `buf breaking --against`, OpenAPI uses `oasdiff breaking`; when no corresponding tool exists, compare against a field list and record the result.
+- Generated-artifact differences must compare the working tree and fail in the project's existing verification entry point; when no such entry point exists, the diff result after same-source regeneration must be recorded.
+- Check names and how to run them belong to `user-testing-quality`.
+- When no released version yet exists, the current contract field list must establish and record the first-version baseline as the comparison starting point for later diffs.
+- Optional fields, new operations, and new error codes are compatible changes; deleting or renaming fields, changing optional to required, narrowing a type, or extending a closed enum are breaking changes, unless proven not breaking.
+- Evidence for a breaking determination must come from the consumer list and contract tests against real clients; **absence of evidence that a field is used does not equal evidence that the field is unused**.
 
-## 消费方与适配
+## Consumers and adaptation
 
-- 仓库内的客户端、生成 SDK、契约测试、示例与文档必须在同一次交付中更新；仍能工作的旧客户端必须经测试确认。
-- 仓库外消费方只提供契约与切换指引并协调切换；**不得假定可更新，也不得要求修改其他仓库**。
-- 生成接口面与第三方接口面必须保持其形态并隔离在适配器之后，在边界映射到规范契约并重新生成。
+- In-repository clients, generated SDKs, contract tests, examples, and documentation must be updated in the same delivery; old clients that still work must be confirmed by tests.
+- For consumers outside the repository, only provide the contract and switch-over guidance and coordinate the switch-over; **do not assume they can be updated, and do not request changes to other repositories**.
+- Generated interface surfaces and third-party interface surfaces must keep their shape and be isolated behind adapters, mapped to the canonical contract at the boundary and regenerated.
 
-## 版本边界
+## Version boundaries
 
-- 版本化必须在发生变化的边界处实施：公共 API 用主版本路径段，协调发布的内部 IDL 用增量演进；只有在每一跳都保留媒体类型时才使用媒体类型；**不得对单个字段版本化**。
-- 用户明确要求兼容旧版时，依全局「默认不兼容旧版」规则提供兼容路径：废弃必须提供替代方案、RFC 9745 的 `Deprecation` 头与 RFC 8594 的 `Sunset` 头、切换指引与按调用方统计的使用量；被废弃的字段在移除日期之前必须保持受支持、有文档且有测试。
-- 未要求兼容旧版时，按全局「默认不兼容旧版」规则处理。
+- Version at the boundary where change occurs: public APIs use a major-version path segment, internally coordinated IDLs use incremental evolution; use media types only when each hop preserves the media type; **do not version a single field**.
+- When the user explicitly requests backward compatibility, provide a compatibility path per the global "No backward compatibility by default" rule: deprecation must provide an alternative, the RFC 9745 `Deprecation` header and the RFC 8594 `Sunset` header, switch-over guidance, and per-caller usage statistics; deprecated fields must remain supported, documented, and tested until the removal date.
+- When backward compatibility is not requested, handle per the global "No backward compatibility by default" rule.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 契约变更先入 IDL 并过 diff 检查 | 描述不属于契约，检查才能捕获漂移 |
-| 差 | 先改实现，事后补 schema 描述 | 实现与契约在补描述前已经分叉 |
-| 边界 | 用户明确要求兼容旧版时在旧字段旁新增字段再废弃 | 只有明确要求兼容时才保留过渡期 |
+| Good | Contract change enters the IDL first and passes the diff check | Descriptions are not part of the contract; only checks catch drift |
+| Bad | Change the implementation first, add the schema description afterward | Implementation and contract diverge before the description is added |
+| Boundary | When the user explicitly requests backward compatibility, add a field beside the old one, then deprecate the old one | A transition period is kept only when compatibility is explicitly requested |
 
-## 边界情况
+## Boundary cases
 
-- 没有已发布版本或缺少契约工具时，必须记录首版基线或人工核对范围，并把未执行项标注为未验证。
-- 无法取得消费方清单或真实客户端测试结果时，**不得宣称变更兼容**，必须按破坏性变更处理。
+- When no released version exists or contract tooling is missing, the first-version baseline or manual verification scope must be recorded, and unexecuted items marked as unverified.
+- When a consumer list or real-client test results cannot be obtained, **do not claim the change is compatible**; treat it as a breaking change.

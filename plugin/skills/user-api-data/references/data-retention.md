@@ -1,43 +1,43 @@
-# 数据保留
+# Data Retention
 
-本文件规定字段级清单、删除传播、软删除与副本管理，避免数据在未覆盖的副本中长期存活而使保留期与删除承诺失效。完成后确认每个数据类别都能对应到清单条目、保留期限与逐副本的验证输出。
+This file defines the field-level inventory, deletion propagation, soft delete, and copy management, avoiding retention periods and deletion promises being invalidated by data living long in uncovered copies. After completion, confirm that every data category maps to an inventory entry, a retention period, and per-copy verification output.
 
-## 类别与清单
+## Categories and inventory
 
-- 必须在字段级应用数据清单：把每个类别映射至承载它的表、集合与字段，记录于 schema 元数据或数据字典；派生字段必须继承输入中最严格的类别。
-- 每个数据集必须记录继承的期限、计时触发条件与处置方式；需要跨团队协作时必须记录负责人。
-- **不得默认永久保留**。
+- Apply the data inventory at field level: map each category to the tables, collections, and fields carrying it, recorded in schema metadata or a data dictionary; derived fields must inherit the strictest category of their inputs.
+- Every dataset must record its inherited period, the timer trigger conditions, and the disposition method; when cross-team collaboration is needed, the owner must be recorded.
+- **Do not default to permanent retention.**
 
-## 删除路径
+## Deletion path
 
-- 删除必须是一条穿越每个副本的路径，而非一条 DELETE 语句：主存储必须传播至搜索索引、缓存、分析表、事件流、日志与导出。
-- 删除任务必须幂等、带重试与审查记录，并按存储中的计数或查询验证。
-- **清空主表而多个副本仍存在的删除端点属于合规缺陷**。
-- **仅设标志的删除使数据以另一名称永久存活**。
+- Deletion must be a path traversing every copy, not a single DELETE statement: primary storage must propagate to search indexes, caches, analytics tables, event streams, logs, and exports.
+- Deletion jobs must be idempotent, with retries and review records, and verified by counts or queries in the stores.
+- **A deletion endpoint that empties the primary table while multiple copies still exist is a compliance defect.**
+- **Flag-only deletion keeps data living permanently under another name.**
 
-## 软删除与备份
+## Soft delete and backups
 
-- 必须显式选择软删除或硬删除并履行相应义务：软删除属于保留，不属于删除，每次读取必须过滤它，并存在带日期的清理任务。
-- **不得把软删除描述为已擦除**。
-- 备份必须作为具有自身保留与恢复行为的副本管理：擦除流程必须说明备份到期日期，**不得声称立即移除**。
-- 备份保留长于清单期限时，必须有记录的理由与补偿控制。
-- 冷存储与归档只改变成本，不改变义务：访问控制、加密、保留、删除与审查仍然必须适用。
+- Soft delete or hard delete must be explicitly chosen and the corresponding obligations fulfilled: soft delete is retention, not deletion; every read must filter it, and a dated cleanup job must exist.
+- **Do not describe soft delete as erased.**
+- Backups must be managed as copies with their own retention and restore behavior: the erasure process must state the backup expiry date, **and must not claim immediate removal**.
+- When backup retention is longer than the inventory period, a recorded reason and compensating controls are required.
+- Cold storage and archives change cost only, not obligations: access control, encryption, retention, deletion, and review must still apply.
 
-## 副本管理
+## Copy management
 
-- 日志、分析与导出必须作为数据副本管理：日志在写入时必须脱敏；导出必须带到期时间、访问日志与删除路径。
-- 每个副本必须有明确的删除机制；需要跨团队协作时必须指定负责人。
-- **不得把生产数据放入测试或开发环境**：只能使用合成数据；测试 fixture 不得包含真实人员或机密。
+- Logs, analytics, and exports must be managed as data copies: logs must be sanitized at write time; exports must carry an expiry time, access logs, and a deletion path.
+- Every copy must have an explicit deletion mechanism; when cross-team collaboration is needed, an owner must be designated.
+- **Do not put production data into test or development environments**: use synthetic data only; test fixtures must not contain real persons or secrets.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `deleted_at` 字段加清理任务与读取过滤 | 软删除有到期清理，数据不会永久留存 |
-| 差 | 仅设删除标志且无清理任务 | 行及其个人数据永久存活 |
-| 边界 | 备份保留到期后由单独任务擦除，并随删除请求说明期限 | 备份属于独立副本，删除承诺必须写明到期窗口 |
+| Good | `deleted_at` field plus cleanup job and read filtering | Soft delete has expiry cleanup, so data does not live permanently |
+| Bad | Deletion flag only, no cleanup job | Rows and their personal data live permanently |
+| Boundary | Backup erased by a separate job after backup retention expires, with the period stated with the deletion request | Backups are independent copies; deletion promises must state the expiry window |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某类别对应的字段或保留期限时，必须将其标注为未覆盖并列入待确认清单，**不得默认按永久保留或已删除处理**。
-- 无法提供副本删除验证输出时，必须把删除结论标注为未验证，不得声称数据已擦除。
+- When the fields or retention period for a category cannot be confirmed, mark it as uncovered and add it to the pending-confirmation list; **do not default to permanent retention or to deleted**.
+- When per-copy deletion verification output cannot be provided, mark the deletion conclusion as unverified; do not claim the data is erased.

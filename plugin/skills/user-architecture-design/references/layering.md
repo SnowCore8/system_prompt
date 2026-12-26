@@ -1,28 +1,28 @@
-# 分层与依赖方向
+# Layering and Dependency Direction
 
-分层把变化速率不同的代码分开，避免反向依赖与循环依赖打破变化速率隔离。完成后确认依赖图为 DAG、内层不引用外层且存量越界有记录步骤。
+Layering separates code with different change rates, avoiding reverse dependencies and circular dependencies breaking change-rate isolation. After completion, confirm that the dependency graph is a DAG, inner layers do not reference outer layers, and pre-existing boundary violations have recorded steps.
 
-## 依赖图
+## Dependency graph
 
-- 依赖图必须为 DAG（有向无环图）：外层可以依赖内层，**内层不得依赖外层**；同层依赖允许但不得成环。
-- 必须用项目现有的构建或静态分析校验依赖方向，使违反在合并前被捕获；没有此类工具时必须按导入清单核对并记录。
-- 抽象必须在内层，实现必须在外层：内层定义抽象，外层提供实现并依赖该抽象，内层因此不依赖任何易变实现。
+- The dependency graph must be a DAG (directed acyclic graph): outer layers may depend on inner layers, **inner layers must not depend on outer layers**; same-layer dependencies are allowed but must not form cycles.
+- Dependency direction must be verified with the project's existing build or static analysis so violations are caught before merging; when no such tool exists, verify against the import list and record it.
+- Abstractions must be in inner layers and implementations in outer layers: inner layers define abstractions, outer layers provide implementations and depend on those abstractions, so inner layers depend on no volatile implementation.
 
-## 收紧与例外
+## Tightening and exceptions
 
-- 新代码必须自始置于正确层。
-- 既有越界依赖必须先设接缝矫正方向，**不得一次性重写整层**；存量越界必须按记录的步骤收紧。
-- 仅有一层且永不变化的系统强加四层，属于过度设计。
+- New code must be placed in the correct layer from the start.
+- Existing boundary-violating dependencies must first have seams set to correct the direction; **do not rewrite an entire layer at once**; pre-existing boundary violations must be tightened per recorded steps.
+- Imposing four layers on a system that has one layer and never changes is over-design.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 领域层定义网关抽象，基础设施层实现 | 内层独立演进，不受外层约束 |
-| 差 | 领域层直接导入具体 SDK | 内层依赖易变实现，换 SDK 波及领域逻辑 |
-| 边界 | 依赖图校验器判定无环 | 环使编译、测试与发布互相阻塞 |
+| Good | The domain layer defines gateway abstractions; the infrastructure layer implements them | Inner layers evolve independently, unconstrained by outer layers |
+| Bad | The domain layer imports a concrete SDK directly | Inner layers depend on volatile implementations; changing the SDK ripples into domain logic |
+| Boundary | The dependency-graph verifier determines there is no cycle | Cycles make compilation, testing, and release block each other |
 
-## 边界情况
+## Boundary cases
 
-- 缺少依赖校验工具时，必须按导入清单人工核对并记录范围，把结论标注为人工核对。
-- 无法确认某依赖是否属于同层或外层时，必须按分层定义列出来源与依据，**不得按目视判断合格**。
+- When dependency verification tooling is missing, verify manually against the import list, record the scope, and mark the conclusion as manual verification.
+- When it cannot be confirmed whether a dependency is same-layer or outer-layer, list the source and basis per the layering definition; **do not pass it by visual judgment**.

@@ -1,50 +1,50 @@
-# schema 迁移
+# Schema Migration
 
-本文件规定迁移序列、扩展-收缩、回填、约束顺序与恢复准备，避免在线迁移阻塞写入、约束先于清洗导致故障或删除旧结构造成不可逆数据损失。完成后确认迁移审查能指出锁估算、批次进度、恢复点与同意记录。
+This file defines the migration sequence, expand-contract, backfill, constraint ordering, and recovery readiness, avoiding online migrations blocking writes, constraints applied before cleaning causing failures, or old-structure removal causing irreversible data loss. After completion, confirm that the migration review can point to lock estimates, batch progress, recovery points, and consent records.
 
-## 迁移序列
+## Migration sequence
 
-- 迁移必须保持有序且不可变：迁移存放于仓库，由同一工具按顺序应用；**任何环境应用过的迁移不得编辑**，更正必须以新迁移进行。
-- **多副本服务的迁移不得在应用启动时运行**：滚动部署会使锁尝试次数乘以副本数。
-- 单机或嵌入式存储没有独立部署步骤时，可以在启动时持锁执行一次迁移。
-- 反向迁移属于最后手段，不属于计划；优先前向修复。
-- 无法在支持窗口内完成的变更必须拆分。
+- Migrations must stay ordered and immutable: migrations live in the repository and are applied in order by the same tool; **a migration applied in any environment must not be edited**; corrections are made as a new migration.
+- **Migrations of multi-replica services must not run at application startup**: rolling deployments multiply lock attempts by the replica count.
+- On single-machine or embedded storage without a separate deployment step, a migration may run once at startup holding a lock.
+- Reverse migrations are a last resort, not part of the plan; prefer forward fixes.
+- Changes that cannot be completed within the support window must be split.
 
-## 扩展-收缩
+## Expand-contract
 
-- 扩展-收缩指先新增结构并双写、回填与校验、切换读取，再在废弃窗口后删除旧结构；**默认按全局「默认不兼容旧版」规则直接变更并删除旧结构**。
-- 仅在用户明确要求兼容旧版时，才依全局「默认不兼容旧版」规则对旧代码可见的每个变更使用扩展-收缩。
-- 采用扩展-收缩时，至读取切换为止每步必须独立部署且可由代码回退。
-- **最后的删除不可逆**，必须经过验证的备份或时间点恢复点以及逐次明确同意记录。
+- Expand-contract means first adding new structures and dual-writing, backfilling and verifying, switching reads, and then removing old structures after the deprecation window; **by default change directly and remove old structures per the global "No backward compatibility by default" rule**.
+- Only when the user explicitly requests backward compatibility, use expand-contract per the global "No backward compatibility by default" rule for every change visible to old code.
+- When expand-contract is used, every step up to the read switch must be independently deployable and rollback-able by code.
+- **The final removal is irreversible** and must go through a verified backup or point-in-time recovery point and a per-instance explicit consent record.
 
-## 回填
+## Backfill
 
-- 回填必须以可重启、可观测的批次执行：采用 keyset 区间而非 OFFSET 窗口，按批提交，更新幂等（如 `WHERE new_column IS NULL`），按每秒行数限流，并记录最后处理的键。
+- Backfill must run in restartable, observable batches: use keyset ranges instead of OFFSET windows, commit per batch, make updates idempotent (e.g., `WHERE new_column IS NULL`), throttle by rows per second, and record the last processed key.
 
-## 锁与约束
+## Locks and constraints
 
-- 执行 DDL 之前必须按所用引擎估算锁：说明将取什么锁及其阻塞什么；引擎支持时必须设置锁与语句超时。
-- 迁移必须在业务低峰作为独立部署步骤运行；无独立部署步骤时按「迁移序列」的启动迁移例外执行，期间必须观察锁等待与复制延迟。
-- 数据必须干净之后再安排约束：新增 NOT NULL 必须先回填并校验非空；新增唯一约束必须先建唯一索引再添加约束并避免长时锁表。
-- 引擎支持时，必须以 `NOT VALID` 新增 CHECK 与外键，再独立 `VALIDATE CONSTRAINT`；不支持时必须按引擎的离线或重建方式处理。
-- 唯一索引是并发写入者下唯一可靠的重复检查；应用层的先查后插会竞争并失败。
-- **在回填之前新增约束会使旧数据在旧代码写入时立即成为生产故障**。
-- **向脏数据新增唯一约束会留下半途应用的迁移**。
+- Estimate locks per the engine in use before executing DDL: state what locks will be taken and what they block; set lock and statement timeouts when the engine supports them.
+- Migrations must run as a separate deployment step during business low-traffic hours; when no separate deployment step exists, follow the startup-migration exception of "Migration sequence", observing lock waits and replication lag during the period.
+- Schedule constraints only after the data is clean: adding NOT NULL must first backfill and verify non-null; adding a unique constraint must first build a unique index, then add the constraint, avoiding long table locks.
+- When the engine supports it, add CHECK and foreign keys with `NOT VALID`, then `VALIDATE CONSTRAINT` separately; when not supported, handle per the engine's offline or rebuild approach.
+- A unique index is the only reliable duplicate check under concurrent writers; application-layer check-then-insert races and fails.
+- **Adding a constraint before backfill makes old data an immediate production failure when old code writes.**
+- **Adding a unique constraint to dirty data leaves a half-applied migration.**
 
-## 销毁性变更
+## Destructive changes
 
-- 销毁性变更必须按生产变更对待：必须逐次明确同意，并具备消费方清单、备份或时间点恢复检查、带计数的试运行与变更后验证查询。
+- Destructive changes must be treated as production changes: per-instance explicit consent is required, with a consumer list, backup or point-in-time recovery check, a dry run with counts, and post-change verification queries.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 新增可空列、分批回填、校验后再设 `NOT NULL` | 旧代码写入不受影响，约束只在数据干净后生效 |
-| 差 | 一次迁移中新增 `tenant_id NOT NULL` | 既有行失败，且锁定或重写表 |
-| 边界 | 用户明确要求兼容旧版时新列双写，稍后删除旧列 | 只有明确要求兼容时才使用扩展-收缩，删除前留恢复点 |
+| Good | Add a nullable column, backfill in batches, set `NOT NULL` after verification | Old-code writes are unaffected; constraints take effect only after data is clean |
+| Bad | Add `tenant_id NOT NULL` in one migration | Existing rows fail, and the table is locked or rewritten |
+| Boundary | When the user explicitly requests backward compatibility, dual-write the new column and remove the old column later | Expand-contract is used only when compatibility is explicitly requested; leave a recovery point before removal |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认引擎的锁行为或是否支持 `NOT VALID` 与并发建索引时，必须记录假设并把该引擎路径标注为未验证。
-- 无法确认用户是否要求兼容旧版时，必须按全局「默认不兼容旧版」规则直接变更处理，并在交付中标注该假设。
-- 无法确认备份点或逐次明确同意是否就绪时，**不得执行销毁性变更**。
+- When the engine's lock behavior or support for `NOT VALID` and concurrent index building cannot be confirmed, record the assumption and mark that engine path as unverified.
+- When it cannot be confirmed whether the user requests backward compatibility, treat it as a direct change per the global "No backward compatibility by default" rule and mark the assumption in the delivery.
+- When a backup point or per-instance explicit consent cannot be confirmed as ready, **do not execute destructive changes**.

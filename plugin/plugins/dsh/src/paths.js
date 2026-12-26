@@ -1,15 +1,15 @@
 /**
- * 插件路径解析：定位包根目录与 DSH 用户级 AGENTS.md 候选文件。
+ * Plugin path resolution: locate the package root directory and the DSH user-level AGENTS.md candidate files.
  */
 import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
- * 展开用户目录前缀，与 DSH home-paths 的 expandHomePath 保持同样的语义。
- * @param {string} value 配置路径
- * @param {string} home 用户主目录
- * @returns {string} 展开后的路径
+ * Expand the user-directory prefix, keeping the same semantics as DSH home-paths' expandHomePath.
+ * @param {string} value configured path
+ * @param {string} home user home directory
+ * @returns {string} expanded path
  */
 function expandHome(value, home) {
   if (value === '~') return home
@@ -18,11 +18,11 @@ function expandHome(value, home) {
 }
 
 /**
- * 解析一个用户数据根目录：空白覆盖值回退到默认值，相对路径按当前目录解析。
- * @param {string | undefined} value 环境变量值
- * @param {string} home 用户主目录
- * @param {string} fallback 默认根目录
- * @returns {string} 绝对路径
+ * Resolve one user data root directory: a blank override value falls back to the default; relative paths resolve against the current directory.
+ * @param {string | undefined} value environment variable value
+ * @param {string} home user home directory
+ * @param {string} fallback default root directory
+ * @returns {string} absolute path
  */
 function homeRoot(value, home, fallback) {
   const selected = typeof value === 'string' && value.trim().length > 0 ? value : fallback
@@ -30,9 +30,9 @@ function homeRoot(value, home, fallback) {
 }
 
 /**
- * 从调用模块的 URL 向上查找包含 package.json 的包根目录。
- * @param {string} metaUrl 调用方的 import.meta.url
- * @returns {string} 包根目录；找不到 package.json 时回退到模块所在目录
+ * Walk up from the calling module's URL to find the package root directory containing package.json.
+ * @param {string} metaUrl the caller's import.meta.url
+ * @returns {string} package root directory; falls back to the module's own directory when no package.json is found
  */
 export function findPackageRoot(metaUrl) {
   const moduleDirectory = path.dirname(fileURLToPath(metaUrl))
@@ -46,10 +46,10 @@ export function findPackageRoot(metaUrl) {
 }
 
 /**
- * DSH 指令链默认读取的用户级 AGENTS.md 候选；环境变量按 DSH 的 home-paths 语义展开。
- * @param {Record<string, string | undefined>} env 环境变量表
- * @param {string} home 用户主目录
- * @returns {string[]} 形如 [<DSH_HOME>/AGENTS.md, <DSH_AGENTS_HOME>/AGENTS.md] 的候选路径
+ * User-level AGENTS.md candidates that the DSH instruction chain reads by default; environment variables are expanded per DSH home-paths semantics.
+ * @param {Record<string, string | undefined>} env environment variable table
+ * @param {string} home user home directory
+ * @returns {string[]} candidate paths shaped like [<DSH_HOME>/AGENTS.md, <DSH_AGENTS_HOME>/AGENTS.md]
  */
 export function userInstructionFiles(env, home) {
   const dshHome = homeRoot(env.DSH_HOME, home, path.join(home, '.dsh'))

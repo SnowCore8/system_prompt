@@ -1,36 +1,36 @@
-# 分支、标签与资产命名
+# Branch, Tag, and Asset Naming
 
-本文件规定分支、标签、资产与 GitHub 命名产物的形态与来源，避免分支名无法按类型筛选、发布标签不符合 SemVer，以及资产名随活动或人名漂移导致链接失效。完成后确认分支可按类型筛选、发布标签可被工具解析为 SemVer 2.0.0，资产与资源名稳定可复用，GitHub 命名遵守受控词表与稳定标识。
+This file defines the forms and sources of branches, tags, assets, and GitHub naming artifacts, avoiding branch names not filterable by type, release tags not matching SemVer, and asset names drifting with campaigns or people causing broken links. After completion, confirm branches are filterable by type, release tags are parseable as SemVer 2.0.0 by tooling, asset and resource names are stable and reusable, and GitHub naming follows the controlled vocabulary and stable identifiers.
 
-## 分支与标签
+## Branches and tags
 
-- 分支名必须使用 `type/short-description` 形式，如 `feat/order-export`。
-- 分支描述必须使用连字符分隔的简短 kebab-case，**不得包含编号或人名**。
-- 发布标签必须遵循 SemVer 2.0.0 并带 `v` 前缀，如 `v1.4.0`；预发布必须带后缀，如 `v1.4.0-rc.1`。
+- Branch names must use the `type/short-description` form, e.g. `feat/order-export`.
+- Branch descriptions must use short hyphen-separated kebab-case; **do not include numbers or people's names**.
+- Release tags must follow SemVer 2.0.0 with a `v` prefix, e.g. `v1.4.0`; pre-releases must carry a suffix, e.g. `v1.4.0-rc.1`.
 
-## GitHub 命名
+## GitHub naming
 
-- 使用 GitHub 议题时，新增标签必须取自受控词表中的小写值，多词标签统一使用连字符或空格中的一种写法；GitHub 默认标签如 `good first issue` 保留原写法；标签词表必须置于仓库中，新增条目必须先检查同义词。
-- 仓库名必须使用小写 kebab-case。
-- 工作流、job 与复用 action 必须使用稳定标识。
-- 发布标题必须等于发布标签名。
+- When using GitHub issues, new labels must come from the controlled vocabulary's lowercase values, and multi-word labels uniformly use one of hyphen or space; GitHub default labels such as `good first issue` keep their original wording; the label vocabulary must live in the repository, and new entries must first be checked for synonyms.
+- Repository names must use lowercase kebab-case.
+- Workflows, jobs, and reusable actions must use stable identifiers.
+- The release title must equal the release tag name.
 
-## 资产与基础设施名
+## Asset and infrastructure names
 
-- 静态资产文件名必须使用 kebab-case，相关时带倍率或尺寸，如 `logo-dark.svg`、`hero-image@2x.png`。
-- 静态资产文件名**不得编码营销活动或人名**。
-- 文档文件必须使用 kebab-case；项目启用 ADR 时编号必须为四位数字。
-- 文档锚点必须保持稳定，不随标题措辞变化。
-- 域名、容器名与资源名必须使用小写 DNS 兼容名称，环境与所有者写入资源标签。
+- Static asset file names must use kebab-case, carrying a multiplier or size when relevant, e.g. `logo-dark.svg`, `hero-image@2x.png`.
+- Static asset file names **must not encode marketing campaigns or people's names**.
+- Documentation files must use kebab-case; when the project adopts ADRs, the number must be four digits.
+- Documentation anchors must stay stable and not change with heading wording.
+- Domains, container names, and resource names must use lowercase DNS-compatible names; environment and owner go into resource tags.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `feat/order-export`、`v1.4.0-rc.1`、`logo-dark.svg` | 符合分支、发布标签与资产形态 |
-| 差 | `feature/fix-123`、`v1.4`、`summer-sale-banner@2x.png` | 分支含编号、版本非 SemVer、资产名编码活动 |
-| 边界 | `docs/order-state` | 文档分支同样使用短 kebab-case，不借用 ADR 的四位编号 |
+| Good | `feat/order-export`, `v1.4.0-rc.1`, `logo-dark.svg` | Matches branch, release tag, and asset forms |
+| Bad | `feature/fix-123`, `v1.4`, `summer-sale-banner@2x.png` | Branch contains a number, version not SemVer, asset name encodes a campaign |
+| Boundary | `docs/order-state` | Documentation branches also use short kebab-case, without borrowing the ADR four-digit number |
 
-## 边界情况
+## Boundary cases
 
-- 项目受控标签词表或 SemVer 例外未在仓库中声明时，先查现有标签与发布约定；仍无法确认的，在交付中标注假设并请用户确认，**不得自行扩充词表**。
+- When the project's controlled label vocabulary or SemVer exceptions are not declared in the repository, check existing tags and release conventions first; when still unconfirmable, mark the assumption in the delivery and ask the user to confirm; **do not extend the vocabulary on your own**.

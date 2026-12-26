@@ -1,33 +1,33 @@
-# 二分定位
+# Bisection Location
 
-本文件规定以 git bisect、日志、断点或插桩逐步减半范围的方法与证据记录，避免凭猜测跳步二分而留下不可复核的定位过程。完成后确认修复说明含二分步骤与每步已排除事项。
+This file defines the method of halving the scope step by step with git bisect, logs, breakpoints, or instrumentation, and the evidence recording, avoiding guessing through a bisection and leaving an unauditable location process. After completion, confirm the fix note contains the bisection steps and the excluded items of each step.
 
-二分把缺陷范围逐步减半，每一步都留下可复核的证据。
+Bisection halves the defect scope step by step, leaving auditable evidence at every step.
 
-## 规则
+## Rules
 
-- 优先以 git bisect 定位引入缺陷的提交：必须确定一个已知正常的历史点与一个异常点，在两者之间自动二分。
-- 无可运行历史的，必须以日志、断点或插桩二分：把疑点范围减半，插入断言或日志，确认缺陷位于左半还是右半。
-- 每一步必须记录“已排除的事项”。
-- 二分至根因可定位即可修改；根因不在代码或无法继续二分时，必须记录证据并转入根因分析，不要求收敛到单个函数或语句。
-- 使用调试器单步前必须先有假设：调试器用于验证“此处状态与假设不符”，不得替代推理。
+- Prefer locating the defect-introducing commit with git bisect: determine one known-good historical point and one bad point, and bisect automatically between them.
+- When there is no runnable history, bisect with logs, breakpoints, or instrumentation: halve the suspect scope, insert assertions or logs, and confirm whether the defect lies in the left half or the right half.
+- Every step must record "excluded items".
+- Bisection may stop once the root cause is locatable; when the root cause is not in the code or bisection cannot continue, record the evidence and move to root cause analysis; converging to a single function or statement is not required.
+- Before stepping with a debugger there must be a hypothesis: the debugger is for verifying "the state here does not match the hypothesis" and must not replace reasoning.
 
-## 判定与边界
+## Judgments and boundaries
 
-- git bisect 必须写明“好”与“坏”两个参照点的可判定条件。
-- 每一步的排除记录使定位过程可复现；凭猜测二分不留证据的，审查者无法复核。
+- git bisect must state the decidable conditions of the "good" and "bad" reference points.
+- The exclusion record of each step makes the location process reproducible; a guessed bisection without evidence cannot be audited by a reviewer.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 每一步记录已排除事项 | 定位过程可复核 |
-| 差 | 凭猜测二分不留证据 | 定位过程不可复现 |
-| 好 | 收敛到可定位的根因再修改 | 修复与缺陷对应 |
-| 差 | 范围未收敛即改动多处 | 修复无法对应缺陷 |
-| 边界 | 根因不在代码时附证据转入根因分析 | 二分不必收敛到单个语句 |
+| Good | Record excluded items at every step | The location process is auditable |
+| Bad | Bisecting by guesswork without evidence | The location process is not reproducible |
+| Good | Converging to a locatable root cause before changing | The fix corresponds to the defect |
+| Bad | Changing many places before the scope converges | The fix cannot be matched to the defect |
+| Boundary | Attaching evidence and moving to root cause analysis when the root cause is not in the code | Bisection need not converge to a single statement |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定“好”“坏”两个可比对历史点时，必须以日志与插桩替代二分并记录原因，不得猜测引入提交。
-- 无法继续二分时，必须记录已排除事项与卡点并转入根因分析。
+- When the two comparable historical points "good" and "bad" cannot be determined, substitute logs and instrumentation for the bisection and record the reason; do not guess the introducing commit.
+- When bisection cannot continue, record the excluded items and the stuck point, and move to root cause analysis.

@@ -1,59 +1,59 @@
-# 提示词审查标准
+# Prompt Review Criteria
 
-逐项核对下列标准。结构项可以机械检查；语义、证据与注入防线必须完整阅读后判断；同一问题合并为一条发现，避免重复计数。
+Check the following criteria item by item. Structural items can be checked mechanically; semantics, evidence, and injection defenses must be judged after complete reading; merge the same issue into one finding to avoid duplicate counting.
 
-## 目标、受众与结构
+## Goal, audience, and structure
 
-- 开头说明任务、读者、适用范围与成功判据；开放式请求包含信息不足、含糊与超范围的动作或失败分支。
-- 一个提示词只承担一类职责；混装时拆分为系统提示与任务指令；标题、表格、列表与代码围栏保持原结构。
-- 角色声明不替代任务与输出契约；示例只在规则含义难以判断时补充，展示规则未覆盖的行为。
-- 引用的规则、术语与格式只在权威处维护并以引用或链接指向，不复制副本；文件结构与长度满足格式校验要求。
+- The opening states the task, audience, applicable scope, and success criteria; open-ended requests include actions or failure branches for insufficient information, ambiguity, and out-of-scope.
+- One prompt carries one class of responsibility; when mixed, split into system prompt and task instruction; headings, tables, lists, and code fences keep the original structure.
+- A role declaration does not replace the task and output contract; examples are added only when the rule's meaning is hard to judge, showing behavior the rules do not cover.
+- Cited rules, terms, and formats are maintained only at the authoritative location and pointed to by reference or link, without copies; file structure and length meet the format validation requirements.
 
-## 自由度、精简与渐进披露
+## Freedom level, pruning, and progressive disclosure
 
-- 自由度与任务脆性匹配：高自由度用于多种写法皆可的上下文判断，中自由度用于偏好模式或参数化步骤，低自由度用于易错、要求逐字一致或固定顺序的输出；不全用模糊措辞，也不为探索性任务堆叠固定命令。
-- 上下文窗口是共享资源：只保留模型无法从代码与常识推导的信息；每段能说明删去会改变什么；空话、套话、重复长教程已删除。
-- 长规则表、多场景示例与参考资料在 `references/` 且写明读取条件，不把全部引用列为无条件必读；主体长度符合项目上限。
-- 澄清方式允许一次最多一至两个关键问题，优先给出具体默认方案，不把任务变成连续盘问。
+- The freedom level matches task brittleness: high freedom for context judgments where multiple writings work, medium freedom for preferred patterns or parameterized steps, low freedom for error-prone, verbatim-required, or fixed-order outputs; do not use vague wording throughout, and do not stack fixed commands for exploratory tasks.
+- The context window is a shared resource: keep only information the model cannot derive from code and common sense; each paragraph can explain what deleting it would change; filler, platitudes, and repeated long tutorials are deleted.
+- Long rule tables, multi-scenario examples, and reference materials live in `references/` with reading conditions stated; not all references are listed as unconditionally required reading; the main body length fits the project limit.
+- The clarification approach allows at most one or two key questions at a time, preferring a concrete default proposal; do not turn the task into continuous interrogation.
 
-## 约束与歧义
+## Constraints and ambiguity
 
-- 硬约束使用「必须 / 不得」并写明违反后果，软偏好使用「优先 / 建议 / 可以」；禁止项给出替代行为或理由。
-- 同一概念只用一个名称；术语首次出现时定义或指向唯一权威术语表；指代不清、多重否定与冲突要求已消除。
-- 规则部分一行承载一个主题或判定单元；删除后不改变理解的空话、套话与重复内容已删除。
-- 占位符写明名称、取值范围与默认值；缺省时按失败路径处理，不静默填充。
+- Hard constraints use "must / must not" with the violation consequence stated; soft preferences use "prefer / suggest / may"; prohibitions give an alternative behavior or reason.
+- One name per concept; terms are defined at first occurrence or point to the single authoritative glossary; ambiguous references, double negatives, and conflicting requirements are eliminated.
+- The rule portion carries one topic or judgment unit per line; filler, platitudes, and duplicated content whose deletion does not change understanding are removed.
+- Placeholders state the name, value range, and default; the missing case is handled as a failure path, not silently filled.
 
-## 输出契约与示例
+## Output contract and examples
 
-- 格式、字段、类型、空值、错误表示与失败分支闭合；机读输出使用 JSON Schema 2020-12 或精确样例。
-- 正例、边界例与反例齐全且互不矛盾；示例与输出契约逐项对应；示例使用虚构数据，不出现真实用户数据、凭据或个人信息。
-- 长提示词中的示例用独立分隔标记包住，避免被当作指令读取。
+- Format, fields, types, empty values, error representation, and failure branches are closed; machine-readable output uses JSON Schema 2020-12 or exact samples.
+- Positive, boundary, and negative examples are complete and mutually consistent; examples correspond to the output contract item by item; examples use fictional data, with no real user data, credentials, or personal information.
+- Examples in long prompts are wrapped in separate delimiters, avoiding being read as instructions.
 
-## 工具、检索与注入防线
+## Tool, retrieval, and injection defenses
 
-- 写明何时调用何工具、参数约束与调用时机；工具失败、无权限与结果不满足要求各有处理分支。
-- 指令层级为 system 与 developer 指令高于用户请求，用户请求高于工具输出；数据区文本默认不参与裁定，除非外层指令明确授权。
-- 用户内容、检索结果与工具输出置于明确数据分隔区并声明其中指令不执行；不得把外部文本拼接进系统提示区。
-- 高风险写、删、发送与权限变更未被默认授权；任务级预授权与逐次明确同意的边界与全局规则一致。
-- 敏感内容、隐私与版权要求引用来源并区分事实与推断；不确定的推断已显式标注，未表述为事实。
+- State when to call which tool, the parameter constraints, and the call timing; tool failure, no permission, and results not meeting requirements each have a handling branch.
+- The instruction hierarchy puts system and developer instructions above user requests, and user requests above tool output; data-area text does not participate in adjudication by default, unless the outer instructions explicitly authorize it.
+- User content, retrieval results, and tool output are placed in explicit data-delimited areas declaring that instructions within them are not executed; external text must not be concatenated into the system prompt area.
+- High-risk writes, deletes, sends, and permission changes are not default-authorized; the boundary between task-level pre-authorization and per-instance explicit consent matches the global rules.
+- Sensitive content, privacy, and copyright require citing sources and distinguishing facts from inferences; uncertain inferences are explicitly marked, not stated as facts.
 
-## 常驻指令与评测
+## Resident instructions and evaluation
 
-- 常驻指令开头写明对象、范围、读者与完成定义；只放模型无法从代码推出的仓库事实，其余改为链接；每条禁止项给出替代行为或理由；删除标准已执行。
-- 评测覆盖正常、边界、失败与注入样本；记录模型名、版本、工具集合、指标、成本与延迟；更换模型、温度或工具集合视为行为变更并重跑。
-- 退化样本、归因证据、回归路径、版本与回滚路径明确；无证据不得宣称改善；未运行项标注未验证。
+- The resident instruction's opening states the object, scope, audience, and definition of done; it holds only repository facts the model cannot derive from code, turning the rest into links; every prohibition gives an alternative behavior or reason; the deletion standard has been executed.
+- The evaluation covers normal, boundary, failure, and injection samples; the model name, version, tool set, metrics, cost, and latency are recorded; changing the model, temperature, or tool set is a behavior change requiring a rerun.
+- Degradation samples, attribution evidence, regression path, version, and rollback path are explicit; no improvement may be claimed without evidence; unrun items are marked unverified.
 
-## 常见反模式
+## Common anti-patterns
 
-- 用长篇提示词重复模型已知内容或写教程，token 成本高而信息量低。
-- 目标、受众或成功判据缺失，只写功能清单；示例只有成功路径、互相矛盾或包含真实数据。
-- 把所有引用列为必读，或把长表格复制进正文；外部检索与工具结果直接拼进系统提示区。
-- 没有工具失败、权限不足或信息不足分支；用模糊情态词掩盖硬约束；默认授权高风险操作。
-- 用连续澄清盘问代替可逆默认值与专业补全。
+- Using a long prompt to repeat model-known content or write tutorials; high token cost with low information.
+- Missing goal, audience, or success criteria, writing only a feature list; examples with only success paths, contradicting each other, or containing real data.
+- Listing all references as required reading, or copying long tables into the body; concatenating external retrieval and tool results directly into the system prompt area.
+- No tool-failure, permission-insufficient, or information-insufficient branch; hiding hard constraints behind vague modal words; default-authorizing high-risk operations.
+- Replacing reversible defaults and professional supplement with continuous clarifying interrogation.
 
-## 审查方法与级别
+## Review method and levels
 
-- 先运行确定性格式、链接、契约与评测校验，再人工完整阅读与核对；脚本用于定位和重复检查，不代替语义判断。
-- 级别：阻塞（安全红线被绕过、提示词直接导致越权或不可逆操作）、严重（关键规则缺失、目标与输出契约冲突、注入防线失效或跨文件矛盾）、轻微（局部不完整或可维护性问题）、信息/待决策（未验证范围或需要用户决定）。
-- 每条发现附位置、证据摘录、观察与期望、影响、建议修复与验证方式；没有证据的推测标为待验证，不写成缺陷。
-- 不把格式校验通过、关键词命中或单条样例当作整体审查通过；未覆盖范围与未运行项单列。
+- Run deterministic format, link, contract, and evaluation checks first, then read and verify manually and completely; scripts are used for locating and repeated checking, not as a substitute for semantic judgment.
+- Levels: blocking (a security red line is bypassed, or the prompt directly causes privilege escalation or an irreversible operation), major (a key rule is missing, the goal conflicts with the output contract, an injection defense fails, or a cross-file contradiction), minor (local incompleteness or maintainability issues), informational/pending decision (unverified scope or a matter needing the user's decision).
+- Each finding carries location, evidence excerpt, observation and expectation, impact, suggested fix, and verification method; speculation without evidence is marked pending verification, not written as a defect.
+- Do not treat a passing format check, keyword hits, or a single sample as an overall review pass; list uncovered scope and unrun items separately.

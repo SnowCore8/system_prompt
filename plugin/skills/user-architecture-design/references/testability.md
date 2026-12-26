@@ -1,31 +1,31 @@
-# 可测试性设计
+# Testability Design
 
-避免依赖藏在全局状态或过早抽象，使单元测试与接缝替换测试无法在无真实环境下重复运行。完成后确认测试可在无网络、无真实时钟与无随机性的环境重复通过。
+Avoid dependencies hidden in global state or premature abstraction making unit tests and seam-replacement tests unable to run repeatedly without a real environment. After completion, confirm that tests pass repeatedly in an environment without network, without a real clock, and without randomness.
 
-## 接缝
+## Seams
 
-- 需要替换或隔离的依赖，其接缝必须在设计上可见：构造注入、参数传递或显式工厂，**不得藏在全局状态里**。
-- 接口的字段与错误形状由 `user-api-data` 定义，本文件只裁定接缝的位置与方向。
+- For dependencies that need to be replaced or isolated, the seam must be visible by design: constructor injection, parameter passing, or an explicit factory; **never hidden in global state**.
+- Interface fields and error shapes are defined by `user-api-data`; this file adjudicates only the seam's location and direction.
 
-## 抽象时机
+## When to abstract
 
-- 默认编写具体实现；出现第二个真实使用场景或明确的测试、替换需求时，才必须引入抽象。
-- **不得为尚无使用者的通用性付出成本**；测试接缝与外部依赖注入不受此限。
+- Write concrete implementations by default; introduce abstraction only when a second real usage scenario or an explicit testing or replacement need appears.
+- **Do not pay the cost of generality with no users yet**; test seams and external-dependency injection are exempt from this.
 
-## 副作用隔离
+## Side-effect isolation
 
-- 单元测试与接缝替换测试必须在无网络、无真实时钟、无随机性的环境下可重复运行。
-- 集成与端到端测试必须按 `user-testing-quality` 的层级使用真实边界或沙箱。
+- Unit tests and seam-replacement tests must run repeatedly in an environment without network, without a real clock, and without randomness.
+- Integration and end-to-end tests must use real boundaries or sandboxes per the layers of `user-testing-quality`.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 时间源经参数注入，测试传固定值 | 结果可复现 |
-| 差 | 直接调用系统时钟 | 结果依赖运行时刻，不可复现 |
-| 边界 | 只有一个实现但存在测试桩需求时抽取接口 | 测试需求属于允许引入抽象的情形 |
+| Good | The time source is injected through a parameter; tests pass a fixed value | Results are reproducible |
+| Bad | Calling the system clock directly | Results depend on the run moment and are not reproducible |
+| Boundary | Extract an interface when there is only one implementation but a test-stub need exists | Test need is an allowed case for introducing abstraction |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认是否存在第二个使用场景或测试需求时，必须保持具体实现并标注假设，**不得预先抽象**。
-- 无法提供无真实环境下的运行输出时，必须按未验证处理。
+- When it cannot be confirmed whether a second usage scenario or test need exists, keep the concrete implementation and mark the assumption; **do not abstract preemptively**.
+- When run output without a real environment cannot be provided, treat it as unverified.

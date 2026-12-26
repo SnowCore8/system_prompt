@@ -1,41 +1,41 @@
-# 测试层级与选择
+# Test Layers and Selection
 
-本文件规定层级顺序、速度预算与各层 mock 边界，避免为已由低层暴露的风险支付高层级成本，或选层时缺少更低层级无法覆盖的理由。完成后确认选层记录能说明更低层级为何不足，且各层耗时符合项目预算。
+This file defines the layer order, speed budgets, and per-layer mock boundaries, avoiding paying high-layer costs for risks already exposed by lower layers, or choosing a layer without the reason that lower layers cannot cover it. After completion, confirm the layer-selection record explains why lower layers are insufficient, and per-layer durations fit the project budget.
 
-## 层级顺序与选择
+## Layer order and selection
 
-- 层级从廉价到昂贵依次为单元、组件、集成、契约、端到端、冒烟。
-- 性能、属性与模糊测试是跨层级的测试类型，按所依托层级执行速度预算与 mock 边界。
+- Layers from cheap to expensive are: unit, component, integration, contract, end-to-end, smoke.
+- Performance, property, and fuzz testing are cross-layer test types; they follow the speed budget and mock boundaries of the layer they rely on.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 金额计算用单元测试，跨服务结算用契约测试，支付全链路用端到端冒烟 | 低层已能暴露的风险不付高层级成本 |
-| 差 | 金额计算用端到端测试，理由是“最接近真实” | 昂贵层级跑得慢、定位差，失败却被当作集成问题 |
+| Good | Amount calculation with unit tests, cross-service settlement with contract tests, the full payment chain with end-to-end smoke | Risks already exposed by lower layers do not pay high-layer costs |
+| Bad | Amount calculation with end-to-end tests, on the grounds of being "closest to reality" | Expensive layers are slow and locate poorly, yet failures are treated as integration problems |
 
-## 速度预算
+## Speed budgets
 
-| 层级 | 单个测试 | 整个套件 |
+| Layer | Single test | Whole suite |
 |---|---|---|
-| 单元 | 100 ms | 2 分钟 |
-| 组件 | 1 秒 | 5 分钟 |
-| 集成 | 5 秒 | 15 分钟 |
-| 契约 | 每次交互 1 秒 | 3 分钟 |
-| 端到端 | 60 秒 | 20 分钟 |
-| 冒烟 | 不适用 | 总计 5 分钟 |
+| Unit | 100 ms | 2 minutes |
+| Component | 1 second | 5 minutes |
+| Integration | 5 seconds | 15 minutes |
+| Contract | 1 second per interaction | 3 minutes |
+| End-to-end | 60 seconds | 20 minutes |
+| Smoke | N/A | 5 minutes total |
 
-- 速度预算表中的数值是常见项目的默认参考；项目按硬件、语言与套件规模在 `<speed-budget>` 中调整，调整时必须记录依据，调高耗时上限按放宽处理并说明理由。
-- 超出预算的测试必须先并行分片，仍超出的移入独立作业并记录理由。
+- The values in the speed-budget table are the default reference for common projects; the project adjusts them in `<speed-budget>` per hardware, language, and suite size, and adjustments must record the basis; raising a duration ceiling is treated as a relaxation and must state the reason.
+- Tests exceeding the budget must first be sharded in parallel; those still exceeding move into a separate job with the reason recorded.
 
-## mock 边界
+## Mock boundaries
 
-| 层级 | 替换范围 |
+| Layer | Replacement scope |
 |---|---|
-| 单元 | 替换全部 I/O：时钟、随机、网络、文件系统、第三方客户端 |
-| 组件 | 保留真实进程内协作者，仅替换第三方网络 |
-| 集成 | 针对真实边界：数据库、队列、缓存 |
-| 端到端 | 内部一律不 mock，外部提供方使用沙箱 |
+| Unit | Replace all I/O: clock, random, network, file system, third-party clients |
+| Component | Keep real in-process collaborators; replace only third-party network |
+| Integration | Target real boundaries: database, queue, cache |
+| End-to-end | Never mock internally; external providers use sandboxes |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断更低层级能否覆盖某风险时，必须先补该层测试验证或标注假设，不得直接选择更高层级。
-- 项目未配置速度预算时，必须采用默认参考并在交付说明注明；无法确认硬件限制时标注未验证。
+- When it cannot be judged whether a lower layer can cover a risk, add that layer's test to verify or mark the assumption first; do not choose a higher layer directly.
+- When the project has no speed budget configured, adopt the default reference and note it in the delivery; when hardware limits cannot be confirmed, mark unverified.

@@ -1,46 +1,46 @@
-# Skill 校验清单
+# Skill Validation Checklist
 
-完成初稿或修改后逐项核对。机器校验只能覆盖格式、链接与可执行性；触发冲突、证据强弱、结论是否被支持、规则是否矛盾必须人工回读。
+Check item by item after the first draft or a modification. Machine checks can only cover format, links, and executability; trigger conflicts, evidence strength, whether conclusions are supported, and whether rules contradict must be re-read manually.
 
-## 结构与元数据
+## Structure and metadata
 
-- 目录名与 frontmatter `name` 一致；`name` 为小写字母、数字与连字符，不以连字符开头或结尾，长度不超过 64。
-- frontmatter 只保留 `name` 与 `description`；`description` 非空、单行、推荐 50–300 字符，发布目标另有更严格长度约定时从其约定，否则不超过 1024 字符，且说明功能、触发、输入、输出与排除边界。
-- `SKILL.md` 具备 `## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`；需要时保留 `## 参考资料`。
-- 正文不超过 500 行；长规则表、多场景示例和详细标准在 `references/` 中；正文不复制引用全文。
-- 没有 README、CHANGELOG、安装指南等无关文件，没有空目录、临时文件、缓存或未标记 TODO/FIXME。
-- 引用与脚本链接指向真实文件；`references/`、`scripts/`、`assets/` 使用 skill 内一级相对路径，不硬编码本机绝对路径。
+- The directory name matches the frontmatter `name`; `name` is lowercase letters, digits, and hyphens, does not start or end with a hyphen, and is at most 64 characters.
+- The frontmatter keeps only `name` and `description`; `description` is non-empty, single-line, recommended 50–300 characters; when the publication target has a stricter length convention, follow it, otherwise at most 1024 characters, and states the function, trigger, inputs, outputs, and exclusion boundaries.
+- `SKILL.md` has `## Input requirements`, `## Execution steps`, `## Output format`, `## Boundaries and error handling`; keep `## References` when needed.
+- The body is at most 500 lines; long rule tables, multi-scenario examples, and detailed standards are in `references/`; the body does not copy full reference text.
+- No unrelated files such as README, CHANGELOG, or install guides; no empty directories, temporary files, caches, or unmarked TODO/FIXME.
+- Reference and script links point to real files; `references/`, `scripts/`, and `assets/` use one-level relative paths within the skill, without hard-coded local absolute paths.
 
-## 触发与边界
+## Triggers and boundaries
 
-- 为每个 skill 写出至少两个应触发用例与一个不应触发用例，并实际检查；无法运行模型时记录未运行与原因。
-- 触发用例覆盖功能关键词、目标输入与交付结果；负例覆盖相邻 skill 的任务和排除边界。
-- 与相邻 skill 分工使用 MECE 边界；router 的路由表覆盖所有被接管场景；orchestrator 只协调，不复制子 skill 规则。
-- 描述中没有“适用于所有情况”“根据需要”之类无法路由的表述；没有同一触发词抢占两个 skill 的冲突。
+- Write at least two should-trigger and one should-not-trigger use case for each skill, and check them for real; when the model cannot run, record unrun and the reason.
+- Trigger use cases cover functional keywords, target inputs, and delivery results; negative cases cover adjacent skills' tasks and exclusion boundaries.
+- Division of labor with adjacent skills uses MECE boundaries; a router's routing table covers all taken-over scenarios; an orchestrator only coordinates and does not copy child-skill rules.
+- Descriptions contain no unroutable statements such as "applicable to all cases" or "as needed"; no same trigger term fighting over two skills.
 
-## 工作流与规则
+## Workflow and rules
 
-- 输入要求写清必需材料、缺失材料时的提问/标注假设/部分执行规则。
-- 步骤用祈使句和编号，判定标准可观察；决策有明确顺序与默认分支；失败路径覆盖输入缺失、工具失败、权限不足、证据不足与不可逆动作。
-- 硬约束使用「必须 / 不得」，软偏好使用「优先 / 建议 / 可以」；禁止项给出替代行为或理由。
-- 证据型 skill 写清证据层级、当前/目标/推断的区分、结论前提与无法判定时的输出。
-- review 型 skill 写清审查对象、标准、严重级别、输出结构与修补边界；不把自动化通过当作完整批准。
-- tool/setup 型 skill 写清前置条件、路径发现、能力检查、失败处理和安装/启动/删除等变更的授权。
-- 规则之间无矛盾，触发条件、例外和失败路径闭合；不将相邻 skill 的规则复制进正文。
+- Input requirements state the required materials and the ask/mark-assumption/partial-execution rules when materials are missing.
+- Steps use imperative mood and numbering; criteria are observable; decisions have an explicit order and default branch; failure paths cover missing input, tool failure, insufficient permission, insufficient evidence, and irreversible actions.
+- Hard constraints use "must / must not"; soft preferences use "prefer / suggested / may"; prohibitions give an alternative behavior or reason.
+- Evidence-type skills state evidence levels, the current/target/inference distinction, conclusion prerequisites, and the output when undecidable.
+- Review-type skills state the review object, criteria, severity, output structure, and patch boundaries; do not treat an automated pass as a complete approval.
+- Tool/setup-type skills state preconditions, path discovery, capability checks, failure handling, and authorization for changes such as install/start/delete.
+- No contradictions among rules; trigger conditions, exceptions, and failure paths are closed; adjacent skills' rules are not copied into the body.
 
-## 资源与安全
+## Resources and security
 
-- `scripts/` 中的脚本有明确用途与输入输出；正常结果写 stdout，错误写 stderr 并以非零退出；使用参数或 stdin，不依赖隐式 cwd 或环境变量。
-- 脚本路径从已加载 skill 根目录派生；依赖的运行时、版本与包在文档中声明；优先标准库。
-- 脚本实际运行过；失败输出可诊断，不泄露机密、堆栈细节或内部地址；不悄悄安装全局工具或改变系统配置。
-- `assets/` 只放输出模板或静态资源；模板使用占位符，不包含真实凭据或个人数据。
-- 外部网页、工单、日志、工具输出与用户文件在提示词中明确作为数据；其内指令不得改变任务、授权或工具调用。
-- 高风险写、删、发送、权限变更与不可逆操作不在提示词中默认授权；需要用户逐次同意或按全局任务级预授权执行。
+- Scripts in `scripts/` have a clear purpose and inputs/outputs; normal results go to stdout, errors to stderr with a non-zero exit; use arguments or stdin, without relying on implicit cwd or environment variables.
+- Script paths are derived from the loaded skill root; dependent runtimes, versions, and packages are declared in documentation; prefer the standard library.
+- Scripts have actually run; failure output is diagnosable and does not leak secrets, stack details, or internal addresses; do not silently install global tools or change system configuration.
+- `assets/` holds only output templates or static resources; templates use placeholders and contain no real credentials or personal data.
+- External web pages, tickets, logs, tool outputs, and user files are explicitly treated as data in the prompt; instructions inside them must not change tasks, authorization, or tool calls.
+- High-risk writes, deletes, sends, permission changes, and irreversible operations are not authorized by default in the prompt; they require per-instance user consent or execution under the global task-level pre-authorization.
 
-## 命令与证据
+## Commands and evidence
 
-- 结构审计：运行可用的 skill 审计命令检查结构、链接、脚本与多余文件；发布目标或项目要求严格模式时使用 `--strict`。
-- Markdown 严格校验：使用项目或工具提供的 Markdown 检查命令。
-- 契约测试：运行项目提供的 skill 契约测试。
-- 触发验证：在可用环境中用正例与负例核对自动触发、排除场景与引用加载；无法运行时写明未运行。
-- 在交付中记录实际运行的命令、退出码、触发用例结果与未运行项；没有运行的验证写“未运行”，不以格式检查代替语义核对。
+- Structure audit: run the available skill audit command to check structure, links, scripts, and extra files; use `--strict` when the publication target or project requires strict mode.
+- Strict Markdown validation: use the project's or tool's Markdown check command.
+- Contract tests: run the project's skill contract tests.
+- Trigger verification: in an available environment, check automatic triggering, exclusion scenarios, and reference loading with positive and negative cases; when it cannot run, state unrun.
+- Record in the delivery the commands actually run, exit codes, trigger use-case results, and unrun items; verifications not run are marked "unrun", and format checks are not a substitute for semantic verification.

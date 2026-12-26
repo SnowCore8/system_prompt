@@ -1,29 +1,29 @@
-# 模块内文件与资源布局
+# In-Module File and Resource Layout
 
-项目级目录、包与工作区边界由 `user-project-structure` 裁定，本文件只规定模块内部放置，避免文件职责膨胀、全局杂物堆或文件移动与逻辑编辑混在一起。完成后确认每个文件有单一职责且移动与编辑分开提交。
+Project-level directory, package, and workspace boundaries are adjudicated by `user-project-structure`; this file defines only placement inside a module, avoiding file-responsibility inflation, global junk piles, or file moves mixed with logic edits. After completion, confirm that every file has a single responsibility and that moves and edits are committed separately.
 
-## 文件
+## Files
 
-- 每个文件必须只有一个内聚的变更理由；应用代码在 `<warn-lines>` 行触发警告、在 `<split-lines>` 行必须拆分（默认分别为 300 与 500），文件出现第二项职责时即使未达行数亦必须拆分。
-- 文件与资源必须按职责而非层次放置；目录与文件的命名形式（集合复数、单个功能单数、避免 `utils/` 等无主目录）由 `user-naming` 裁定。
-- 单文件中的常量、类型与辅助函数必须就近放置于使用处；被多个文件共用时必须提升到模块内公共文件，不得新增全局杂物堆。
-- 文件移动属于结构变更，必须与逻辑编辑分开实施；移动目标与引用更新必须按 `user-implementation` 的安全手法执行。
+- Every file must have only one cohesive reason to change; application code triggers a warning at `<warn-lines>` lines and must be split at `<split-lines>` lines (defaults 300 and 500); when a file gains a second responsibility, split it even below the line threshold.
+- Files and resources must be placed by responsibility, not by layer; directory and file naming forms (collection plural, single feature singular, avoiding ownerless directories such as `utils/`) are adjudicated by `user-naming`.
+- Constants, types, and helper functions in a single file must be placed near their use; when shared by multiple files, promote them to a common file inside the module; do not add a global junk pile.
+- A file move is a structural change and must be implemented separately from logic edits; move targets and reference updates follow the safe techniques of `user-implementation`.
 
-## 资源与测试数据
+## Resources and test data
 
-- 静态资源必须按类型分目录放置；资源名、倍率与禁用内容由 `user-naming` 裁定。
-- 测试 fixture、快照与基准文件必须归入模块内测试数据目录，目录名称由 `user-naming` 裁定。
-- 迁移文件的命名与排序规则由 `user-naming` 裁定；生成数据与压缩资源属于构建输入，不得参与手工排版。
+- Static resources must be placed in directories by type; resource names, scales, and forbidden content are adjudicated by `user-naming`.
+- Test fixtures, snapshots, and benchmark files must live in the module's test-data directory; the directory name is adjudicated by `user-naming`.
+- Migration file naming and ordering rules are adjudicated by `user-naming`; generated data and compressed resources are build inputs and do not participate in manual layout.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 一个文件只处理订单解析，辅助函数就近放置 | 单一变更理由，读者不必跨目录查找 |
-| 差 | 新增 `utils/` 目录堆放各模块共用函数 | 无主目录成为杂物堆，职责边界消失 |
-| 边界 | 文件仅 200 行但包含计价与通知两项职责时拆分 | 行数未达阈值，仍按职责拆分 |
+| Good | One file handles only order parsing, helpers placed nearby | Single reason to change; the reader need not search across directories |
+| Bad | Add a `utils/` directory piling functions shared by modules | An ownerless directory becomes a junk pile; responsibility boundaries disappear |
+| Boundary | Split a file of only 200 lines when it carries pricing and notification | Below the line threshold, but split by responsibility |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认两个函数是否因同一变更理由而变时，必须按两个职责处理并记录判断依据。
-- 无法确认某资源目录的命名约定时，必须查 `user-naming`；仍无法确认时必须沿用相邻模块约定并标注假设。
+- When it cannot be confirmed whether two functions change for the same reason, treat them as two responsibilities and record the basis for the judgment.
+- When a resource directory's naming convention cannot be confirmed, check `user-naming`; when still unconfirmable, follow the adjacent module's convention and mark the assumption.

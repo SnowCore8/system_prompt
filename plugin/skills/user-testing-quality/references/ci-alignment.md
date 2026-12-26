@@ -1,28 +1,28 @@
-# 本地与 CI 对齐
+# Local and CI Alignment
 
-本文件规定本地与 CI 共用一条命令、固定版本与合成数据的做法，并统一流水线安全边界，避免两套配置漂移、浮动版本导致不可复现结果或不可信分支触发的运行越权。完成后确认本地与 CI 读取同一份版本声明，且一致性缺陷先于新增校验修复。
+This file defines the practice of local and CI sharing one command, pinned versions, and synthetic data, and unifies the pipeline security boundary, avoiding two configurations drifting, floating versions causing unreproducible results, or runs triggered by untrusted branches exceeding permissions. After completion, confirm local and CI read the same version declaration, and consistency defects are fixed before adding checks.
 
-## 一条命令与固定版本
+## One command and pinned versions
 
-- 一条命令原则：bootstrap 或构建脚本（`<setup-script>`；未配置时使用项目现有构建脚本，仍无法确认时记录缺口）必须由本地与 CI 共用。
-- 本地与 CI 两条路径必须读取同一份工具版本、环境变量与服务镜像声明。
-- 工具链、服务镜像与 fixture 的版本必须写死并纳入仓库。
-- 依赖版本必须按项目所用生态的锁定机制固定。
-- 流水线引用必须固定到不可变版本，**禁止 `latest` 等浮动标签**。
+- The one-command principle: the bootstrap or build script (`<setup-script>`; when unconfigured, use the project's existing build script; when still unconfirmable, record the gap) must be shared by local and CI.
+- The local and CI paths must read the same tool versions, environment variables, and service-image declarations.
+- Toolchain, service-image, and fixture versions must be pinned and included in the repository.
+- Dependency versions must be pinned by the locking mechanism of the ecosystem used.
+- Pipeline references must be pinned to immutable versions; **floating tags such as `latest` are forbidden**.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `<setup-script>` 同时供本地与 CI 调用，工具版本从仓库锁文件读取 | 单一入口，版本不会漂移 |
-| 差 | 本地用 `npm i -g` 装全局工具，CI 用镜像自带版本 | 两套配置必然漂移，本地绿而 CI 红 |
+| Good | `<setup-script>` is invoked by both local and CI, and tool versions are read from the repository lockfile | A single entry; versions do not drift |
+| Bad | Local installs global tools with `npm i -g` while CI uses the image's built-in version | Two configurations inevitably drift; local is green while CI is red |
 
-## 数据与动作
+## Data and actions
 
-- 测试数据必须使用合成值，例如 `example@test.invalid` 邮箱与 `.invalid` 域名的地址，**禁止真实邮箱与凭据形态**。
-- 每次运行必须使用唯一命名空间隔离，结束后必须清理该次运行创建的内容。
-- 第三方 CI 扩展必须固定到不可变版本而不是标签。
-- 流水线必须仅声明最小权限，并隔离来自不可信分支的运行。
+- Test data must use synthetic values, such as `example@test.invalid` emails and `.invalid` domain addresses; **real email and credential forms are forbidden**.
+- Every run must be isolated with a unique namespace, and what that run created must be cleaned up afterward.
+- Third-party CI extensions must be pinned to immutable versions, not tags.
+- The pipeline must declare only minimum permissions and isolate runs from untrusted branches.
 
-## 边界情况
+## Boundary cases
 
-- 无法确认本地与 CI 是否读取同一份版本声明时，必须先核对入口脚本并标注未验证项，不得假设两者一致。
-- 流水线权限或分支隔离无法从配置确认时，必须按未隔离处理并提示用户核对，不得默认安全。
+- When it cannot be confirmed whether local and CI read the same version declaration, check the entry scripts first and mark the unverified item; do not assume the two agree.
+- When pipeline permissions or branch isolation cannot be confirmed from configuration, treat it as not isolated and prompt the user to check; do not default to safe.

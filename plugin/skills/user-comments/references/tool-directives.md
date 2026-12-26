@@ -1,29 +1,29 @@
-# 工具指令
+# Tool Directives
 
-本文件规定工具指令的语法、范围与清理要求，避免过宽或过时的指令掩盖真实违规并长期积累技术债。完成后确认每条抑制限定在最小有效范围、附理由且带到期或清理条件。
+This file defines the syntax, scope, and cleanup requirements of tool directives, avoiding overly broad or outdated directives masking real violations and accumulating technical debt long-term. After completion, confirm that each suppression is limited to the smallest effective scope, carries a reason, and has an expiry or cleanup condition.
 
-工具指令是供机器读取的注释，必须精确匹配工具的语法与范围；抑制不构成修复，过时指令会在下一次真实违规出现时掩盖信号。
+Tool directives are comments read by machines and must exactly match the tool's syntax and scope; a suppression is not a fix, and an outdated directive masks the signal the next time a real violation appears.
 
-## 规则
+## Rules
 
-- 工具指令必须精确匹配工具的语法与范围，并放在工具读取它的位置。
-- 工具指令必须使用能起作用的最窄范围：先一行，再一个函数，再一个文件。
-- 每条工具指令必须附理由，按工具支持的形式给出：`// eslint-disable-next-line no-console -- CLI output is the product.`
-- 一个位置的理由不得扩大为仓库范围的禁用；确需仓库级抑制时必须写明理由与到期日，有负责人机制时必须记录负责人。
-- 抑制不构成修复：文件级抑制必须写明可移除时机，有工单系统时必须留下清理工单。
-- 语言支持时优先用注解或属性而非注释；全局配置项写入配置文件，不使用紧邻调用点的注释指令临时替代。
-- 不再抑制任何对象的过时指令属于冗余内容，必须在它掩盖下一条真实违规之前删除。
+- Tool directives must exactly match the tool's syntax and scope and be placed where the tool reads them.
+- Tool directives must use the narrowest scope that works: one line first, then one function, then one file.
+- Each tool directive must carry a reason, in the form the tool supports: `// eslint-disable-next-line no-console -- CLI output is the product.`
+- A reason at one location must not be expanded into a repo-wide disable; when a repo-level suppression is truly needed it must state the reason and the expiry date, and when an owner mechanism exists record the owner.
+- A suppression is not a fix: a file-level suppression must state when it can be removed, and when a ticket system exists leave a cleanup ticket.
+- When the language supports it, prefer annotations or attributes over comments; global configuration items go into the configuration file, not as inline comment directives next to the call site.
+- An outdated directive no longer suppressing anything is redundant content and must be deleted before it masks the next real violation.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `// eslint-disable-next-line no-console -- CLI output is the product.` | 单行抑制并说明理由 |
-| 差 | 仓库级禁用 `no-console` | 一个位置的理由不能豁免全仓 |
-| 好 | 函数级抑制写明可移除时机，有工单时关联工单 | 可判定何时清理 |
-| 差 | 无理由的裸抑制 | 无法判定抑制依据与移除时机 |
+| Good | `// eslint-disable-next-line no-console -- CLI output is the product.` | Single-line suppression with a stated reason |
+| Bad | Repo-wide disable of `no-console` | A reason at one location cannot exempt the whole repo |
+| Good | A function-level suppression states when it can be removed, and links the ticket when one exists | Cleanup timing is decidable |
+| Bad | A bare suppression with no reason | The suppression basis and removal timing cannot be judged |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某个范围是否为工具读取的最小范围时，必须先查询工具文档或局部验证，标注未验证前不得扩大范围。
-- 到期日或清理时机无法确定时，必须标明待确认并向用户提问，不得留下空的抑制条件。
+- When unable to confirm whether a scope is the tool's minimum reading scope, first query the tool documentation or verify locally; do not expand the scope before it is marked unverified.
+- When the expiry date or cleanup timing cannot be determined, mark it as pending confirmation and ask the user; do not leave an empty suppression condition.

@@ -1,22 +1,22 @@
 /**
- * 时间 hook 的会话状态：按 session 记录 turn、step 与两次读数时间。
+ * Session state for the time hook: records turn, step, and the two reading times per session.
  *
- * `lastInjection` 服务节流，`lastTurnInjection` 是本轮 step 2 起的耗时基线。
- * 状态文件位于宿主提供的插件数据目录；没有数据目录或 session_id 时返回 null，
- * 调用方据此退化为无状态模式。读写失败一律吞掉。
+ * `lastInjection` serves throttling; `lastTurnInjection` is the elapsed-time baseline from step 2 of the round onward.
+ * The state file lives in the plugin data directory provided by the host; when there is no data directory or session_id it returns null,
+ * and the caller degrades to stateless mode accordingly. All read/write failures are swallowed.
  */
 
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-/** 计算 session 标识的 sha256 十六进制摘要。 */
+/** Compute the sha256 hex digest of the session identifier. */
 function sha256(data) {
   return createHash('sha256').update(data).digest('hex');
 }
 
 /**
- * 把可选时间字段归一为毫秒时间戳或 null。
+ * Normalize an optional time field into a millisecond timestamp or null.
  *
  * @param {unknown} value
  * @returns {number | null}
@@ -26,7 +26,7 @@ function optionalTime(value) {
 }
 
 /**
- * 创建会话状态句柄。
+ * Create the session state handle.
  *
  * @param {{ dataDir?: string, sessionId?: unknown, namespace?: string }} options
  * @returns {{
@@ -95,11 +95,11 @@ export function createClockState({ dataDir, sessionId, namespace = 'clock' }) {
         );
         renameSync(temp, path);
       } catch {
-        // 忽略：无法写状态时退化为无状态
+        // Ignore: degrade to stateless when the state cannot be written
         try {
           unlinkSync(temp);
         } catch {
-          // 临时文件可能尚未创建
+          // The temp file may not have been created yet
         }
       }
     },
@@ -108,7 +108,7 @@ export function createClockState({ dataDir, sessionId, namespace = 'clock' }) {
       try {
         unlinkSync(path);
       } catch {
-        // 忽略：状态本来就不存在
+        // Ignore: the state did not exist anyway
       }
     },
   };

@@ -1,27 +1,27 @@
-# 评测集与回归
+# Evaluation Sets and Regression
 
-本文件规定评测集冻结、指标选择、单变量调参、回归处置与版本化要求，避免以单条样例证明改善、缺少成本与延迟基线或退化后无法归因。完成后确认调参有冻结基线且每次结论附准确率、成本与延迟指标及可复现样本。
+This file defines evaluation-set freezing, metric selection, single-variable tuning, regression handling, and versioning requirements, avoiding proving improvement with a single sample, missing cost and latency baselines, or being unable to attribute after degradation. After completion, confirm tuning has a frozen baseline and every conclusion carries accuracy, cost, and latency metrics with reproducible samples.
 
-## 评测集与指标
+## Evaluation sets and metrics
 
-- 冻结在前：数据集、断言、指标与成本基线先固定并跑出基线成绩，之后才允许调参；调参前的基线成绩是唯一对照。
-- 用例覆盖正常、边界、失败与注入样本；有利样例必须落到评测集中可复现，否则不计入结论。
-- 指标至少含准确率、成本与延迟；只报准确率会掩盖成本与速度退化。
-- 评测集路径、模型名与预算写成参数或配置（如 `<eval-set>`、`<model>`、`<budget>`；未配置时分别采用项目现有评测集与当前模型、按实测成本记录预算，缺少评测集或预算时标注未验证并记录缺口），更换时重跑基线。
+- Freezing comes first: the dataset, assertions, metrics, and cost baseline are fixed and a baseline score is run before tuning is allowed; the pre-tuning baseline score is the only comparison.
+- Use cases cover normal, boundary, failure, and injection samples; favorable samples must be reproducible within the evaluation set, otherwise they do not count toward the conclusion.
+- Metrics include at least accuracy, cost, and latency; reporting only accuracy masks cost and speed degradation.
+- The evaluation-set path, model name, and budget are written as parameters or configuration (such as `<eval-set>`, `<model>`, `<budget>`; when unconfigured, use the project's existing evaluation set and current model, record the budget by measured cost, and mark unverified and record the gap when the evaluation set or budget is missing); rerun the baseline when they change.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | “基线：准确率 82%、p95 延迟 1.8s、单次成本 0.03 元；改提示词后三项同表对比。” | 基线可复现，能发现成本与延迟退化 |
-| 差 | “新提示词在一条样例上输出变好了。” | 单条样例不可复现，缺少成本与延迟易掩盖退化 |
+| Good | "Baseline: accuracy 82%, p95 latency 1.8s, cost 0.03 CNY per call; compare all three in one table after the prompt change." | The baseline is reproducible and can find cost and latency degradation |
+| Bad | "The new prompt's output improved on one sample." | A single sample is not reproducible, and missing cost and latency easily masks degradation |
 
-## 回归与版本
+## Regression and versioning
 
-- 一次只变更一个变量：改提示词、换模型、改温度分开进行，便于归因。
-- 更换模型、温度或工具集合视为行为变更，必须重跑评测。
-- 版本控制的对象：提示词、评测集与评测结果三者同库；生产变更与评测结果同批提交。
-- 退化处置：先保留退化样本与对照指标，定位是哪一处改动导致退化再修正；生产已受影响的先保留现场与证据，回滚按关键决策点取得用户明确同意，紧急例外才可先最小止损并立即报告；回滚后仍须归因并给出修正方案。
-- 样本不足或环境不可复现时，标注未验证与所需的最小复现条件，不得以推测替代评测结论。
+- Change one variable at a time: changing the prompt, swapping the model, and changing the temperature are done separately, for attribution.
+- Changing the model, temperature, or tool set is a behavior change and must rerun the evaluation.
+- Version-control objects: the prompt, evaluation set, and evaluation results live in the same repository; production changes and evaluation results are committed in the same batch.
+- Degradation handling: preserve the degradation samples and comparison metrics first, locate which change caused the degradation, then fix; when production is already affected, preserve the scene and evidence first, and rollback obtains the user's explicit consent per the critical decision point; only the emergency exception may minimize loss first and report immediately; after rollback, attribution and a fix plan must still be given.
+- When samples are insufficient or the environment is unreproducible, mark unverified and the minimal reproduction conditions needed; do not replace evaluation conclusions with speculation.
 
-## 边界情况
+## Boundary cases
 
-- 环境或数据不足以复现评测时，先冻结现有样本，标注缺口与补充条件，不宣称已改善。
+- When the environment or data is insufficient to reproduce the evaluation, freeze the existing samples first, mark the gap and supplement conditions, and do not claim improvement.

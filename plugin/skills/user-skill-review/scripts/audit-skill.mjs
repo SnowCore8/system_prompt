@@ -6,10 +6,15 @@ import process from 'node:process';
 const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LINK_PATTERN = /\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^)]*["'])?\)/g;
 const SECTION_PATTERNS = [
-  ['输入要求', /^## (?:输入要求|Input Requirements?|Inputs)$/im],
-  ['执行步骤', /^## (?:执行步骤|Execution Steps?|Workflow|Main workflow)$/im],
-  ['输出格式', /^## (?:输出格式|Output Format)$/im],
-  ['边界与错误处理', /^## (?:边界与错误处理|Edge Cases.*|Failure Handling)$/im],
+  // The Chinese alternatives in these patterns are kept intentionally so the
+  // auditor still recognizes legacy Chinese headings; do not remove them.
+  ['Input requirements', /^## (?:输入要求|Input Requirements?|Inputs)$/im],
+  ['Execution steps', /^## (?:执行步骤|Execution Steps?|Workflow|Main workflow)$/im],
+  ['Output format', /^## (?:输出格式|Output Format)$/im],
+  [
+    'Boundaries and error handling',
+    /^## (?:边界与错误处理|Boundaries and error handling|Edge Cases.*|Failure Handling)$/im,
+  ],
 ];
 const ALLOWED_ROOT_ENTRIES = new Set(['SKILL.md', 'references', 'scripts', 'assets']);
 const FORBIDDEN_NAMES = new Set(['.env', '.DS_Store']);
@@ -28,14 +33,14 @@ function parseArgs(argv) {
     else if (arg === '-h' || arg === '--help') {
       return { help: true, paths, json, strict };
     } else if (arg.startsWith('-')) {
-      throw new Error(`未知选项: ${arg}`);
+      throw new Error(`Unknown option: ${arg}`);
     } else paths.push(arg);
   }
   return { help: false, paths, json, strict };
 }
 
 function usage() {
-  return '用法: node scripts/audit-skill.mjs <skill-dir|SKILL.md> [...] [--json] [--strict]';
+  return 'Usage: node scripts/audit-skill.mjs <skill-dir|SKILL.md> [...] [--json] [--strict]';
 }
 
 function unquote(value) {
@@ -51,12 +56,12 @@ function unquote(value) {
 
 function parseFrontmatter(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
-  if (!match) return { error: '缺少合法的 YAML frontmatter', fields: {}, body: text };
+  if (!match) return { error: 'Missing valid YAML frontmatter', fields: {}, body: text };
   const fields = {};
   for (const line of match[1].split(/\r?\n/)) {
     if (!line.trim() || line.trimStart().startsWith('#')) continue;
     const entry = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
-    if (!entry) return { error: `frontmatter 行格式无效: ${line}`, fields, body: '' };
+    if (!entry) return { error: `Invalid frontmatter line: ${line}`, fields, body: '' };
     fields[entry[1]] = unquote(entry[2]);
   }
   return { error: null, fields, body: text.slice(match[0].length) };
@@ -118,10 +123,10 @@ function checkLinks(text, baseDir, root, result, label = '') {
     targets.add(rel);
     const prefix = label ? `${label}: ` : '';
     if (rel.startsWith('..') || isAbsolute(rel)) {
-      add(result, 'warning', `${prefix}链接指向 skill 目录之外: ${raw}`);
+      add(result, 'warning', `${prefix}Link points outside the skill directory: ${raw}`);
     }
     if (!isFile(resolved)) {
-      add(result, 'error', `${prefix}链接目标不存在: ${raw}`);
+      add(result, 'error', `${prefix}Link target does not exist: ${raw}`);
     }
   }
   return targets;
@@ -159,13 +164,13 @@ function auditSkill(input, options) {
   let root = resolve(input);
   if (isFile(root) && basename(root) === 'SKILL.md') root = dirname(root);
   if (!isDirectory(root)) {
-    add(result, 'error', '路径不存在或不是目录');
+    add(result, 'error', 'Path does not exist or is not a directory');
     return result;
   }
   result.path = root;
   const skillFile = join(root, 'SKILL.md');
   if (!isFile(skillFile)) {
-    add(result, 'error', '缺少 SKILL.md');
+    add(result, 'error', 'Missing SKILL.md');
     return result;
   }
 
@@ -183,32 +188,32 @@ function auditSkill(input, options) {
 
   const extraFields = Object.keys(fields).filter((key) => key !== 'name' && key !== 'description');
   if (extraFields.length > 0) {
-    add(result, 'warning', `frontmatter 含非必需字段: ${extraFields.join(', ')}`);
+    add(result, 'warning', `Frontmatter contains non-required fields: ${extraFields.join(', ')}`);
   }
   if (!fields.name) {
-    add(result, 'error', '缺少 name');
+    add(result, 'error', 'Missing name');
   } else {
     if (!NAME_PATTERN.test(fields.name) || fields.name.length > 64) {
-      add(result, 'error', `name 不符合小写字母、数字与连字符约束: ${fields.name}`);
+      add(result, 'error', `name does not satisfy the lowercase-letter, digit, and hyphen constraint: ${fields.name}`);
     }
     if (fields.name !== basename(root)) {
-      add(result, 'error', `name 与目录名不一致: ${fields.name} != ${basename(root)}`);
+      add(result, 'error', `name does not match the directory name: ${fields.name} != ${basename(root)}`);
     }
   }
   if (!description) {
-    add(result, 'error', '缺少 description');
+    add(result, 'error', 'Missing description');
   } else {
-    if (description.length > 1024) add(result, 'error', 'description 超过 1024 字符');
-    if (description.length < 50) add(result, 'warning', 'description 少于推荐的 50 字符');
-    if (description.length > 300) add(result, 'warning', 'description 超过推荐的 300 字符');
+    if (description.length > 1024) add(result, 'error', 'description exceeds 1024 characters');
+    if (description.length < 50) add(result, 'warning', 'description is below the recommended 50 characters');
+    if (description.length > 300) add(result, 'warning', 'description exceeds the recommended 300 characters');
   }
   if (!body.trim()) {
-    add(result, 'error', 'SKILL.md 正文为空');
+    add(result, 'error', 'SKILL.md body is empty');
   }
   for (const [label, pattern] of SECTION_PATTERNS) {
-    if (!pattern.test(body)) add(result, 'warning', `缺少章节: ${label}`);
+    if (!pattern.test(body)) add(result, 'warning', `Missing section: ${label}`);
   }
-  if (result.stats.lines > 500) add(result, 'warning', 'SKILL.md 超过 500 行');
+  if (result.stats.lines > 500) add(result, 'warning', 'SKILL.md exceeds 500 lines');
 
   const linkTargets = checkLinks(body, root, root, result);
 
@@ -224,7 +229,7 @@ function auditSkill(input, options) {
     .map((item) => toPosix(relative(root, item.path)));
   result.stats.references = referenceFiles.length;
   for (const ref of referenceFiles) {
-    if (!linkTargets.has(ref)) add(result, 'warning', `references 文件未被 SKILL.md 链接: ${ref}`);
+    if (!linkTargets.has(ref)) add(result, 'warning', `Reference file not linked from SKILL.md: ${ref}`);
     const refPath = join(root, ref);
     checkLinks(readFileSync(refPath, 'utf8'), dirname(refPath), root, result, ref);
   }
@@ -235,39 +240,43 @@ function auditSkill(input, options) {
   result.stats.scripts = scriptFiles.length;
   for (const script of scriptFiles) {
     const rel = toPosix(relative(root, script.path));
-    if (statSync(script.path).size === 0) add(result, 'error', `脚本为空: ${rel}`);
+    if (statSync(script.path).size === 0) add(result, 'error', `Script is empty: ${rel}`);
     if (process.platform !== 'win32') {
       try {
-        if ((statSync(script.path).mode & 0o111) === 0) add(result, 'warning', `脚本不可执行: ${rel}`);
+        if ((statSync(script.path).mode & 0o111) === 0) add(result, 'warning', `Script is not executable: ${rel}`);
       } catch {
-        // 文件在检查期间消失时交给其他检查报告。
+        // If the file disappears during the check, leave it to the other checks to report.
       }
     }
   }
 
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     if (!ALLOWED_ROOT_ENTRIES.has(entry.name)) {
-      add(result, 'error', `skill 根目录含无关${entry.isDirectory() ? '目录' : '文件'}: ${entry.name}`);
+      add(
+        result,
+        'error',
+        `Skill root contains unrelated ${entry.isDirectory() ? 'directory' : 'file'}: ${entry.name}`,
+      );
     }
   }
   for (const item of files) {
     if (item.symlink) {
-      add(result, 'error', `不允许的软链: ${toPosix(relative(root, item.path))}`);
+      add(result, 'error', `Symlink not allowed: ${toPosix(relative(root, item.path))}`);
       continue;
     }
     if (item.directory && item.empty) {
-      add(result, 'error', `存在空目录: ${toPosix(relative(root, item.path))}`);
+      add(result, 'error', `Empty directory exists: ${toPosix(relative(root, item.path))}`);
     }
     if (FORBIDDEN_NAMES.has(item.name))
-      add(result, 'error', `不允许的敏感或临时文件: ${toPosix(relative(root, item.path))}`);
+      add(result, 'error', `Sensitive or temporary file not allowed: ${toPosix(relative(root, item.path))}`);
     if (item.directory && FORBIDDEN_DIRS.has(item.name))
-      add(result, 'error', `不允许的目录: ${toPosix(relative(root, item.path))}`);
+      add(result, 'error', `Directory not allowed: ${toPosix(relative(root, item.path))}`);
     const ext = item.directory ? '' : item.name.slice(item.name.lastIndexOf('.'));
     if (!item.directory && (CODE_EXTENSIONS.has(ext) || MARKDOWN_EXTENSIONS.has(ext))) {
       const content = readFileSync(item.path, 'utf8');
       const scanned = MARKDOWN_EXTENSIONS.has(ext) ? stripMarkdownCode(content) : content;
       if (TODO_PATTERN.test(scanned)) {
-        add(result, 'warning', `存在未完成的 TODO/FIXME 标记: ${toPosix(relative(root, item.path))}`);
+        add(result, 'warning', `Unfinished TODO/FIXME marker: ${toPosix(relative(root, item.path))}`);
       }
     }
   }
@@ -308,12 +317,12 @@ function main() {
     console.log(JSON.stringify({ strict: options.strict, summary, skills: results }, null, 2));
   } else {
     for (const item of results) {
-      console.log(`${item.ok ? 'PASS' : 'FAIL'} ${item.path} (${item.stats.lines} 行)`);
+      console.log(`${item.ok ? 'PASS' : 'FAIL'} ${item.path} (${item.stats.lines} lines)`);
       for (const message of item.errors) console.log(`  ERROR ${message}`);
       for (const message of item.warnings) console.log(`  WARN  ${message}`);
     }
     console.log(
-      `汇总: ${summary.skills} 个 skill，${summary.passed} 个通过，${summary.errors} 个错误，${summary.warnings} 个警告${options.strict ? '（strict）' : ''}`,
+      `Summary: ${summary.skills} skills, ${summary.passed} passed, ${summary.errors} errors, ${summary.warnings} warnings${options.strict ? ' (strict)' : ''}`,
     );
   }
   process.exitCode = summary.errors > 0 || (options.strict && summary.warnings > 0) ? 1 : 0;

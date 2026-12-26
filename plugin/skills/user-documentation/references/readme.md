@@ -1,33 +1,33 @@
-# 文档：README 与项目入口
+# Documentation: README and Project Entry
 
-本文件规定入口页的章节顺序、入口链接与快速开始验证，避免读者在功能清单里找不到安装步骤、入口页复制细节产生多个权威副本，或未经验证的快速开始随版本发布。完成后确认快速开始在干净环境实测通过，且细节只以链接出现。
+This file defines the section order of the entry page, entry links, and quick-start verification, avoiding readers not finding installation steps in the feature list, entry pages duplicating details into multiple authoritative copies, or an unverified quick start shipping with a release. After completion, confirm the quick start passes in a clean environment and details appear only as links.
 
-## 页面结构
+## Page structure
 
-- README 必须用一句话说明项目是什么、给谁用，随后依次为安装、能产生可见结果的快速开始、配置、文档链接与许可证。
-- 范围与“不做什么”必须写在开头。
-- 首条可运行命令之前不得放置功能巡览。
-- 每个示例必须给出可复制的命令与工作目录。
-- 示例输出必须从真实运行中复制并标注版本。
+- The README must state in one sentence what the project is and who it is for, followed in order by installation, a quick start producing a visible result, configuration, documentation links, and the license.
+- Scope and "what it does not do" must be at the top.
+- No feature tour may be placed before the first runnable command.
+- Every example must give a copyable command and working directory.
+- Example output must be copied from a real run and state the version.
 
-## 入口与链接
+## Entry and links
 
-- 贡献细节归 CONTRIBUTING，漏洞报告细节归 SECURITY，支持范围细节归 SUPPORT。
-- README 对这些主题只保留入口链接，**不得复制细节**。
-- 每次发布前必须在干净环境中验证快速开始。
-- **失效的快速开始比没有更糟，验证失败不得发布**。
+- Contribution details belong to CONTRIBUTING, vulnerability report details to SECURITY, and support scope details to SUPPORT.
+- The README keeps only entry links for these topics; **do not copy details**.
+- The quick start must be verified in a clean environment before every release.
+- **A broken quick start is worse than none; do not release when verification fails.**
 
-## 反模式
+## Anti-patterns
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 开头写“面向 Node.js 后端团队的任务队列；不处理定时调度”，随后是安装与快速开始 | 读者能先判断是否适用，再开始操作 |
-| 差 | README 前半篇罗列 20 项功能，安装命令藏在文末 | 读者无法判断先装什么，也找不到入口 |
-| 差 | README 写“将支持多租户隔离”，仓库尚无该实现 | 把计划写成已发布行为，读者基于不存在的行为开发 |
-| 差 | README 与文档站各自维护一份配置字段说明 | 两份副本必然分叉，只应保留一个权威页面 |
-| 边界 | README 写“配置见文档站”并给出链接 | 细节不在 README 复制，入口仍指向权威页 |
+| Good | The top states "a task queue for Node.js backend teams; does not handle scheduled jobs", followed by installation and quick start | Readers can first judge applicability, then start operating |
+| Bad | The first half of the README lists 20 features and the install command hides at the end | Readers cannot judge what to install first, nor find the entry |
+| Bad | The README says "multi-tenant isolation will be supported" while the repository has no such implementation | Writing a plan as released behavior; readers develop against behavior that does not exist |
+| Bad | The README and the doc site each maintain a copy of the configuration field documentation | Two copies inevitably diverge; only one authoritative page should remain |
+| Boundary | The README says "see the doc site for configuration" and gives the link | Details are not copied into the README and the entry still points to the authoritative page |
 
-## 边界情况
+## Boundary cases
 
-- 项目受众、首个可运行结果或适用版本不明确时，先向用户确认或标注假设，不得用“面向所有开发者”之类空泛表述填充。
-- 无法在干净环境执行快速开始时，标注「未验证」与阻塞原因，不得按历史经验宣称通过。
+- When the project audience, first runnable result, or applicable version is unclear, confirm with the user or mark the assumption first; do not fill with vague wording like "for all developers".
+- When the quick start cannot be executed in a clean environment, mark "unverified" and the blocking reason; do not claim it passes by past experience.

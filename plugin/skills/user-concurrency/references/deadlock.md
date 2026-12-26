@@ -1,40 +1,40 @@
-# 死锁与活锁
+# Deadlocks and Livelocks
 
-本文件规定识别、排查与破环方法，覆盖锁顺序、超时与优先级反转，避免循环等待或无限重试让执行流停滞且无法定位破环点。完成后确认排查记录含资源等待图或看门狗输出且多锁路径有序可查。
+This file defines the identification, investigation, and cycle-breaking methods, covering lock order, timeouts, and priority inversion, avoiding circular waits or infinite retries stalling execution flows without locating a cycle-breaking point. After completion, confirm the investigation record contains a resource wait graph or watchdog output and that multi-lock paths are order-auditable.
 
-死锁指互斥、持有并等待、不可抢占、循环等待四个条件同时成立，破坏任意一项即可消除；活锁是执行流仍在活动、在让渡与重试之间往返但无任何执行流前进，两者都表现为停滞，但排查与修复方法不同。
+A deadlock is the four conditions of mutual exclusion, hold and wait, no preemption, and circular wait holding at once; breaking any one of them eliminates it; a livelock is execution flows still active, oscillating between yielding and retrying while no flow makes progress; both present as stalls, but the investigation and repair methods differ.
 
-## 规则
+## Rules
 
-- 必须为全局锁集合确定一个偏序，任何执行流按同一顺序申请。
-- 两段代码以相反顺序申请同一组锁构成循环等待；与其他死锁条件并存时即形成死锁。
-- 无法保证统一锁顺序或需要有限等待时，在原语支持的前提下必须自第二把锁起采用带超时的 try-lock；无法取得时必须释放已持有的锁并重试，或超时上报。
-- 原语不支持超时时，必须依靠统一顺序与减少锁嵌套消除环等待；缩小持锁区间只能缩小竞争窗口，不能替代破环；该路径必须记录。
-- 使用 try-lock 或超时等待的路径必须记录锁数、超时上限与重试上限到项目既有并发设计文档；没有时在交付说明中记录，或新建文档并给出路径；原语不支持超时的路径必须记录替代措施；否则只是把死锁转化为无限重试。
-- 持锁期间不得申请顺序未知的其他锁、不得回调、不得实施 I/O；锁嵌套把顺序交给外部代码。
-- 减少锁的数量与粒度：单一大锁不产生死锁但消除并发；依不变量拆锁时必须同时规定全局顺序。
-- 活锁必须以让渡与重试上限修复：随机退避、不对称延迟或最终失败上报，保证至少一方前进。
-- 优先级反转：高优先级执行流等待低优先级执行流持有的锁，而后者被中优先级执行流抢占；必须以优先级继承、优先级天花板或缩短临界区处理。
+- A partial order must be determined for the global lock set, and every execution flow acquires locks in that same order.
+- Two code blocks acquiring the same lock group in opposite orders constitute a circular wait; together with the other deadlock conditions it forms a deadlock.
+- When a uniform lock order cannot be guaranteed or finite waiting is needed, adopt timeout-carrying try-locks from the second lock onward where the primitive supports it; on failure release the held locks and retry, or report a timeout.
+- When the primitive does not support timeouts, eliminate cycle waits through uniform order and reduced lock nesting; shrinking the hold interval only narrows the race window and cannot replace cycle breaking; the path must be recorded.
+- Paths using try-lock or timed waiting must record the lock count, timeout cap, and retry cap in the project's existing concurrency design document; when none exists, record it in the delivery note or create one and give its path; paths whose primitive does not support timeouts must record the substitute measure; otherwise the deadlock is only converted into infinite retry.
+- While holding a lock do not acquire other locks with unknown order, do not call back, and do not perform I/O; lock nesting hands the order over to external code.
+- Reduce the number and granularity of locks: one big lock produces no deadlock but eliminates concurrency; when splitting locks by invariant, the global order must be stipulated at the same time.
+- A livelock must be repaired with yielding and retry caps: random backoff, asymmetric delays, or eventual failure reporting, guaranteeing that at least one side makes progress.
+- Priority inversion: a high-priority execution flow waits for a lock held by a low-priority flow, which is preempted by a medium-priority flow; handle it with priority inheritance, priority ceiling, or a shorter critical section.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 排查先绘制资源等待图：执行流为节点，边表示“持有 X 并等待 Y”；存在环即为死锁，环上任一边都是破环点。
-- 破环方法：统一顺序（消除循环等待）、try-lock 加超时（打破持有并等待）、减少锁数量（合并不变量）、把回调与 I/O 移出临界区（消除锁嵌套）。
-- 检测器不覆盖死锁的，必须以带超时的看门狗在停滞时打印每个执行流的锁状态。
-- 优先级反转不属于数据竞争；必须先复现等待链，再以优先级继承、优先级天花板或缩短临界区修复。
+- Investigation first draws the resource wait graph: execution flows as nodes, edges meaning "holds X and waits for Y"; a cycle means a deadlock, and any edge on the cycle is a cycle-breaking point.
+- Cycle-breaking methods: uniform order (eliminates circular wait), try-lock with timeout (breaks hold and wait), fewer locks (merges invariants), moving callbacks and I/O out of the critical section (eliminates lock nesting).
+- When the detector does not cover deadlocks, use a watchdog with timeouts to print each execution flow's lock state on a stall.
+- Priority inversion is not a data race; the wait chain must be reproduced first, then repaired with priority inheritance, priority ceiling, or a shorter critical section.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 全局一致的锁顺序 `account` → `ledger` | 按偏序申请不形成环 |
-| 差 | 两处代码以相反顺序加锁 | 相反顺序构成循环等待 |
-| 好 | try-lock 加超时并释放后重试 | 有限等待，不会永久停滞 |
-| 差 | 无限等待第二把锁 | 死锁转化为永久停滞 |
-| 差 | 持锁调用外部代码 | 锁顺序交由外部代码决定 |
-| 好 | 以资源等待图查找环 | 可定位环上任一破环点 |
+| Good | Globally consistent lock order `account` → `ledger` | Acquiring in a partial order forms no cycle |
+| Bad | Two code blocks locking in opposite orders | Opposite orders constitute a circular wait |
+| Good | Try-lock with timeout and release-then-retry | Finite waiting, no permanent stall |
+| Bad | Waiting for the second lock forever | The deadlock becomes a permanent stall |
+| Bad | Calling external code while holding a lock | Lock order is decided by external code |
+| Good | Finding cycles with a resource wait graph | Any cycle-breaking point on the cycle is locatable |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定全局锁顺序时，必须先以资源等待图列出锁集合与依赖并标注待确认顺序，不得让新路径自行决定顺序。
-- 原语不支持超时且无法设置看门狗时，必须记录该路径的替代措施与未覆盖风险。
+- When the global lock order cannot be determined, first list the lock set and dependencies with a resource wait graph and mark the pending order; do not let a new path decide the order on its own.
+- When the primitive does not support timeouts and no watchdog can be set, record the substitute measure and uncovered risk for that path.

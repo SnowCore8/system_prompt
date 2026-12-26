@@ -1,31 +1,31 @@
-# 文档：ADR 与设计文档
+# Documentation: ADR and Design Documents
 
-本文件规定两类文档的职责分工、设计文档内容要素与状态维护，避免把尚未决定的提议写成既定事实、设计落地后仍被当作当前方案，或同一决策原因散落多个副本。完成后确认 ADR 记录已决定的原因、设计文档标注当前状态且两者互链。
+This file defines the responsibility split between the two document types, the content elements of design documents, and state maintenance, avoiding writing undecided proposals as established facts, treating a landed design as the current plan, or scattering the reason for one decision across multiple copies. After completion, confirm the ADR records the decided reason, the design document marks its current state, and the two cross-link.
 
-## ADR 与设计文档
+## ADR and design documents
 
-- ADR 记录已决定的“为什么这样决定”；设计文档记录实现前“准备怎么做”。
-- ADR 不可变，设计文档在实现前演进，两类页面必须分开存放。
-- ADR 的模板、编写时机、内容要素、状态流转与不可改规则归 `user-architecture-design`；本 skill 只规定设计文档的章节、两类页面的存放与互引，以及过时页面的归档。
-- 设计文档必须包含问题、目标与非目标、提案、备选方案、风险、上线方式与未决问题，每条提案必须给出可验证的判定方式。
-- 两类页面必须分开存放并以链接互引，**不得把提议写成已决定的事实**。
+- The ADR records the decided "why this decision"; the design document records "how we plan to do it" before implementation.
+- The ADR is immutable; the design document evolves before implementation; the two page types must be stored separately.
+- The ADR template, writing timing, content elements, state transitions, and immutability rule belong to `user-architecture-design`; this skill only defines the design document's sections, the storage and cross-linking of the two page types, and the archiving of stale pages.
+- The design document must contain the problem, goals and non-goals, proposal, alternatives, risks, rollout plan, and open questions; every proposal must give a verifiable judgment method.
+- The two page types must be stored separately and cross-linked by links; **do not write a proposal as a decided fact**.
 
-## 设计文档的生命周期
+## Design document lifecycle
 
-- 实现与设计分叉的处置（回写 ADR 或回退实现）归 `user-architecture-design`；本 skill 只负责在设计文档中同步标记当前状态。
-- 设计文档在实现完成后必须标记过期或归档，避免读者误读为当前设计。
+- Handling divergence between implementation and design (writing back to the ADR or rolling back the implementation) belongs to `user-architecture-design`; this skill only syncs and marks the current state in the design document.
+- After implementation is complete, the design document must be marked obsolete or archived, so readers do not misread it as the current design.
 
-## 归属
+## Ownership
 
-- 决策原因必须放在 ADR，当前行为必须放在参考页，两者互相链接。
-- **同一决策原因不得写第二份副本**。
+- The decision reason must go in the ADR, the current behavior in the reference page, and the two must link to each other.
+- **Do not write a second copy of the same decision reason.**
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 设计文档顶部写 `状态：已归档（实现见 v2.3.0）`，细节链到 `ADR-0012` | 读者能区分历史提案与当前设计 |
-| 差 | 设计文档仍写“拟采用方案 A”，而已归档的 ADR 决定方案 B | 提议被读成既定事实，且与决策分叉 |
+| Good | The design document top states `Status: archived (implementation in v2.3.0)`, details linked to `ADR-0012` | Readers can distinguish the historical proposal from the current design |
+| Bad | The design document still says "plan to adopt option A" while the archived ADR decided option B | The proposal is read as an established fact and diverges from the decision |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断某段内容是已决定决策还是待定提议时，必须先向用户确认；确认前按设计文档的未决问题记录，不写入 ADR。
-- 设计文档是否已实现无法从仓库判定时，必须标注假设与判定依据，不得默认其仍为当前设计。
+- When it cannot be judged whether a piece of content is a decided decision or a pending proposal, confirm with the user first; before confirmation, record it as an open question of the design document, not in the ADR.
+- When it cannot be determined from the repository whether a design document has been implemented, mark the assumption and judgment basis; do not default to it being the current design.

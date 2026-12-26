@@ -1,31 +1,31 @@
-# API 与序列化命名
+# API and Serialization Naming
 
-本文件规定 HTTP 资源、路径、JSON 键、错误码以及金额、比率与时长字段的命名形态，避免同一 schema 混用键大小写、错误码不稳定，以及金额与比率的口径无法从名称判断。完成后确认同一 schema 键风格一致、每个失败原因对应一个已登记错误码，且金额与比率单位可从名称或文档读出。
+This file defines the name forms of HTTP resources, paths, JSON keys, error codes, and amount, ratio, and duration fields, avoiding mixed key casing within one schema, unstable error codes, and amount or ratio semantics not judgeable from the name. After completion, confirm the same schema keeps one key style, every failure reason maps to one registered error code, and amount and ratio units are readable from the name or documentation.
 
-## 资源与路径
+## Resources and paths
 
-- HTTP 资源必须使用复数名词，路径使用 kebab-case，如 `/v1/order-items`。
-- 查询参数必须使用 snake_case，如 `created_after`。
-- RPC 方法与 GraphQL 字段必须遵循各自协议的命名习惯：方法名用动词，字段名用 camelCase。
+- HTTP resources must use plural nouns, and paths use kebab-case, e.g. `/v1/order-items`.
+- Query parameters must use snake_case, e.g. `created_after`.
+- RPC methods and GraphQL fields must follow their protocol's naming habits: method names use verbs, field names use camelCase.
 
-## 字段与错误码
+## Fields and error codes
 
-- 每个 schema 只选一种 JSON 键大小写（camelCase 或 snake_case 之一），**同一 schema 不得混用**。
-- 边界处必须把 JSON 键映射为代码的大小写，**不得在代码层沿用另一套大小写**。
-- 标识符在代码中必须写作 `<Entity>Id`，HTTP JSON 资源按 schema 选定的大小写映射：snake_case 用 `<entity>_id`、`<event>_at`、`<quantity>_ms`、`<thing>_count`，camelCase 用 `entityId`、`eventAt`、`quantityMs`、`thingCount`。
-- 金额字段必须以最小货币单位整数存储并在名称中体现单位（snake_case 用 `<amount>_cents`，camelCase 用 `<amount>Cents`），并配货币字段。
-- 比率字段在 snake_case schema 中使用 `_ratio`（范围 0 到 1）或 `_pct`（范围 0 到 100），camelCase schema 使用 `<field>Ratio` 或 `<field>Pct`，范围写入名称或文档。
-- 错误码必须稳定且每个原因一个码，使用 `E_SYNC` 这类机器可读形式。
-- 对外错误码的目录由 `user-api-data` 的契约裁定，本文件只裁定码的命名形态。
+- Each schema picks one JSON key casing (either camelCase or snake_case); **the same schema must not mix them**.
+- At the boundary, JSON keys must be mapped to the code's casing; **do not keep the other casing at the code layer**.
+- Identifiers in code must be written as `<Entity>Id`, and HTTP JSON resources map per the schema's chosen casing: snake_case uses `<entity>_id`, `<event>_at`, `<quantity>_ms`, `<thing>_count`; camelCase uses `entityId`, `eventAt`, `quantityMs`, `thingCount`.
+- Amount fields must be stored as integers in the smallest currency unit and reflect the unit in the name (snake_case uses `<amount>_cents`, camelCase uses `<amount>Cents`), with a currency field alongside.
+- Ratio fields use `_ratio` (range 0 to 1) or `_pct` (range 0 to 100) in snake_case schemas, and `<field>Ratio` or `<field>Pct` in camelCase schemas; the range is written into the name or documentation.
+- Error codes must be stable, one code per reason, using machine-readable forms like `E_SYNC`.
+- The catalog of outward error codes is decided by `user-api-data`'s contract; this file only decides the code's name form.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | snake_case schema：`order_id`、`amount_cents`、`discount_ratio`、`latency_ms` | 同 schema 大小写一致，单位与范围可见 |
-| 差 | 同一响应同时出现 `orderId` 与 `created_at` | 同一 schema 混用两套键大小写 |
-| 边界 | camelCase schema：`entityId`、`eventAt`、`quantityMs` | 采用另一套大小写但内部一致，仍须在边界映射 |
+| Good | snake_case schema: `order_id`, `amount_cents`, `discount_ratio`, `latency_ms` | Casing consistent within the schema; units and ranges visible |
+| Bad | The same response contains both `orderId` and `created_at` | One schema mixes two key casings |
+| Boundary | camelCase schema: `entityId`, `eventAt`, `quantityMs` | Uses the other casing but internally consistent; still mapped at the boundary |
 
-## 边界情况
+## Boundary cases
 
-- schema 大小写或对外契约目录无法确认时，先查现有 schema 与契约文档；仍无法确认的，在交付中标注假设并请求确认，**不得静默混用两种大小写**。
+- When schema casing or the outward contract catalog cannot be confirmed, check existing schemas and contract documentation first; when still unconfirmable, mark the assumption in the delivery and request confirmation; **do not silently mix the two casings**.

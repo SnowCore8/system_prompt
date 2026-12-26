@@ -1,43 +1,43 @@
-# 传输与生命周期
+# Transport and Lifecycle
 
-本文件规定 stdio 与 Streamable HTTP 两种传输的边界、无状态请求处理与生命周期管理，避免混用传输导致分帧、路由或取消语义错配，或把生命周期建立在进程内会话状态上。完成后确认每个请求按锁定修订版的头规则可校验且可从显式状态恢复。
+This file defines the boundaries of the stdio and Streamable HTTP transports, stateless request handling, and lifecycle management, avoiding mixed transports mismatching framing, routing, or cancellation semantics, or lifecycle being built on in-process session state. After completion, confirm every request is verifiable per the locked revision's header rules and recoverable from explicit state.
 
-## stdio 传输
+## stdio transport
 
-- **一个 stdio 服务器只服务启动它的那个客户端进程**：stdin/stdout 承载协议消息，服务器退出即进程结束。
-- 协议帧只写 stdout；stderr 只写日志；**stdout 上的任何非协议输出都会使客户端解析失败**。
-- stdio 适用于本地单用户工具；多个客户端共享同一服务器时必须改用 Streamable HTTP。
+- **One stdio server serves only the client process that started it**: stdin/stdout carry protocol messages, and the server exits when the process ends.
+- Protocol frames are written only to stdout; stderr is only for logs; **any non-protocol output on stdout makes client parsing fail**.
+- stdio is for local single-user tools; when multiple clients share the same server, switch to Streamable HTTP.
 
-## Streamable HTTP 传输
+## Streamable HTTP transport
 
-- 传输默认无状态：每个请求独立处理，不依赖会话标识；协议需要会话时必须使用 `Mcp-Session-Id` 并在服务端声明会话生命周期，会话只承载协议级状态，业务跨调用状态按显式句柄传递；协议版本与客户端能力随每个请求的 `_meta` 传递。
-- 每个消息必须是对单个 MCP 端点的 HTTP POST；响应为 JSON 对象或与该请求绑定的 SSE 流。
-- 每个 POST 请求必须携带 `MCP-Protocol-Version` 与 `Mcp-Method` 头，协议版本与 `_meta` 一致。
-- 涉及名称的 `tools/call`、`resources/read` 与 `prompts/get` 必须同时携带 `Mcp-Name`。
-- 请求体是事实来源；头与体不一致时必须返回 HeaderMismatch 拒绝请求。
-- 响应流中断即请求丢失，客户端必须以新的请求 ID 重新发起，不得依赖 `Last-Event-ID` 或事件 ID 续传。
-- 端点只放协议路由；认证、限流与审计必须在网关或服务器入口处理，**不得放进工具**。
-- 超时、断开与重连必须可恢复：读取可以重试，写入必须按幂等契约处理。
-- 不得使用已弃用的 HTTP+SSE 传输。
+- The transport is stateless by default: each request is handled independently, not relying on a session identifier; when the protocol requires a session, use `Mcp-Session-Id` and declare the session lifecycle on the server; sessions carry only protocol-level state, and business cross-call state is passed by explicit handle; protocol version and client capabilities are carried in each request's `_meta`.
+- Every message must be an HTTP POST to a single MCP endpoint; the response is a JSON object or an SSE stream bound to that request.
+- Every POST request must carry the `MCP-Protocol-Version` and `Mcp-Method` headers, consistent with the protocol version and `_meta`.
+- Name-bearing `tools/call`, `resources/read`, and `prompts/get` must also carry `Mcp-Name`.
+- The request body is the source of truth; when headers and body disagree, the request must be rejected with HeaderMismatch.
+- A response stream that breaks mid-flight loses the request; the client must re-issue with a new request ID and must not rely on `Last-Event-ID` or event IDs to resume.
+- Endpoints carry only protocol routing; authentication, rate limiting, and auditing must be handled at the gateway or server entry; **do not put them in tools**.
+- Timeouts, disconnections, and reconnections must be recoverable: reads may be retried, writes must be handled per the idempotency contract.
+- The deprecated HTTP+SSE transport must not be used.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | POST 体在 `_meta` 携带协议版本与客户端能力并调用 `repo.list`，头 `MCP-Protocol-Version`、`Mcp-Method: tools/call`、`Mcp-Name: repo.list` | 头与体一致，可按名称路由，满足请求头与 `_meta` 要求 |
-| 差 | 请求体调用 `repo.create`，头写 `Mcp-Name: repo.list` | 头与体不一致，必须返回 HeaderMismatch 拒绝 |
-| 边界 | SSE 流在响应中途断开，客户端用新请求 ID 重新发起读取 | 无状态恢复，不依赖事件 ID 续传 |
+| Good | The POST body carries the protocol version and client capabilities in `_meta` and calls `repo.list`, headers `MCP-Protocol-Version`, `Mcp-Method: tools/call`, `Mcp-Name: repo.list` | Headers and body agree, routing by name works, and the request-header and `_meta` requirements are met |
+| Bad | The request body calls `repo.create` while the header says `Mcp-Name: repo.list` | Headers and body disagree; the request must be rejected with HeaderMismatch |
+| Boundary | The SSE stream breaks mid-response; the client re-issues the read with a new request ID | Stateless recovery, without relying on event-ID resumption |
 
-## 生命周期
+## Lifecycle
 
-- 服务器不得依赖协议级初始化握手；必须实现 `server/discover`，公布支持的协议版本、能力与身份。
-- 每个请求必须在 `_meta` 中携带协议版本与客户端能力；客户端必须标识自身。
-- 服务端必须在每个结果的 `_meta` 中标识自身。
-- 请求缺少或携带不受支持的协议版本时，必须返回结构化版本错误，**不得猜测版本**。
-- 需要跨调用状态时，服务端必须签发显式句柄并作为普通工具参数传递，**不得依赖进程内会话状态**（包括以 `Mcp-Session-Id` 保存业务状态）。
-- 服务器启动时必须做依赖校验；依赖缺失时必须以清晰错误退出，**不得静默降级**。
-- 退出路径必须干净：关闭资源、落盘状态，并以退出码区分正常与异常。
-- 状态变更必须可观测：记录请求、工具调用与失败，便于排查与审计。
+- The server must not rely on a protocol-level initialization handshake; it must implement `server/discover` and publish supported protocol versions, capabilities, and identity.
+- Every request must carry the protocol version and client capabilities in `_meta`; the client must identify itself.
+- The server must identify itself in every result's `_meta`.
+- When a request lacks or carries an unsupported protocol version, a structured version error must be returned; **do not guess the version**.
+- When cross-call state is needed, the server must issue an explicit handle and pass it as an ordinary tool parameter; **do not rely on in-process session state** (including storing business state in `Mcp-Session-Id`).
+- The server must perform dependency checks at startup; when dependencies are missing, it must exit with a clear error; **do not degrade silently**.
+- Exit paths must be clean: close resources, flush state, and distinguish normal from abnormal with exit codes.
+- State changes must be observable: record requests, tool calls, and failures for troubleshooting and auditing.
 
-## 边界情况
+## Boundary cases
 
-- 协议头或生命周期条款与锁定修订版 `<mcp-spec-revision>` 冲突时，必须以锁定修订版为准并在交付说明记录冲突。
-- 无法确认客户端是否支持 `server/discover` 或声明的协议版本时，必须在结果或交付说明标注假设与未验证项，不得假设其已兼容。
+- When protocol headers or lifecycle clauses conflict with the locked revision `<mcp-spec-revision>`, follow the locked revision and record the conflict in the delivery note.
+- When it cannot be confirmed whether the client supports `server/discover` or the declared protocol version, mark the assumption and unverified item in the result or delivery note; do not assume compatibility.

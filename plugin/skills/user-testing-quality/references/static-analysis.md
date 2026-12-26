@@ -1,28 +1,28 @@
-# 静态分析
+# Static Analysis
 
-本文件规定静态分析的严重级别分级、基线与依赖校验的阻塞策略，避免全量警告直接变为错误导致团队关闭规则，或基线回升掩盖新违规。完成后确认基线计数只降不升并随修复同步下调。
+This file defines the static-analysis severity grading, baselines, and dependency-check blocking policy, avoiding turning all warnings into errors at once so the team disables rules, or a rising baseline masking new violations. After completion, confirm the baseline count only drops and is lowered in sync with fixes.
 
-## 严重级别与基线
+## Severity and baseline
 
-- 严重级别的目的是让 CI 只对团队真正会处理的级别失败。
-- 分级执行：错误必须失败，警告逐步收紧，提示不阻塞。
-- 现有违规必须建立基线，基线计数**只缩不增**。
-- 必须用零新增校验阻止新违规。
-- 修复存量违规时必须同步下调基线。
+- The purpose of severity levels is to make CI fail only at levels the team actually handles.
+- Graded enforcement: errors must fail, warnings tighten gradually, hints do not block.
+- Existing violations must establish a baseline; the baseline count **only shrinks, never grows**.
+- A zero-new-violations check must prevent new violations.
+- Fixing existing violations must lower the baseline in sync.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 错误阻断合并；警告零新增；存量 42 个警告建基线，修一个降一个 | 基线逐步收紧，规则可持续执行 |
-| 差 | 全量警告一次改为错误，团队被迫注释关闭规则 | 一步到位会把规则变成摆设 |
+| Good | Errors block merge; warnings zero-new; the existing 42 warnings get a baseline, dropping one per fix | The baseline tightens gradually and rules stay enforceable |
+| Bad | Turning all warnings into errors at once; the team is forced to comment out and disable rules | Going all at once turns rules into decoration |
 
-## 依赖校验
+## Dependency checks
 
-- 机密命中与严重、高危漏洞必须阻塞合并。
-- 其余漏洞必须按期限修复，期限见 [thresholds.md](thresholds.md)。
-- 新增直接依赖必须进入阻塞级审查。
-- 项目有负责人机制时，依赖校验记录必须附负责人。
+- Secret hits and critical or high vulnerabilities must block merge.
+- Other vulnerabilities must be fixed by the deadline; see [thresholds.md](thresholds.md) for deadlines.
+- New direct dependencies must enter blocking-level review.
+- When the project has an owner mechanism, dependency-check records must carry an owner.
 
-## 边界情况
+## Boundary cases
 
-- 无法判断某条警告是否属于新增违规时，必须回到基线计数与提交 diff 核对并标注假设，不得默认豁免。
-- 基线文件或校验配置无法读取时，必须标注「未验证」并先修复配置，不得跳过校验合并。
+- When it cannot be judged whether a warning is a new violation, go back to the baseline count and commit diff to check, and mark the assumption; do not default to exempting it.
+- When the baseline file or check configuration cannot be read, mark "unverified" and fix the configuration first; do not skip the check and merge.

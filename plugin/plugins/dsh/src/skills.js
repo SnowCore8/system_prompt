@@ -1,5 +1,5 @@
 /**
- * 包内 skills/ 的解析与 skill provider 构造。
+ * Parsing of the packaged skills/ and skill provider construction.
  */
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -25,10 +25,10 @@ function parseBoolean(value) {
 }
 
 /**
- * 解析单个 SKILL.md 的 frontmatter 与正文。
- * @param {string} raw SKILL.md 全文
+ * Parse the frontmatter and body of a single SKILL.md.
+ * @param {string} raw full text of SKILL.md
  * @returns {{name:string, description:string, whenToUse?:string, invocation:object, content:string}|undefined}
- *   frontmatter 缺失、name 不合法或 description 为空时返回 undefined。
+ *   Returns undefined when the frontmatter is missing, the name is invalid, or the description is empty.
  */
 export function parseSkill(raw) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw)
@@ -58,8 +58,8 @@ export function parseSkill(raw) {
 }
 
 /**
- * 读取并解析 SKILL.md；文件缺失或格式无效时返回 undefined。
- * @param {string} file SKILL.md 路径
+ * Read and parse SKILL.md; return undefined when the file is missing or the format is invalid.
+ * @param {string} file path to SKILL.md
  * @returns {Promise<ReturnType<typeof parseSkill>>}
  */
 export async function readSkill(file) {
@@ -71,8 +71,8 @@ export async function readSkill(file) {
 }
 
 /**
- * 创建注册给 ctx.skills.registerProvider 的 provider 工厂。
- * @param {string} skillsRoot 包内 skills/ 目录
+ * Create the provider factory registered with ctx.skills.registerProvider.
+ * @param {string} skillsRoot the packaged skills/ directory
  * @returns {() => {name:string, list:Function, get:Function}}
  */
 export function createSkillsProvider(skillsRoot) {

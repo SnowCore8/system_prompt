@@ -1,37 +1,37 @@
-# 共享状态与数据竞争
+# Shared State and Data Races
 
-本文件规定数据竞争的判定条件与同步要求，覆盖原子性、可见性与锁粒度三种根源，避免以 sleep 或侥幸替代同步、让执行流读到中间状态。完成后确认每处共享读写都有同步依据且检测器报告已逐项处置。
+This file defines the judgment conditions and synchronization requirements for data races, covering three root causes — atomicity, visibility, and lock granularity — avoiding substituting sleep or luck for synchronization and letting execution flows read intermediate state. After completion, confirm every shared read or write has a synchronization basis and every detector report has been handled item by item.
 
-数据竞争可以判定：两个或更多执行流并发访问同一内存位置，其中至少一个为写入，且未以同步建立先发生关系，即构成数据竞争；本节处理竞争的三种根源——原子性、可见性与锁粒度。
+A data race is decidable: two or more execution flows concurrently accessing the same memory location, at least one of them writing, with no synchronization establishing a happens-before relationship; this section handles the three root causes of races — atomicity, visibility, and lock granularity.
 
-## 规则
+## Rules
 
-- 同步必须建立先发生关系；**不得以 sleep 或侥幸替代同步**。
-- 单标量读改写（如单字段 `count++`）必须采用原子类型，不得使用锁；涉及两个以上字段或先检查后行动的读改写必须持锁，且读写两侧持有同一把锁。
-- 锁定的对象是不变量而非字段：一把锁必须保护一组同时成立的字段，任何只读写其中一部分的路径都必须持有同一把锁。
-- 可见性必须靠锁、原子操作或内存屏障建立，**不得靠时间流逝**；Java 的 `volatile` 只保证可见性与有序性，C/C++ 的 `volatile` 不提供线程间同步语义。
-- 复杂不变量优先以消息传递或不可变值消解，不得以增加锁的数量处理。
-- 仅锁定写侧而未锁定读侧的，读到的仍是写入一半的中间状态，**读写两侧必须同时受保护**。
+- Synchronization must establish a happens-before relationship; **do not substitute sleep or luck for synchronization**.
+- Single-scalar read-modify-write (such as a single-field `count++`) must use an atomic type, not a lock; anything involving two or more fields or a check-then-act read-modify-write must hold a lock, with both the read and write sides holding the same lock.
+- What a lock locks is an invariant, not fields: one lock must protect a group of fields that hold together, and any path reading or writing only part of them must hold the same lock.
+- Visibility must be established by locks, atomic operations, or memory barriers; **not by the passage of time**; Java's `volatile` only guarantees visibility and ordering, and C/C++ `volatile` provides no inter-thread synchronization semantics.
+- Complex invariants are preferably resolved with message passing or immutable values, not by adding more locks.
+- Locking only the write side and not the read side still lets the reader see the half-written intermediate state; **both the read and write sides must be protected at the same time**.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 判定数据竞争只需三个条件：多执行流访问同一位置、至少一个写入、无先发生关系；三者同时成立即构成竞争。
-- 原子性只保护单个操作；两个以上字段共同构成不变量的，分别用原子类型保护仍可被并发打破。
-- 竞争的后果为内存模型允许的任意值：崩溃、中间状态或仅在特定调度下复现的错误结果。
-- 死锁与锁序不一致不表现为数据竞争，归 `references/deadlock.md` 管辖。
+- Judging a data race needs only three conditions: multiple execution flows accessing the same location, at least one writing, and no happens-before relationship; all three at once constitutes a race.
+- Atomicity protects only a single operation; when two or more fields jointly form an invariant, protecting them separately with atomic types can still be broken concurrently.
+- The consequence of a race is any value the memory model permits: a crash, an intermediate state, or a wrong result reproduced only under specific scheduling.
+- Deadlocks and inconsistent lock order do not present as data races; they belong to `references/deadlock.md`.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 读与写持有同一把锁 | 两侧受同一同步保护 |
-| 差 | 仅锁定写侧，读侧不加锁 | 读侧看到写入一半的中间状态 |
-| 好 | 一把锁保护整个不变量 | 复合不变量整体受保护 |
-| 差 | 每个字段各设一个原子类型 | 复合不变量仍可被并发打破 |
-| 差 | 以 sleep 等待另一线程的写入 | 可见性不因时间流逝而获得保证 |
-| 边界 | 依数据划分锁而非依方法划分锁 | 语义一致的字段必须由同一把锁保护 |
+| Good | Reads and writes hold the same lock | Both sides are protected by the same synchronization |
+| Bad | Locking only the write side, leaving reads unlocked | The read side sees the half-written intermediate state |
+| Good | One lock protects the whole invariant | The compound invariant is protected as a whole |
+| Bad | One atomic type per field | The compound invariant can still be broken concurrently |
+| Bad | Sleeping to wait for another thread's write | Visibility is not guaranteed by the passage of time |
+| Boundary | Splitting locks by data rather than by method | Fields with consistent semantics must be protected by the same lock |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某次并发访问是否已建立先发生关系时，必须按未同步处理并补齐锁或原子操作，不得假设已有同步。
-- 访问路径或读写比例不完整时，必须先以检测器与代码审查列出全部路径，标注未验证部分，不得凭猜测认定为单执行流访问。
+- When it cannot be confirmed whether a concurrent access has a happens-before relationship, treat it as unsynchronized and complete the lock or atomic operation; do not assume synchronization exists.
+- When access paths or the read-write ratio are incomplete, first list all paths with the detector and code review, mark the unverified parts; do not conclude single-execution-flow access by guesswork.

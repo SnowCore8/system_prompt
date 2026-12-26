@@ -1,30 +1,30 @@
-# 文档注释
+# Doc Comments
 
-本文件规定参数、返回值、错误、副作用与不变量的记录要求与位置，避免注释与签名脱节导致调用方按错误契约使用接口。完成后确认文档注释逐项覆盖公开契约并与当前签名一致。
+This file defines the recording requirements and placement of parameters, return values, errors, side effects, and invariants, avoiding comments drifting from the signature so callers use the interface against the wrong contract. After completion, confirm that doc comments cover the public contract item by item and match the current signature.
 
-文档注释是公开边界的契约：调用方依据它理解参数、返回值、错误与副作用，注释与签名之间的任何偏差都构成缺陷。
+A doc comment is the contract of a public boundary: callers rely on it to understand parameters, return values, errors, and side effects, and any deviation between comment and signature is a defect.
 
-## 规则
+## Rules
 
-- 公开边界的文档注释必须覆盖参数、返回值、错误、副作用与不变量。
-- 公开契约变更即 API 变更，文档注释必须在同一次变更中同步更新。
-- 签名无法承载的内容必须写明：单位（毫秒还是秒）、范围（包含还是不包含）、可空性（缺失还是为空）与所有权（借用还是拥有）。
-- 摘要必须用一句话说清行为，不重复类型提示。
-- 项目采用 Google Python Style Guide 时，必须按函数实际补充 `Args:`、`Returns:`/`Yields:` 与 `Raises:` 小节：仅返回 `None` 时不写 `Returns:`，生成器用 `Yields:`，实际抛出异常时才写 `Raises:`。
-- 文档注释必须按语言与工具约定放置，并使用工具的注释语法；例如 Javadoc、rustdoc、TSDoc 与 Go 文档注释位于声明上方，Python docstring 位于函数、类或模块体首行。
-- 代码示例属于可执行文档；支持 doctest 的示例必须可执行并产生所述输出。
-- 文档注释与代码矛盾的属于缺陷；必须在同一次变更中修复或删除，并搜索仍承诺旧行为的调用方注释。
+- Doc comments at public boundaries must cover parameters, return values, errors, side effects, and invariants.
+- A public contract change is an API change, and the doc comment must update in the same change.
+- Content the signature cannot carry must be stated: units (milliseconds or seconds), range (inclusive or exclusive), nullability (missing or empty), and ownership (borrowed or owned).
+- The summary must state the behavior in one sentence and must not repeat the type hints.
+- When the project follows the Google Python Style Guide, fill in the `Args:`, `Returns:`/`Yields:`, and `Raises:` sections per the function's actual behavior: omit `Returns:` when it returns only `None`, use `Yields:` for generators, and write `Raises:` only when exceptions are actually raised.
+- Doc comments must be placed per the language and tool convention and use the tool's comment syntax; for example Javadoc, rustdoc, TSDoc, and Go doc comments sit above the declaration, and Python docstrings sit on the first line of the function, class, or module body.
+- Code examples are executable documentation; examples supporting doctest must be executable and produce the stated output.
+- A doc comment contradicting code is a defect; fix or delete it in the same change, and search for caller comments still promising the old behavior.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 参数 `interval_ms` 并注明单位为毫秒 | 单位无法从签名恢复 |
-| 差 | 只写 `interval`，单位不明 | 调用方只能猜测单位 |
-| 好 | 错误列表与实现实际抛出的异常一致 | 契约与实现一致 |
-| 差 | 注释声明不抛错但实现抛出异常 | 契约与实现矛盾 |
+| Good | Parameter `interval_ms` with the unit stated as milliseconds | The unit cannot be recovered from the signature |
+| Bad | Only `interval`, unit unclear | Callers can only guess the unit |
+| Good | The error list matches the exceptions the implementation actually raises | Contract matches implementation |
+| Bad | The comment claims no exception is raised but the implementation raises one | Contract contradicts implementation |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断某接口是否属于公开边界时，必须按仓库的可见性与导出规则确认；仍无法确认时按公开边界记录并标注假设。
-- 无法运行 doctest 时，必须标注未验证并说明原因，不得把未执行示例当作已通过。
+- When unable to judge whether an interface belongs to a public boundary, confirm against the repository's visibility and export rules; when still unconfirmable, record it as a public boundary and mark the assumption.
+- When doctest cannot be run, mark it as unverified and state the reason; do not treat an unexecuted example as passing.

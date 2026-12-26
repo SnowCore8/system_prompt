@@ -1,38 +1,38 @@
-# 质量阈值与覆盖率记录
+# Quality Thresholds and Coverage Records
 
-本文件规定每道检查的命令、触发器、阈值与失败处置、覆盖率记录方式及漏洞与扫描阈值，避免阈值无人负责、豁免无到期日或覆盖率数字不可复现；阈值是受审契约，修改属于受审变更。完成后确认每道阈值都有可复核的命令、负责人、豁免与到期日。
+This file defines each check's command, trigger, threshold, and failure handling, the coverage recording method, and vulnerability and scan thresholds, avoiding unowned thresholds, exemptions without expiry dates, or unreproducible coverage numbers; thresholds are an audited contract, and modifying them is an audited change. After completion, confirm every threshold has an auditable command, owner, exemption, and expiry date.
 
-## 检查四要素与覆盖率
+## Four check elements and coverage
 
-- 每道检查必须包含命令、触发器、阈值与失败处置四要素。
-- 触发器必须按所用平台写明分支、合并与主干事件的适用组合。
-- 失败处置必须写明阻断、重试与上报路径。
-- 覆盖率记录只用于发现空白，不设通用最低门槛，不驱动添加测试。
-- 排除目录必须写进配置并在交付中披露。
-- 覆盖率数字必须附上生成命令与工具版本，缺一不可。
-- 豁免必须包含阈值、范围、批准人、理由与到期日。
-- 批准人为用户明确同意，或按项目约定取得非变更作者的具名批准（单人维护时由用户批准）。
-- 缺到期日的豁免必须按排除项处理；缺批准人的记录按缺陷处理；项目有负责人机制时缺负责人按缺陷处理。
+- Every check must contain the four elements: command, trigger, threshold, and failure handling.
+- The trigger must state the applicable combination of branch, merge, and trunk events for the platform used.
+- Failure handling must state blocking, retry, and escalation paths.
+- Coverage records are used only to discover gaps; no universal minimum gate is set, and they do not drive adding tests.
+- Excluded directories must be written into configuration and disclosed in the delivery.
+- Coverage numbers must carry the generation command and tool version; neither may be missing.
+- An exemption must contain the threshold, scope, approver, reason, and expiry date.
+- The approver is the user's explicit consent, or per project convention a named approval from a non-author of the change (with a single maintainer, the user approves).
+- An exemption missing an expiry date must be treated as an exclusion item; a record missing an approver is treated as a defect; when the project has an owner mechanism, a missing owner is treated as a defect.
 
-## 扫描阈值
+## Scan thresholds
 
-- 修复期限默认按严重程度：严重与高危在合并前修复并阻塞合并，中危 30 天内修复，低危 90 天内修复；项目可在 `<scan-config>` 中覆盖默认期限并记录依据。
-- 依赖漏洞：严重与高危发现阻塞合并；无修复或在本产品上下文中不可利用的发现，必须记录 VEX 评估、豁免与到期日；其余不阻塞。
-- 依赖漏洞的严重程度必须按可利用性、暴露程度与数据敏感度评定；每个发现项必须具备修复期限，项目有负责人机制时附负责人。
-- 代码扫描：严重与高危发现阻塞合并，其余不阻塞；每个发现项必须具备修复期限，项目有负责人机制时附负责人。
-- 代码扫描器支持时，结果必须以 SARIF 2.1.0 上传。
-- 机密扫描：任何命中阻塞推送与合并。
-- 机密扫描绕过必须具备具名批准、原因与到期日，并记录在告警中。
-- 依赖审查：引入或升级依赖的 PR 必须对照漏洞与许可证策略。
-- 扫描命令、位置与 Go、Rust、Java、C# 等生态差异由项目 CI 或本地校验配置 `<scan-config>` 固定（未配置时记录缺口并说明扫描覆盖范围，不得假定全部已扫描）；同一仓库只保留一套定义。
+- Fix deadlines default by severity: critical and high are fixed before merge and block merge, medium within 30 days, low within 90 days; the project may override default deadlines in `<scan-config>` and record the basis.
+- Dependency vulnerabilities: critical and high findings block merge; findings with no fix or not exploitable in this product's context must record a VEX assessment, exemption, and expiry date; the rest do not block.
+- Dependency vulnerability severity must be rated by exploitability, exposure, and data sensitivity; every finding must have a fix deadline, with an owner attached when the project has an owner mechanism.
+- Code scanning: critical and high findings block merge; the rest do not block; every finding must have a fix deadline, with an owner attached when the project has an owner mechanism.
+- When the code scanner supports it, results must be uploaded as SARIF 2.1.0.
+- Secret scanning: any hit blocks push and merge.
+- A secret-scan bypass must have a named approval, reason, and expiry date, recorded in the alert.
+- Dependency review: PRs introducing or upgrading dependencies must be checked against the vulnerability and license policy.
+- Scan commands, locations, and ecosystem differences for Go, Rust, Java, C#, and others are pinned by the project's CI or local verification configuration `<scan-config>` (when unconfigured, record the gap and state the scan coverage; do not assume everything is scanned); one repository keeps only one definition.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 依赖 `lodash@4.17.20` 高危且可利用：阻塞合并，记录负责人与修复期限 `2026-01-15` | 严重度、可利用性与期限可复核 |
-| 差 | 阈值写成“代码覆盖率尽量高”，没有命令、触发器与失败处置 | 无法执行也无法判定是否达标 |
-| 边界 | 漏洞在服务中不可利用但无法升级：记录 VEX 评估、豁免理由与到期日 `2026-02-28` | 有可核查的例外与期限 |
+| Good | Dependency `lodash@4.17.20` is high and exploitable: block merge, record the owner and fix deadline `2026-01-15` | Severity, exploitability, and deadline are auditable |
+| Bad | Threshold written as "code coverage as high as possible", with no command, trigger, or failure handling | It can be neither executed nor judged for compliance |
+| Boundary | The vulnerability is not exploitable in the service but cannot be upgraded: record the VEX assessment, exemption reason, and expiry date `2026-02-28` | There is a checkable exception with a deadline |
 
-## 边界情况
+## Boundary cases
 
-- 漏洞可利用性或修复期限无法确认时，必须先按阻塞合并处理并标注未验证项，不得自行降级严重度。
-- 项目负责人或批准人无法确认时，必须标注缺口并要求补齐，**不得以团队默认值代替具名批准**。
+- When a vulnerability's exploitability or fix deadline cannot be confirmed, treat it as blocking merge first and mark the unverified item; do not downgrade the severity on your own.
+- When the project owner or approver cannot be confirmed, mark the gap and require it to be filled; **do not substitute a team default for a named approval**.

@@ -1,37 +1,37 @@
-# 异味处理
+# Smell Handling
 
-本文件规定异味阈值、不重构情形与遗留项目豁免基线，避免凭感觉提取增加间接层，或顺带扩展范围、一次性大重构半途而废。完成后确认每次重构都能对应到阈值或有可复核的越级理由。
+This file defines smell thresholds, no-refactor cases, and the legacy-project exemption baseline, avoiding gut-feel extraction adding indirection layers, incidental scope expansion, or a one-shot large refactoring abandoned halfway. After completion, confirm every refactoring maps to a threshold or has an auditable escalation reason.
 
-## 异味与阈值
+## Smells and thresholds
 
-以下阈值均为默认触发条件，项目可以在 `<smell-config>` 中覆盖默认值：
+The following thresholds are all default trigger conditions; the project may override defaults in `<smell-config>`:
 
-- 重复代码：同一代码块在 `<duplicate-lines>`（默认 6）行以上、两个及以上位置出现，且修改一处必须同步修改其余各处。
-- 长函数：超过 `<function-lines>`（默认 60）行，或承担两个以上互不相关职责。
-- 长参数列表：超过 `<param-count>`（默认 5）个参数，且其中两个以上总是一同传递。
-- 数据泥团：`<field-count>`（默认 3）个以上字段总是同时出现在两个以上函数签名中。
-- 开关语句：对同一类型含义的判断散落在两个以上位置。
-- 达到任一阈值时默认触发重构；属于「不重构的情形」时按该节记录理由。
-- 未达阈值但可读性、正确性或边界要求需要时可以重构，但必须用审查意见、复杂度或行长度等可复核证据记录理由；**不凭感觉提取，也不为提取而提取**。
+- Duplicate code: the same code block appears at two or more locations for more than `<duplicate-lines>` (default 6) lines, and changing one place must be synchronized with the rest.
+- Long function: more than `<function-lines>` (default 60) lines, or carrying two or more unrelated responsibilities.
+- Long parameter list: more than `<param-count>` (default 5) parameters, and two or more of them are always passed together.
+- Data clumps: three or more (`<field-count>` default 3) fields always appearing together in two or more function signatures.
+- Switch statements: judgments about the meaning of the same type scattered across two or more locations.
+- Reaching any threshold triggers refactoring by default; when it falls under "no-refactor cases", record the reason per that section.
+- Below threshold, refactoring may be warranted by readability, correctness, or boundary requirements, but must be recorded with auditable evidence such as review comments, complexity, or line length; **do not extract by gut feel, and do not extract for its own sake**.
 
-## 不重构的情形
+## No-refactor cases
 
-- 测试缺失且补不上特征测试的危险区域。
-- 范围蔓延，即顺带改动本次任务之外的内容。
+- Danger zones lacking tests where characterization tests cannot be added.
+- Scope creep, i.e., incidental changes outside the current task.
 
-## 遗留项目与开关替换
+## Legacy projects and switch replacement
 
-- 遗留项目的现存违规必须登记为豁免基线。
-- 改动某个文件时只在该文件执行新结构，豁免基线必须随整改缩小直至删除；**一次性大重构必然半途而废**。
-- 开关语句的替换优先采用多态替换类型开关、表驱动替换数据开关，并且必须先有测试再动手。
+- Pre-existing violations in a legacy project must be registered as an exemption baseline.
+- When changing a file, only execute the new structure in that file; the exemption baseline must shrink with remediation until deleted; **a one-shot large refactoring is inevitably abandoned halfway**.
+- Switch-statement replacement prefers polymorphism replacing type switches and table-driven replacing data switches, and tests must come first.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 同一校验分支在 3 个文件各重复 8 行，超过 `<duplicate-lines>` 默认值，附三个调用点的文件与行号后提取 | 达到阈值且有可复核依据 |
-| 差 | 某函数 55 行未达默认 60 行，仍以“看着像长函数”为由拆出 3 层间接调用 | 未达阈值且无越级证据，凭感觉提取 |
-| 边界 | 某函数 70 行且同时处理鉴权与分页 | 超过阈值且承担两个互不相关职责，触发重构 |
+| Good | The same validation branch duplicated 8 lines across 3 files, exceeding the `<duplicate-lines>` default; extract after attaching the files and line numbers of the three call sites | Threshold reached with auditable basis |
+| Bad | A 55-line function below the 60-line default split into 3 layers of indirect calls because "it looks like a long function" | Below threshold with no escalation evidence; gut-feel extraction |
+| Boundary | A 70-line function handling both authentication and pagination | Exceeds threshold and carries two unrelated responsibilities; refactoring triggered |
 
-## 边界情况
+## Boundary cases
 
-- 项目阈值配置 `<smell-config>` 未定义时，必须采用默认阈值并在交付说明注明；无法读取项目配置时先向用户确认，**不得自行假定更宽松的阈值**。
-- 无法判断某处改动是顺带范围蔓延还是本次任务必需时，必须先按范围蔓延处理并询问用户，不得静默纳入。
+- When the project threshold configuration `<smell-config>` is undefined, adopt the default thresholds and note it in the delivery note; when the project configuration cannot be read, confirm with the user first; **do not assume looser thresholds on your own**.
+- When it cannot be judged whether a change is incidental scope creep or required by the current task, treat it as scope creep first and ask the user; do not silently include it.

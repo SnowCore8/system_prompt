@@ -1,8 +1,8 @@
 /**
- * hook 运行时：读取 stdin、解析 payload、输出 hookSpecificOutput。
+ * Hook runtime: read stdin, parse the payload, and emit hookSpecificOutput.
  *
- * 两个注入脚本共用同一套输入输出契约；所有失败都静默处理，退出码保持 0，
- * 不阻断宿主会话。这里不使用 process.exit，避免截断尚未刷出的 stdout。
+ * The two injection scripts share the same input/output contract; all failures are handled silently, the exit code stays 0,
+ * and the host session is not blocked. process.exit is not used here, to avoid truncating stdout that has not been flushed yet.
  */
 
 import { realpathSync } from 'node:fs';
@@ -10,8 +10,8 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * 读取 stdin 上的 JSON payload。
- * 读取、解析失败或结果不是普通对象时返回 null。
+ * Read the JSON payload on stdin.
+ * Returns null when reading or parsing fails, or when the result is not a plain object.
  *
  * @returns {Promise<Record<string, unknown> | null>}
  */
@@ -32,8 +32,8 @@ export async function readPayload() {
 }
 
 /**
- * 按宿主契约输出 additionalContext。
- * JSON 会转义换行，解析后的字符串仍保留原始换行。
+ * Emit additionalContext per the host contract.
+ * JSON escapes newlines; the parsed string still keeps the original newlines.
  *
  * @param {string} event
  * @param {string} text
@@ -49,8 +49,8 @@ export function emitContext(event, text) {
 }
 
 /**
- * 读取 payload 并执行 handler。
- * 任何异常都静默吞掉；退出码固定为 0，由 Node 在 stdout 刷出后自然退出。
+ * Read the payload and run the handler.
+ * Any exception is swallowed silently; the exit code is fixed at 0, and Node exits naturally after stdout is flushed.
  *
  * @param {(payload: Record<string, unknown>) => void | Promise<void>} handler
  * @returns {Promise<void>}
@@ -63,14 +63,14 @@ export async function runHook(handler) {
     }
     await handler(payload);
   } catch {
-    // 静默：hook 失败不应阻断会话
+    // Silent: a hook failure must not block the session
   } finally {
     process.exitCode = 0;
   }
 }
 
 /**
- * 判断当前模块是否被直接执行（而非被测试或脚本导入）。
+ * Decide whether the current module is being executed directly (rather than imported by a test or script).
  *
  * @param {string} metaUrl
  * @returns {boolean}
@@ -81,8 +81,8 @@ export function isMain(metaUrl) {
     return false;
   }
   try {
-    // 宿主可能经软链路径调用本脚本：Node 的 ESM 加载器会把 import.meta.url
-    // 解析为真实路径，而 argv[1] 保留软链路径，故两侧都取真实路径再比较。
+    // The host may invoke this script through a symlinked path: Node's ESM loader resolves import.meta.url
+    // to the real path, while argv[1] keeps the symlinked path, so resolve both sides to real paths before comparing.
     return realpathSync(resolve(entry)) === realpathSync(fileURLToPath(metaUrl));
   } catch {
     return false;

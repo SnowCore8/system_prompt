@@ -1,11 +1,11 @@
 /**
- * DSH bundle：把包内 skills/ 注册为 skill 提供者，把全局智能体行为约束注入系统提示，
- * 并在每条用户消息进入时追加包在 <system-reminder> 中的固定提醒。
+ * DSH bundle: register the packaged skills/ as a skill provider, inject the global agent behavior constraints into the system prompt,
+ * and append a fixed reminder wrapped in <system-reminder> whenever a user message enters.
  *
- * 安装本 bundle 后，十七个 skill 会出现在会话目录中；约束全文经
- * ctx.systemPrompt.section() 自动注入，无需手动复制 ~/.dsh/AGENTS.md。
- * 若用户级 AGENTS.md 已加载同内容约束（按 sha256 去重），则跳过注入避免重复。
- * 时间由 DSH 自身注入，本模块不重复。
+ * After installing this bundle, the seventeen skills appear in the session catalog; the full constraints text is
+ * injected automatically via ctx.systemPrompt.section(), with no need to copy ~/.dsh/AGENTS.md manually.
+ * If a user-level AGENTS.md already loads constraints with identical content (deduplicated by sha256), injection is skipped to avoid duplication.
+ * Time is injected by DSH itself; this module does not duplicate it.
  */
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
@@ -22,7 +22,7 @@ export const inject = INJECT
 
 const PACKAGE_ROOT = findPackageRoot(import.meta.url)
 const SKILLS_ROOT = path.join(PACKAGE_ROOT, 'skills')
-// 每条用户消息只提醒一次；DSH 在 returnClaims/restoreInterrupted 时会重新插入同一条消息。
+// Remind only once per user message; DSH re-inserts the same message during returnClaims/restoreInterrupted.
 const REMINDER_MEMORY = 512
 
 export function apply(ctx) {
@@ -45,15 +45,15 @@ export function apply(ctx) {
       })
       if (typeof id === 'string') rememberReminder(reminded, id)
     } catch {
-      // 注入失败不阻断用户消息；下一次用户消息仍会重试。
+      // Injection failure does not block the user message; the next user message retries.
     }
   })
 }
 
 /**
- * 记住已提醒的用户消息 id，并在窗口溢出时淘汰最早的一项。
- * @param {Set<string>} reminded 已提醒集合
- * @param {string} id 用户消息 id
+ * Remember the id of a reminded user message, evicting the earliest entry when the window overflows.
+ * @param {Set<string>} reminded set of reminded ids
+ * @param {string} id user message id
  */
 function rememberReminder(reminded, id) {
   reminded.add(id)

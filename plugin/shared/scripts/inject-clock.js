@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * 时间 hook：按 DSH `time-context` 的读数与调度注入本机时间。
+ * Time hook: injects local time following the readings and scheduling of DSH `time-context`.
  *
- * 读数只在模型调用前的两个位置出现：用户提交（新一轮的 step 1）与每次工具调用前（下一步）。
- * 文本与 DSH 一致，三行分别是带数字偏移与 IANA 时区的时间戳、时区策略、距基线的耗时；
- * 同一会话两次读数默认至少相隔 10 分钟，`SE_TIME_REFRESH_MS` 可覆盖，设为 0 时每次合格步骤都注入。
+ * Readings appear only at the two positions before a model call: user submission (step 1 of the new round) and before every tool call (the next step).
+ * The text matches DSH; the three lines are, respectively, a timestamp with numeric offset and IANA time zone, the time zone policy, and the elapsed time since the baseline;
+ * two readings in the same session are at least 10 minutes apart by default, overridable via `SE_TIME_REFRESH_MS`; when set to 0, every qualifying step gets an injection.
  *
- * Qoder 用 `QODER_PLUGIN_DATA` 按 session 记录 turn、step 与两次读数时间；宿主不提供插件数据目录时
- * 退化为无状态：turn 1、step 1、耗时为 unavailable。SessionEnd 清理状态。任何异常静默退出 0。
+ * Qoder records turn, step, and the two reading times per session using `QODER_PLUGIN_DATA`; when the host provides no plugin data directory,
+ * it degrades to stateless: turn 1, step 1, elapsed unavailable. SessionEnd cleans up the state. Any exception exits silently with 0.
  */
 
 import { emitContext, isMain, runHook } from './lib/hook.js';
@@ -16,11 +16,11 @@ import { currentTime, formatClockText } from './lib/time.js';
 
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SessionEnd']);
 
-/** DSH `time-context` 的默认注入间隔。 */
+/** Default injection interval of DSH `time-context`. */
 const DEFAULT_REFRESH_MS = 600_000;
 
 /**
- * 读取注入间隔；非法值退回默认值，0 表示不节流。
+ * Read the injection interval; an invalid value falls back to the default, and 0 means no throttling.
  *
  * @returns {number}
  */
@@ -34,7 +34,7 @@ function refreshIntervalMs() {
 }
 
 /**
- * 判断本次读数是否落在节流窗口内；挂钟时间倒退时不抑制。
+ * Decide whether this reading falls inside the throttle window; wall-clock going backwards is not suppressed.
  *
  * @param {number} now
  * @param {number | null} lastInjection
@@ -46,8 +46,8 @@ function throttled(now, lastInjection, intervalMs) {
 }
 
 /**
- * 创建当前 payload 对应的时钟状态。
- * 没有 QODER_PLUGIN_DATA 或 session_id 时返回 null，即无状态模式。
+ * Create the clock state for the current payload.
+ * Returns null when QODER_PLUGIN_DATA or session_id is missing, i.e. stateless mode.
  *
  * @param {Record<string, unknown>} payload
  */
@@ -60,7 +60,7 @@ function stateFor(payload) {
 }
 
 /**
- * 处理一次时间注入 hook 调用。
+ * Handle one time injection hook invocation.
  *
  * @param {Record<string, unknown>} payload
  */
@@ -90,8 +90,8 @@ async function handle(payload) {
     return;
   }
 
-  // step 1 的基线是本轮用户消息（刚提交，即当前时刻）；后续 step 取本轮上一次读数。
-  // 无状态宿主没有可知的用户消息时间，报告 unavailable。
+  // The baseline of step 1 is this round's user message (just submitted, i.e. now); later steps take the previous reading of this round.
+  // A stateless host has no known user-message time; report unavailable.
   const previous = step === 1 ? (state === null ? null : stamp) : lastTurnInjection;
   emitContext(event, formatClockText({ now, turn, step, previous }));
   state?.save({ turn, step, lastInjection: stamp, lastTurnInjection: stamp });

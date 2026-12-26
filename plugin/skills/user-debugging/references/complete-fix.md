@@ -1,38 +1,38 @@
-# 完整修复与回归验证
+# Complete Fix and Regression Verification
 
-本文件规定修复范围与回归证据要求，避免以只够跑通的最小补丁、症状层补丁或占位实现替代根治。完成后确认修复前失败与修复后通过两段证据都可复核。
+This file defines the fix scope and regression evidence requirements, avoiding a minimal patch, symptom-level patch, or placeholder implementation standing in for a root-cause fix. After completion, confirm the fails-before and passes-after evidence are both auditable.
 
-修复必须覆盖根因与同类触发路径，并由一条回归测试或可复现步骤证明。
+A fix must cover the root cause and same-class trigger paths, and be proven by one regression test or reproducible steps.
 
-## 规则
+## Rules
 
-- 完整修复必须覆盖根因、相关边界、失败路径、错误处理与必要文档，不只让当前样例通过。
-- 完成修复所需的结构性改动属于修复方案，不得因改动较大而退回最小补丁。
-- 不得把占位实现或未接线分支当作可用修复；条件不足的未完成部分必须按未就绪标记披露位置、原因、影响与消解条件，条件满足后主动消解、补齐实现并补充验证。
-- 顺带重构、格式化、重命名、升级依赖必须与缺陷修复分开提交。
-- 回归测试必须先失败后通过：先写一条修复前失败、修复后通过的测试并取得失败结果，再实施修复，最后取得通过结果。
-- 同类路径：缺陷由共享根因触发时，修复后必须以测试或检查覆盖其余已知触发路径；无法覆盖的列入遗留项并说明风险。
-- 无法自动化时，必须以可判定的复现步骤替代测试，在修复前后各执行一次并记录；概率性或时序缺陷附触发条件、调度或负载条件与失败记录，有随机输入或随机调度时附随机种子；跳过失败结果这一步等同于未证明。
-- 回归测试层级由 `user-testing-quality` 管辖；本 skill 不另设默认层级或优先级。
+- A complete fix must cover the root cause, related boundaries, failure paths, error handling, and necessary documentation, not only make the current sample pass.
+- Structural changes required to complete the fix belong to the fix plan; do not fall back to a minimal patch because the change is large.
+- Do not treat a placeholder implementation or unwired branch as a usable fix; unfinished parts with insufficient conditions must be disclosed as not-ready markers with location, reason, impact, and resolution conditions, and actively resolved, completed, and verified once the conditions are met.
+- Incidental refactoring, formatting, renaming, and dependency upgrades must be committed separately from the defect fix.
+- The regression test must fail first and pass afterward: write a test that fails before the fix and passes after, obtain the failing result, then implement the fix, and finally obtain the passing result.
+- Same-class paths: when the defect is triggered by a shared root cause, the fix must cover the remaining known trigger paths with tests or checks afterward; uncoverable ones go into tracked items with the risk stated.
+- When it cannot be automated, substitute decidable reproduction steps for the test, execute once before and once after the fix, and record; probabilistic or timing defects attach the trigger condition, scheduling or load condition, and failure record, attach the random seed when random input or random scheduling is involved; skipping the failing-result step is equivalent to no proof.
+- The regression test layer is governed by `user-testing-quality`; this skill does not set another default layer or priority.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 判据：修复前该测试失败、修复后通过，或同一复现步骤在修复前后得到不同结果。
-- 仅有通过结果而无失败结果的，说明测试未捕获缺陷。
-- 修复 diff 混有无关改动的，审查者必须驳回并要求拆分。
+- Criterion: the test fails before the fix and passes after, or the same reproduction steps yield different results before and after.
+- A passing result alone without a failing result means the test did not capture the defect.
+- A reviewer must reject a fix diff with unrelated changes mixed in and require splitting.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 失败在前、通过在后 | 证明缺陷曾经存在 |
-| 差 | 只有修复后通过的输出 | 无法证明缺陷曾经存在 |
-| 好 | 修复覆盖根因与同类触发路径 | 缺陷真正消除 |
-| 差 | 只让当前样例通过，其余同类路径仍失败 | 缺陷未真正消除 |
-| 好 | 无法自动化时修复前后各执行一次并记录 | 证据可复核 |
-| 差 | 只口头说明已验证 | 证据不可复核 |
+| Good | Failure first, pass second | Proves the defect existed |
+| Bad | Only the post-fix passing output | Cannot prove the defect existed |
+| Good | The fix covers the root cause and same-class trigger paths | The defect is truly eliminated |
+| Bad | Only the current sample passes, other same-class paths still fail | The defect is not truly eliminated |
+| Good | Executing once before and once after the fix and recording when it cannot be automated | The evidence is auditable |
+| Bad | Only verbally stating it is verified | The evidence is not auditable |
 
-## 边界情况
+## Boundary cases
 
-- 无法自动化回归时，必须以可判定复现步骤在修复前后各执行一次并记录；仍无法取得失败结果的，必须标注未证明。
-- 条件不足的未完成部分必须按未就绪标记披露位置、原因、影响与消解条件，不得以占位实现冒充完整修复。
+- When the regression cannot be automated, execute the decidable reproduction steps once before and once after the fix and record; when the failing result still cannot be obtained, mark it unproven.
+- Unfinished parts with insufficient conditions must be disclosed as not-ready markers with location, reason, impact, and resolution conditions; do not pass a placeholder implementation off as a complete fix.

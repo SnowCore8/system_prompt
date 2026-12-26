@@ -1,32 +1,32 @@
-# 测试与版本
+# Testing and Versioning
 
-本文件规定契约测试覆盖、版本声明、弃用窗口与回滚演练，避免 schema 与实现漂移未被测试发现，或破坏性变更在没有兼容性结论时冲击调用方。完成后确认契约测试覆盖四类场景，且每次修订版升级附兼容性结论。
+This file defines contract test coverage, version declaration, deprecation windows, and rollback rehearsal, avoiding schema-implementation drift going undiscovered by tests, or breaking changes hitting callers without a compatibility conclusion. After completion, confirm contract tests cover the four scenario classes and every revision upgrade carries a compatibility conclusion.
 
-## 契约测试
+## Contract tests
 
-- **契约测试必须覆盖**：工具 schema 与实现一致、参数约束、错误路径、返回结构与并发调用。
-- 必须用真实客户端做手动冒烟：验证发现、命名匹配、参数往返与错误展示。
-- 必须把注入样本纳入回归：含指令文本的工具结果**不得改变客户端行为**。
+- **Contract tests must cover**: tool schema matching the implementation, parameter constraints, error paths, return structures, and concurrent calls.
+- Manual smoke tests with a real client must be run: verify discovery, name matching, parameter round-trips, and error display.
+- Injection samples must be included in regression: tool results containing instruction text **must not change client behavior**.
 
-## 版本与弃用
+## Versioning and deprecation
 
-- 服务器、工具与 schema 必须各自带版本。
-- 兼容策略依全局智能体行为约束的「默认不兼容旧版」规则；破坏性变更直接实施并更新仓库内可控的调用方。
-- 外部客户端无法同步时，必须提供迁移说明。
-- 仅在用户明确要求兼容旧客户端时，才提供弃用窗口：先标记弃用并通告，再移除。
-- 服务端必须在 `server/discover` 中公布支持的协议版本与能力。
-- 协议修订版升级必须按行为变更处理，并更新版本声明、契约测试与客户端兼容性结论。
-- 提供弃用窗口时，弃用工具必须在描述与错误信息中写明替代方案与移除时间。
-- 变更记录必须写用户可见变化。
-- 回滚方式（回退版本或恢复旧配置）必须在发布前演练。
+- The server, tools, and schema must each carry a version.
+- The compatibility policy follows the global Global Agent Behavior Constraints' "No backward compatibility by default" rule; breaking changes are implemented directly and update the callers controllable within the repository.
+- When external clients cannot be synchronized, migration instructions must be provided.
+- Only when the user explicitly requires compatibility with old clients, provide a deprecation window: first mark deprecated and announce, then remove.
+- The server must publish supported protocol versions and capabilities in `server/discover`.
+- A protocol revision upgrade must be treated as a behavior change and update the version declaration, contract tests, and the client compatibility conclusion.
+- When a deprecation window is provided, deprecated tools must state the alternative and removal time in the description and error message.
+- The change log must state user-visible changes.
+- The rollback method (version revert or restoring old configuration) must be rehearsed before release.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 升级到 `<mcp-spec-revision>` 时更新 `server/discover` 版本声明、重跑契约测试并记录兼容性结论 | 修订版升级按行为变更留证 |
-| 差 | 直接切换新修订版，只改常量不改测试与声明 | 客户端按旧声明调用时行为不可预期 |
-| 边界 | 用户明确要求兼容旧客户端，`invoice.v1_search` 描述写明替代方案 `invoice.search` 与移除日期 2027-03-01 | 弃用窗口有替代方案与移除时间 |
+| Good | Upgrading to `<mcp-spec-revision>` updates the `server/discover` version declaration, reruns contract tests, and records the compatibility conclusion | A revision upgrade leaves evidence as a behavior change |
+| Bad | Switching to the new revision directly, changing only the constant without tests or declarations | Client behavior is unpredictable when calling per the old declaration |
+| Boundary | The user explicitly requires old-client compatibility; `invoice.v1_search`'s description states the alternative `invoice.search` and removal date 2027-03-01 | The deprecation window has an alternative and removal time |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认外部客户端能否同步迁移时，必须先向用户确认或标注假设，不得默认其可兼容新行为。
-- 无法在发布前完成回滚演练时，必须标注「未演练」与阻塞条件，不得声称回滚可用。
+- When it cannot be confirmed whether external clients can migrate in sync, confirm with the user or mark the assumption first; do not default to them being compatible with the new behavior.
+- When the rollback rehearsal cannot be completed before release, mark "unrehearsed" and the blocking condition; do not claim rollback is available.

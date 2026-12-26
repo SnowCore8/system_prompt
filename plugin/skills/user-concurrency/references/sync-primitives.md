@@ -1,38 +1,38 @@
-# 同步原语选择
+# Sync Primitive Selection
 
-本文件规定各原语的适用条件与选型依据，避免原语误用让正确代码变慢、复杂化问题或形成忙等与活锁。完成后确认原语与保护对象、读写比例和等待方式匹配且无无界自旋。
+This file defines the applicable conditions and selection basis for each primitive, avoiding primitive misuse that slows correct code, complicates problems, or forms busy-waiting and livelocks. After completion, confirm the primitive matches the protected object, the read-write ratio, and the waiting style, with no unbounded spinning.
 
-原语选择错误会使正确的代码变慢或使简单问题复杂化；选择依据为保护对象、读写比例与等待方式，必须先回答“是否可以不共享”，再回答“采用哪一种”。
+A wrong primitive choice slows correct code or complicates a simple problem; the selection basis is the protected object, the read-write ratio, and the waiting style; first answer "can it be unshared", then answer "which one to use".
 
-## 规则
+## Rules
 
-- 互斥锁为默认选项：保护一段临界区，任何时刻仅一个执行流进入；适用于写多读多、临界区较短且无等待的场景。
-- 读写锁仅在读远多于写时适用：读并发、写互斥；写入频繁时开销反超互斥锁，必须先测量读写比例。
-- 信号量用于限量：限制同时访问某项资源的执行流数量，或有界缓冲区的容量信号；它不保护状态。
-- 条件变量用于等待状态变化：在互斥锁上等待直至谓词为真；等待必须循环重查谓词；需要截止时间或取消的等待，才使用带超时或可取消的原语。
-- 原子操作用于单个标量的读改写：计数、标志、无锁比较并交换；不保护多个字段，不保证复合判断的原子性。
-- 优先采用不可重入锁并修正结构，可重入锁会掩盖锁设计问题。
-- **阻塞等待不得以忙等替代条件变量或信号量**；确需自旋的仅限极短临界区，并必须设定时间或迭代上限与退让；无界自旋消耗 CPU 并可能形成活锁。
+- A mutex is the default option: it protects one critical section with only one execution flow entering at a time; suited to write-heavy and read-heavy work with a short critical section and no waiting.
+- A read-write lock applies only when reads far outnumber writes: concurrent reads, exclusive writes; with frequent writes its overhead exceeds a mutex's, and the read-write ratio must be measured first.
+- A semaphore is for limiting: capping the number of execution flows accessing a resource at once, or a capacity signal for a bounded buffer; it does not protect state.
+- A condition variable is for waiting on state change: wait on a mutex until the predicate is true; the wait must re-check the predicate in a loop; use a timed or cancellable primitive only when a deadline or cancellation is needed.
+- Atomic operations are for single-scalar read-modify-write: counters, flags, lock-free compare-and-swap; they do not protect multiple fields and do not guarantee the atomicity of a compound decision.
+- Prefer a non-reentrant lock and fix the structure; a reentrant lock masks lock design problems.
+- **A blocking wait must not be replaced by busy-waiting in place of a condition variable or semaphore**; spinning, where truly needed, is limited to extremely short critical sections and must have a time or iteration cap and yielding; unbounded spinning consumes CPU and may form a livelock.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 单个标量的读改写选原子操作；涉及两个以上内存位置的选锁。
-- 等待状态变化选条件变量；限量与容量计数选信号量；读写比例悬殊且读可并发才选读写锁。
-- 原语并非语言无关：同一概念在不同语言中能力不同（如 Go 的 channel 优先于显式锁，Rust 以类型系统禁止竞争）。
-- 原语不支持超时时，必须以取消信号、带超时的 select/channel、外部看门狗或统一锁顺序与缩短临界区替代，并把替代方案记入项目既有并发设计文档；没有时在交付说明中记录，或新建文档并给出路径；等待可依赖取消信号，不强制每条路径都有超时。
+- Single-scalar read-modify-write uses an atomic operation; anything involving two or more memory locations uses a lock.
+- Waiting on state change uses a condition variable; limiting and capacity counting use a semaphore; only when the read-write ratio is skewed and reads can be concurrent, use a read-write lock.
+- Primitives are not language-independent: the same concept has different capabilities across languages (such as Go channels preferred over explicit locks, Rust forbidding races in the type system).
+- When the primitive does not support timeouts, substitute a cancellation signal, a timed select/channel, an external watchdog, or uniform lock order with a shorter critical section, and record the substitute in the project's existing concurrency design document; when none exists, record it in the delivery note or create one and give its path; waiting may rely on a cancellation signal, and not every path must have a timeout.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 写多读多采用互斥锁 | 写入频繁时读写锁的读侧收益无法抵消复杂度，互斥锁更简单可靠 |
-| 差 | 写入频繁仍采用读写锁 | 写者互斥的开销超过互斥锁 |
-| 好 | 读多写少采用读写锁并附读写比例测量 | 读并发收益可验证 |
-| 差 | 以单一大锁串行化全部读取 | 读并发被消除 |
-| 差 | 以互斥锁模拟计数上限 | 混入互斥语义，难以推理 |
-| 差 | 以忙等自旋轮询标志 | 空转消耗 CPU，可能形成活锁 |
+| Good | Write-heavy and read-heavy work uses a mutex | With frequent writes, a read-write lock's read-side benefit cannot offset its complexity; a mutex is simpler and more reliable |
+| Bad | Using a read-write lock despite frequent writes | The writer-exclusion overhead exceeds a mutex's |
+| Good | Read-heavy work uses a read-write lock with a measured read-write ratio | The read-concurrency benefit is verifiable |
+| Bad | Serializing all reads with one big lock | Read concurrency is eliminated |
+| Bad | Simulating a counting cap with a mutex | Mixing in mutex semantics, hard to reason about |
+| Bad | Busy-wait spinning to poll a flag | Idle spinning consumes CPU and may form a livelock |
 
-## 边界情况
+## Boundary cases
 
-- 读写比例没有测量数据时，必须默认选择互斥锁并标注待测量，不得凭直觉选择读写锁。
-- 选定的原语在目标语言不支持对应能力（如超时等待）时，必须记录替代方案与覆盖缺口，不得假设原语具备该能力。
+- When there is no measured read-write ratio, default to a mutex and mark it pending measurement; do not choose a read-write lock by intuition.
+- When the chosen primitive lacks the corresponding capability in the target language (such as timed waiting), record the substitute and coverage gap; do not assume the primitive has the capability.

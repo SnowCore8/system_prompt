@@ -1,32 +1,32 @@
-# 授权边界
+# Authorization Boundaries
 
-本文件规定授权落点、存在性策略与授权变更的版本化，避免对象级数据经缺失检查、伪造归属或存在性泄露被越权读取。完成后确认每个受保护操作都能指出对象级检查位置、测试用例与一致的 401/403/404 策略。
+This file defines where authorization lands, existence policy, and versioning of authorization changes, avoiding object-level data being read across boundaries through missing checks, forged ownership, or existence leakage. After completion, confirm that every protected operation can point to the object-level check location, test cases, and a consistent 401/403/404 policy.
 
-## 认证与授权落点
+## Authentication and authorization placement
 
-- 认证确认请求方身份，授权决定该身份能访问哪些对象；两者都必须由服务端在每次请求上判断。
-- 必须采用边缘认证、资源处授权：每个操作必须说明其检查的主体、租户与对象。
-- 租户与所有者必须来自已验证的令牌，**不得来自请求体或查询参数**。
-- 内部端点与管理端点必须通过与公共端点相同的策略检查；**调试绕过的端点即更换名称的公共端点**。
-- 令牌作用域必须窄到仅覆盖该操作所需的最小权限。
-- 内部操作必须持窄作用域令牌直接调用服务端点，不得经过公共网关。
-- 对象级授权必须在每个请求上针对具体对象与租户在服务端作出决定，桌面端或界面隐藏内容不构成授权依据。
+- Authentication confirms the requester's identity; authorization decides which objects that identity may access; both must be decided by the server on every request.
+- Use edge authentication and resource-side authorization: every operation must state the principal, tenant, and object it checks.
+- Tenant and owner must come from a verified token, **not from the request body or query parameters**.
+- Internal endpoints and management endpoints must be checked with the same policy as public endpoints; **a debug-bypass endpoint is a public endpoint under a new name**.
+- Token scopes must be narrow, covering only the minimum permissions the operation requires.
+- Internal operations must call service endpoints directly with a narrow-scope token, not through the public gateway.
+- Object-level authorization must be decided server-side on every request against the concrete object and tenant; hiding content on desktop or in the UI is not an authorization basis.
 
-## 存在性策略
+## Existence policy
 
-- 401 与 403 必须按 RFC 9110 §15.5.2 与 §15.5.4 判定；资源存在性本身敏感时返回 404。
-- 401、403 与 404 必须遵循一套有文档的存在性策略，使客户端能判断重新认证、停止还是隐藏存在性。
-- 授权变更即契约变更，必须遵循相同的版本化与废弃路径。
+- 401 and 403 must be determined per RFC 9110 §15.5.2 and §15.5.4; return 404 when resource existence itself is sensitive.
+- 401, 403, and 404 must follow one documented existence policy so clients can tell to re-authenticate, stop, or hide existence.
+- Authorization changes are contract changes and must follow the same versioning and deprecation path.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 对象级授权，租户来自访问令牌 | 对象 ID 可枚举，逐对象检查才能覆盖 |
-| 差 | 按路由检查，租户来自查询参数 | 路由遗漏或参数伪造即可越权 |
-| 边界 | 存在性敏感资源对未授权与不存在均返回 404 | 隐藏存在性必须由统一策略文档说明 |
+| Good | Object-level authorization; tenant from the access token | Object IDs are enumerable; only per-object checks cover it |
+| Bad | Check per route; tenant from a query parameter | A missing route or a forged parameter grants access |
+| Boundary | Existence-sensitive resources return 404 for both unauthorized and nonexistent | Hidden existence must be documented by a unified policy |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认对象归属或令牌来源时，必须拒绝访问并记录原因，**不得以请求参数补充归属**。
-- 无法说明某操作检查的主体、租户与对象时，必须按缺失对象级授权处理，并标注未验证。
+- When object ownership or token origin cannot be confirmed, deny access and record the reason; **do not supplement ownership from request parameters**.
+- When the principal, tenant, and object an operation checks cannot be stated, treat it as missing object-level authorization and mark it unverified.

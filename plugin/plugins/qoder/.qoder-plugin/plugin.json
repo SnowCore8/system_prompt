@@ -1,6 +1,6 @@
 {
   "name": "global-agent-behavior-constraints",
-  "displayName": "全局智能体行为约束",
+  "displayName": "Global Agent Behavior Constraints",
   "version": "12.0.0",
   "description": "Adds persistent behavior constraints and 17 skills to Qoder, with a review command and hook reminders that keep authorization, secrecy, irreversibility, honesty, and completion boundaries.",
   "descriptionZh": "为 Qoder 会话注入全局智能体行为约束与 17 个 skill，并提供审查命令与 hooks 提醒。",
@@ -28,7 +28,7 @@
   "commands": {
     "constraints-check": {
       "source": "./commands/constraints-check.md",
-      "description": "审查当前对话中的请求、方案或待执行命令是否符合全局行为约束与编码 skill"
+      "description": "Review whether the requests, plans, or commands pending execution in the current conversation comply with the global behavior constraints and coding skills"
     }
   },
   "hooks": "./hooks/hooks.json",

@@ -1,32 +1,32 @@
-# 结构检查与变更
+# Structure Checks and Changes
 
-本文件规定检查的存在、阻断行为、调整步骤与投影同步，避免目录约定缺少检查而快速失效、结构调整混入行为修改，以及投影与目录脱节。完成后确认每个包或模块有阻断性检查、调整一次只重划一类边界、投影与目录同步更新。
+This file defines the existence of checks, blocking behavior, adjustment steps, and projection sync, avoiding directory conventions failing fast for lack of checks, structural adjustment mixing with behavior modification, and projections diverging from directories. After completion, confirm every package or module has a blocking check, an adjustment redraws one class of boundary at a time, and projections and directories are updated in sync.
 
-## 结构检查
+## Structure checks
 
-- 每个包或模块必须至少有一道检查：导入检查、构建图校验或包导出校验；路径别名必须纳入同一检查。
-- 检查必须在合并前运行并失败即阻断，检查命令为 `<structure-check-command>`（未配置时记录缺口并按导入清单人工核对，不得宣称自动检查通过）；例外必须写明所有者、范围与到期条件，到期自动失效。
-- 质量阈值与 CI 接入位置归 `user-testing-quality`；本 skill 定义违规边的判定。
+- Every package or module must have at least one check: import check, build-graph validation, or package export validation; path aliases must be included in the same check.
+- Checks must run before merge and block on failure; the check command is `<structure-check-command>` (when unconfigured, record the gap and check manually against the import manifest; do not claim automated checks pass); exceptions must state the owner, scope, and expiry condition, and expire automatically.
+- Quality thresholds and CI wiring belong to `user-testing-quality`; this skill defines the judgment of violating edges.
 
-## 结构调整
+## Structural adjustment
 
-- 一次变更只能移动或重划一类边界；移动文件必须同步更新导入、测试与文档，保持构建通过。
-- 大规模移动必须按小步进行，每步独立可回退；必须与行为修改分开提交。
-- 边界、分层或依赖方向决策必须按 `user-architecture-design` 写入 ADR；其他结构决策必须按项目约定记录理由、所有者与审查时点；包说明只补充实现细节；改变边界时必须同步项目采用的所有者映射与依赖它的流水线。
+- One change may move or redraw only one class of boundary; moving files must update imports, tests, and documentation in sync, keeping the build passing.
+- Large-scale moves must proceed in small steps, each independently rollbackable; they must be committed separately from behavior modifications.
+- Boundary, layering, or dependency-direction decisions must be written into an ADR per `user-architecture-design`; other structural decisions must record the reason, owner, and review point per project convention; package descriptions only supplement implementation details; when a boundary changes, sync the project's adopted owner mapping and the pipelines depending on it.
 
-## 平台投影
+## Platform projections
 
-- 所有者映射与流水线路径筛选是结构的投影，不是边界本身；**不得以路径过滤替代导入检查**。
-- 新增或移动包时必须在同一次变更中更新项目采用的所有者映射；投影与目录脱节的按缺陷处理。
+- Owner mappings and pipeline path filtering are projections of the structure, not the boundary itself; **do not replace import checks with path filtering**.
+- When adding or moving a package, update the project's adopted owner mapping in the same change; a projection diverging from the directory is treated as a defect.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 每个包有导入检查，失败输出 `orders -> billing/internal` 的边、文件与修复方式，例外写明所有者与到期条件 | 可定位、可阻断、例外可退出 |
-| 差 | 以 `CODEOWNERS` 路径审批替代导入检查，或例外未设到期条件 | 路径投影不阻断违规边，例外永久生效 |
-| 边界 | 边界规则新增前先由现有构建图检查阻断已知违规边，细化规则登记为待建设项并标注未验证 | 过渡期仍有可执行阻断，不依赖人工审查 |
+| Good | Every package has an import check; failure output gives the `orders -> billing/internal` edge, files, and fix; exceptions state the owner and expiry condition | Locatable, blocking, and exceptions can exit |
+| Bad | Replacing import checks with `CODEOWNERS` path approval, or an exception has no expiry condition | Path projection does not block violating edges, and exceptions take effect permanently |
+| Boundary | Before new boundary rules exist, the existing build-graph check blocks known violating edges, and the refined rules are registered as pending build items marked unverified | The transition period still has executable blocking, without relying on manual review |
 
-## 边界情况
+## Boundary cases
 
-- 检查规则或项目工具尚不支持某边界时，登记为待建设项并标注未验证，**不得以审查约定替代可执行检查**。
+- When check rules or project tooling do not yet support a boundary, register it as a pending build item and mark it unverified; **do not replace an executable check with a review convention**.

@@ -1,31 +1,31 @@
-# 测量与剖析
+# Measurement and Profiling
 
-本文件规定基准的可复现条件、热点定位与结果报告，避免无可复现基准的优化、以读代码猜热点，以及把测量噪声当作真实收益。完成后确认每次优化都有同口径的前后数字、样本量与波动说明，并对应剖析输出的热点。
+This file defines the reproducible conditions of benchmarks, hotspot location, and result reporting, avoiding optimization without a reproducible benchmark, guessing hotspots by reading code, and treating measurement noise as real benefit. After completion, confirm every optimization has same-definition before/after numbers, sample size, and fluctuation notes, and corresponds to a hotspot from profiling output.
 
-## 基准与剖析
+## Benchmarks and profiling
 
-- 先建立基准再实施优化：基准指固定输入下重复测得的一组指标（延迟、吞吐、内存），必须可复现：同一脚本、同一输入、同一环境、同一口径。
-- 必须以剖析定位热点：以 perf、pprof 或等价工具按抽样或插桩定位时间、分配或锁的主要所在，**不得靠读代码猜热点**。
-- 基准与剖析脚本及可提交的输入生成方式必须随代码提交。
-- 输入集或结果因体积、机密或环境差异无法入库的，必须记录获取与复现条件并保留结果位置，使下一次优化能复现对照。
-- 必须区分测量误差与真实差异：结果重复运行并报告样本量与波动（如多次运行的最小值与中位数）；差值小于噪声时结论必须是「无显著差异」，**不得称为有收益**。
-- 生产测量务实，开发测量可复现：开发期微基准用于定位热点与复测局部改动。
+- Establish the benchmark before implementing optimization: a benchmark is a set of repeatedly measured metrics (latency, throughput, memory) under fixed inputs, and must be reproducible: same script, same inputs, same environment, same definitions.
+- Hotspots must be located with profiling: use perf, pprof, or an equivalent tool with sampling or instrumentation to locate where time, allocations, or locks mainly go; **do not guess hotspots by reading code**.
+- The benchmark and profiling scripts and their committable input generation must be committed with the code.
+- When the input set or results cannot be committed due to size, confidentiality, or environment differences, record acquisition and reproduction conditions and keep the result location, so the next optimization can reproduce the comparison.
+- Measurement error and real differences must be distinguished: run results repeatedly and report the sample size and fluctuation (such as the minimum and median of multiple runs); when the difference is smaller than the noise, the conclusion must be "no significant difference"; **do not call it a benefit**.
+- Production measurement is pragmatic and development measurement is reproducible: development-phase microbenchmarks are used to locate hotspots and re-measure local changes.
 
-## 判定与边界
+## Judgment and boundaries
 
-- 优化对象必须为剖析结果中出现的真实热点，不能是「看起来慢」的函数；边界场景可用代码路径与复杂度证据替代剖析。
-- 对比前后必须使用同一套基准；环境、输入或口径一经变更，数字即不可比，结论必须为未验证、需复测，**不得以新环境的数字声称收益**。
-- 边界场景例外：触发条件稀有、环境不可复现或无法稳定取样的路径可以无基准实施，但必须记录不可测原因、替代证据（复杂度、路径计数或确定性推理）与「未验证收益」结论；条件具备后补基准。
-- 工具分工：微基准测局部指标，抽样剖析找热点，插桩剖析补计数与调用图，负载测试确认系统级目标。
+- The optimization target must be a real hotspot appearing in profiling results, not a function that "looks slow"; boundary scenarios may substitute code-path and complexity evidence for profiling.
+- The same benchmark set must be used for before/after comparison; once the environment, inputs, or definitions change, the numbers are no longer comparable, and the conclusion must be unverified and needing re-measurement; **do not claim benefit from new-environment numbers**.
+- Boundary-scenario exception: paths with rare trigger conditions, unreproducible environments, or unstable sampling may be implemented without a benchmark, but the unmeasurable reason, substitute evidence (complexity, path counting, or deterministic reasoning), and the "unverified benefit" conclusion must be recorded; supplement the benchmark once the conditions allow.
+- Tool division of labor: microbenchmarks measure local metrics, sampling profiling finds hotspots, instrumentation profiling supplements counts and call graphs, and load testing confirms system-level targets.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 剖析定位到八成时间消耗于某查询；基准运行 20 次并报告中位数与波动 | 有热点证据并区分噪声 |
-| 好 | 基准脚本与可提交的结果随代码提交 | 他人可复现或审查结论 |
-| 差 | 凭主观判断重写疑似缓慢的排序，且单次运行耗时即作结论 | 无热点证据，单次值淹没于噪声 |
+| Good | Profiling locates 80% of time spent in one query; the benchmark runs 20 times and reports the median and fluctuation | There is hotspot evidence and noise is distinguished |
+| Good | The benchmark script and committable results are committed with the code | Others can reproduce or review the conclusion |
+| Bad | Rewriting a presumably slow sort on subjective judgment, concluding from a single run's duration | No hotspot evidence; a single value is drowned in noise |
 
-## 边界情况
+## Boundary cases
 
-- 目标环境无法稳定取样或剖析工具不可用时，记录环境与工具限制，改用代码路径、复杂度或确定性推理等替代证据并标注「未验证收益」，**不得编造测量数字**；条件具备后补基准。
+- When the target environment cannot be sampled stably or profiling tools are unavailable, record the environment and tool limitations, switch to substitute evidence such as code paths, complexity, or deterministic reasoning, and mark "unverified benefit"; **do not fabricate measurement numbers**; supplement the benchmark once the conditions allow.

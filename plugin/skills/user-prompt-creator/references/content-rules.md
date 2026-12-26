@@ -1,51 +1,51 @@
-# 常驻指令文件内容规则
+# Resident Instruction File Content Rules
 
-本文件规定内容标准、禁止项写法、约束分级、语气、受众与上下文保留删除标准，避免常驻正文充斥不可判定要求、绝对措辞与模型可自行推导的冗余内容。完成后确认每条常驻条目能回答阻止的具体错误并给出可观察判定。
+This file defines the content standard, prohibition writing, constraint grading, tone, audience, and the context retention and deletion standard, avoiding resident text filled with undecidable requirements, absolute wording, and redundant content the model can derive on its own. After completion, confirm every resident entry can answer the specific error it prevents and gives an observable judgment.
 
-## 内容标准
+## Content standard
 
-- 开头三要素：对象、读者/适用角色、范围与完成定义；完成定义写清楚“何种状态构成完成”，让验收有据可查。
-- 每条规则给出可观察的判定条件：阈值、命令、字段或可复核的动作，不用“合理”“合适”作判据。
-- 上下文窗口是共享资源：只写模型无法从代码与常识推导的信息；新增一段前确认删去它会改变行为或理解；不写模型能自己知道的通用要求。
-- 澄清一次最多一至两个关键问题，优先提出具体默认方案让用户修正，不连续盘问；能从仓库事实推断的直接继续。
-- 术语首次出现时定义或指向统一术语表；同一概念全文只用一个名称。
-- 消除指代不清的代词、多重否定与互相冲突的条款；一处要求只在一个权威位置维护。
+- The three opening elements: object, audience/applicable role, and scope with the definition of done; the definition of done states clearly "what state constitutes completion", giving acceptance a verifiable basis.
+- Every rule gives observable judgment conditions: thresholds, commands, fields, or auditable actions; do not use "reasonable" or "appropriate" as criteria.
+- The context window is a shared resource: write only information the model cannot derive from code and common sense; before adding a paragraph, confirm that deleting it would change behavior or understanding; do not write generic requirements the model already knows.
+- Ask at most one or two key questions at a time, prefer proposing a concrete default for the user to correct, and do not interrogate continuously; continue directly when inferable from repository facts.
+- Define terms at first occurrence or point to the unified glossary; use one name per concept throughout.
+- Eliminate ambiguous pronouns, double negatives, and mutually conflicting clauses; maintain one requirement in one authoritative location only.
 
-## 禁止项与强调
+## Prohibitions and emphasis
 
-- 禁令的写法：先给替代行为，替代不可行的给理由；红线（涉及保密、授权、不可逆与诚实的禁令）允许只给理由。
-- 约束分级：硬约束用「必须 / 不得」，软偏好用「优先 / 建议 / 可以」；不得用同一情态词兼指两者。
-- 语气分级：普通要求平实祈使句；红线用整句强调；“绝不”等绝对措辞只留给红线。
-- 优先级声明：“靠前的规则优先”写在显眼位置，编号不承载优先级。
-- 冲突处理：两条规则无条件冲突时删其一，或补上适用条件。
+- Prohibition writing: give the alternative behavior first; when an alternative is infeasible, give the reason; red lines (prohibitions involving confidentiality, authorization, irreversibility, and honesty) may give only the reason.
+- Constraint grading: hard constraints use "must / must not", soft preferences use "prefer / suggest / may"; do not use the same modal word for both.
+- Tone grading: ordinary requirements use plain imperative; red lines use whole-sentence emphasis; absolute wording such as "never" is reserved for red lines.
+- Priority declaration: "earlier rules take precedence" is written in a prominent position; numbers do not carry priority.
+- Conflict handling: when two rules conflict unconditionally, delete one, or add the applicable condition.
 
-## 语境与层级
+## Context and hierarchy
 
-- 上下文只放模型从代码推导不出的信息：构建命令、测试运行方式、仓库约定、必需的架构决策与环境变量。
-- 长文档改为链接，不粘贴；一行承载一个主题或判定单元，不把多个主题压缩在同一段。
-- 核实后落笔：写进文件前必须在仓库或配置中核实工具、命令与配置键；能核实才写，核实不了先提问，确认前不写，确定不需要的直接删除。
-- 声明指令层级时与宿主规则的效力顺序一致；数据区与指令层级的写法见 `references/tool-instructions.md`。
-- 面向开放式请求的指令文件对信息不足、含糊与超范围的请求各给出一个动作；至少包含“无法处理”分支。
-- 本文件只写任务自身的内容规则，不承载按目标模型调整语气与详略的项目选择。
+- The context holds only information the model cannot derive from code: build commands, how to run tests, repository conventions, required architecture decisions, and environment variables.
+- Long documents become links, not pasted text; one line carries one topic or judgment unit; do not compress multiple topics into one paragraph.
+- Write after verifying: before writing into the file, verify tools, commands, and configuration keys in the repository or configuration; write only what can be verified, ask first when it cannot, do not write before confirmation, and delete directly what is determined unneeded.
+- When declaring the instruction hierarchy, align with the host rules' order of precedence; for data-area and instruction-hierarchy writing see `references/tool-instructions.md`.
+- An instruction file for open-ended requests gives one action each for insufficient information, ambiguity, and out-of-scope requests; it includes at least a "cannot handle" branch.
+- This file writes only the task's own content rules and does not carry the project choice of adjusting tone and detail per target model.
 
-## 上下文保留与删除标准
+## Context retention and deletion standard
 
-| 纳入 | 排除 |
+| Include | Exclude |
 |---|---|
-| 模型无法猜出的 shell 命令 | 阅读代码即可得知的内容 |
-| 与语言默认不同的风格要求 | 通用语言约定 |
-| 测试运行方式与运行器 | 详细 API 文档（改为链接） |
-| 仓库约定（分支、提交格式） | 快速变化的信息 |
-| 项目特有的架构决策 | 长篇解释或教程 |
-| 必需的环境变量 | 不言自明的要求 |
+| Shell commands the model cannot guess | Content obtainable by reading code |
+| Style requirements differing from language defaults | Generic language conventions |
+| How to run tests and the runner | Detailed API documentation (make it a link) |
+| Repository conventions (branches, commit format) | Fast-changing information |
+| Project-specific architecture decisions | Long explanations or tutorials |
+| Required environment variables | Self-evident requirements |
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 「提交信息使用 `type(scope): summary`，原因写在正文；测试命令见 `<test-command>`。」 | 要求可执行、可核实 |
-| 差 | 「代码要清晰、提交要规范、尽量写测试。」 | 无判定条件，模型只能猜测 |
+| Good | "Commit messages use `type(scope): summary`; the reason goes in the body; see `<test-command>` for the test command." | The requirement is executable and verifiable |
+| Bad | "Code should be clear, commits should be proper, and write tests as much as possible." | No judgment condition; the model can only guess |
 
-## 边界情况
+## Boundary cases
 
-- 规则对应的项目事实无法核实时先标注假设或提问，确认前不写入常驻正文。
+- When the project fact a rule corresponds to cannot be verified, mark the assumption or ask first; do not write into the resident text before confirmation.

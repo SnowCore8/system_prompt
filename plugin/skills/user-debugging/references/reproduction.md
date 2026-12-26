@@ -1,35 +1,35 @@
-# 缺陷报告与复现
+# Defect Reports and Reproduction
 
-本文件规定报告四要素与最小复现的裁剪标准，避免模糊陈述未经复现就进入修改。完成后确认报告四要素齐全且复现步骤删至任何一步即无法触发。
+This file defines the four report elements and the trimming standard for the minimal reproduction, avoiding vague statements entering changes without reproduction. After completion, confirm the four report elements are complete and the reproduction steps are trimmed until deleting any single step stops triggering it.
 
-缺陷报告是把模糊陈述转化为可判定事实的过程；未复现的缺陷无法验证修复，也无法阻止回退。
+A defect report is the process of turning a vague statement into decidable facts; an unreproduced defect cannot have its fix verified, nor can it prevent regression.
 
-## 规则
+## Rules
 
-- 报告必须包含四项要素：最小复现步骤、环境（语言与运行时版本、平台、依赖与版本、配置）、期望结果与实际结果。
-- 缺少“期望与实际”或复现步骤的报告，必须先按现有信息开展不动代码与数据的调查与复现尝试，记录缺失信息并继续完成其余可执行任务；需要猜测成因的多点缺陷，没有可判定复现不得修改代码。
-- 确定性、单点、可立即验证的缺陷（拼写、边界、空判断）可以直接修复并补回归测试，不受等待完整复现限制。
-- 无法复现时，必须记录“无法复现”并列出已尝试的环境与步骤，不得猜测，同时继续完成其余可执行任务；猜测所得改动无法对应缺陷，也无法证明修复。
-- 最小复现必须达到“最小”标准：删至删除任何一步即无法触发为止；超过十步或需要完整环境方能执行的，必须拆分为多个可独立复现的最小缺陷，或把环境准备步骤单列并记录依赖。
-- 环境必须完整到可以重跑，包括操作系统、运行时版本、依赖锁定版本、配置差异与数据规模；仅说“本机没有问题”不构成环境描述。
+- The report must contain four elements: minimal reproduction steps, environment (language and runtime versions, platform, dependencies and versions, configuration), expected result, and actual result.
+- A report missing "expected vs actual" or the reproduction steps must first carry out an investigation and reproduction attempt that does not touch code or data using the available information, record the missing information, and continue completing the remaining executable tasks; a multi-point defect whose cause requires guessing must not have its code changed without a decidable reproduction.
+- A deterministic, single-point, immediately verifiable defect (typo, boundary, null check) may be fixed directly with a regression test added, without waiting for a complete reproduction.
+- When it cannot be reproduced, record "cannot reproduce" and list the environments and steps tried; do not guess, and continue completing the remaining executable tasks; a guessed change cannot be matched to the defect and cannot prove the fix.
+- The minimal reproduction must reach the "minimal" standard: trim until deleting any single step stops triggering it; anything over ten steps or needing a full environment to execute must be split into multiple independently reproducible minimal defects, or the environment preparation steps must be listed separately with dependencies recorded.
+- The environment must be complete enough to re-run, including the operating system, runtime version, locked dependency versions, configuration differences, and data scale; merely saying "no problem on my machine" does not constitute an environment description.
 
-## 判定与边界
+## Judgments and boundaries
 
-- 判据：修复提交的说明能引用可判定复现缺陷的步骤或测试；概率性或时序缺陷附触发条件、调度或负载条件与失败记录，有随机输入或随机调度时附随机种子；引用不了的，视为未复现。
-- 最小复现的裁剪：自完整场景出发逐步删除无关输入、依赖与数据，每删一步重新运行确认缺陷仍触发。
-- 必须附最小复现代码或命令，不得粘贴整个服务日志；附关键数据样本时必须脱敏。
+- Criterion: the fix commit message can reference steps or a test that decidable-reproduce the defect; probabilistic or timing defects attach the trigger condition, scheduling or load condition, and failure record, attach the random seed when random input or random scheduling is involved; an unreferenceable one counts as unreproduced.
+- Trimming the minimal reproduction: start from the complete scenario, delete unrelated inputs, dependencies, and data step by step, re-running after each deletion to confirm the defect still triggers.
+- The minimal reproduction code or command must be attached; do not paste the entire service log; attached key data samples must be desensitized.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 报告含四要素与最小复现 | 可判定且可复现 |
-| 差 | 报告仅称“有时失败” | 无法判定也无法复现 |
-| 差 | 无法复现仍提交“可能有用”的改动 | 改动属于猜测，无法证明修复 |
-| 好 | 无法复现时列已尝试的环境与步骤 | 后续人员可继续排查 |
-| 差 | 附上完整服务日志与全量数据 | 后续人员无法复核且可能泄露数据 |
+| Good | The report has the four elements and the minimal reproduction | Decidable and reproducible |
+| Bad | The report only says "sometimes fails" | Neither decidable nor reproducible |
+| Bad | Submitting a "might be useful" change without reproduction | The change is a guess and cannot prove the fix |
+| Good | Listing tried environments and steps when it cannot be reproduced | Later investigators can continue |
+| Bad | Attaching the complete service log and full data | Later reviewers cannot audit it and data may leak |
 
-## 边界情况
+## Boundary cases
 
-- 报告缺少复现步骤、期望结果或环境信息时，必须先记录缺失项并按现有信息调查，不得编造缺失事实。
-- 无法复现时，必须标注“无法复现”与所需复现信息，不得猜测修复。
+- When the report lacks reproduction steps, the expected result, or environment information, record the missing items and investigate with the available information first; do not fabricate missing facts.
+- When it cannot be reproduced, mark "cannot reproduce" and the reproduction information needed; do not guess the fix.

@@ -1,30 +1,30 @@
-# 不稳定测试处理
+# Flaky Test Handling
 
-本文件规定不稳定测试的判定条件、证据保留、隔离清单与度量要求，避免无限重试把失败常态化为可接受状态或隔离后无期限搁置。完成后确认每个不稳定测试有完整证据、隔离批准、修复期限与负责人，到期未修复按缺陷升级。
+This file defines the flaky-test judgment conditions, evidence preservation, isolation list, and measurement requirements, avoiding infinite retries normalizing failure into an acceptable state, or indefinite shelving after isolation. After completion, confirm every flaky test has complete evidence, isolation approval, a fix deadline, and an owner; when the deadline passes unfixed, escalate as a defect.
 
-## 判定与证据
+## Judgment and evidence
 
-- 判定条件：同一提交、同一配置下运行结果不一致的测试即不稳定测试。
-- 由时间、顺序、网络或共享状态引入的不确定性按同一判定处理。
-- 判定成立后必须先保留证据，证据齐备前**不得重试**。
-- 证据清单必须包含日志、种子、环境快照与调度顺序。
-- 处置流程：从阻塞套件隔离并登记，取得用户明确同意或按项目约定取得非变更作者的具名批准（单人维护时由用户批准）。
-- 隔离后必须指定修复截止日期，项目有负责人机制时指定负责人，修复根因，验证稳定后重新入套。
-- 隔离不等同于修复。
+- Judgment condition: a test whose run results are inconsistent under the same commit and same configuration is a flaky test.
+- Uncertainty introduced by time, order, network, or shared state is handled by the same judgment.
+- Once the judgment holds, evidence must be preserved first; **do not retry** until the evidence is complete.
+- The evidence list must contain logs, seed, environment snapshot, and scheduling order.
+- Handling flow: isolate from the blocking suite and register it, obtaining explicit user consent or, per project convention, a named approval from a non-author of the change (with a single maintainer, the user approves).
+- After isolation, a fix deadline must be assigned, an owner designated when the project has an owner mechanism, the root cause fixed, and the test re-admitted after stability is verified.
+- Isolation does not equal a fix.
 
-## 清单与度量
+## List and measurement
 
-- 隔离不等于结案：隔离测试必须留在不稳定清单上，到期未修复必须按缺陷升级。
-- 必须度量不稳定率与平均修复时长。
-- 趋势恶化时必须先修确定性，再扩套件。
+- Isolation does not equal closing: isolated tests must stay on the flaky list, and an unfixed deadline must be escalated as a defect.
+- The flaky rate and average fix duration must be measured.
+- When the trend worsens, fix determinism first, then expand the suite.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `checkout.spec.ts::applies coupon` 二次运行结果不同，登记种子 `0x5f2a`、日志、环境快照与截止日期 `2026-01-20`，由用户具名批准隔离 | 证据与期限齐全，可定位根因 |
-| 差 | 失败后直接加重试 3 次通过，关闭 issue | 重试把不确定性掩盖为成功 |
-| 边界 | 期限已过但根因未修复，升级为缺陷并重新评估隔离批准 | 不允许隔离长期搁置 |
+| Good | `checkout.spec.ts::applies coupon` gives different results on a second run; register seed `0x5f2a`, logs, environment snapshot, and deadline `2026-01-20`, with the user's named approval for isolation | Evidence and deadline are complete; the root cause can be located |
+| Bad | After a failure, directly add 3 retries until it passes, and close the issue | Retries mask uncertainty as success |
+| Boundary | The deadline has passed but the root cause is unfixed; escalate as a defect and re-evaluate the isolation approval | Indefinite shelving after isolation is not allowed |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断失败由代码缺陷还是测试不确定性导致时，必须先按不稳定测试记录证据并隔离评估，**不得直接重试**。
-- 证据不完整或批准人缺失时，必须标注缺口并要求补齐，不得以重试结果作为稳定性证明。
+- When it cannot be judged whether a failure is caused by a code defect or test uncertainty, record evidence as a flaky test first and evaluate isolation; **do not retry directly**.
+- When evidence is incomplete or the approver is missing, mark the gap and require it to be filled; do not use a retry result as proof of stability.

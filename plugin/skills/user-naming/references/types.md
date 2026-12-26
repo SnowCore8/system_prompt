@@ -1,30 +1,30 @@
-# 类型与接口命名
+# Type and Interface Naming
 
-本文件规定这些类型的名称形态与后缀，避免类型名在边界与领域之间模糊、接口前缀污染其他语言，以及可空性等约束被重复写进名称。完成后确认类型名使用单数名词短语、后缀只表达角色或边界，且约束由类型系统而非名称表达。
+This file defines the name forms and suffixes of these types, avoiding type names blurring between boundary and domain, interface prefixes polluting other languages, and constraints such as nullability being written repeatedly into names. After completion, confirm type names use singular noun phrases, suffixes only express role or boundary, and constraints are expressed by the type system rather than the name.
 
-## 命名形态
+## Name forms
 
-- 类、结构体、record 与类型别名必须使用单数名词短语，如 `Invoice`、`OrderItem`、`UserId`。
-- 接口必须命名能力或角色，如 `Readable`、`UserStore`、`PaymentGateway`。
-- I 前缀仅用于 C# 及其约定要求的语言，**不得带入 Python、Go 或 Rust**。
-- 抽象基类必须使用有意义的角色，**不使用默认的 `Base`**：用 `Repository` 或 `Storage` 而非 `BaseRepository`。
-- 泛型参数必须简短且符合惯例，如 `T`、`TKey`、`TValue`；角色不明显的用描述性名称。
+- Classes, structs, records, and type aliases must use singular noun phrases, e.g. `Invoice`, `OrderItem`, `UserId`.
+- Interfaces must name a capability or role, e.g. `Readable`, `UserStore`, `PaymentGateway`.
+- The I prefix is only for C# and languages whose conventions require it; **do not bring it into Python, Go, or Rust**.
+- Abstract base classes must use a meaningful role; **do not use the default `Base`**: use `Repository` or `Storage` rather than `BaseRepository`.
+- Generic parameters must be short and conventional, e.g. `T`, `TKey`, `TValue`; use descriptive names when the role is not obvious.
 
-## 边界类型与后缀
+## Boundary types and suffixes
 
-- DTO 属于边界类型，必须使用 `InvoiceDto`、`CreateOrderRequest`、`OrderResponse` 这类名称。
-- 领域类型**不得加 `Dto` 后缀**。
-- 实现名**不得使用 `Impl` 后缀**，改用技术或角色，如 `SqlUserRepository`、`InMemoryUserRepository`。
-- 类型名**不得编码可空性或可选性**，由类型系统表达。
+- DTOs are boundary types and must use names like `InvoiceDto`, `CreateOrderRequest`, `OrderResponse`.
+- Domain types **must not carry a `Dto` suffix**.
+- Implementation names **must not use an `Impl` suffix**; use a technology or role instead, e.g. `SqlUserRepository`, `InMemoryUserRepository`.
+- Type names **must not encode nullability or optionality**; the type system expresses it.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `Invoice`、`OrderItem`、`SqlUserRepository`、`CreateOrderRequest` | 单数名词表达领域与角色，边界类型显式标注 |
-| 差 | `Invoices`、`IUserStore`（Python）、`UserRepositoryImpl`、`MaybeInvoice` | 复数、跨语言 I 前缀、`Impl` 后缀、名称编码可空性 |
-| 边界 | C# 项目中的 `IUserStore` | I 前缀仅在该语言约定要求时允许 |
+| Good | `Invoice`, `OrderItem`, `SqlUserRepository`, `CreateOrderRequest` | Singular nouns express domain and role; boundary types are explicitly marked |
+| Bad | `Invoices`, `IUserStore` (Python), `UserRepositoryImpl`, `MaybeInvoice` | Plural, cross-language I prefix, `Impl` suffix, name encodes nullability |
+| Boundary | `IUserStore` in a C# project | The I prefix is allowed only when that language's convention requires it |
 
-## 边界情况
+## Boundary cases
 
-- 无法确定符号属于领域类型还是边界类型时，先查模块层级与公开面；仍无法确认的，在交付中标注假设并请用户确认，**不得默认添加 `Dto` 后缀**。
+- When it cannot be determined whether a symbol is a domain type or a boundary type, check the module hierarchy and public surface first; when still unconfirmable, mark the assumption in the delivery and ask the user to confirm; **do not add a `Dto` suffix by default**.

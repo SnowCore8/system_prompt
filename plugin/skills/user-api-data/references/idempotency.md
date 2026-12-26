@@ -1,33 +1,33 @@
-# 幂等与重试
+# Idempotency and Retry
 
-本文件规定键作用域、冲突判定与重试判定，避免重放或速率控制缺失造成重复写入与重试风暴。完成后确认每个可重试写入都能指出键作用域、存储响应、TTL、重放行为与重试测试结果。
+This file defines key scope, conflict determination, and retry determination, avoiding duplicate writes and retry storms caused by missing replay protection or rate control. After completion, confirm that every retryable write can point to its key scope, stored response, TTL, replay behavior, and retry test results.
 
-## 幂等契约
+## Idempotency contract
 
-- 幂等契约必须逐项规定键的作用域、存储的响应、TTL（存活时间）与重放行为，并逐项测试。
-- 客户端可能重试的 POST 或动作端点必须接受作用于端点与主体的 `Idempotency-Key`（IETF 草案 draft-ietf-httpapi-idempotency-key-header，尚未成为 RFC；作用域与语义以本文件为准）。
-- 相同键与相同请求体必须重放存储的响应。
-- **相同键配不同请求体属于冲突**，服务端必须于处理程序运行之前拒绝；TTL 必须记录于契约而非硬编码在代码中。
-- PUT 与 DELETE 按定义幂等。
-- 即使客户端代码不重试，网关与用户也会重试；**不得假定重试不发生**。
+- The idempotency contract must state, per item, the key scope, the stored response, the TTL (time to live), and the replay behavior, and must be tested per item.
+- POST or action endpoints that clients may retry must accept an `Idempotency-Key` scoped to endpoint and principal (IETF draft draft-ietf-httpapi-idempotency-key-header, not yet an RFC; scope and semantics are defined by this file).
+- The same key with the same request body must replay the stored response.
+- **The same key with a different request body is a conflict**; the server must reject it before the handler runs; the TTL must be recorded in the contract, not hardcoded in code.
+- PUT and DELETE are idempotent by definition.
+- Even if client code does not retry, gateways and users will retry; **do not assume retries do not happen**.
 
-## 重试策略
+## Retry policy
 
-- 重试必须仅适用于安全操作或幂等操作，采用指数退避加抖动，并设定最大次数与总超时。
-- 429 仅在安全操作或幂等操作上按 `Retry-After` 重试，非安全且非幂等的请求不得自动重试；**除 408 与 429 外的 4xx 不得重试**。
-- 5xx 只在安全或幂等操作上重试；带幂等键的写入按幂等操作处理。
-- 服务端必须以幂等键使重试安全，并以 429 与 `Retry-After` 限制重试速率。
-- 服务端必须以响应头公布速率限制；**配额不得作为正确性机制**，应改用幂等、预留或队列。
+- Retries must apply only to safe or idempotent operations, using exponential backoff with jitter, and a maximum count and total timeout must be set.
+- 429 is retried per `Retry-After` only on safe or idempotent operations; non-safe, non-idempotent requests must not be retried automatically; **4xx other than 408 and 429 must not be retried**.
+- 5xx is retried only on safe or idempotent operations; writes with an idempotency key are treated as idempotent operations.
+- The server must make retries safe with idempotency keys and limit retry rates with 429 and `Retry-After`.
+- The server must publish rate limits in response headers; **quota must not serve as a correctness mechanism**; use idempotency, reservations, or queues instead.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 带存储响应的 `Idempotency-Key`，同键异体返回冲突 | 重放安全，冲突在副作用前被拒绝 |
-| 差 | 文档写“客户端不会重试”而没有幂等键 | 网关与用户仍会重试，写入重复 |
-| 边界 | 指数退避加抖动并尊重 `Retry-After`，对 408 重试 | 区分可重试与不可重试状态码 |
+| Good | `Idempotency-Key` with a stored response; same key with a different body returns a conflict | Replay is safe; conflicts are rejected before side effects |
+| Bad | Documentation says "clients will not retry" with no idempotency key | Gateways and users still retry; writes duplicate |
+| Boundary | Exponential backoff with jitter, respecting `Retry-After`, retrying on 408 | Distinguishes retryable from non-retryable status codes |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认客户端是否会重试某写入时，必须按可重试写入处理，为其提供幂等契约。
-- 无法确定 TTL、键作用域或重放行为时，必须将其写为契约中的待确认项，**不得默认按无重放或无过期处理**。
+- When it cannot be confirmed whether clients retry a write, treat it as a retryable write and provide an idempotency contract for it.
+- When TTL, key scope, or replay behavior cannot be determined, write it as a pending-confirmation item in the contract; **do not default to no replay or no expiry**.

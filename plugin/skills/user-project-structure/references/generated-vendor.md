@@ -1,31 +1,31 @@
-# 生成与第三方目录
+# Generated and Vendor Directories
 
-本文件规定这些目录的归属、来源与边界，避免手工编辑产物在下次生成或升级时丢失，以及 vendored 代码混入业务边界后失去来源与所有权。生成代码与第三方引入代码的编辑纪律、格式化与 lint 排除依 `user-code-style`。完成后确认生成与第三方目录都有来源、所有者与目录边界。
+This file defines the ownership, source, and boundaries of these directories, avoiding hand-edited artifacts being lost at the next generation or upgrade, and vendored code losing its source and ownership after mixing into business boundaries. The editing discipline, formatting, and lint exclusion of generated and third-party code follow `user-code-style`. After completion, confirm generated and vendor directories all have a source, owner, and directory boundary.
 
-## 生成目录
+## Generated directories
 
-- 每个生成目录必须写明生成命令、来源与所有者；产物只读，修改生成器或源注释后重新生成。
-- 生成目录的编辑纪律、格式化与 lint 排除依 `user-code-style`；生成目录必须纳入构建与检查，**生成产物不得提交进仓库的可编辑区域**。
-- 生成命令必须纳入构建或脚本，保证任何人可复现同一产物。
+- Every generated directory must state its generation command, source, and owner; artifacts are read-only, and are regenerated after the generator or source comments change.
+- The editing discipline, formatting, and lint exclusion of generated directories follow `user-code-style`; generated directories must be included in the build and checks; **generated artifacts must not be committed into the repository's editable area**.
+- The generation command must be included in the build or scripts, ensuring anyone can reproduce the same artifact.
 
-## 第三方引入代码
+## Third-party vendor code
 
-- vendor 或等价目录必须保留上游来源、版本与补丁记录；**不得改写为自有代码**。
-- 第三方代码的修复、补丁交付与不得直接修改的纪律依 `user-code-style`；本 skill 要求保留原注释与许可证头，并在上游修复后清理补丁记录。
+- Vendor or equivalent directories must keep the upstream source, version, and patch record; **do not rewrite them as own code**.
+- Fixes and patch delivery for third-party code, and the discipline of not modifying them directly, follow `user-code-style`; this skill requires keeping the original comments and license headers, and cleaning up the patch record after an upstream fix.
 
-## 平台与工具目录
+## Platform and tool directories
 
-- 平台约定路径的本地 action 或等价扩展、`tools` 下的辅助脚本必须按可复用单元放置，写明所有者。
-- 平台生成与下载的缓存目录必须加入忽略规则，**不得进入源码树与发布制品**。
+- Local actions or equivalent extensions at platform-conventional paths, and helper scripts under `tools`, must be placed as reusable units with owners stated.
+- Platform-generated and downloaded cache directories must be added to ignore rules; **do not let them enter the source tree or release artifacts**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `generated/api/` 附生成命令、来源与所有者，生成产物按项目约定提交或忽略，始终可复现并参与构建检查 | 可复现且不被手工编辑 |
-| 差 | 直接修改 `vendor/lib/formatter.py` 且未记录上游与补丁 | 升级会覆盖修改并丢失来源 |
-| 边界 | 第三方缺陷以 `patches/formatter.patch` 交付并记录上游版本 | 补丁独立保存，上游版本可追溯 |
+| Good | `generated/api/` carries the generation command, source, and owner; generated artifacts are committed or ignored per project convention, always reproducible and participating in build checks | Reproducible and not hand-edited |
+| Bad | Modifying `vendor/lib/formatter.py` directly without recording the upstream and patch | An upgrade overwrites the modification and loses the source |
+| Boundary | A third-party defect is delivered as `patches/formatter.patch` with the upstream version recorded | The patch is stored separately and the upstream version is traceable |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认目录属于生成产物还是手工维护，或上游版本不可查时，标注来源待确认并保持只读，**不得凭猜测删除或改写**。
+- When it cannot be confirmed whether a directory is a generated artifact or hand-maintained, or the upstream version is unqueryable, mark the source as pending confirmation and keep it read-only; **do not delete or rewrite on a guess**.

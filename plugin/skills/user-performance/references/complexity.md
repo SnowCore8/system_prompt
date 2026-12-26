@@ -1,27 +1,27 @@
-# 复杂度分析
+# Complexity Analysis
 
-本文件规定复杂度判断与常数优化的先后，避免以局部常数微调掩盖数量级问题，或在数据量恒定场景为不存在的伸缩付出成本。完成后确认评估给出最坏与常见情况的时间与空间大 O，并明确复杂度与剖析各自职责。
+This file defines the order of complexity judgment and constant-factor optimization, avoiding local constant tuning masking an order-of-magnitude problem, or paying for nonexistent scalability in a constant-data-volume scenario. After completion, confirm the assessment gives the worst-case and common-case time and space big O, and the respective responsibilities of complexity and profiling are clear.
 
-## 规则
+## Rules
 
-- 必须用大 O 判断伸缩性：时间与空间复杂度描述算法随输入规模增长的行为；O(1)、O(log n)、O(n)、O(n log n)、O(n²) 的差别属于数量级。
-- 复杂度差距属于设计问题，优先于局部优化处理：O(n²) 算法微调常数因子无法挽救数据量增长后的崩坏；先换算法或数据结构，再谈常数优化。
-- 剖析定位当前热点，复杂度判断未来伸缩：复杂度低未必当前不慢，当前不慢未必数据量翻倍后不崩坏；**两者不得相互替代**。
-- 常数优化仅在热点上实施：复杂度足够低后，常数优化只对剖析确认的热点有意义。
+- Judge scalability with big O: time and space complexity describe an algorithm's behavior as the input size grows; the difference among O(1), O(log n), O(n), O(n log n), and O(n²) is an order of magnitude.
+- A complexity gap is a design problem and takes precedence over local optimization: tuning the constant factor of an O(n²) algorithm cannot save the collapse after data growth; replace the algorithm or data structure first, then talk about constant-factor optimization.
+- Profiling locates the current hotspot and complexity judges future scalability: low complexity does not guarantee it is not slow now, and not slow now does not guarantee it will not collapse when the data doubles; **the two must not replace each other**.
+- Constant-factor optimization is implemented only on hotspots: once the complexity is low enough, constant-factor optimization is meaningful only for profiling-confirmed hotspots.
 
-## 判定与边界
+## Judgment and boundaries
 
-- 判据：能说明算法在最坏情况与常见情况下的时间与空间大 O。
-- 数据量将增长时优先处理复杂度而非常数；数据量恒定时不强求更低复杂度。
+- Criterion: able to state the algorithm's worst-case and common-case time and space big O.
+- When the data volume will grow, prioritize complexity over constants; when the data volume is constant, do not force a lower complexity.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | O(n²) 嵌套循环改为哈希或排序；数据量将增长时先更换算法 | 先处理数量级，不为不存在的伸缩付出成本 |
-| 差 | 在 O(n²) 上微调循环展开；仅以大 O 决定修改哪一行 | 无法挽救数据量增长后的崩坏，且大 O 不指示当前热点 |
-| 边界 | 数据量恒定的小表保留 O(n²) 并记录原因 | 符合数据量恒定时不强求更低复杂度的边界 |
+| Good | Replace an O(n²) nested loop with a hash or sort; when the data will grow, replace the algorithm first | Handle the order of magnitude first; do not pay for nonexistent scalability |
+| Bad | Fine-tune loop unrolling on an O(n²); deciding which line to change by big O alone | Cannot save the collapse after data growth, and big O does not indicate the current hotspot |
+| Boundary | Keep O(n²) for a small constant-volume table and record the reason | Matches the boundary of not forcing lower complexity when the data volume is constant |
 
-## 边界情况
+## Boundary cases
 
-- 数据量增长趋势未知或无法给出完整大 O 时，先标注假设与未评估项；仍无法判断的，在交付中说明未验证，**不得只给平均值或默认数据量恒定**。
+- When the data-growth trend is unknown or a complete big O cannot be given, mark the assumption and unassessed items first; when still undecidable, state unverified in the delivery; **do not give only an average or assume a constant data volume**.

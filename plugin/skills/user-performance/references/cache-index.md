@@ -1,29 +1,29 @@
-# 缓存与索引取舍
+# Cache and Index Trade-offs
 
-本文件规定缓存与索引的引入、失效与成本判定，避免无失效策略的缓存成为数据错误源，以及为未证明收益的列增设索引放大写入成本。完成后确认每个缓存都有失效应答与命中率依据，每个索引都对应真实查询并附写入成本权衡。
+This file defines the introduction, invalidation, and cost judgment of caches and indexes, avoiding a cache without an invalidation strategy becoming a source of data errors, and adding indexes for unproven-benefit columns and amplifying write cost. After completion, confirm every cache has an invalidation answer and a hit-rate basis, and every index corresponds to a real query with a write-cost trade-off.
 
-## 取舍规则
+## Trade-off rules
 
-- 引入缓存前必须先定失效与一致性策略：何时失效、由谁失效、不一致窗口多大、是否可以接受；**无失效策略的缓存是数据错误源**。
-- 引入缓存前必须以测量、既有日志或访问特征回答命中率与失效成本；无法测算的新路径必须标注假设并设置上线观测。
-- 命中率低、失效频繁或键空间过大的缓存成本大于收益，**不得保留**。
-- 索引必须按查询增设并权衡写入成本：每个索引对应一条真实查询；外键、热过滤与连接建索引，复合列先等值后范围。
-- 缓存与性能用非唯一索引不改变正确性：清空缓存、删除性能用非唯一索引后系统仍应正确，仅变慢。
-- 唯一索引或承担唯一约束的索引按正确性约束处理；**把正确性建立在缓存存在之上的系统，一经失效即出错**。
+- Before introducing a cache, define the invalidation and consistency strategy first: when it is invalidated, by whom, how large the inconsistency window is, and whether it is acceptable; **a cache without an invalidation strategy is a source of data errors**.
+- Before introducing a cache, answer the hit rate and invalidation cost with measurement, existing logs, or access characteristics; a new path that cannot be estimated must have the assumption marked and post-launch observation set up.
+- A cache with a low hit rate, frequent invalidation, or an oversized key space costs more than it benefits; **do not keep it**.
+- Indexes must be added per query with the write cost weighed: each index corresponds to one real query; index foreign keys, hot filters, and joins; for composite columns, equality first, then range.
+- Caches and performance-only non-unique indexes do not change correctness: after clearing the cache or deleting a performance-only non-unique index, the system must still be correct, just slower.
+- Unique indexes or indexes carrying unique constraints are treated as correctness constraints; **a system whose correctness depends on a cache's existence goes wrong as soon as it is invalidated**.
 
-## 判定与边界
+## Judgment and boundaries
 
-- 判据：任何缓存都能说明失效触发条件与不一致上限；任何索引都对应真实查询并已权衡写入放大。
-- 索引的 schema 约束、迁移与锁影响归 `user-api-data`；本 skill 只判定是否值得增设。
+- Criterion: any cache can state its invalidation trigger condition and inconsistency bound; any index corresponds to a real query with write amplification weighed.
+- Index schema constraints, migration, and lock impact belong to `user-api-data`; this skill only judges whether an index is worth adding.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 缓存有 TTL 并按事件失效；按查询增设索引并权衡写入 | 失效与成本可说明 |
-| 差 | 先增设缓存，失效以后再说；为每列建索引以防万一 | 缓存成为数据错误源，写入放大且收益未证明 |
-| 边界 | 新路径无历史命中率，标注假设「命中率 ≥ 70%（待观测）」并设上线观测 | 允许的估算路径，须坚持观测并复核 |
+| Good | The cache has a TTL and is invalidated by events; indexes are added per query with write cost weighed | Invalidation and cost are explainable |
+| Bad | Adding a cache first and dealing with invalidation later; indexing every column just in case | The cache becomes a data-error source, write amplification with unproven benefit |
+| Boundary | A new path has no historical hit rate; mark the assumption "hit rate ≥ 70% (to be observed)" and set up post-launch observation | An allowed estimation path; keep observing and re-check |
 
-## 边界情况
+## Boundary cases
 
-- 无命中率历史数据或访问日志时，先标注假设估算并设置上线观测；无法估算命中率的，不把缓存作为默认方案，**不得默认缓存总比不缓存快**。
+- With no hit-rate history or access logs, estimate with the assumption marked and set up post-launch observation; when the hit rate cannot be estimated, do not treat the cache as the default plan; **do not default to a cache always being faster than none**.

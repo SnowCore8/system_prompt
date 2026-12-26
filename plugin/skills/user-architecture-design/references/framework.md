@@ -1,31 +1,31 @@
-# 框架选择与变更
+# Framework Choice and Change
 
-本文件规定选项比较、一次性切换、回退路径与兼容窗口，避免缺少回退预案的替换锁死模块划分或无法回滚。完成后确认替换前有至少两个选项的 ADR 与可执行回退路径。
+This file defines option comparison, one-shot switching, rollback paths, and compatibility windows, avoiding replacements without a rollback plan locking in module division or becoming impossible to roll back. After completion, confirm that before replacement there is an ADR comparing at least two options and an executable rollback path.
 
-## 选择
+## Choice
 
-- 引入或替换核心框架前，必须比较至少两个选项（含维持现状），写明各选项的约束、成本与退出方式。
-- 核心框架选择、版本策略与替换决定必须写入 ADR。
-- 框架属于易变外层，抽象必须面向自身需求而非框架类型。
+- Before introducing or replacing a core framework, compare at least two options (including keeping the status quo), stating each option's constraints, costs, and exit method.
+- Core framework choice, version strategy, and replacement decisions must be written into an ADR.
+- A framework is a volatile outer layer; abstractions must be oriented to own needs, not framework types.
 
-## 替换与并存
+## Replacement and coexistence
 
-- 替换默认一次性切换；**没有回退路径的替换不得开始**，回退路径指版本或部署回滚、备份恢复，而非保留旧实现或双轨路径。
-- 替换前必须明确回退触发条件，失败时必须按预案回退，不得现场决定。
-- 迁移必须以删除旧实现与兼容层为终点。
-- **仅在用户明确要求兼容旧版时**，才依全局「默认不兼容旧版」规则采用分步迁移、并行窗口或双写；迁移步骤、验证方式与移除条件必须写入计划，到期即清理。
-- **长期并存将分叉行为并扩大攻击面**。
+- Replacement defaults to a one-shot switch; **a replacement without a rollback path must not begin**, where a rollback path means version or deployment rollback and backup restore, not keeping the old implementation or a dual-track path.
+- Before replacement, rollback trigger conditions must be made explicit; on failure, roll back per the plan, not decided on the spot.
+- A migration must end with deleting the old implementation and compatibility layer.
+- **Only when the user explicitly requests backward compatibility**, adopt stepwise migration, a parallel window, or dual writing per the global "No backward compatibility by default" rule; migration steps, verification method, and removal conditions must be written into the plan and cleaned up when due.
+- **Long-term coexistence forks behavior and expands the attack surface.**
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 抽象按业务需要定义，框架实现于外层 | 换框架只影响外层 |
-| 差 | 全库类型以框架类型为骨架 | 换框架需要重写全部 |
-| 边界 | 用户明确要求兼容旧版时分步迁移并写明期限 | 只有明确要求兼容时才保留迁移窗口 |
+| Good | Abstractions defined by business needs; framework implemented in the outer layer | Changing the framework affects only the outer layer |
+| Bad | The whole repository's types are skeletoned on framework types | Changing the framework requires rewriting everything |
+| Boundary | When the user explicitly requests backward compatibility, migrate stepwise with a stated deadline | Keep the migration window only when compatibility is explicitly requested |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认是否存在回退路径或触发条件时，**不得开始替换**，必须先补齐预案。
-- 无法确认用户是否要求兼容旧版时，必须按全局「默认不兼容旧版」规则一次性切换处理，并在交付中标注该假设。
-- 无法评估某选项的约束或成本时，必须记录未知项并标注为未验证，不得省略该选项。
+- When it cannot be confirmed whether a rollback path or trigger conditions exist, **do not begin replacement**; complete the plan first.
+- When it cannot be confirmed whether the user requests backward compatibility, treat it as a one-shot switch per the global "No backward compatibility by default" rule and mark the assumption in the delivery.
+- When an option's constraints or costs cannot be assessed, record the unknown and mark it unverified; do not omit the option.

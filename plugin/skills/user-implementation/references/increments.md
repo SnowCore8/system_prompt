@@ -1,29 +1,29 @@
-# 增量可运行
+# Runnable Increments
 
-本文件规定每个增量落地后的可构建、可测试与可回退状态，以及大变更拆步与阻塞处理，避免风险攒到最后一次性爆发或中间提交长期无法运行阻断评审。完成后确认从任一提交切出的分支都能立即构建并运行相关测试。
+This file defines the buildable, testable, and rollbackable state after each increment lands, plus large-change step splitting and blocking handling, avoiding risks accumulating until one final explosion or intermediate commits being unrunnable for a long time and blocking review. After completion, confirm a branch cut from any commit can build immediately and run the relevant tests.
 
-## 每一步的状态
+## State of each step
 
-- 增量不是最小实现：每个增量必须以完整可用的结果落地，覆盖错误处理与必要文档。
-- **不得把占位实现或半成品冒充完成**。
-- 条件不足的未完成部分必须按未就绪标记披露位置、原因、影响与消解条件；条件满足后必须主动消解、补齐实现并验证。
-- 每一步落地后构建与相关测试必须通过，判据是从任一提交切出分支能否立即运行。
-- 未完成的特性不得破坏主干；确需并行的，必须用特性开关或独立工作树隔离。
-- 数据库迁移、框架替换等大变更必须拆为可独立验证与回退的小步。
-- 大变更执行失败时必须回退一步，而不是全部回退。
+- An increment is not a minimal implementation: every increment must land as a complete, usable result covering error handling and necessary documentation.
+- **Do not pass off a placeholder implementation or half-finished work as complete.**
+- Unfinished parts with insufficient conditions must be disclosed as not-ready markers with location, reason, impact, and resolution conditions; once the conditions are met, actively resolve them, complete the implementation, and verify.
+- After each step lands, the build and relevant tests must pass; the criterion is whether a branch cut from that commit can run immediately.
+- Unfinished features must not break the trunk; when parallel work is truly needed, isolate it with a feature flag or an independent worktree.
+- Large changes such as database migrations and framework replacements must be split into independently verifiable and rollbackable small steps.
+- When a large change execution fails, roll back one step, not everything.
 
-## 交付与阻塞
+## Delivery and blocking
 
-- 每个增量必须以可运行结果申报完成，**不得以完成百分比充当交付**。
-- 受阻项必须写明原因与解除条件，其余增量继续推进。
+- Every increment must declare completion with a runnable result; **do not use completion percentages as delivery**.
+- Blocked items must state the reason and resolution condition; the remaining increments continue.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 迁移拆为“加列、回填、校验、切换读写、删旧列”五步，任一步失败只回退该步 | 每步可独立验证与回退 |
-| 差 | 一次性改表、改码、改配置并等发布窗口切换 | 中途失败只能整体抢救 |
-| 边界 | 某步依赖外部回填脚本未就绪，标注未就绪与消解条件后先交付前两步 | 主干保持可运行，未完成项可追踪 |
+| Good | The migration is split into five steps — add column, backfill, verify, switch reads and writes, drop old column — and a failure of any step rolls back only that step | Each step is independently verifiable and rollbackable |
+| Bad | Changing table, code, and configuration at once and waiting for the release window to switch | A mid-way failure can only be salvaged as a whole |
+| Boundary | A step depends on an external backfill script not ready; mark it not-ready with the resolution condition and deliver the first two steps first | The trunk stays runnable and unfinished items are traceable |
 
-## 边界情况
+## Boundary cases
 
-- 某一步能否单独回退无法验证时，必须在交付说明标注「未验证」与回退阻塞点，**不得假设可回退**。
-- 外部依赖或环境限制导致增量无法完整交付时，必须标注未就绪的位置、原因、影响与消解条件，不得以占位实现申报完成。
+- When it cannot be verified whether a step can roll back alone, mark "unverified" and the rollback blocking point in the delivery note; **do not assume it is rollbackable**.
+- When an external dependency or environment limitation prevents an increment from being delivered completely, mark the not-ready location, reason, impact, and resolution condition; do not declare completion with a placeholder implementation.

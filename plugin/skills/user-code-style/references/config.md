@@ -1,39 +1,39 @@
-# 配置处理
+# Configuration Handling
 
-本文件规定优先级阶梯、schema 校验与机密解析，避免配置阶梯分叉、启动后延迟失败、环境分支蔓延或机密落入配置文件。完成后确认配置只有唯一加载入口、缺失必填键时点名失败键并非零退出。
+This file defines the precedence ladder, schema validation, and secret resolution, avoiding a forked configuration ladder, delayed failure after startup, spreading environment branches, or secrets landing in configuration files. After completion, confirm that configuration has a single loading entry point and that a missing required key fails by name with a non-zero exit.
 
-## 优先级与加载
+## Precedence and loading
 
-- 配置必须固定一套有文档的优先级顺序：命令行标志、环境变量、本地配置文件、共享配置文件、编译期默认值；启动时必须按该顺序加载并合并一次。
-- 只允许一个模块读取全部配置输入；功能代码不得另造第二套阶梯。
-- 功能模块必须接收类型化配置对象，不得接收字典，也不得直接读取环境。
-- 配置文件缺失或无法解析时必须按错误处理，**不得静默使用空配置继续启动**。
+- Configuration must fix one documented precedence order: command-line flags, environment variables, local config file, shared config file, compile-time defaults; it must be loaded and merged once at startup in that order.
+- Only one module may read all configuration inputs; feature code must not create a second ladder.
+- Feature modules must receive a typed configuration object, not a dictionary, and must not read the environment directly.
+- A missing or unparseable configuration file must be handled as an error; **do not silently continue startup with empty configuration**.
 
-## 启动校验
+## Startup validation
 
-- 配置必须按 schema 在启动时校验合并结果一次：必填键存在、类型与范围正确、URL 可解析、互斥选项被拒绝；必须指出失败的键并以非零状态退出。
-- 必填键缺省即启动失败。
-- 默认值属于契约时必须写明单位与范围；**不得在调用点隐藏回退**，如 `timeout or 30`。
-- 每个行为必须只保留一个键；两个键控制同一行为或某个布尔值变成永久路径时，必须退役不再控制行为的键。
-- 配置变更无法单独回滚时属于部署风险：新值验证通过前必须保留旧值，验证后于后续变更移除。
+- Configuration must be validated once at startup against the schema on the merged result: required keys present, types and ranges correct, URLs parseable, mutually exclusive options rejected; the failing key must be named and the process exits with a non-zero status.
+- A missing required key fails startup immediately.
+- Defaults that are part of the contract must be stated with units and ranges; **do not hide fallbacks at call sites**, such as `timeout or 30`.
+- Each behavior must keep exactly one key; when two keys control the same behavior or a boolean becomes a permanent path, retire the key no longer controlling behavior.
+- When a configuration change cannot be rolled back on its own, it is a deployment risk: keep the old value until the new value passes validation, then remove it in a follow-up change.
 
-## 环境分离与机密
+## Environment separation and secrets
 
-- 环境必须按数据而非分支分离：以显式环境变量选择配置文件（如 `/etc/app/prod.yaml`），缺失文件即错误；业务逻辑中不得写 `if env == "prod"`。
-- 机密必须按名称引用并运行时从机密存储解析；项目无集中机密存储时，必须按设施缺口记录并使用现有等效机制。
-- 机密不得写入代码、配置文件、日志或错误消息。
-- 本地 `.env` 必须只承载开发用非机密值并列入忽略；生产值必须经流水线注入。
-- 测试套件必须构建显式配置 fixture，不得读取开发者的 shell 环境，使测试不依赖未导出的变量。
+- Environments must be separated by data, not branches: an explicit environment variable selects the configuration file (e.g., `/etc/app/prod.yaml`), and a missing file is an error; business logic must not contain `if env == "prod"`.
+- Secrets must be referenced by name and resolved at runtime from the secret store; when the project has no centralized secret store, record the facility gap and use the existing equivalent mechanism.
+- Secrets must not be written into code, configuration files, logs, or error messages.
+- The local `.env` must carry only non-secret development values and be listed in ignore; production values must be injected by the pipeline.
+- The test suite must build explicit configuration fixtures and must not read the developer's shell environment, so tests do not depend on unexported variables.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 启动时校验 schema，缺少 `DATABASE_URL` 时点名该键并退出码非零 | 失败在启动时暴露，且定位到具体键 |
-| 差 | 调用点写 `timeout or 30`，首次请求才报错 | 默认值隐藏、失败延迟到负载到达 |
-| 边界 | 以 `APP_ENV=prod` 选择配置文件，业务代码不判断环境 | 环境差异落在数据而非分支 |
+| Good | Validate the schema at startup; when `DATABASE_URL` is missing, name that key and exit non-zero | Failure surfaces at startup and locates the specific key |
+| Bad | Write `timeout or 30` at the call site; the first request errors | The default is hidden and failure is delayed until load arrives |
+| Boundary | Select the configuration file with `APP_ENV=prod`; business code does not check the environment | Environment differences land in data, not branches |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认项目是否已有集中机密存储时，必须先向用户确认并标注假设，确认前按设施缺口记录为待补设施。
-- 无法确认某键是否仍然生效时，必须检索读取点；无法确认时必须记录待退役键并标注假设。
+- When it cannot be confirmed whether the project has a centralized secret store, confirm with the user first and mark the assumption; before confirmation, record it as a pending facility under the facility gap.
+- When it cannot be confirmed whether a key is still in effect, search its read points; when still unconfirmable, record the key as pending retirement and mark the assumption.

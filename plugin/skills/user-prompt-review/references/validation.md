@@ -1,35 +1,35 @@
-# 提示词与常驻指令文件校验
+# Prompt and Resident Instruction File Validation
 
-本文件规定常驻指令文件与提示词的机器校验项、人工语义核对与结论记录方式，避免用格式通过掩盖规则不可判定、占位符残留或规则冲突。完成后确认机器校验退出码为 0 且人工逐条给出可判定结论。
+This file defines the machine-checkable items, manual semantic verification, and conclusion recording method for resident instruction files and prompts, avoiding format passing masking undecidable rules, leftover placeholders, or rule conflicts. After completion, confirm the machine checks exit 0 and manual verification gives a decidable conclusion item by item.
 
-## 机器校验
+## Machine checks
 
-机器校验覆盖可自动判定的项，退出码 0 表示通过：
+Machine checks cover auto-decidable items; exit code 0 means pass:
 
-- 行尾无空白；文件不使用制表符。
-- 代码围栏成对；标题层级不跳跃；文件以单个换行结尾。
-- 相对链接指向存在的文件；链接锚点可解析。
-- 项目有 CI 时校验命令在 CI 中以严格模式运行，警告视为失败并在源头消除；没有 CI 时在提交前运行同一校验。
+- No trailing whitespace at line ends; the file does not use tabs.
+- Code fences are paired; heading levels do not skip; the file ends with a single newline.
+- Relative links point to existing files; link anchors resolve.
+- When the project has CI, the check command runs in CI in strict mode with warnings treated as failures and eliminated at the source; without CI, run the same check before commit.
 
-机器校验只判断格式，不判断语义：规则是否可判定、禁止项是否给替代、示例是否覆盖边界，都要人工逐条判断；不得用格式通过掩盖内容问题。
+Machine checks judge format only, not semantics: whether rules are decidable, whether prohibitions give alternatives, and whether examples cover boundaries must all be judged manually item by item; do not let format passing mask content problems.
 
-## 人工校验
+## Manual verification
 
-- 按删除标准逐行过一遍：说不出该行会阻止哪个具体错误的，删除。
-- 只在部分任务用到的细节移入对应 skill 或文档，正文保留摘要与加载指引。
-- 检查未确认项：依 `user-prompt-creator` 的 `references/content-rules.md` 核实后落笔要求核对，发现未核实项即退回补充。
-- 检查占位符与待填项：不得保留未标记的 TODO 或虚假值；条件不足时留下的 TODO、FIXME 等未就绪标记须写明位置、原因、影响与消解条件并显式告知，条件满足后主动消解、补齐实现并补充验证。
-- 检查两条规则是否冲突：触发条件、例外与失败路径必须闭合，每条规则可判定。
-- 检查受众与示例：每条规范有明确读者；触发条件、排除边界与失败路径存在多种理解时给出正例或反例，示例数据为虚构。
-- 检查不确定性与约束分级：信息不足时有明确动作，硬约束与软偏好用不同情态词区分。
+- Go through it line by line per the deletion standard: for any line that cannot state which specific error it prevents, delete it.
+- Move details used by only some tasks into the corresponding skill or documentation, keeping a summary and loading guidance in the body.
+- Check unconfirmed items: verify per `user-prompt-creator`'s `references/content-rules.md` write-after-verifying requirement; send back for supplementation when unverified items are found.
+- Check placeholders and to-be-filled items: do not keep unmarked TODOs or false values; not-ready markers such as TODO and FIXME left when conditions are insufficient must state the location, reason, impact, and resolution condition and be explicitly disclosed, then actively resolved, completed, and verified once the conditions are met.
+- Check whether two rules conflict: trigger conditions, exceptions, and failure paths must be closed, and every rule decidable.
+- Check audience and examples: every specification has a clear reader; when trigger conditions, exclusion boundaries, and failure paths admit multiple interpretations, give a positive or negative example, with fictional example data.
+- Check uncertainty and constraint grading: there is a clear action when information is insufficient, and hard constraints and soft preferences are distinguished with different modal words.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 格式校验 exit 0，人工核对「删除该行会漏掉固定版本要求」后保留该行 | 机器与人工结论分开记录 |
-| 差 | 格式校验通过即宣称规则无歧义 | 格式通过不证明语义可判定 |
+| Good | Format check exit 0; manual verification keeps the line after noting "deleting this line would miss the pinned-version requirement" | Machine and manual conclusions are recorded separately |
+| Bad | Declaring rules unambiguous just because the format check passes | Format passing does not prove semantic decidability |
 
-## 边界情况
+## Boundary cases
 
-- 机器校验无法判定的语义项必须人工核对；无法核对的标注未验证与补充方式，不以格式通过代替。
+- Semantic items the machine checks cannot decide must be verified manually; those that cannot be verified are marked unverified with the supplementation method, not covered by format passing.

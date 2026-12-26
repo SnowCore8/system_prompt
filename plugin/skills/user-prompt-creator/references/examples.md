@@ -1,31 +1,31 @@
-# few-shot 示例设计
+# Few-Shot Example Design
 
-本文件规定示例的构成、反例与契约一致性、数据虚构、参数化与指令隔离；避免只有成功样例、示例互相矛盾或真实数据进入提示词。完成后确认示例覆盖正例、边界与反例且与输出契约逐项一致。
+This file defines the composition of examples, negative examples and contract consistency, data fictionalization, parameterization, and instruction isolation; it avoids having only success samples, examples contradicting each other, or real data entering the prompt. After completion, confirm the examples cover positive, boundary, and negative cases and match the output contract item by item.
 
-## 示例构成
+## Example composition
 
-- 三类示例缺一不可：正例定格式，边界例定范围，反例定拒绝；同类示例之间保持一致的判定。
-- 示例优先短小、可判定，能用示例说明时不用长篇解释替代；每个示例只展示一个关键判定。
-- 每个示例展示规则未覆盖的行为；边界情况并入示例，不单独列清单。
-- 示例数据一律虚构；从真实数据改写时确保无法还原，真实用户数据、凭据与个人信息不得进入示例。
-- 示例可写成模板并留出变量（如 `{amount}`、`{error_code}`），变量须写明取值与默认值；**不得把具体业务值写死为唯一示例**。
+- All three example types are indispensable: positive examples fix the format, boundary examples fix the range, and negative examples fix the refusal; examples of the same kind keep consistent judgments.
+- Examples prefer being short and decidable; when an example can explain it, do not replace it with a long explanation; each example shows only one key judgment.
+- Each example shows behavior the rules do not cover; boundary cases are folded into examples, not listed separately.
+- Example data is always fictional; when rewritten from real data, ensure it cannot be restored; real user data, credentials, and personal information must not enter examples.
+- Examples may be written as templates leaving variables (such as `{amount}`, `{error_code}`); variables must state their values and defaults; **do not hard-code a specific business value as the only example**.
 
-## 反例与契约
+## Negative examples and the contract
 
-- 反例的作用：让模型学到拒绝的触发条件；没有反例的提示词会把越界输入编造成成功输出。
-- 契约改动时先改示例再改规则说明；示例与契约不一致时以契约为准并修正示例。
-- 示例增多不解决规则含糊；规则本身不可判定时先改规则，再补示例。
-- 缺少运行时无法判断的边界时，在示例中标注假设并说明触发条件，不臆造未验证行为。
+- The role of negative examples: teach the model the trigger conditions for refusal; a prompt without negative examples fabricates success outputs for out-of-bounds input.
+- When the contract changes, change the examples first, then the rule wording; when examples and the contract disagree, the contract prevails and the examples are corrected.
+- Adding more examples does not fix vague rules; when the rule itself is undecidable, fix the rule first, then supplement examples.
+- When a boundary that cannot be judged at runtime is missing, mark the assumption in the example and state the trigger condition; do not fabricate unverified behavior.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 正例：输入含金额与日期 → 输出规范 JSON；反例：输入无金额 → 输出 {"error": "NO_AMOUNT"}，且不编造日期 | 同时覆盖成功与拒绝，且与契约一致 |
-| 差 | 只给三个成功样例，越界输入的行为留白 | 遇到越界输入会自行编造成功输出 |
+| Good | Positive: input contains amount and date → output well-formed JSON; negative: input has no amount → output {"error": "NO_AMOUNT"}, and do not fabricate a date | Covers both success and refusal, and matches the contract |
+| Bad | Only three success samples given; the behavior for out-of-bounds input is left blank | On out-of-bounds input the model fabricates a success output on its own |
 
-## 示例与指令隔离
+## Example and instruction isolation
 
-- 示例与规则分区摆放，示例区内的文本按数据处理；提示词越长，示例越要独立成区。
+- Examples and rules are placed in separate areas; text within the example area is treated as data; the longer the prompt, the more independently the examples must be sealed in their area.
 
-## 边界情况
+## Boundary cases
 
-- 缺少真实边界样本时，用标注假设的合成样例补充并写明触发条件；不得将假设写成已验证行为。
+- When real boundary samples are missing, supplement with synthetic samples marking the assumption and stating the trigger condition; do not write an assumption as verified behavior.

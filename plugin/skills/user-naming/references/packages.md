@@ -1,29 +1,29 @@
-# 包与命名空间命名
+# Package and Namespace Naming
 
-本文件规定包名形态与命名原则，避免按层次命名导致重构受阻、包名违反宿主生态风格指南，以及在包名中重复限定词产生冗余名称。完成后确认包名按领域命名、符合宿主生态风格指南且在需要时可说明限定词的消歧作用。
+This file defines package name forms and naming principles, avoiding layer-based naming blocking refactoring, package names violating the host ecosystem style guide, and repeated qualifiers in package names producing redundant names. After completion, confirm package names are domain-named, follow the host ecosystem style guide, and can explain a qualifier's disambiguation role when needed.
 
-## 语言形态
+## Language forms
 
-- 包名必须遵循宿主生态的官方风格指南：Java 按 Google Java Style，Kotlin 按 Kotlin Coding Conventions，Python 按 PEP 8，Go 按 Go Code Review Comments。
-- Rust 模块与 crate 必须使用 snake_case。
-- npm 包名必须使用小写；组织采用 scope 约定时，公开包必须加 scope，如 `@example/billing`。
-- 同一路径中必须避免 crate 与模块同名。
+- Package names must follow the host ecosystem's official style guide: Java follows Google Java Style, Kotlin follows the Kotlin Coding Conventions, Python follows PEP 8, and Go follows Go Code Review Comments.
+- Rust modules and crates must use snake_case.
+- npm package names must be lowercase; when the organization adopts the scope convention, public packages must carry a scope, e.g. `@example/billing`.
+- Crate and module names must not collide on the same path.
 
-## 命名原则
+## Naming principles
 
-- 包必须按领域命名，不按层次命名：`billing.payments` 而非 `services.managers`。
-- 包名必须避免重复限定词（stuttering）：用 `billing.Invoice` 而非 `billing.BillingInvoice`；限定词能消除歧义的除外。
-- 公开接口必须置于具名包中。
-- 公开入口与可见性边界（`internal/`、`_private` 等）由 `user-project-structure` 裁定，本文件只裁定包的名称形态。
+- Packages must be named by domain, not by layer: `billing.payments` rather than `services.managers`.
+- Package names must avoid stuttering: use `billing.Invoice` rather than `billing.BillingInvoice`; a qualifier that removes ambiguity is excepted.
+- Public interfaces must live in named packages.
+- Public entry and visibility boundaries (`internal/`, `_private`, etc.) are decided by `user-project-structure`; this file only decides package name forms.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `com.example.billing`、`billing.payments`、`internal/parser` | 符合宿主生态大小写，领域名经受得住重构 |
-| 差 | `com.example.Billing_App`、`services.managers`、`misc/parser` | 违反 Java 包命名、使用层次名、目录无可见性契约 |
-| 边界 | `billing.BillingInvoice` | 限定词重复；若能说明其消歧作用才允许保留 |
+| Good | `com.example.billing`, `billing.payments`, `internal/parser` | Matches host-ecosystem casing; domain names survive refactoring |
+| Bad | `com.example.Billing_App`, `services.managers`, `misc/parser` | Violates Java package naming, uses layer names, and the directory has no visibility contract |
+| Boundary | `billing.BillingInvoice` | The qualifier repeats; keep it only when its disambiguation role can be explained |
 
-## 边界情况
+## Boundary cases
 
-- 宿主生态风格指南或组织 scope 约定无法确认时，先查仓库现有包与配置；仍无法确认的，在交付中标注假设并请用户确认，**不得自定命名空间**。
+- When the host ecosystem style guide or organization scope convention cannot be confirmed, check the repository's existing packages and configuration first; when still unconfirmable, mark the assumption in the delivery and ask the user to confirm; **do not invent a namespace**.

@@ -1,30 +1,30 @@
-# 安全手法
+# Safe Techniques
 
-本文件规定安全重构手法的来源、单步等价、自动重构优先与反向手法，避免手工大段重写失去等价性，或把改变公开接口的步骤混进重构。完成后确认每项手法可在 diff 中辨认并注明回退方式。
+This file defines the source of safe refactoring techniques, single-step equivalence, automated-refactoring preference, and inverse techniques, avoiding large hand-written rewrites losing equivalence, or steps changing public interfaces mixing into a refactor. After completion, confirm every technique is identifiable in the diff and its rollback method is noted.
 
-## 手法清单
+## Technique list
 
-- 安全手法取自 Fowler《重构》（第 2 版）的手法目录，例如提取方法或类、内联、移动、重命名与替换魔法字面量。
-- 同一逻辑单元内的等价变换可以合并提交，但每项手法必须能在 diff 中辨认。
-- 行为变更必须单独提交，**不得合并进重构提交**。
-- 常见手法必须有明确的反向手法（如提取对偶内联、重命名对偶重命名），出问题时可以逆回。
-- 无反向手法的步骤必须说明回退方式。
+- Safe techniques are taken from Fowler's "Refactoring" (2nd edition) catalog, for example extract method or class, inline, move, rename, and replace magic literal.
+- Equivalent transformations within one logical unit may be merged into one commit, but every technique must be identifiable in the diff.
+- Behavior changes must be committed separately; **do not merge them into a refactor commit**.
+- Common techniques must have an explicit inverse technique (inline is the dual of extract, rename is the dual of rename back), so a problem can be reversed.
+- Steps without an inverse technique must state the rollback method.
 
-## 执行方式
+## Execution method
 
-- 优先使用语言或 IDE 提供的自动重构，因为其保证符号引用同步更新；字符串式序列化字段、配置与反射引用仍需另行核对。
-- 手工重命名的，必须核对全部引用，包括测试、文档、配置与序列化字段。
-- **不得以手工大段重写冒充重构**：没有等价步骤就无法验证，出错也无法定位到单步。
-- 机械安全的步骤必须先行，再实施结构调整。
-- 改变公开接口的步骤属于行为变更，不得进入重构。
+- Prefer the automated refactoring provided by the language or IDE, because it guarantees synchronized symbol-reference updates; string-serialized fields, configuration, and reflection references still need separate checking.
+- For hand-performed renames, check all references, including tests, documentation, configuration, and serialized fields.
+- **Do not pass off a large hand-written rewrite as a refactor**: without equivalent steps there is no verification, and an error cannot be located to a single step.
+- Mechanically safe steps must come first, then structural adjustments.
+- Steps changing public interfaces are behavior changes and must not enter a refactor.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 先用 IDE 重命名 `calcTotal` 并核对序列化字段，再提取纯函数 | 每步等价且可辨认，出错可单步逆回 |
-| 差 | 手工重写整个结算模块并称其为重构 | 无法证明等价，失败时难以定位 |
-| 边界 | 提取方法需要改动公开方法的默认参数 | 默认参数改变公开契约，属于行为变更，必须拆出 |
+| Good | First rename `calcTotal` with the IDE and check serialized fields, then extract a pure function | Every step is equivalent and identifiable; an error can be reversed per step |
+| Bad | Hand-rewrite the entire settlement module and call it a refactor | Equivalence cannot be proven and failures are hard to locate |
+| Boundary | Extracting a method requires changing a public method's default parameter | A default parameter changes the public contract; it is a behavior change and must be split out |
 
-## 边界情况
+## Boundary cases
 
-- 某手法是否保持行为等价无法判断时，必须先补特征测试或按行为变更拆分，不得默认等价。
-- 自动重构工具不可用时，必须标注回退方式与核对范围，无法核对全部引用时不得手工提交。
+- When it cannot be judged whether a technique preserves behavior equivalence, add characterization tests first or split it as a behavior change; do not default to equivalence.
+- When the automated refactoring tool is unavailable, note the rollback method and checking scope; when all references cannot be checked, do not commit by hand.

@@ -1,25 +1,25 @@
-# 弃用声明
+# Deprecation Notices
 
-本文件规定弃用标记的语法与替代项写法，避免调用方在缺少替代项或移除版本的情况下继续依赖即将删除的接口。完成后确认仅在有明确兼容要求时给出带替代项与移除版本的弃用声明。
+This file defines the syntax of deprecation markers and how to state the replacement, avoiding callers depending on an interface that is about to be deleted without a replacement or removal version. After completion, confirm that deprecation notices with replacement and removal version are given only when backward compatibility is explicitly required.
 
-**默认不对旧版保持兼容**：此策略以全局智能体行为约束的「默认不兼容旧版」规则为准；本文件只规定用户明确要求兼容旧版时的弃用标记语法、替代项与移除版本写法，使调用方在移除发生前完成切换。
+**No backward compatibility by default**: this policy follows the "No backward compatibility by default" rule of the Global Agent Behavior Constraints; this file only defines the deprecation marker syntax, replacement, and removal version wording for when the user explicitly requires backward compatibility, so callers complete the switch before removal happens.
 
-## 规则
+## Rules
 
-- 用户明确要求兼容旧版时，必须采用语言自带的弃用机制，并在声明中写明替代项与移除版本：`@deprecated Use create_invoice; removed in v3.0.`
-- 替代项必须可执行；仅有 `@deprecated` 而没有替代项的声明使调用方无路可走。
-- 弃用声明必须随发布说明一起公告。
-- 旧接口移除后必须删除对应弃用声明，**不得保留永久的 `legacy_` 前缀**。
+- When the user explicitly requires backward compatibility, use the language's own deprecation mechanism and state the replacement and the removal version in the notice: `@deprecated Use create_invoice; removed in v3.0.`
+- The replacement must be actionable; a notice with only `@deprecated` and no replacement leaves callers with no way forward.
+- Deprecation notices must be announced with the release notes.
+- After the old interface is removed, the corresponding deprecation notice must be deleted; **do not keep a permanent `legacy_` prefix**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `@deprecated Use create_invoice; removed in v3.0.` | 给出可执行替代项与移除版本 |
-| 差 | 仅有 `@deprecated` | 调用方缺乏迁移路径 |
-| 差 | `legacy_parse` 永久保留在代码中 | 可达移除版本未删除旧接口 |
+| Good | `@deprecated Use create_invoice; removed in v3.0.` | Gives an actionable replacement and removal version |
+| Bad | Only `@deprecated` | Callers lack a migration path |
+| Bad | `legacy_parse` kept in the code permanently | A reachable removal version did not delete the old interface |
 
-## 边界情况
+## Boundary cases
 
-- 用户是否要求兼容旧版不明时，按全局「默认不兼容旧版」规则直接删除并更新调用方，并在交付中标注该假设；若确认用户要求兼容旧版，则改为采用弃用声明、不执行删除，不得在未确认兼容要求时自行新增弃用声明。
-- 移除版本无法确定时，必须向用户确认版本窗口，不得留下空的移除版本。
+- When it is unclear whether the user requires backward compatibility, follow the global "No backward compatibility by default" rule and delete directly with callers updated, marking the assumption in the delivery; if the user confirms backward compatibility is required, switch to a deprecation notice and do not delete, and do not add deprecation notices on your own while the compatibility requirement is unconfirmed.
+- When the removal version cannot be determined, confirm the version window with the user; do not leave an empty removal version.

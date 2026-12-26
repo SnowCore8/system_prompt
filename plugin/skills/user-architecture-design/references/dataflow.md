@@ -1,29 +1,29 @@
-# 数据流与控制流
+# Data Flow and Control Flow
 
-本文件规定三者在代码中显式可见，避免隐式全局状态、反射触发或转换与编排兼任导致数据流不可读、副作用难以追踪。完成后确认从签名与调用点就能读出数据来源、去向与写操作位置。
+This file requires all three to be explicitly visible in the code, avoiding data flow becoming unreadable and side effects hard to trace through implicit global state, reflection triggers, or one module serving as both transformer and orchestrator. After completion, confirm that data sources, destinations, and write-operation locations can be read from signatures and call sites.
 
-## 数据流
+## Data flow
 
-- 数据必须经参数与返回值在模块间传递，入口与去向必须可从签名中读出；**不得依靠模块级或全局可变状态**。
-- 跨边界必须传契约：模块间必须传递契约定义的值对象，**不得传递对方的内部实体或存储行**。
+- Data must pass between modules through parameters and return values; entry points and destinations must be readable from signatures; **do not rely on module-level or global mutable state**.
+- Contracts must cross boundaries: modules must pass contract-defined value objects, **and must not pass the other side's internal entities or storage rows**.
 
-## 控制流
+## Control flow
 
-- 编排关系必须通过调用、回调或明确事件在代码中可见；**不得依靠隐式注册或反射触发**。
-- 同一模块同时承担数据转换与调用编排，属于内聚不足，必须拆分。
+- Orchestration relationships must be visible in the code through calls, callbacks, or explicit events; **do not rely on implicit registration or reflection triggers**.
+- The same module serving as both data transformer and call orchestrator is insufficient cohesion and must be split.
 
-## 副作用
+## Side effects
 
-- 写操作、IO 与状态变更必须集中且可见；**“某函数顺带变更他处状态”属于缺陷而非捷径**。
+- Write operations, IO, and state changes must be centralized and visible; **"a function incidentally changing state elsewhere" is a defect, not a shortcut**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `parse(raw) -> Order` 仅做转换 | 输入输出在签名可见，无隐藏副作用 |
-| 差 | 解析函数顺带写缓存并发通知 | 既转换又编排，副作用难以追踪 |
-| 边界 | 编排关系经显式调用表达 | 控制流可读，可静态校验 |
+| Good | `parse(raw) -> Order` only transforms | Inputs and outputs are visible in the signature, with no hidden side effects |
+| Bad | The parse function incidentally writes the cache and sends notifications | It both transforms and orchestrates, and side effects are hard to trace |
+| Boundary | Orchestration expressed through explicit calls | Control flow is readable and statically verifiable |
 
-## 边界情况
+## Boundary cases
 
-- 无法从签名或调用点确认数据流与副作用时，必须追踪实际写入点并记录证据，**不得仅凭函数名断言无副作用**。
+- When data flow and side effects cannot be confirmed from signatures or call sites, trace the actual write points and record the evidence; **do not assert the absence of side effects based on function names alone**.

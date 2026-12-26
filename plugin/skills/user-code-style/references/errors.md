@@ -1,31 +1,31 @@
-# 错误处理
+# Error Handling
 
-本文件规定错误分类、证据保留与对外映射，避免原因丢失、错误分类错置或吞掉错误的 catch 把事故变成猜测。完成后确认每个模块声明唯一错误风格，客户端错误不含内部细节且可操作。
+This file defines error classification, evidence preservation, and external mapping, avoiding lost causes, misplaced error classification, or error-swallowing catch blocks turning incidents into guesses. After completion, confirm that each module declares one error style and that client-facing errors contain no internal details and are actionable.
 
-## 风格与分类
+## Style and classification
 
-- 一个模块必须只选一种错误风格：异常用于意外且不可恢复的情况，错误值或结果值用于预期的领域结果；不得在一个 API 中混用，并必须在公开接口面声明所选风格。
-- 错误必须分为两类并在模块公开接口面声明：领域错误是预期的业务失败，由调用方处理；系统错误是意外的运行失败，由响应者处理。
+- A module must choose one error style: exceptions for unexpected and unrecoverable situations, error values or result values for expected domain outcomes; do not mix styles in one API, and declare the chosen style on the public interface surface.
+- Errors must be divided into two classes and declared on the module's public interface surface: domain errors are expected business failures handled by the caller; system errors are unexpected runtime failures handled by the responder.
 
-## 捕获与包装
+## Catching and wrapping
 
-- 仅为处理、补充上下文或转换结果而 catch；空 catch、每层记录再重抛、把一切失败映射为一个通用错误都会破坏证据链。
-- 补充上下文时必须保留原因：`raise InvoiceSyncError(...) from exc`、`fmt.Errorf("sync: %w", err)`；必须以不丢堆栈的方式包装。
+- Catch only to handle, add context, or convert the result; empty catch, log-then-reraise at every layer, and mapping every failure to one generic error all break the evidence chain.
+- When adding context, preserve the cause: `raise InvoiceSyncError(...) from exc`, `fmt.Errorf("sync: %w", err)`; wrap in a way that does not lose the stack.
 
-## 公开边界
+## Public boundary
 
-- 必须在 API 边缘把内部错误映射为公开错误码，不向客户端泄露堆栈、SQL、内部主机名或异常类名；错误码目录由 `user-api-data` 的契约裁定。
-- 必须返回可操作的错误消息：说明什么失败了、下一步能做什么、关联 ID；启动失败时必须点名阻塞的键或依赖。
+- Internal errors must be mapped to public error codes at the API edge, leaking no stack, SQL, internal hostnames, or exception class names to clients; the error-code catalog is adjudicated by the contract of `user-api-data`.
+- Error messages must be actionable: state what failed, what can be done next, and the correlation ID; on startup failure, name the blocking key or dependency.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `raise InvoiceSyncError("sync failed") from exc` | 保留原始原因与堆栈，上层可追溯 |
-| 差 | `except Exception: log.error(...); raise` | 记录后又重抛，下层重复记录且上下文减弱 |
-| 边界 | 领域错误 `CouponExpired` 返回给调用方，系统错误返回 500 与错误码 | 分类在接口面声明，映射到不同处理路径 |
+| Good | `raise InvoiceSyncError("sync failed") from exc` | Preserves the original cause and stack; upper layers can trace it |
+| Bad | `except Exception: log.error(...); raise` | Logs then reraises; lower layers log repeatedly and context weakens |
+| Boundary | The domain error `CouponExpired` is returned to the caller; system errors return 500 with an error code | Classification is declared on the interface surface and maps to different handling paths |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某失败是否属于预期业务结果时，必须按系统错误处理并保留原始原因，标注待分类。
-- 无法确认错误是否面向客户端时，必须按公开边界处理，**不得暴露内部细节**。
+- When it cannot be confirmed whether a failure is an expected business outcome, treat it as a system error, preserve the original cause, and mark it pending classification.
+- When it cannot be confirmed whether an error is client-facing, treat it per the public boundary; **do not expose internal details**.

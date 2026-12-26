@@ -1,45 +1,47 @@
-# 格式化与行宽
+# Formatting and Line Width
 
-本文件规定工具唯一性、行宽与实施纪律，避免多个 formatter 互相重写、手工折行被覆盖或风格变更混入行为变更。完成后确认每类文件有唯一已锁定 formatter 且纯格式化提交只含该命令。
+This file defines tool uniqueness, line width, and implementation discipline, avoiding multiple formatters rewriting each other, manual line wrapping being overwritten, or style changes mixed into behavior changes. After completion, confirm that every file class has one locked formatter and that pure-formatting commits contain only that command.
 
-## formatter 与行宽
+## Formatter and line width
 
-- 每类文件必须只配置一个 formatter，配置必须保存在仓库中，工具版本必须在仓库实际使用的钩子或 CI 中锁定；两个 formatter 重写同一文件会产生无休止的变更循环。
-- 行宽必须只设置一次，从 formatter 或 linter 配置读取（如 `<line-width>`；未配置时采用 formatter 默认值并记录，仍无法确定时采用 100 并标注假设）；不得按文件或按作者设置。
-- 字符串字面量、URL、哈希与数据表不得拆分，拆分即改变含义；formatter 无法拆分的行必须保持长行并记录该例外，**不得为整个项目放宽行宽**。
-- 引号、分号、缩进与尾随逗号必须在配置中决定，不得在代码中决定；对取值有异议的，必须按项目级配置变更处理，不得在单个文件内联覆盖。
+- Every file class must configure exactly one formatter; configuration must live in the repository, and the tool version must be locked in the hooks or CI the repository actually uses; two formatters rewriting the same file produce an endless change loop.
+- Line width must be set once and read from formatter or linter configuration (e.g., `<line-width>`; when unconfigured, adopt the formatter default and record it; when still undeterminable, adopt 100 and mark the assumption); do not set it per file or per author.
+- String literals, URLs, hashes, and data tables must not be split; splitting changes meaning; lines the formatter cannot split must stay long and the exception recorded; **do not relax line width project-wide for them**.
+- Quotes, semicolons, indentation, and trailing commas must be decided in configuration, not in code; when a value is disputed, treat it as a project-level configuration change, not an inline override in a single file.
 
-## 导入与块结构
+## Imports and block structure
 
-- import 必须按标准库、第三方、项目三组排列，组内排序，组间空行，禁止通配符导入。
-- 块结构必须保持扁平：每行一条语句，花括号可选的写法亦必须写花括号，以提前返回代替 return 之后的 else；嵌套超过三层时必须提取为函数，提取手法见 `user-implementation`。
+- Imports must be grouped as standard library, third-party, project; sorted within groups, blank line between groups; wildcard imports prohibited.
+- Block structure must stay flat: one statement per line; brace-optional styles must still use braces; use early return instead of else after return; when nesting exceeds three levels, extract to functions, per the safe techniques of `user-implementation`.
 
-## 仓库级配置与校验
+## Repository-level configuration and verification
 
-- 仓库使用 GitHub Actions 时，必须将 `.github/workflows/` 与 `.github/actions/` 的 YAML 纳入仓库 formatter，并以 actionlint 校验事件名、表达式、`uses` 引用与 shell 步骤；`action.yml`、`dependabot.yml` 与 `release.yml` 按可得 schema 校验；其他 CI 平台按等价配置校验。
-- 仓库必须使用 `.gitattributes` 统一文本换行为 LF，并把生成树与第三方引入树标为不参与 diff 与语言统计。
+- When the repository uses GitHub Actions, include the YAML under `.github/workflows/` and `.github/actions/` in the repository formatter and verify event names, expressions, `uses` references, and shell steps with actionlint; verify `action.yml`, `dependabot.yml`, and `release.yml` against available schemas; other CI platforms verify with equivalent configuration.
+- The repository must use `.gitattributes` to unify text line endings to LF and mark generated trees and vendored third-party trees as excluded from diff and language statistics.
 
-## 实施纪律
+## Implementation discipline
 
-- 空白必须交给 formatter，不得手工折行、对齐或缩进；手工编辑会被下一次运行撤销，其间只产生审查噪声。
-- 仓库必须提交 `.editorconfig` 设置 UTF-8、LF 换行与文件末尾换行；编辑器按自身设置重排文件，是混合 diff 最常见的原因。
-- 项目有 CI 时，强制手段必须落在 CI 校验模式与本地写入模式，两者使用同一已锁定命令；无 CI 时，提交前必须运行同一已锁定命令。
-- 风格变更就是代码变更：必须以一次范围明确的变更落地，不得混入行为变更；混在一起的必须先拆成两次提交。
-- 重新格式化必须只限于本次变更涉及的文件，不得格式化无关文件。
-- formatter 版本升级会重排无关文件，必须作为独立变更落地，并与功能变更分开审查。
-- 生成目录、第三方引入目录与构建输出目录必须在 formatter 与 linter 配置中排除，排除项必须写入可审查的配置文件。
-- 配置 diff 决定后续上百个格式化 diff，必须按设计文档的标准审查配置变化。
-- 纯格式化提交的描述必须只写 formatter 命令，不写其他内容。
+- Whitespace must be left to the formatter; do not wrap, align, or indent manually; manual edits are undone by the next run and only produce review noise in the meantime.
+- The repository must commit `.editorconfig` setting UTF-8, LF line endings, and final-newline; editors reordering files by their own settings is the most common cause of mixed diffs.
+- When the project has CI, enforcement must land in both CI verification mode and local write mode, using the same locked command; without CI, run the same locked command before committing.
+- A style change is a code change: it must land as one well-scoped change, without behavior changes mixed in; mixed changes must first be split into two commits.
+- Reformatting must be limited to files touched by this change; do not format unrelated files.
+- A formatter version upgrade reorders unrelated files and must land as an independent change, reviewed separately from feature changes.
+- Generated directories, vendored third-party directories, and build output directories must be excluded from formatting and lint by configuration, per `user-code-style` references/generated.md.
 
-## 示例
+## Commit message discipline
 
-| 写法 | 示例 | 原因 |
+- The description of a pure-formatting change contains only the formatter command and nothing else.
+
+## Examples
+
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `ruff format` 挂在 pre-commit，版本在配置中锁定 | 机器裁决空白，人审查逻辑 |
-| 差 | 审查时口头要求按 Black 风格，或按 120 列手工折行 | 口头规则无约束力，手工折行会被重新合并 |
-| 边界 | 行宽在配置中设为 100，超长 URL 保持长行并记录例外 | 单一取值，长行例外不改变项目行宽 |
+| Good | `ruff format` hooked into pre-commit, version locked in configuration | The machine adjudicates whitespace; humans review logic |
+| Bad | Verbally requiring Black style in review, or manually wrapping to 120 columns | Verbal rules have no force; manual wrapping gets re-merged |
+| Boundary | Line width set to 100 in configuration; an over-long URL stays long with the exception recorded | Single value; the long-line exception does not change the project line width |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认项目使用哪个 formatter 或该版本是否已锁定时，必须先查配置与钩子；仍无法确认时必须记录缺口，**不得临时指定第二个 formatter**。
-- 无法确认某变更是否纯格式化时，必须按行为变更审查并要求拆分。
+- When it cannot be confirmed which formatter the project uses or whether its version is locked, check configuration and hooks first; when still unconfirmable, record the gap; **do not designate a second formatter ad hoc**.
+- When it cannot be confirmed whether a change is pure formatting, review it as a behavior change and require splitting.

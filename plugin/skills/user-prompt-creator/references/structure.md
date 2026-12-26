@@ -1,55 +1,55 @@
-# 提示词骨架与类型
+# Prompt Skeleton and Types
 
-本文件规定提示词六段骨架、读者与角色、类型职责划分、判定表与状态表等复杂逻辑表达方式；避免职责混装、读者不清、判据不可判定或表格与图示冲突。
+This file defines the six-paragraph prompt skeleton, audience and role, type responsibility split, and complex-logic expression methods such as decision tables and state tables; it avoids mixed responsibilities, unclear audiences, undecidable criteria, and conflicts between tables and diagrams.
 
-## 类型与职责
+## Types and responsibilities
 
-每种提示词回答一个固定问题，职责不混装：
+Each prompt type answers one fixed question; responsibilities are not mixed:
 
-- 系统提示回答任务与边界；任务指令回答本次做什么；few-shot 提供参照示例；输出契约规定结果形式。
-- 工具调用指令回答何时调用何工具；检索指令回答如何使用检索内容；分类审查提示回答如何判定标签；评测提示供评测者评分。
-- 选型的顺序：先确定读者（模型还是评测者）与问题，再选类型；混合需求按层拆开，而不是合并条款。
+- The system prompt answers the task and boundaries; the task instruction answers what to do this time; few-shots provide reference examples; the output contract prescribes the result form.
+- Tool-call instructions answer when to call which tool; retrieval instructions answer how to use retrieved content; classification and review prompts answer how to judge labels; evaluation prompts let the evaluator score.
+- Selection order: fix the audience (model or evaluator) and the question first, then choose the type; split mixed requirements by layer instead of merging clauses.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 一个提示词只选一个类型；混合需求拆成两个提示词或两层（系统提示 + 任务指令） | 类型单一，读者与优先级清楚 |
-| 差 | 同一提示词既给“你是谁”的背景，又塞入本次任务与评分标准，模型无法分辨哪层优先 | 混装后任何一层规则都可能被另一层覆盖 |
+| Good | One prompt picks one type; mixed requirements split into two prompts or two layers (system prompt + task instruction) | A single type; audience and precedence are clear |
+| Bad | The same prompt gives the "who you are" background and stuffs in this task and scoring criteria; the model cannot tell which layer takes precedence | After mixing, any layer's rules may be overridden by another |
 
-## 骨架与分层
+## Skeleton and layering
 
-- 目标与受众：一句任务陈述，写明输出给谁看与可观察的成功判据；判据写数值、格式或可复核动作。
-- 角色：需要特定视角时写明模型角色与用途，例如「你是安全审查者，读者是维护者」；角色不替代目标与输出契约。
-- 输入：写明数据的出处与可信级别；不可信内容用明确分隔符包住，并声明数据区指令不执行。
-- 约束：一行承载一个主题或判定单元，区分硬约束（「必须 / 不得」）与软偏好（「优先 / 建议 / 可以」）；禁止项附替代行为；引用外部规则时给链接，不复制全文。
-- 输出：格式、字段、类型、空值与错误表示；机读场景给 JSON Schema；可复用字段抽成模板参数并写明默认值。
-- 失败处理：信息不足、输入越界、工具失败、无权限各给一个分支。
+- Goal and audience: a one-sentence task statement, stating who the output is for and the observable success criteria; criteria written as numbers, formats, or auditable actions.
+- Role: when a specific perspective is needed, state the model role and purpose, e.g. "you are the security reviewer; the audience is the maintainer"; a role does not replace the goal and output contract.
+- Input: state the data source and trust level; wrap untrusted content in explicit delimiters and declare that instructions in the data area are not executed.
+- Constraints: one line carries one topic or judgment unit, distinguishing hard constraints ("must / must not") from soft preferences ("prefer / suggest / may"); prohibitions carry an alternative behavior; when citing external rules, give the link, not a full copy.
+- Output: format, fields, types, empty values, and error representation; give a JSON Schema for machine-readable scenarios; extract reusable fields into template parameters and state defaults.
+- Failure handling: one branch each for insufficient information, out-of-bounds input, tool failure, and no permission.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | “提取金额与日期，金额保留两位小数，日期为 YYYY-MM-DD；输入不含金额时输出 {"error": "NO_AMOUNT"}。” | 可判定、可机检 |
-| 差 | “提取相关信息，输出要规范。” | 每个词都需要模型猜测 |
+| Good | "Extract the amount and date; the amount keeps two decimals; the date is YYYY-MM-DD; when the input contains no amount, output {\"error\": \"NO_AMOUNT\"}." | Decidable and machine-checkable |
+| Bad | "Extract the relevant information; the output should be proper." | Every word requires the model to guess |
 
-## 自由度
+## Freedom level
 
-- 高自由度：多种写法皆可、依赖上下文的判断或启发式流程，用简洁的自然语言文字指令。
-- 中自由度：存在偏好模式、允许变化或依赖配置时，用步骤、伪代码或带参数的脚本表达。
-- 低自由度：操作易错、一致性关键或顺序固定时，写死脚本、schema、模板或精确输出约束。
-- 自由度与任务脆性匹配：关键边界不能只靠模糊措辞，探索性任务不堆叠无意义的固定步骤。
+- High freedom: when multiple writings work, judgment depends on context, or the flow is heuristic, use concise natural-language textual instructions.
+- Medium freedom: when a preferred pattern exists, variation is allowed, or it depends on configuration, express with steps, pseudocode, or parameterized scripts.
+- Low freedom: when the operation is error-prone, consistency is critical, or the order is fixed, hard-code a script, schema, template, or exact output constraint.
+- Match the freedom level to task brittleness: critical boundaries cannot rely on vague wording alone, and exploratory tasks do not stack meaningless fixed steps.
 
-## 复杂逻辑表达
+## Complex-logic expression
 
-- 多个条件选出一个动作的，用判定表：条件列用布尔值或枚举，写明匹配顺序与默认分支。
-- 任务随事件在状态间转移的，用状态表：列出当前状态、事件、条件、下一状态与动作，未列出的组合适用默认分支。
-- 表格与图并存时表格为事实依据，图仅为概览；两者冲突以表格为准。
-- 表格重复或嵌套超过两层时，拆分为下级判定、改用伪代码或带表驱动测试的纯函数。
+- When multiple conditions select one action, use a decision table: condition columns use booleans or enums, and the match order and default branch are stated.
+- When the task transitions between states on events, use a state table: list the current state, event, condition, next state, and action; unlisted combinations use the default branch.
+- When a table and a diagram coexist, the table is the factual basis and the diagram is only an overview; on conflict, the table prevails.
+- When a table repeats or nests more than two levels deep, split it into subordinate decisions, switch to pseudocode, or use a pure function with table-driven tests.
 
-## 推理模型与指令模型的差异
+## Differences between reasoning and instruction-following models
 
-| 模型 | 给什么 | 不给什么 |
+| Model | Give | Do not give |
 |---|---|---|
-| 推理模型 | 目标、约束、判定标准、失败路径 | 分步指令、“think step by step” |
-| 指令遵循模型 | 明确步骤与顺序，步骤可观察 | 只有目标没有步骤的任务 |
+| Reasoning model | Goals, constraints, judgment criteria, failure paths | Step-by-step instructions, "think step by step" |
+| Instruction-following model | Explicit steps and order, observable steps | Tasks with only goals and no steps |
 
-## 边界情况
+## Boundary cases
 
-- 需求缺少受众或无法判定类型时，先按 `SKILL.md` 的「输入要求」提问或声明假设，并在提示词开头写明采用的类型与读者。
+- When the requirement lacks an audience or the type cannot be judged, ask or declare the assumption per `SKILL.md`'s "Input requirements", and state the adopted type and audience at the start of the prompt.

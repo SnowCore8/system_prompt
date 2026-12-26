@@ -1,35 +1,35 @@
-# 目录与包边界
+# Directory and Package Boundaries
 
-本文件规定顶层目录、包与工作区的物理边界，避免目录按两套轴混排、无所有者目录堆积，以及包之间绕过公开入口互相导入。完成后确认每个代码顶层目录有单一职责与所有者，且包边界和投影清单同步可查。
+This file defines the physical boundaries of top-level directories, packages, and workspaces, avoiding directories mixed along two axes, unowned directories piling up, and packages importing each other while bypassing public entries. After completion, confirm every top-level code directory has a single responsibility and an owner, and package boundaries and projection lists are synchronously checkable.
 
-## 顶层目录组织
+## Top-level directory organization
 
-- 每个代码顶层目录必须对应一个模块或包，具有单一职责与明确所有者。
-- 同一层只能沿一套轴组织，**功能与层不得混用**。
-- 无所有者、无边界、无测试的 `utils`、`common`、`misc` 目录不得保留：按领域拆入对应模块，真正通用的进入有所有者的共享包；有归属与契约的共享目录可以存在。
-- 项目必须按包边界选定一种形态：单包应用、单包可复用库或多包项目；多包项目可位于 monorepo 或分布在多个仓库，**不得把不同形态的目录约定混用**。
+- Every top-level code directory must correspond to one module or package, with a single responsibility and a clear owner.
+- At the same layer, organize along one axis only; **feature and layer must not be mixed**.
+- `utils`, `common`, and `misc` directories with no owner, no boundary, and no tests must not be kept: split them by domain into the matching modules, and put truly generic ones into an owned shared package; a shared directory with ownership and a contract may exist.
+- The project must pick one form by package boundary: a single-package application, a single-package reusable library, or a multi-package project; a multi-package project may live in a monorepo or span multiple repositories; **do not mix directory conventions of different forms**.
 
-## 包与工作区
+## Packages and workspaces
 
-- 每个包必须具备 manifest、公开入口、测试与版本策略或私有标记。
-- 工作区根只做编排与共享配置，**不得承载业务实现**。
-- 应用必须只依赖包的公开入口；**应用之间不得互相导入**；包之间依赖更稳定的包。
-- 新增或移动包时，必须在同一次变更中更新项目采用的所有者映射与依赖它的流水线。
+- Every package must have a manifest, public entry, tests, and a version policy or a private marker.
+- The workspace root only orchestrates and holds shared configuration; **it must not carry business implementation**.
+- Applications must depend only on packages' public entries; **applications must not import each other**; packages depend on more stable packages.
+- When adding or moving a package, update the project's adopted owner mapping and the pipelines depending on it in the same change.
 
-## 非代码目录
+## Non-code directories
 
-- `docs`、`tools`、`generated`、`vendor` 与平台目录必须按用途单列，写明所有者与只读或生成规则。
-- 托管平台的配置目录必须按平台约定承载流水线、action 与模板，**不得存放业务代码**。
-- 构建产物与缓存**不得进入源码树**；测试必须靠近模块或镜像模块目录，跨模块测试只经公开面。
+- `docs`, `tools`, `generated`, `vendor`, and platform directories must be listed separately by purpose, stating the owner and read-only or generated rules.
+- Hosting platform configuration directories must carry pipelines, actions, and templates per platform convention; **do not store business code there**.
+- Build artifacts and caches **must not enter the source tree**; tests must live near modules or in module-mirroring directories, and cross-module tests go only through the public surface.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `billing/`、`orders/` 按领域顶层，`shared/` 有所有者与契约 | 单一职责与明确归属 |
-| 差 | 顶层同时设 `controllers/`、`services/` 与 `billing/`、`orders/` | 同一层混用技术层与功能两套轴 |
-| 边界 | `generated/` 单列并写明所有者与只读规则 | 非代码目录按用途单列 |
+| Good | `billing/`, `orders/` as domain top-levels, `shared/` with an owner and contract | Single responsibility and clear ownership |
+| Bad | Top level has both `controllers/`, `services/` and `billing/`, `orders/` | One layer mixes the technical and feature axes |
+| Boundary | `generated/` listed separately with owner and read-only rules stated | Non-code directories listed separately by purpose |
 
-## 边界情况
+## Boundary cases
 
-- 目录树、manifest 或所有者映射不完整时，先读取现有配置并标注缺失项；无法确认归属时，列出候选归属与影响范围并向用户请求确认，**不得新建无主目录**。
+- When the directory tree, manifests, or owner mapping is incomplete, read the existing configuration first and mark the missing items; when ownership cannot be confirmed, list the candidate ownerships and impact scope and request user confirmation; **do not create an unowned directory**.

@@ -1,34 +1,34 @@
-# 分页与集合
+# Pagination and Collections
 
-本文件规定页大小与排序稳定性、分页风格和过滤允许列表，避免页在数据移动时跳过或重复行以及默认值静默变更破坏客户端。完成后确认分页契约写明页大小、排序与决胜键，并有翻页稳定性的测试或查询证据。
+This file defines page size and sort stability, pagination style, and the filter allow list, avoiding pages skipping or repeating rows when data moves and default changes silently breaking clients. After completion, confirm that the pagination contract states page size, sorting, and tie-breaker key, and that pagination stability has test or query evidence.
 
-## 集合边界
+## Collection boundaries
 
-- 集合必须设置最大页大小；默认排序必须记录在契约中并以唯一键（决胜键，用于打破排序平局）保证确定性；**请求路径上不得存在无界导出**。
-- 页必须既不跳过也不重复，采用游标加唯一决胜键实现。
-- 在同一版本内，默认页大小与默认排序必须保持固定；即使 schema 未变，变更任一项也属于行为破坏。
+- Collections must have a maximum page size; the default sorting must be recorded in the contract and guaranteed deterministic by a unique key (the tie-breaker key, used to break sort ties); **no unbounded export may exist on the request path**.
+- Pages must neither skip nor repeat, implemented with a cursor plus a unique tie-breaker key.
+- Within the same version, the default page size and default sorting must stay fixed; changing either one is a behavioral break even when the schema is unchanged.
 
-## 分页风格
+## Pagination style
 
-- 同一 API 默认一种分页风格：大型或变化的集合必须用游标分页；仅小型稳定集合需要 offset 分页的，必须在契约中记录为例外。
-- **同一操作不得混用游标与 offset 两种风格**。
-- 分页必须返回下一个游标或链接；总数因代价高昂设为可选；完整导出必须作为独立任务处理，**不得作为一页**。
+- One pagination style by default per API: large or changing collections must use cursor pagination; where only small stable collections need offset pagination, record it as an exception in the contract.
+- **Do not mix cursor and offset styles within the same operation.**
+- Pagination must return the next cursor or link; total count is optional because it is costly; full export must be handled as a separate task, **not as one page**.
 
-## 过滤
+## Filtering
 
-- 过滤字段、操作符与值格式必须加入允许列表，并对未知过滤条件应用有文档的策略；**不得任意过滤透传存储层**。
-- 热过滤与排序字段的索引需求由 `user-performance` 裁定，索引或接受的成本必须记录于性能或迁移设计记录。
-- 契约必须只记录过滤与排序语义，不得记录存储索引。
+- Filter fields, operators, and value formats must go into an allow list, and a documented policy must apply to unknown filter conditions; **do not pass arbitrary filters through to the storage layer**.
+- Index needs for hot filter and sort fields are adjudicated by `user-performance`; the index or accepted cost must be recorded in the performance or migration design record.
+- The contract must record only filter and sort semantics, not storage indexes.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 游标加唯一决胜键 `ORDER BY created_at, id` | 数据移动时页不漂移 |
-| 差 | 活跃表上用 `OFFSET 20000 LIMIT 20` | 插入或删除行时页漂移 |
-| 边界 | 小型稳定配置表在契约记录 offset 例外 | 允许例外，但必须记录且不得混用风格 |
+| Good | Cursor plus unique tie-breaker key `ORDER BY created_at, id` | Pages do not drift when data moves |
+| Bad | `OFFSET 20000 LIMIT 20` on an active table | Pages drift when rows are inserted or deleted |
+| Boundary | A small stable configuration table records an offset exception in the contract | Exceptions are allowed, but must be recorded and styles must not be mixed |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认集合是否小型且稳定时，必须按默认游标分页处理，**不得仅凭当前数据量选择 offset**。
-- 无法提供翻页稳定性测试或查询输出时，必须把翻页正确性标注为未验证。
+- When it cannot be confirmed whether a collection is small and stable, treat it as default cursor pagination; **do not choose offset based on current data volume alone**.
+- When pagination-stability tests or query output cannot be provided, mark pagination correctness as unverified.

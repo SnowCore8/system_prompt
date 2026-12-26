@@ -1,29 +1,29 @@
-# 生成代码与第三方引入代码
+# Generated Code and Vendored Third-Party Code
 
-本文件规定排除标记、修改方式与漂移校验，生成代码与第三方引入代码归生成器或上游项目所有，避免手工编辑被下次生成覆盖、生成 diff 混入手工改动或第三方代码被本地规则改造。完成后确认生成目录有可审查的排除项且变更附重新生成与漂移检查结果。
+This file defines exclusion markers, modification method, and drift verification; generated code and vendored third-party code belong to the generator or the upstream project, avoiding manual edits being overwritten by the next generation, generated diffs mixing in manual changes, or third-party code being reshaped by local rules. After completion, confirm that generated directories have reviewable exclusions and that changes attach regeneration and drift-check results.
 
-## 排除与头部标记
+## Exclusion and header markers
 
-- 生成目录与第三方引入代码必须排除于格式化与风格规则，排除项必须写入可审查的工具配置，并注明生成器或上游项目。
-- 生成输出必须带机器可检测的头部，写明生成器、版本与命令；排除必须按该标记与目录声明实施，不得依赖手工清单单列文件。
+- Generated directories and vendored third-party code must be excluded from formatting and style rules; exclusions must be written into reviewable tool configuration, noting the generator or upstream project.
+- Generated output must carry a machine-detectable header stating the generator, version, and command; exclusion must be implemented by that marker and directory declaration, not by a manual list of individual files.
 
-## 修改方式
+## Modification method
 
-- **不得手工编辑生成代码**；生成 diff 不得混入手工编辑，漂移时必须回到生成器修复。
-- 本地补丁必须置于生成树之外，附上游引用；有负责人机制时必须附负责人；上游修复后必须移除。
-- 仓库必须在自动化校验中重新生成并对漂移失败；生成器自带校验模式时必须使用该模式，否则必须比较工作树与已提交输出。
-- 第三方引入代码必须经一个边界导入，升级或替换只动一个文件；同一边界内必须保留原风格与注释，不按本 skill 的规则改造；**不得直接修改 vendored 文件**，修复必须以独立补丁文件或维护 fork 交付，并在上游修复后移除，问题报告上游。
-- 必须区分生成源码与构建输出：生成的客户端与锁文件提交，`dist/`、缓存与编译产物忽略。
+- **Do not hand-edit generated code**; generated diffs must not mix in manual edits; on drift, go back to the generator to fix.
+- Local patches must live outside the generated tree, with an upstream reference; when an owner mechanism exists, attach an owner; remove them after the upstream fix.
+- The repository must regenerate in automated verification and fail on drift; when the generator has its own verification mode, use it, otherwise compare the working tree against committed output.
+- Vendored third-party code must be imported through one boundary; upgrading or replacing touches only one file; keep the original style and comments inside that boundary, not reshaped by this skill's rules; **do not modify vendored files directly** — deliver fixes as standalone patch files or a maintained fork, remove them after the upstream fix, and report the issue upstream.
+- Distinguish generated source from build output: generated clients and lock files are committed; `dist/`, caches, and compiled artifacts are ignored.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 重新运行 `openapi-generator` 生成客户端，CI 比较工作树漂移 | 生成代码可复现，漂移在合并前暴露 |
-| 差 | 直接在生成的客户端里手动加一个字段 | 下次生成覆盖改动，且漂移检查失败 |
-| 边界 | 本地补丁放在生成树外并通过唯一导入边界接入 | 不修改第三方代码，上游修复后易于移除 |
+| Good | Rerun `openapi-generator` to produce the client; CI compares working-tree drift | Generated code is reproducible; drift is exposed before merging |
+| Bad | Add a field manually inside the generated client | The next generation overwrites the change, and drift check fails |
+| Boundary | The local patch lives outside the generated tree and connects through a single import boundary | Third-party code is not modified; easy to remove after the upstream fix |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某目录是生成输出还是手写代码时，必须检查头部标记与生成配置；仍无法确认时必须按手写代码处理并记录判断依据。
-- 无法执行重新生成或漂移检查时，必须把生成代码变更标注为未验证，**不得合并手工编辑的生成代码**。
+- When it cannot be confirmed whether a directory is generated output or hand-written code, check header markers and generation configuration; when still unconfirmable, treat it as hand-written code and record the basis for the judgment.
+- When regeneration or drift check cannot be executed, mark the generated-code change as unverified; **do not merge hand-edited generated code**.

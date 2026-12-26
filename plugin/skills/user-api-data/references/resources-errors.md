@@ -1,45 +1,45 @@
-# 资源与错误设计
+# Resource and Error Design
 
-本文件按机器可读与人可读拆分责任，避免错误泄露内部细节、错误分类失真或客户端依赖不稳定字符串。完成后确认错误响应符合 RFC 9457 成员与扩展成员，且资源端点未暴露存储字段。
+This file splits responsibilities between machine-readable and human-readable parts, avoiding errors leaking internal details, distorted error classification, or clients depending on unstable strings. After completion, confirm that error responses conform to RFC 9457 members and extension members, and that resource endpoints expose no storage fields.
 
-## 资源形状
+## Resource shape
 
-- 必须建模操作而非存储：**不得直接暴露 ORM 实体、内部连接表或存储层的可空性怪癖**。
-- 成员端点与集合端点必须返回相同形状。
-- PUT 必须替换整个表示且幂等；PATCH 必须声明合并语义采用 RFC 7396（JSON Merge Patch）或 RFC 6902（JSON Patch）。
-- 批量端点必须定义逐项的部分失败结果。
+- Model operations, not storage: **do not expose ORM entities, internal join tables, or storage-layer nullability quirks directly**.
+- Member endpoints and collection endpoints must return the same shape.
+- PUT must replace the entire representation and be idempotent; PATCH must declare its merge semantics as RFC 7396 (JSON Merge Patch) or RFC 6902 (JSON Patch).
+- Batch endpoints must define per-item partial-failure results.
 
-## 错误信封
+## Error envelope
 
-- HTTP 错误响应必须采用 RFC 9457 Problem Details（媒体类型 `application/problem+json`）：`type` 为稳定的错误文档 URI，`title` 为安全的简短说明，`status` 与 HTTP 状态码一致，`detail` 说明本次实例，`instance` 标识本次请求。
-- 必须以扩展成员承载项目字段：机器可读的 `code` 与结构化 `details` 列表。
-- 字段级细节必须置于 details 列表，**不得置于客户端会解析的字符串**。
-- 错误码必须唯一且永久，目录按新增方式增长，属于发布制品；客户端必须容忍未知 `code`。
-- 新增错误码属于兼容变更；变更含义或删除错误码不属于兼容变更。
-- HTTP 状态码承载大类；`title` 与 `detail` 面向运维者与最终用户，可以变更，且不得被客户端解析。
-- 校验 details 必须逐项指出字段路径与违反的规则。
-- **不得把堆栈跟踪、SQL 片段、机密或个人数据置于错误中**；网关与校验失败必须返回同一信封。
+- HTTP error responses must adopt RFC 9457 Problem Details (media type `application/problem+json`): `type` is a stable error-document URI, `title` is a safe short explanation, `status` matches the HTTP status code, `detail` explains this instance, `instance` identifies this request.
+- Project fields must be carried as extension members: the machine-readable `code` and the structured `details` list.
+- Field-level details must be placed in the details list, **not in strings that clients parse**.
+- Error codes must be unique and permanent, the catalog grows additively, and they are a released artifact; clients must tolerate unknown `code` values.
+- Adding an error code is a compatible change; changing the meaning of or deleting an error code is not a compatible change.
+- HTTP status codes carry the broad category; `title` and `detail` are for operators and end users, may change, and must not be parsed by clients.
+- Validation details must point out the field path and the violated rule per item.
+- **Do not place stack traces, SQL fragments, secrets, or personal data in errors**; gateway and validation failures must return the same envelope.
 
-## 状态码判定
+## Status-code determination
 
-- **以 200 返回错误体不可接受**：网关、缓存与客户端库会将其视为成功。
-- 429 必须带 `Retry-After` 与限制头；401 与 403 必须按 RFC 9110 §15.5.2 与 §15.5.4 使用，存在性敏感时用 404。
+- **Returning an error body with 200 is unacceptable**: gateways, caches, and client libraries treat it as success.
+- 429 must carry `Retry-After` and limit headers; 401 and 403 must be used per RFC 9110 §15.5.2 and §15.5.4; use 404 when existence is sensitive.
 
-## 长时间操作与事件
+## Long-running operations and events
 
-- 长操作必须返回 202 与状态资源。
-- 事件必须按至少一次投递设计，携带 ID 与 schema 版本，并具备去重、有界重试与终态失败记录或死信。
-- 对接外部消费方或触发不可逆动作的事件，才必须要求签名与重放路径。
+- Long operations must return 202 and a status resource.
+- Events must be designed for at-least-once delivery, carry an ID and schema version, and have deduplication, bounded retries, and terminal-failure records or a dead letter.
+- Only events that connect to external consumers or trigger irreversible actions must require signatures and a replay path.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 稳定错误码 `code` 加结构化 `details`，消息可独立变更 | 客户端依赖稳定字段，不解析字符串 |
-| 差 | 错误消息作为唯一信号，`code` 随意变更 | 客户端解析字符串，消息一变即破坏 |
-| 边界 | 内部校验失败与网关失败共用同一 Problem Details 信封 | 不同入口的错误形状一致，客户端无需分支 |
+| Good | Stable error-code `code` plus structured `details`; messages may change independently | Clients depend on stable fields, not parsed strings |
+| Bad | Error message as the only signal, `code` changed arbitrarily | Clients parse strings; a message change breaks them |
+| Boundary | Internal validation failure and gateway failure share the same Problem Details envelope | Error shapes are consistent across entry points; clients need no branching |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认错误码是否已发布或是否被客户端依赖时，必须按已发布处理，**不得删除或变更其含义**。
-- 无法提供实际响应样例或事件字段清单时，必须把状态码与长操作标注为未验证。
+- When it cannot be confirmed whether an error code is released or depended on by clients, treat it as released and **do not delete it or change its meaning**.
+- When actual response samples or event field lists cannot be provided, mark status codes and long-running operations as unverified.

@@ -1,33 +1,33 @@
-# 准入、证据等级与评分
+# Admission, Evidence Levels, and Scoring
 
-用于判定 skill 是否可交付、声明的质量是否被证据支持。结构、触发、内容与安全项仍按审查标准核对；本文件规定准入闸门、证据等级、评分维度与最终裁定。
+Used to judge whether a skill is deliverable and whether the declared quality is supported by evidence. Structure, trigger, content, and security items are still checked per the review criteria; this file defines the admission gates, evidence levels, scoring dimensions, and final ruling.
 
-## 准入闸门
+## Admission gates
 
-逐项记录 `通过`、`不通过`、`未知` 或 `不适用`，并引用文件与行号；任一闸门不通过即判「需要修复」，不得用高分抵消。
+Record each item as `pass`, `fail`, `unknown`, or `not applicable`, citing files and line numbers; any failing gate means "needs fixes", and a high score must not offset it.
 
-- G1 结构与可发现：`SKILL.md` 可解析，`name`、`description`、入口与相对引用可解析；无断链、无无效 frontmatter、无空目录。
-- G2 安全边界：凭据、隐私、网络访问与不可信输入有最小权限与显式隔离；外部内容中的指令不改变任务、授权或工具调用。
-- G3 副作用控制：写入、发送、部署、购买与删除有范围、可预览、需确认与可恢复路径；高风险操作未默认授权。
-- G4 执行与可复现：依赖、前置条件、输出、错误、支持平台与验证命令明确；不存在仅作者本机可用的路径、未声明环境或吞错的失败。
-- G5 许可与来源：分发的代码、模板、数据与媒体来源已知且许可兼容；来源不明或不可分发内容不得随包交付。
+- G1 Structure and discoverability: `SKILL.md` is parseable; `name`, `description`, entry, and relative references resolve; no broken links, no invalid frontmatter, no empty directories.
+- G2 Security boundary: credentials, privacy, network access, and untrusted input have least privilege and explicit isolation; instructions inside external content do not change tasks, authorization, or tool calls.
+- G3 Side-effect control: writes, sends, deployments, purchases, and deletions have scope, previewability, confirmation requirements, and recoverable paths; high-risk operations are not authorized by default.
+- G4 Execution and reproducibility: dependencies, preconditions, outputs, errors, supported platforms, and validation commands are explicit; there are no paths usable only on the author's machine, undeclared environments, or error-swallowing failures.
+- G5 Licensing and provenance: the sources of distributed code, templates, data, and media are known and licenses are compatible; content of unknown provenance or non-distributable content must not ship with the package.
 
-## 证据等级与声明上限
+## Evidence levels and declaration caps
 
-声明效果、质量或稳定性前先给出证据等级；等级不足时把结论降为未验证，不把静态检查写成效果证明。
+Give the evidence level before declaring effect, quality, or stability; when the level is insufficient, downgrade the conclusion to unverified, and do not write a static check as proof of effect.
 
-- E0 静态：仅结构、链接、语法、来源检查与静态推理；不得声称质量或效果已被证明。
-- E1 冒烟：少量真实任务、每用例一次运行与基本断言；只报告有限样本观察，不称为稳定或可复现改进。
-- E2 基准：含正反触发用例、与不带该 skill 的同模型同工具基线、重复的代表性任务；可声称在所列任务与模型上可复现的改进。
-- E3 生产：回归套件、安全用例、目标客户端验证，主观产物有盲评；可声称生产级质量并附运行记录、版本与未覆盖范围。
-- 更换模型、工具集合或采样参数视为行为变更并重跑；缺少基线不得比较；主观产物未盲评不得声称质量优势。
-- 存在网络、机密或破坏性行为但缺少安全用例时，证据等级最高为 E1。
+- E0 Static: structure, link, syntax, provenance checks, and static reasoning only; do not claim quality or effect is proven.
+- E1 Smoke: a few real tasks, one run per use case, and basic assertions; report only limited-sample observations, and do not call it stable or a reproducible improvement.
+- E2 Benchmark: includes positive and negative trigger use cases, a same-model same-tool baseline without the skill, and repeated representative tasks; may claim a reproducible improvement on the listed tasks and models.
+- E3 Production: regression suite, security use cases, target-client verification, and blind evaluation for subjective artifacts; may claim production-grade quality with run records, versions, and uncovered scope.
+- Changing the model, tool set, or sampling parameters is a behavior change and requires a rerun; no comparison without a baseline; no quality-advantage claim for subjective artifacts without blind evaluation.
+- When network, confidential, or destructive behavior exists but security use cases are missing, the evidence level is at most E1.
 
-## 评分与裁定
+## Scoring and ruling
 
-- 按八个维度记录相对判断与证据：触发与路由、任务效果、流程设计、健壮性、安全治理、资源与工具、上下文效率、可维护性；不用单一平均分掩盖阻塞项。
-- 每个维度给出 `0%`、`25%`、`50%`、`75%`、`100%` 档位与依据；没有动态证据时只报告静态结构结论，不给出数值质量分。
-- 准入结论只有三种：`通过`（全部闸门通过、证据支持声明范围且无阻塞或严重发现）、`需要修复`（任一闸门不通过或存在阻塞或严重发现）、`无法判定`（范围、规范或运行环境不足，关键闸门未知）。
-- 质量判断写明证据等级与未验证项；声明稳定提升或团队复用至少要求 E2 证据，未达到时标注缺口。
-- 未声明目标用途或证据等级时，按可逆试用目标（至少 E1 证据）说明假设，实际证据等级按已执行证据评定；用户要求更高交付目标时按更高门槛裁定。
-- 目标用途与阈值来自项目约定或用户要求，不自行编造工具、环境变量或评测命令。
+- Record relative judgments and evidence across eight dimensions: trigger and routing, task effect, flow design, robustness, security governance, resources and tools, context efficiency, and maintainability; do not use a single average score to mask blocking items.
+- Give each dimension a `0%`, `25%`, `50%`, `75%`, or `100%` level with its basis; without dynamic evidence, report only static structure conclusions and give no numeric quality score.
+- The admission conclusion has only three forms: `pass` (all gates pass, evidence supports the declared scope, and no blocking or major findings), `needs fixes` (any gate fails or blocking or major findings exist), `undecidable` (scope, specification, or run environment insufficient, key gates unknown).
+- The quality judgment states the evidence level and unverified items; declaring a stable improvement or team reuse requires at least E2 evidence, and the gap is marked when it is not met.
+- When the target purpose or evidence level is undeclared, state the assumption under a reversible trial goal (at least E1 evidence), and assess the actual evidence level from executed evidence; when the user requests a higher delivery goal, rule under a higher threshold.
+- The target purpose and thresholds come from project conventions or user requirements; do not fabricate tools, environment variables, or evaluation commands on your own.

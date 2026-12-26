@@ -1,28 +1,28 @@
-# 日志策略
+# Logging Policy
 
-本文件规定日志能支撑生产定位，防止级别错置、重复记录或敏感字段入日志，避免生产事故只能靠猜测定位。完成后确认每条日志位于决定结果的边界、级别对应行动者且样例不含机密。
+This file defines logging so it can support production location, preventing misplaced levels, duplicate logging, or sensitive fields entering logs, avoiding production incidents being located only by guesswork. After completion, confirm that every log line sits at the boundary that decides the outcome, the level corresponds to the actor, and samples contain no secrets.
 
-## 落点与级别
+## Placement and levels
 
-- 必须在决定结果的边界记录一次事件，较低层返回错误时不得重复记录；重复日志行放大日志量并模糊首次出现。
-- 必须使用说明需要谁采取行动的级别：ERROR 表示必须有人行动，WARN 表示已处理的降级，INFO 表示生命周期与业务事件，DEBUG 在生产中保持关闭。
-- 级别属于结果而非异常类型：同一超时被重试时必须记 WARN，耗尽重试结束请求时必须记 ERROR。
+- Log an event once at the boundary that decides the outcome; do not log again when a lower layer returns an error; duplicate log lines amplify log volume and blur first occurrence.
+- Use levels that state who must act: ERROR means someone must act, WARN means a handled degradation, INFO means lifecycle and business events, DEBUG stays off in production.
+- Level belongs to the outcome, not the exception type: the same timeout must log WARN when retried and ERROR when retries are exhausted and the request ends.
 
-## 字段与脱敏
+## Fields and masking
 
-- 结构化日志必须带基础字段 `timestamp`、`level`、`event`；`service`、`trace_id`、`error_code` 在有对应上下文时必须填写；可变数据必须放字段，不得放事件字符串。
-- 不得记录机密、令牌、Authorization 头、完整请求或响应体、未脱敏的个人数据；必须记录标识符或脱敏值。
-- 调用方取消与截止是预期情况，不得记 ERROR；库代码必须返回错误，由调用方决定记录什么。
+- Structured logs must carry base fields `timestamp`, `level`, `event`; `service`, `trace_id`, `error_code` must be filled when the corresponding context exists; variable data must go into fields, not the event string.
+- Do not log secrets, tokens, Authorization headers, full request or response bodies, or unmasked personal data; log identifiers or masked values instead.
+- Caller cancellation and deadlines are expected situations; do not log ERROR for them; library code must return errors and let the caller decide what to log.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 重试超时记 WARN，重试耗尽结束请求记 ERROR，均带 `trace_id` | 级别反映结果与行动者，可关联追踪 |
-| 差 | 底层与调用方各记一行同一错误，且把请求体写入 `message` | 重复日志且泄露敏感内容 |
-| 边界 | 用户取消请求只记 INFO 并返回错误 | 预期情况不触发告警 |
+| Good | Retry timeout logs WARN, exhausted retries ending the request log ERROR, both with `trace_id` | Level reflects outcome and actor; correlation is traceable |
+| Bad | Lower layer and caller each log the same error, and the request body is written into `message` | Duplicate logging and sensitive-content leakage |
+| Boundary | User cancellation logs only INFO and returns an error | Expected situations do not trigger alerts |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某条日志由哪一层决定结果时，必须追踪调用链并标注记录位置，**不得在多层各记一次**。
-- 无法确认字段是否包含个人数据时，必须按敏感处理并脱敏或省略，标注待确认。
+- When it cannot be confirmed which layer decides the outcome of a log line, trace the call chain and mark the logging location; **do not log once at every layer**.
+- When it cannot be confirmed whether a field contains personal data, treat it as sensitive and mask or omit it, marking it pending confirmation.

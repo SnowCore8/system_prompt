@@ -1,41 +1,41 @@
-# 依赖版本管理
+# Dependency Version Management
 
-manifest 是设计文档而非便利清单，锁文件 diff 是实际发布内容的证据，避免依赖版本失控、锁文件分叉、传递依赖冒充直接依赖或供应链风险进入发布。完成后确认新增与移除依赖都有清单、锁文件与准入证据。
+The manifest is a design document, not a convenience list, and the lock-file diff is evidence of the actual released content, avoiding uncontrolled dependency versions, forked lock files, transitive dependencies passing as direct ones, or supply-chain risk entering the release. After completion, confirm that every added and removed dependency has manifest, lock-file, and admission evidence.
 
-## 声明与锁定
+## Declaration and locking
 
-- manifest 指声明依赖与脚本的项目清单文件；仅直接依赖可以写入 manifest，导入某包必须因为 manifest 已声明它，不得因为另一依赖安装了它；仅被测试或脚本导入的依赖同样必须声明。
-- 有锁文件的生态或包管理器必须只提交一个锁文件并作为构建输入，如 `package-lock.json`、`uv.lock`、`Cargo.lock`。
-- Go 由 `go.mod` 固定版本、`go.sum` 保存校验和，不按通用锁文件处理。
-- 项目有 CI 时，必须以该生态支持的冻结模式安装；不支持时，必须按等价校验执行；**不得以删除锁文件解决冲突**。
-- 按角色锁定：应用必须锁定精确版本与镜像摘要；库必须按生态版本规范声明支持范围（采用 SemVer 的生态遵循 SemVer 2.0.0，其他生态遵循自身规范如 PEP 440）并验证边界；未声明支持的版本不保证可用。
-- CI 工具与基础镜像同样必须锁定并有意识地升级。
-- 生态提供集中版本声明机制时，多包仓库必须把同一依赖的版本集中声明一处，如 `libs.versions.toml`、`<dependencyManagement>`、`[workspace.dependencies]`；子包只引用该键。
+- The manifest is the project manifest file declaring dependencies and scripts; only direct dependencies may be written into the manifest, and a package may be imported only because the manifest declares it, not because another dependency installed it; dependencies imported only by tests or scripts must likewise be declared.
+- Ecosystems or package managers with a lock file must commit exactly one lock file and use it as a build input, e.g., `package-lock.json`, `uv.lock`, `Cargo.lock`.
+- Go pins versions in `go.mod` and stores checksums in `go.sum`; it is not handled as a generic lock file.
+- When the project has CI, install in the frozen mode the ecosystem supports; when unsupported, execute an equivalent verification; **do not resolve conflicts by deleting the lock file**.
+- Lock by role: applications must pin exact versions and image digests; libraries must declare supported ranges per the ecosystem's version specification (ecosystems adopting SemVer follow SemVer 2.0.0; other ecosystems follow their own specifications such as PEP 440) and verify boundaries; versions without declared support are not guaranteed usable.
+- CI tooling and base images must likewise be locked and upgraded consciously.
+- When the ecosystem provides a centralized version declaration mechanism, multi-package repositories must declare the same dependency's version in one place, e.g., `libs.versions.toml`, `<dependencyManagement>`, `[workspace.dependencies]`; sub-packages reference only that key.
 
-## 更新与移除
+## Updating and removal
 
-- 更新必须按计划而非机会主义进行：有自动更新工具时，让补丁版本按固定节奏提交变更，主版本必须审查发布说明与破坏性变更，自动更新必须设最短发布时长；无自动更新工具时必须按固定节奏手工更新。
-- 移除必须彻底：删除使用点与 import、移除 manifest 条目、重新生成锁文件，再清理相关配置、环境变量与凭据；许可证声明与 SBOM 必须在同一次变更中更新。
-- 预发布版本或提交哈希只在没有任何发布版本可用时使用，并必须记录该锁定为何无法移到某个版本。
-- 代码不再引用而 manifest 仍声明时，该依赖仍会发布与被扫描；移除依赖即缩小攻击面。
+- Updates must follow a plan, not opportunism: when an automated update tool exists, let patch versions land as changes on a fixed cadence, review release notes and breaking changes for major versions, and set a minimum release age for automated updates; when no automated update tool exists, update manually on a fixed cadence.
+- Removal must be thorough: delete usage points and imports, remove the manifest entry, regenerate the lock file, then clean up related configuration, environment variables, and credentials; license declarations and the SBOM must be updated in the same change.
+- Pre-release versions or commit hashes are used only when no released version is available, and it must be recorded why the pin cannot move to a version.
+- When code no longer references a dependency but the manifest still declares it, the dependency is still published and scanned; removing a dependency shrinks the attack surface.
 
-## 准入
+## Admission
 
-- 复用顺序：先标准库与现有依赖，再看维护良好的第三方库；现有实现能胜任时**不得手写**。
-- 准入必须检查维护记录可查（发布、issue 响应与漏洞修补）、无已知未修补漏洞、许可证兼容；有负责人机制时必须记录能移除该依赖的负责人。
-- 费用、安装占用与传递依赖数量必须如实记录，只有量化对比显示显著影响时才构成拒绝理由。
-- 准入证据必须随拉取请求提交。
-- 私有包仓库必须经仓库配置接入，凭据必须自 CI 机密存储注入；包仓库不可达时必须失败关闭，**不得回退公共镜像**。
+- Reuse order: standard library and existing dependencies first, then well-maintained third-party libraries; when an existing implementation can do the job, **do not hand-write**.
+- Admission must check that the maintenance record is verifiable (releases, issue responses, vulnerability fixes), that there are no known unpatched vulnerabilities, and that the license is compatible; when an owner mechanism exists, record the owner who can remove the dependency.
+- Cost, install footprint, and transitive dependency count must be recorded truthfully; they constitute a rejection reason only when quantitative comparison shows a significant impact.
+- Admission evidence must be submitted with the pull request.
+- Private package repositories must be connected through repository configuration, with credentials injected from the CI secret store; when the package repository is unreachable, fail closed; **do not fall back to a public mirror**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 新增依赖随 PR 附维护记录、漏洞状态、许可证与成本说明 | 准入证据可复核 |
-| 差 | 因某依赖已传递安装而直接 import，未写入 manifest | 锁文件变化不再反映该导入 |
-| 边界 | 库声明 `>=1.4,<2` 并测试边界版本 | 支持范围明确，不承诺旧版兼容 |
+| Good | A new dependency comes with maintenance record, vulnerability status, license, and cost notes in the PR | Admission evidence is reviewable |
+| Bad | Import directly because some dependency installed it transitively, without writing the manifest | Lock-file changes no longer reflect that import |
+| Boundary | A library declares `>=1.4,<2` and tests boundary versions | The supported range is explicit; no promise of old-version compatibility |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认某依赖的维护记录、漏洞状态或许可证时，必须标注为未验证并按未准入处理。
-- 无法确认是否应使用预发布版本或提交哈希时，必须记录候选发布版本的阻塞原因，**不得默认采用预发布版本**。
+- When a dependency's maintenance record, vulnerability status, or license cannot be confirmed, mark it as unverified and treat it as not admitted.
+- When it cannot be confirmed whether a pre-release version or commit hash should be used, record the blocking reason for the candidate release version; **do not default to a pre-release version**.

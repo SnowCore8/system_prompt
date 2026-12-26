@@ -1,30 +1,30 @@
-# 文件与目录命名
+# File and Directory Naming
 
-本文件规定名称形态与职责表达，避免导入路径随命名方式变化、目录名称过于笼统而吸收无关代码，以及迁移无法按名称定位用途。完成后确认文件与目录名符合语言大小写约定、能读出职责，迁移可凭名称判断顺序与意图。
+This file defines name forms and responsibility expression, avoiding import paths changing with the naming scheme, directory names being too generic and absorbing unrelated code, and migrations being unable to locate purpose by name. After completion, confirm file and directory names follow the language's casing conventions, read out their responsibility, and migrations can be ordered and understood by name.
 
-## 命名形态
+## Name forms
 
-- 名称默认使用小写，**不得包含空格与版本后缀**；语言要求 PascalCase 时按语言约定。
-- 每种语言必须选定一种大小写：Python 与 Rust 模块用 snake_case，文档用 kebab-case，仅语言要求时用 PascalCase。
-- 文件必须按主要导出或职责命名，不按层次命名：用 `user_repository.py` 而非 `db.py`，用 `billing/invoice_calculator.go` 而非 `helpers.go`。
-- 目录中集合必须使用复数名词（`users/`、`orders/`），单个功能必须使用单数名词（`billing/`）。
-- 除项目已记录边界外，**优先避免** `misc/`、`common/`、`utils/`；无边界目录是否移除由 `user-project-structure` 裁定。
+- Names default to lowercase; **do not include spaces or version suffixes**; when the language requires PascalCase, follow the language convention.
+- Each language must pick one casing: Python and Rust modules use snake_case, documentation uses kebab-case, and PascalCase only when the language requires it.
+- Files must be named by main export or responsibility, not by layer: use `user_repository.py` rather than `db.py`, and `billing/invoice_calculator.go` rather than `helpers.go`.
+- Collection directories must use plural nouns (`users/`, `orders/`), and single-feature directories must use singular nouns (`billing/`).
+- Apart from boundaries already recorded by the project, **prefer avoiding** `misc/`, `common/`, and `utils/`; whether an unbounded directory is removed is decided by `user-project-structure`.
 
-## 测试与固定资源
+## Tests and fixed resources
 
-- 测试文件必须与被测单元同名并带语言后缀，如 `user_service_test.py`、`UserServiceTest.java`、`user-service.test.ts`。
-- fixture 必须放 `fixtures/` 或 `testdata/`，快照放 `__snapshots__/` 或 `snapshots/`，基准文件放 `golden/`。
-- 迁移文件必须带时间戳并保持有序，如 `20261114093000_add_order_status.sql`。
+- Test files must share the name of the unit under test and carry the language suffix, e.g. `user_service_test.py`, `UserServiceTest.java`, `user-service.test.ts`.
+- Fixtures must live in `fixtures/` or `testdata/`, snapshots in `__snapshots__/` or `snapshots/`, and baseline files in `golden/`.
+- Migration files must carry a timestamp and stay ordered, e.g. `20261114093000_add_order_status.sql`.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `order_repository.py`、`billing/invoice_calculator.go`、`20261114093000_add_order_status.sql` | 说明概念与职责，顺序与意图可见 |
-| 好 | `user-service.test.ts` | 与被测单元和测试运行器约定一致 |
-| 差 | `repo2.py`、`helpers.go`、`migration.sql`、`test1.ts` | 笼统名称吸收无关代码，或无法定位被测单元与顺序 |
-| 边界 | `user_service.py` 位于 `users/` 目录 | 单数功能目录下的 Python 模块，仍须用 snake_case |
+| Good | `order_repository.py`, `billing/invoice_calculator.go`, `20261114093000_add_order_status.sql` | State the concept and responsibility; order and intent are visible |
+| Good | `user-service.test.ts` | Matches the unit under test and the test runner convention |
+| Bad | `repo2.py`, `helpers.go`, `migration.sql`, `test1.ts` | Generic names absorb unrelated code, or the unit under test and order cannot be located |
+| Boundary | `user_service.py` inside the `users/` directory | A Python module under a singular feature directory still uses snake_case |
 
-## 边界情况
+## Boundary cases
 
-- 语言大小写约定或已记录的目录边界不明确时，先查项目配置与既有目录；仍无法确认的，在交付中标注假设并请求确认，**不得新建无归属目录**。
+- When the language casing convention or recorded directory boundary is unclear, check project configuration and existing directories first; when still unconfirmable, mark the assumption in the delivery and request confirmation; **do not create an unowned directory**.

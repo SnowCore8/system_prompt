@@ -1,31 +1,31 @@
-# 公开入口与内部可见性
+# Public Entries and Internal Visibility
 
-本文件规定公开面与内部实现的边界，避免内部实现被深层导入、全量 barrel 暴露不稳定结构，以及公开面变更未经破坏性分级。完成后确认每个包的导出清单只含稳定 API 且变更已按破坏性分级处理。
+This file defines the boundary between the public surface and internal implementation, avoiding internal implementation being deeply imported, full barrels exposing unstable structure, and public-surface changes going ungraded for breaking changes. After completion, confirm every package's export list contains only stable APIs and changes are graded for breaking changes.
 
-## 公开入口
+## Public entries
 
-- 每个包必须声明入口或导出清单，只暴露稳定 API；内部类型、实体与存储细节**不得越过边界**。
-- 可执行入口文件只做装配：解析参数、加载配置、构建依赖并调用应用，**业务规则不得进入口**；包的公开导出文件只导出稳定 API。
-- **不得把重导出内部结构的全量 barrel 作为公开面**；内部子路径必须以命名或构建规则阻断。
+- Every package must declare an entry or export list, exposing only stable APIs; internal types, entities, and storage details **must not cross the boundary**.
+- Executable entry files only assemble: parse arguments, load configuration, build dependencies, and invoke the application; **business rules must not enter entries**; a package's public export file exports only stable APIs.
+- **Do not use a full barrel re-exporting internal structure as the public surface**; internal subpaths must be blocked by naming or build rules.
 
-## 共享代码
+## Shared code
 
-- 共享包必须仅承载稳定契约与通用机制，具有所有者；**不得把多个模块的编排堆进共享目录**。
-- 被两个模块使用的代码必须按 `user-architecture-design` 的裁定明确依赖方向，**不得各自复制或塞入共享层**。
+- Shared packages must carry only stable contracts and generic mechanisms, and have an owner; **do not pile orchestration of multiple modules into the shared directory**.
+- Code used by two modules must have its dependency direction clarified per `user-architecture-design`'s decision; **do not have each side copy it or stuff it into the shared layer**.
 
-## 版本与契约
+## Versions and contracts
 
-- 公开 API 的变更必须按破坏性分级并走发布流程；内部重构不改变公开面，不需要对外通告。
-- 公开入口必须与文档、示例保持一致；文档引用未导出的符号即视为边界泄漏。
+- Public API changes must be graded for breaking changes and go through the release process; internal refactoring does not change the public surface and needs no outward announcement.
+- Public entries must stay consistent with documentation and examples; documentation referencing an unexported symbol is treated as a boundary leak.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `billing/index.ts` 只导出 `Invoice` 与 `createInvoice`，`internal/` 由构建规则阻断 | 公开面只含稳定 API |
-| 差 | `billing/index.ts` 重导出 `internal/` 全部模块作为 barrel | 全量 barrel 暴露不稳定内部结构 |
-| 边界 | `internal/price.ts` 仅被 `billing/index.ts` 引用且未从入口导出 | 内部子路径可存在，但不能越过公开面 |
+| Good | `billing/index.ts` exports only `Invoice` and `createInvoice`, and `internal/` is blocked by build rules | The public surface contains only stable APIs |
+| Bad | `billing/index.ts` re-exports all of `internal/` as a barrel | A full barrel exposes unstable internal structure |
+| Boundary | `internal/price.ts` is referenced only by `billing/index.ts` and not exported from the entry | An internal subpath may exist, but it must not cross the public surface |
 
-## 边界情况
+## Boundary cases
 
-- 无法确认符号是否已发布或契约是否稳定时，先查版本记录与消费方文档；仍无法确认的，标注假设并按稳定 API 处理，**不得未经分级即对外导出或发布**。
+- When it cannot be confirmed whether a symbol is published or a contract is stable, check version records and consumer documentation first; when still unconfirmable, mark the assumption and treat it as a stable API; **do not export or publish externally without grading**.

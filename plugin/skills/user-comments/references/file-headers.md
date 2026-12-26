@@ -1,28 +1,28 @@
-# 文件头与包注释
+# File Headers and Package Comments
 
-本文件规定文件头以及包、模块职责注释的内容与位置，避免文件头重复提交元数据而腐化，或作者横幅遮蔽文件真实用途与不变量。完成后确认文件头只写用途、范围与不变量且位于首个注释位置。
+This file defines the content and placement of file headers and package or module responsibility comments, avoiding file headers rotting by repeating commit metadata, or author banners obscuring the file's real purpose and invariants. After completion, confirm that file headers only state purpose, scope, and invariants and sit in the first comment position.
 
-文件头说明一个文件的用途、范围与不变量，帮助读者在打开文件的第一屏判断是否找对了地方；包注释说明包或模块的整体职责。
+A file header states a file's purpose, scope, and invariants, helping the reader judge on the first screen whether this is the right place; a package comment states the overall responsibility of a package or module.
 
-## 规则
+## Rules
 
-- 文件头必须说明文件的用途、范围与不变量。
-- 文件头必须紧随法律声明头之后占据第一个注释位置。
-- **不得在文件头写作者横幅、日期或变更记录**；提交元数据承载这些信息，文件头重复即腐化。
-- 包注释必须写明包或模块的整体职责：`// Package billing reconciles invoices.`
-- 类型、字段与枚举成员的含义或不变量无法从名称与类型直接得知时必须注释，且不得重复字段名。
+- A file header must state the file's purpose, scope, and invariants.
+- The file header must occupy the first comment position, immediately after the legal header.
+- **Do not write author banners, dates, or change records in the file header**; commit metadata carries that information, and repeating it in the file header is rot.
+- A package comment must state the package or module's overall responsibility: `// Package billing reconciles invoices.`
+- The meaning or invariant of a type, field, or enum member must be commented when it cannot be learned directly from the name and type, and the comment must not repeat the field name.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `// Reconciles invoice batches; retries stay idempotent across restarts.` | 文件头写明用途、范围与不变量 |
-| 好 | `// Package billing reconciles invoices.` | 包注释写明整体职责 |
-| 差 | 逐文件作者横幅与日期 | 作者与日期由提交记录承载 |
-| 好 | 注释字段不变量“非空且有序” | 补充类型无法表达的信息 |
-| 差 | 重复字段名的注释 | 未提供字段名以外的信息 |
+| Good | `// Reconciles invoice batches; retries stay idempotent across restarts.` | File header states purpose, scope, and invariants |
+| Good | `// Package billing reconciles invoices.` | Package comment states the overall responsibility |
+| Bad | Per-file author banner and date | Authors and dates belong to the commit record |
+| Good | Commenting the field invariant "non-null and ordered" | Adds information the type cannot express |
+| Bad | A comment repeating the field name | Provides no information beyond the field name |
 
-## 边界情况
+## Boundary cases
 
-- 项目许可证头缺失或位置不明时，必须先按项目策略确认摆放位置，不得把文件头放到法律声明头之前。
-- 无法判断一段说明属于文件头还是设计文档时，超出用途、范围与不变量的内容必须移入文档并链接。
+- When the project's license header is missing or its placement is unclear, first confirm the placement per project policy; do not put the file header before the legal header.
+- When unable to judge whether a note belongs to the file header or the design documentation, content beyond purpose, scope, and invariants must move into documentation and be linked.

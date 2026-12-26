@@ -1,26 +1,26 @@
-# 被注释掉的代码
+# Commented-Out Code
 
-本文件规定被注释掉的代码与临时禁用的处理方式，避免死代码随源码腐化、掩盖废弃 API、干扰搜索并把密钥或个人信息带进发布物。完成后确认 diff 中不残留无期限的注释代码。
+This file defines how to handle commented-out code and temporary disables, avoiding dead code rotting with the source, masking deprecated APIs, disturbing search, or carrying secrets or personal information into release artifacts. After completion, confirm the diff contains no undated commented code.
 
-被注释掉的代码不参与编译，却随源码腐化、掩盖废弃 API 并干扰搜索；版本控制已经保留历史，注释不是历史存档。
+Commented-out code does not participate in compilation, yet it rots with the source, masks deprecated APIs, and disturbs search; version control already keeps the history, and comments are not an archive.
 
-## 规则
+## Rules
 
-- 被注释掉的代码必须删除，历史由版本控制保留。
-- 临时禁用必须写明原因与到期时间；有负责人机制时必须标明负责人或归属维护者，有工单系统时必须关联工单；到期后必须恢复或删除。
-- 被注释掉的调试输出必须删除；需要调试信息时使用可配置级别的 logger。
-- 注释随源码、生成的文档、调试符号与包一起发布；凭据、个人信息与内部地址的处理必须依全局智能体行为约束。
+- Commented-out code must be deleted; the history is kept by version control.
+- A temporary disable must state the reason and the expiry date; when an owner mechanism exists it must mark the owner or the responsible maintainer, when a ticket system exists it must link the ticket; after expiry it must be restored or deleted.
+- Commented-out debug output must be deleted; when debug information is needed use a logger with configurable levels.
+- Comments ship with the source, generated documentation, debug symbols, and the package; handling of credentials, personal information, and internal addresses follows the Global Agent Behavior Constraints.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 删除旧实现并在提交说明引用提交记录 | 历史可追溯，源码保持干净 |
-| 差 | 整段注释保留旧实现 | 死代码掩盖废弃 API 并干扰搜索 |
-| 好 | 临时禁用写明原因、到期时间，有工单时关联工单 | 到期可判定恢复还是删除 |
-| 差 | 无期限的注释禁用 | 到期无法判定恢复还是删除 |
+| Good | Delete the old implementation and reference the commit record in the commit message | History stays traceable and the source stays clean |
+| Bad | Keep the old implementation as one big comment block | Dead code masks deprecated APIs and disturbs search |
+| Good | A temporary disable states the reason and expiry date, and links the ticket when one exists | Expiry makes restore-or-delete decidable |
+| Bad | An undated commented disable | Expiry cannot decide restore or delete |
 
-## 边界情况
+## Boundary cases
 
-- 无法判断注释掉的代码是否为临时禁用时，必须按已删除处理或向用户确认，不得默认长期保留。
-- 临时禁用缺少到期时间或负责人信息时，必须在交付中标注并补齐，不得留在 diff 中。
+- When unable to judge whether commented-out code is a temporary disable, treat it as deleted or confirm with the user; do not default to keeping it long-term.
+- When a temporary disable lacks an expiry date or owner information, mark it in the delivery and complete it; do not leave it in the diff.

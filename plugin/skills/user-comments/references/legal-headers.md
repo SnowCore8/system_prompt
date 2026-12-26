@@ -1,31 +1,31 @@
-# 法律声明头
+# Legal Headers
 
-本文件规定许可证头与版权声明的内容、位置与字节级形式，避免手工改写许可证文本、自造 SPDX 标识或删除第三方声明而引入法律与构建合规风险。完成后确认许可证头由工具写入且与 SPDX License List 一致。
+This file defines the content, placement, and byte-level form of license headers and copyright notices, avoiding legal and build-compliance risk from hand-rewriting license text, inventing SPDX identifiers, or deleting third-party notices. After completion, confirm that license headers are written by the tool and consistent with the SPDX License List.
 
-法律声明头承载许可证与版权事实，属法律与构建层面的事实记录；其内容、位置与字节级形式由许可证工具与项目策略决定。
+Legal headers carry license and copyright facts; they are legal and build-level factual records; their content, placement, and byte-level form are decided by the license tool and project policy.
 
-## 规则
+## Rules
 
-- 许可证头的位置由许可证工具或项目策略指定，通常位于文件开头几行、导入与文档注释之前。
-- 许可证标识符必须取自 SPDX License List，按 `SPDX-License-Identifier: <ID>` 写入，例如 `SPDX-License-Identifier: Apache-2.0`。
-- **不得自造 SPDX 标识符或改写许可证文本。**
-- 必须保留原始权利人的版权行；添加贡献者行遵循项目策略，不得按个人偏好。
-- **不得删除或重排第三方引入代码中的头**；保留原声明，仅在许可证要求或项目策略规定时添加项目的 NOTICE 条目。
-- 许可证头必须采用标准 SPDX 写法；项目有许可证工具时必须由工具（如 `reuse annotate`、`addlicense`）写入并更新，**不得手工拼装变体**。
-- 法律声明头不替代许可证文件；必须链接完整文本，不得粘贴进每个文件。
-- 删除头属于法律与构建层面的变更，必须由项目所有者决定，不得作为一次清理实施。
-- 生成文件必须从生成器模板获得头；**必须修模板而非逐个修输出文件**。
+- The placement of a license header is specified by the license tool or project policy, usually in the first few lines of the file, before imports and doc comments.
+- License identifiers must be taken from the SPDX License List and written as `SPDX-License-Identifier: <ID>`, for example `SPDX-License-Identifier: Apache-2.0`.
+- **Do not invent SPDX identifiers or rewrite license text.**
+- The original rightsholder's copyright line must be kept; adding contributor lines follows project policy, not personal preference.
+- **Do not delete or reorder headers in vendored third-party code**; keep the original notice, and add the project's NOTICE entry only when the license or project policy requires it.
+- License headers must use the standard SPDX form; when the project has a license tool the tool (such as `reuse annotate` or `addlicense`) must write and update them; **do not hand-assemble variants**.
+- A legal header does not replace the license file; the full text must be linked, not pasted into every file.
+- Removing a header is a legal and build-level change and must be decided by the project owner; it must not be implemented as one cleanup pass.
+- Generated files must get their header from the generator template; **fix the template, not the output files one by one**.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 由 `addlicense` 写入的标准头 | 工具可校验字节级一致 |
-| 差 | 手工拼装的头变体 | 与许可证文本不一致且无法自动校验 |
-| 好 | 模板统一生成的生成文件头 | 重新生成后保持一致 |
-| 差 | 逐个手工修生成文件 | 重新生成即覆盖手工修改 |
+| Good | A standard header written by `addlicense` | The tool can verify byte-level consistency |
+| Bad | A hand-assembled header variant | Inconsistent with the license text and not machine-verifiable |
+| Good | Generated file headers produced uniformly by the template | Stays consistent after regeneration |
+| Bad | Hand-fixing generated files one by one | Regeneration overwrites the hand fixes |
 
-## 边界情况
+## Boundary cases
 
-- 项目是否配置许可证工具或策略不明时，必须先查询项目配置与维护者，不得凭偏好选择标识符或摆放位置。
-- SPDX 标识符与项目许可证不一致时，必须标注冲突并交由项目所有者裁决，不得自行替换。
+- When it is unclear whether the project configures a license tool or policy, first query the project configuration and maintainers; do not choose the identifier or placement by preference.
+- When the SPDX identifier disagrees with the project license, mark the conflict and let the project owner adjudicate; do not replace it on your own.

@@ -1,86 +1,86 @@
-# 修复的代价维度
+# Cost Dimensions of a Fix
 
-本文件规定代价维度与优先级顺序（正确性 → 功能完整 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全），避免只求 diff 最小而让正确性、稳定性或安全显著恶化。完成后确认修复说明逐项评估维度并记录取舍依据。
+This file defines the cost dimensions and the priority order (correctness → functional completeness → maintainability → observability → stability → performance → memory usage → compatibility → rollbackability → power consumption → security), avoiding seeking only the smallest diff while correctness, stability, or security significantly worsens. After completion, confirm the fix note evaluates each dimension item by item and records the trade-off basis.
 
-同一个缺陷常有多个修复方案；选方案前按下列维度逐项评估，任一维度显著恶化的先换方案；无法消除时按优先级选择并记录取舍。授权、不可逆、保密与诚实红线不参与权衡，仍逐条执行。
+One defect often has multiple fix options; evaluate each option by the following dimensions item by item before choosing; any dimension that significantly worsens calls for a different option first; when it cannot be eliminated, choose by priority and record the trade-off. The authorization, irreversibility, confidentiality, and honesty red lines do not participate in the trade-off and are still enforced item by item.
 
-## 正确性
+## Correctness
 
-- 修复必须只解决根因，不改变既有正确行为；行为变化必须由回归测试说明。
-- 边界条件（空输入、极值、并发、失败注入）必须在修复后重新验证。
-- 修复不得把错误路径改成静默成功，也不得把同步语义改成异步。
+- The fix must only resolve the root cause and not change existing correct behavior; behavior changes must be explained by a regression test.
+- Boundary conditions (empty input, extremes, concurrency, failure injection) must be re-verified after the fix.
+- The fix must not turn an error path into silent success, nor change synchronous semantics into asynchronous.
 
-## 功能完整
+## Functional completeness
 
-- 修复不得砍功能换正确：需求范围内的行为必须全部保留。
-- 无法同时满足的，必须按正确性、功能完整与可维护性优先选择方案，记录缺口与取舍依据并继续完成；只有降低验收标准或造成不可逆后果时才先取得用户同意。
+- The fix must not cut functionality for correctness: all behavior within the requirement scope must be preserved.
+- When they cannot be satisfied at once, choose the option by correctness, functional completeness, and maintainability priority, record the gap and trade-off basis, and continue; only obtain user consent first when lowering the acceptance criteria or causing irreversible consequences.
 
-## 可维护性
+## Maintainability
 
-- 修复必须符合既有模式与命名，不新开一套风格。
-- 特判与 workaround 必须写明触发条件与移除条件，不留无解释的魔法值。
-- 修复后的代码必须能由回归测试解释，注释与提交说明不得矛盾。
+- The fix must follow existing patterns and naming and not open a new style.
+- Special cases and workarounds must state the trigger condition and removal condition; do not leave unexplained magic values.
+- The post-fix code must be explainable by a regression test; comments and commit messages must not contradict it.
 
-## 可观测性
+## Observability
 
-- 修复后必须可验证：有测试、日志或指标能证明缺陷不再发生。
-- 关键路径必须留可观测点，日志量受项目 `<log-budget>` 预算约束（未配置时记录缺口，不得新增高频日志）。
+- After the fix it must be verifiable: a test, log, or metric must prove the defect no longer occurs.
+- Key paths must leave observability points; log volume is constrained by the project's `<log-budget>` budget (when unconfigured, record the gap; do not add high-frequency logs).
 
-## 稳定性
+## Stability
 
-- 修复不得引入新的崩溃面：空指针、除零、越界、无限循环与无限重试。
-- 重试必须带退避、上限与幂等；修复不得把偶发错误变成持续重试风暴。
-- 修复不得引入资源泄漏：连接、句柄、goroutine/线程、定时器都必须有释放路径。
-- 修复不得破坏部分失败语义：不得为简化把“部分成功”改成“全有或全无”。
+- The fix must not introduce a new crash surface: null pointers, division by zero, out-of-bounds, infinite loops, and infinite retries.
+- Retries must carry backoff, caps, and idempotency; the fix must not turn an occasional error into a persistent retry storm.
+- The fix must not introduce resource leaks: connections, handles, goroutines/threads, and timers must all have a release path.
+- The fix must not break partial-failure semantics: do not change "partial success" into "all or nothing" for simplification.
 
-## 性能
+## Performance
 
-- 修复优先避免在热路径上无必要地加锁、加同步 IO 或把 O(1) 变成 O(n)；为修复正确性确需增加同步或 IO 的，必须记录原因、测量影响并在交付说明取舍。
-- 启动路径成本不得放大，懒加载能推迟的必须推迟。
-- 复杂度变化必须记录于修复说明；可测量的性能恶化需要基准证明。
-- 性能归 `user-performance` 管辖：有预算与基准才谈优化，没有基准的直觉不算数；边界场景按 `user-performance` 的无基准例外与替代证据路径执行。
-- 新增的网络调用必须带超时、重试上限与失败降级；不得引入写放大。
+- The fix should first avoid unnecessary locking, synchronous I/O on hot paths, or turning O(1) into O(n); when synchronization or I/O genuinely must be added for correctness, record the reason, measure the impact, and state the trade-off in the delivery.
+- Startup path cost must not be amplified; lazy loading must defer what can be deferred.
+- Complexity changes must be recorded in the fix note; measurable performance deterioration needs a benchmark.
+- Performance is governed by `user-performance`: only discuss optimization with a budget and benchmark; intuition without a benchmark does not count; boundary scenarios follow `user-performance`'s no-benchmark exception and substitute-evidence path.
+- New network calls must carry timeouts, retry caps, and failure degradation; do not introduce write amplification.
 
-## 内存占用
+## Memory usage
 
-- 修复不得引入无界缓存、无上限队列或全量加载大集合。
-- 缓存必须带上限与淘汰策略；临时缓冲区用完即释放。
-- 内存增长与泄漏必须用剖析工具确认，不靠猜测。
+- The fix must not introduce unbounded caches, uncapped queues, or full loading of large collections.
+- Caches must carry a cap and an eviction policy; temporary buffers are released when done.
+- Memory growth and leaks must be confirmed with profiling tools, not guessed.
 
-## 兼容性
+## Compatibility
 
-- 兼容策略依全局智能体行为约束的「默认不兼容旧版」规则；破坏性修复必须直接实施并更新调用方。
+- The compatibility policy follows the "No backward compatibility by default" rule of the Global Agent Behavior Constraints; a breaking fix must be implemented directly and callers updated.
 
-## 可回滚性
+## Rollbackability
 
-- 修复必须独立成提交，可单独回退；不能独立回退的必须说明依赖关系。
+- The fix must be a separate commit, independently revertible; when it cannot be independently reverted, the dependencies must be stated.
 
-## 功耗
+## Power consumption
 
-- 修复不得引入忙等轮询、高频定时器或常驻后台任务。
-- 等待必须用事件、信号或休眠代替自旋；移动端与 IoT 场景单独评估。
-- 轮询间隔必须写明依据；项目已约定间隔上限时默认取该上限，未约定时按负载与可见性要求确定并记录。
+- The fix must not introduce busy-wait polling, high-frequency timers, or resident background tasks.
+- Waiting must use events, signals, or sleep instead of spinning; mobile and IoT scenarios are evaluated separately.
+- The polling interval must state its basis; when the project has agreed on an interval cap, default to that cap; when not agreed, determine it by load and visibility requirements and record it.
 
-## 安全
+## Security
 
-- 修复不得扩大攻击面：新增的端点、解析路径、外部输入处理与权限提升都必须最小化。
-- 修复不得写入或打印机密；新增日志必须先过脱敏。
-- 引入依赖必须完成准入审查；修复不得以绕过扫描、关闭检查换取通过。
-- 凭据与受保护文件必须依全局智能体行为约束处理，不得因修复需要而放松。
+- The fix must not expand the attack surface: new endpoints, parsing paths, external input handling, and privilege escalation must all be minimized.
+- The fix must not write or print secrets; new logs must pass desensitization first.
+- Introducing a dependency must complete the admission review; the fix must not obtain a pass by bypassing scans or disabling checks.
+- Credentials and protected files must be handled per the Global Agent Behavior Constraints and must not be relaxed for the fix.
 
-## 示例
+## Examples
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 修复加带上限的缓存并写淘汰策略 | 内存有界 |
-| 差 | 修复加无界 Map 缓存 | 内存持续增长，修复制造新缺陷 |
-| 好 | 重试带指数退避与幂等键 | 故障不放大 |
-| 差 | 失败即无限重试 | 重试风暴放大故障 |
-| 好 | 等待改事件通知 | 无空转与 CPU 浪费 |
-| 差 | 忙等轮询检查标志 | 功耗与 CPU 双浪费 |
-| 差 | 为一个工具函数引入整套框架 | 依赖面与攻击面扩大 |
+| Good | The fix adds a capped cache with an eviction policy | Memory is bounded |
+| Bad | The fix adds an unbounded Map cache | Memory grows continuously; the fix creates a new defect |
+| Good | Retries carry exponential backoff and an idempotency key | The failure is not amplified |
+| Bad | Infinite retry on failure | A retry storm amplifies the failure |
+| Good | Waiting changed to event notification | No idle spinning or CPU waste |
+| Bad | Busy-wait polling checking a flag | Double waste of power and CPU |
+| Bad | Introducing a whole framework for one utility function | The dependency and attack surface expand |
 
-## 边界情况
+## Boundary cases
 
-- 缺少基准或测量数据时，必须记录未测量并说明依据，不得凭直觉宣称性能或内存无影响。
-- 授权、不可逆、保密与诚实红线不参与权衡；遇到红线约束时按全局智能体行为约束执行并记录。
+- When benchmarks or measurement data are missing, record it as unmeasured and explain the basis; do not claim no performance or memory impact by intuition.
+- The authorization, irreversibility, confidentiality, and honesty red lines do not participate in the trade-off; when a red line constrains, execute per the Global Agent Behavior Constraints and record it.

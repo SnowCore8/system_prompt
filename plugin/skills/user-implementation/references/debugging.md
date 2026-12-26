@@ -1,25 +1,25 @@
-# 调试纪律
+# Debugging Discipline
 
-本文件规定现场保留、回退、猜测止损与提交衔接，避免未保留复现条件就回退丢失证据，或用猜测性修复掩盖根因。完成后确认缺陷留有可复现证据，且修复提交附回归证明。
+This file defines scene preservation, rollback, guessing loss-stopping, and commit connection, avoiding rolling back without preserving reproduction conditions and losing evidence, or masking a root cause with a speculative fix. After completion, confirm the defect has reproducible evidence preserved and the fix commit carries regression proof.
 
-## 构建期间的衔接
+## Connection during the build
 
-- 缺陷诊断的完整流程——缺陷报告、复现、二分定位、根因分析、完整修复与回归验证——由 `user-debugging` 管辖，其“先复现、再定位、后修复、必验证”四步顺序不得跳过。
-- 本 skill 不复制 `user-debugging` 的流程步骤与判据。
-- 构建中发现缺陷时，必须先记录缺陷并保留现场证据。
-- 需要回退到上一个可运行状态时，必须先备份未提交改动，并按全局智能体行为约束取得同意再回退。
-- 无法复现且需要猜测成因时，**不得提交猜测性修复**；必须记录已尝试步骤并继续完成其余可执行任务。
-- 确定性单点缺陷可以直接修复并补回归测试。
-- 任务执行中发现且影响目标的功能缺陷修复可以随本任务同批提交，提交说明写明缺陷与验证。
-- 单独提交修复时，回归证据必须随修复提交一并交付。
+- The complete defect-diagnosis flow — defect report, reproduction, bisection location, root cause analysis, complete fix, and regression verification — is governed by `user-debugging`, whose four-step order "reproduce first, locate second, fix third, always verify" must not be skipped.
+- This skill does not replicate `user-debugging`'s flow steps or criteria.
+- When a defect is found during the build, record the defect and preserve the scene evidence first.
+- When rolling back to the last runnable state, back up uncommitted changes first and obtain consent per the Global Agent Behavior Constraints before rolling back.
+- When it cannot be reproduced and the cause requires guessing, **do not commit a speculative fix**; record the steps tried and continue completing the remaining executable tasks.
+- A deterministic single-point defect may be fixed directly with a regression test added.
+- A functional defect found during task execution that affects the goal may be committed in the same batch as this task, with the defect and verification stated in the commit note.
+- When committing a fix separately, the regression evidence must be delivered with the fix commit.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | 按 `user-debugging` 收敛到根因后在 `<module>` 修一处 | 治根因，避免同一缺陷换触发路径复现 |
-| 差 | 加多个特判把异常吞掉 | 未定位根因，失败被掩盖 |
-| 边界 | 无法复现的缺陷先记录环境与输入并标注未复现 | 保留线索且不提交猜测修复 |
+| Good | Converging to the root cause per `user-debugging`, then fixing one place in `<module>` | Treats the root cause, avoiding the same defect reappearing via another trigger path |
+| Bad | Adding multiple special cases to swallow exceptions | The root cause is not located and the failure is masked |
+| Boundary | A defect that cannot be reproduced: record the environment and input and mark it unreproduced | Preserve clues without committing a speculative fix |
 
-## 边界情况
+## Boundary cases
 
-- 缺陷无法复现时，必须标注「未复现」与已尝试步骤，**不得编造根因**。
-- 回退会丢弃未提交改动时，必须先备份并向用户取得明确同意；未取得同意不得执行回退。
+- When a defect cannot be reproduced, mark "unreproduced" and the steps tried; **do not fabricate a root cause**.
+- When rollback would discard uncommitted changes, back up first and obtain explicit consent from the user; do not roll back without consent.

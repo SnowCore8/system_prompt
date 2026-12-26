@@ -1,30 +1,30 @@
-# 工具命名、描述与参数
+# Tool Naming, Description, and Parameters
 
-本文件规定工具命名、描述与参数 schema 的契约要求，避免模型因描述含糊或参数冗余选错工具，或 schema 与实现漂移导致调用失败。完成后确认工具名、描述、schema 与实现逐项一致。
+This file defines the contract requirements for tool naming, description, and parameter schema, avoiding the model choosing the wrong tool because of vague descriptions or redundant parameters, or schema-implementation drift causing call failures. After completion, confirm tool names, descriptions, schema, and implementation match item by item.
 
-## 命名与描述
+## Naming and description
 
-- **工具名必须小写，用点或下划线承载命名空间**，例如 `repo.list_branches` 或 `repo_list_branches`。
-- 同一服务器内必须统一一种分组符；组名表达领域，动词表达动作。
-- 工具描述必须写明触发条件，包括何时用与何时不用，并给出输入输出摘要；只写功能清单的描述无法帮助模型选择。
-- 工具描述必须与行为一致：改名、改参数或改语义时同步改描述，**否则模型会按旧契约调用**。
+- **Tool names must be lowercase and carry the namespace with dots or underscores**, for example `repo.list_branches` or `repo_list_branches`.
+- Within the same server, unify on one grouping separator; group names express the domain, verbs express the action.
+- The tool description must state the trigger conditions, including when to use it and when not to, and give an input/output summary; a description that only lists features cannot help the model choose.
+- The tool description must match behavior: when renaming, changing parameters, or changing semantics, update the description in sync; **otherwise the model will call the old contract**.
 
-## 参数 schema
+## Parameter schema
 
-- 每个工具的 schema 必须用 JSON Schema 2020-12 声明类型、必填、默认值、枚举与格式约束；schema 是契约，不是注释。
-- 必填参数只保留调用方必须提供的信息。
-- 服务器能推导的值（当前用户、工作目录）不得设为参数；冗余参数增加调用失败率。
-- 参数名与描述必须使用调用方语言中的稳定词汇，枚举值写成可预测的常量。
-- 兼容性演进：新增可选参数是兼容变更；删除参数、改必填或收窄枚举是破坏性变更，按全局「默认不兼容旧版」规则处理。
-- 仅在用户明确要求兼容旧客户端时，才按全局规则走版本与弃用窗口。
+- Every tool's schema must declare types, required fields, defaults, enums, and format constraints with JSON Schema 2020-12; the schema is the contract, not a comment.
+- Required parameters keep only information the caller must provide.
+- Values the server can derive (current user, working directory) must not be parameters; redundant parameters increase the call failure rate.
+- Parameter names and descriptions must use stable vocabulary from the caller's language, and enum values must be written as predictable constants.
+- Compatible evolution: adding an optional parameter is a compatible change; removing a parameter, changing required, or narrowing an enum is a breaking change, handled per the global "No backward compatibility by default" rule.
+- Only when the user explicitly requires compatibility with old clients, follow the global rule with a version and deprecation window.
 
-| 写法 | 示例 | 原因 |
+| Approach | Example | Reason |
 |---|---|---|
-| 好 | `invoice.search`，描述写“按编号或状态查询发票；创建发票用 `invoice.create`”，枚举 `status` 取 `draft`、`paid` | 名称表达领域与动作，触发条件与边界可判断 |
-| 差 | `search2`，描述只写“搜索”，参数包含 `status` 自由字符串 | 模型不知道何时用，枚举不可预测易传错值 |
-| 边界 | 客户端要求兼容旧版，删除 `legacy_flag` 前先标记弃用并写明移除日期 | 仅在用户明确要求兼容时提供弃用窗口 |
+| Good | `invoice.search`, description states "search invoices by number or status; use `invoice.create` to create one", enum `status` takes `draft`, `paid` | The name expresses domain and action; trigger conditions and boundaries are judgeable |
+| Bad | `search2`, description only says "search", parameter `status` is a free string | The model does not know when to use it; unpredictable enums make wrong values easy |
+| Boundary | The client requires old-version compatibility; before removing `legacy_flag`, mark it deprecated and state the removal date | Provide a deprecation window only when the user explicitly requires compatibility |
 
-## 边界情况
+## Boundary cases
 
-- 工具调用方语言、领域命名或可推导值无法确认时，必须先向用户确认或标注假设，**不得自行新增冗余参数**。
-- schema 与实现行为哪一方需要变更不明确时，先核对调用方与测试并标注假设，确认前不得单方面改契约。
+- When the tool caller's language, domain naming, or derivable values cannot be confirmed, confirm with the user or mark the assumption first; **do not add redundant parameters on your own**.
+- When it is unclear which side — schema or implementation behavior — needs to change, check the caller and tests first and mark the assumption; do not unilaterally change the contract before confirmation.

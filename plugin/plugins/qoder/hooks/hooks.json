@@ -1,5 +1,5 @@
 {
-  "description": "会话启动及压缩恢复时注入全局行为约束全文；用户提交、工具调用前与子代理启动时注入完成纪律提醒；用户提交与工具调用前注入时间读数；会话结束清理时间状态。Qoder CLI 由 hooks 注入，Qoder IDE 由 rules 组件加载。",
+  "description": "Injects the full global behavior constraints at session start and after compaction recovery; injects the completion discipline reminder on user prompt submission, before tool calls, and at subagent start; injects the time reading on user prompt submission and before tool calls; cleans up time state at session end. Qoder CLI injects via hooks; Qoder IDE loads via the rules component.",
   "hooks": {
     "SessionStart": [
       {
