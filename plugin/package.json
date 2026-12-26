@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/global-agent-behavior-constraints-dsh",
-  "version": "12.1.0",
+  "version": "12.1.1",
   "description": "DSH bundle: global agent behavior constraints, 17 skills, and per-message completion reminders without extra model requests.",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
