@@ -2,6 +2,19 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [12.1.1] - 2026-12-26
+
+### Fixed (12.1.1)
+
+- The release workflow no longer marks a non-breaking release as containing breaking changes: the breaking-change header is added only when the release body describes breaking changes instead of stating that there are none, so the always-present "Breaking Changes and Migration" heading no longer triggers it on its own.
+- `scripts/check.sh` now parses the Python embedded in the `<<'PY'` heredocs of the shell scripts, so an embedded-Python syntax error fails local validation instead of surfacing only in the release workflow.
+
+### Migration and Rollback (12.1.1)
+
+- Migration: no changes to package names, paths, hook events, skill counts, or the installed plugin content; both fixes affect the release workflow and the validation script only.
+- Rollback: revert to 12.1.0 and reinstall the corresponding version; published versions do not reuse version numbers, and fixes are released as new patch versions.
+- Known issues: none.
+
 ## [12.1.0] - 2026-12-26
 
 ### Changed (12.1.0)
