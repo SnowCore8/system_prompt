@@ -1,7 +1,5 @@
 # Error Handling
 
-This file defines error classification, evidence preservation, and external mapping, avoiding lost causes, misplaced error classification, or error-swallowing catch blocks turning incidents into guesses. After completion, confirm that each module declares one error style and that client-facing errors contain no internal details and are actionable.
-
 ## Style and classification
 
 - A module must choose one error style: exceptions for unexpected and unrecoverable situations, error values or result values for expected domain outcomes; do not mix styles in one API, and declare the chosen style on the public interface surface.

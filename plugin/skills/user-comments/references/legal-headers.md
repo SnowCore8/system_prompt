@@ -1,7 +1,5 @@
 # Legal Headers
 
-This file defines the content, placement, and byte-level form of license headers and copyright notices, avoiding legal and build-compliance risk from hand-rewriting license text, inventing SPDX identifiers, or deleting third-party notices. After completion, confirm that license headers are written by the tool and consistent with the SPDX License List.
-
 Legal headers carry license and copyright facts; they are legal and build-level factual records; their content, placement, and byte-level form are decided by the license tool and project policy.
 
 ## Rules

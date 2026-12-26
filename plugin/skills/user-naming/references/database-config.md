@@ -1,7 +1,5 @@
 # Database and Configuration Naming
 
-This file defines the forms of these cross-system-visible names, avoiding inconsistent name forms between database and configuration, configuration keys drifting across environments, and log and metric fields being unaggregatable. After completion, confirm table, column, and index prefixes are distinguishable, the same configuration key keeps one name across environments, and log, event, and metric fields are searchable by a unified name.
-
 ## Database
 
 - Table names must use plural snake_case, e.g. `order_items`.

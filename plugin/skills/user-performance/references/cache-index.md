@@ -1,7 +1,5 @@
 # Cache and Index Trade-offs
 
-This file defines the introduction, invalidation, and cost judgment of caches and indexes, avoiding a cache without an invalidation strategy becoming a source of data errors, and adding indexes for unproven-benefit columns and amplifying write cost. After completion, confirm every cache has an invalidation answer and a hit-rate basis, and every index corresponds to a real query with a write-cost trade-off.
-
 ## Trade-off rules
 
 - Before introducing a cache, define the invalidation and consistency strategy first: when it is invalidated, by whom, how large the inconsistency window is, and whether it is acceptable; **a cache without an invalidation strategy is a source of data errors**.

@@ -1,7 +1,5 @@
 # Documentation: README and Project Entry
 
-This file defines the section order of the entry page, entry links, and quick-start verification, avoiding readers not finding installation steps in the feature list, entry pages duplicating details into multiple authoritative copies, or an unverified quick start shipping with a release. After completion, confirm the quick start passes in a clean environment and details appear only as links.
-
 ## Page structure
 
 - The README must state in one sentence what the project is and who it is for, followed in order by installation, a quick start producing a visible result, configuration, documentation links, and the license.

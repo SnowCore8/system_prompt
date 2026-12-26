@@ -1,7 +1,5 @@
 # Skill Patterns and Anti-Patterns
 
-This file gives directly selectable skill forms, trigger writing, evidence contracts, and resource organization patterns. Choose the form by task first, then organize the body by the form; do not cram every form into one skill.
-
 ## Form selection
 
 | Form | When to use | Required structure | Common mistake |

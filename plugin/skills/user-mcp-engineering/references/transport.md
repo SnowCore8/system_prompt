@@ -1,7 +1,5 @@
 # Transport and Lifecycle
 
-This file defines the boundaries of the stdio and Streamable HTTP transports, stateless request handling, and lifecycle management, avoiding mixed transports mismatching framing, routing, or cancellation semantics, or lifecycle being built on in-process session state. After completion, confirm every request is verifiable per the locked revision's header rules and recoverable from explicit state.
-
 ## stdio transport
 
 - **One stdio server serves only the client process that started it**: stdin/stdout carry protocol messages, and the server exits when the process ends.

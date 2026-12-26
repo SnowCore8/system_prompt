@@ -1,7 +1,5 @@
 # Markers
 
-This file defines the required content and searchable form of `TODO`, `FIXME`, `HACK`, `NOTE`, and `WARNING`, avoiding markers missing content or removal conditions becoming false signals that linger long-term. After completion, confirm that every marker carries all required items and is deleted when done.
-
 Markers make comments searchable by tools: `TODO`, `FIXME`, `HACK`, `NOTE`, and `WARNING` each have a fixed meaning and required content, and a marker missing content is a false signal.
 
 ## Rules

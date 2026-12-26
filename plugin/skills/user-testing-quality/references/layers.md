@@ -1,7 +1,5 @@
 # Test Layers and Selection
 
-This file defines the layer order, speed budgets, and per-layer mock boundaries, avoiding paying high-layer costs for risks already exposed by lower layers, or choosing a layer without the reason that lower layers cannot cover it. After completion, confirm the layer-selection record explains why lower layers are insufficient, and per-layer durations fit the project budget.
-
 ## Layer order and selection
 
 - Layers from cheap to expensive are: unit, component, integration, contract, end-to-end, smoke.

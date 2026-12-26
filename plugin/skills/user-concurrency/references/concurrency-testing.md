@@ -1,7 +1,5 @@
 # Concurrency Testing
 
-This file defines the means of exposing concurrency defects with race detectors, stress testing, and model checking, and their evidence boundaries, avoiding misjudging concurrency correctness from an ordinary passing test. After completion, confirm that detector output and coverage gaps are recorded and that a stress-test failure is reproducible.
-
 Concurrency defects are probabilistic: the same interleaving passes this time and crashes next time; an ordinary test does not explore interleavings and cannot prove concurrency correctness; this file defines the means of exposing races in tests and their boundaries.
 
 ## Rules

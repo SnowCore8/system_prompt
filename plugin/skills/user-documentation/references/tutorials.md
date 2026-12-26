@@ -1,7 +1,5 @@
 # Documentation: Tutorials and How-To Guides
 
-This file defines the positioning and writing differences among the four page types, avoiding readers confusing page types, steps not being self-checkable, or looking for operating steps in explanation pages. After completion, confirm every page's type is clear, steps can be independently verified, and generatable reference content keeps no handwritten copy.
-
 ## Tutorials
 
 - Page types follow Diátaxis's four types: tutorial, how-to guide, reference, and explanation; a tutorial faces the learner completing one example step by step, and a how-to guide faces the practitioner reaching a goal quickly.

@@ -1,7 +1,5 @@
 # Configuration Handling
 
-This file defines the precedence ladder, schema validation, and secret resolution, avoiding a forked configuration ladder, delayed failure after startup, spreading environment branches, or secrets landing in configuration files. After completion, confirm that configuration has a single loading entry point and that a missing required key fails by name with a non-zero exit.
-
 ## Precedence and loading
 
 - Configuration must fix one documented precedence order: command-line flags, environment variables, local config file, shared config file, compile-time defaults; it must be loaded and merged once at startup in that order.

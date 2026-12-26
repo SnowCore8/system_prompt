@@ -1,7 +1,5 @@
 # Cost Dimensions of a Fix
 
-This file defines the cost dimensions and the priority order (correctness → functional completeness → maintainability → observability → stability → performance → memory usage → compatibility → rollbackability → power consumption → security), avoiding seeking only the smallest diff while correctness, stability, or security significantly worsens. After completion, confirm the fix note evaluates each dimension item by item and records the trade-off basis.
-
 One defect often has multiple fix options; evaluate each option by the following dimensions item by item before choosing; any dimension that significantly worsens calls for a different option first; when it cannot be eliminated, choose by priority and record the trade-off. The authorization, irreversibility, confidentiality, and honesty red lines do not participate in the trade-off and are still enforced item by item.
 
 ## Correctness

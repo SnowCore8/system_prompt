@@ -1,7 +1,5 @@
 # Testing and Versioning
 
-This file defines contract test coverage, version declaration, deprecation windows, and rollback rehearsal, avoiding schema-implementation drift going undiscovered by tests, or breaking changes hitting callers without a compatibility conclusion. After completion, confirm contract tests cover the four scenario classes and every revision upgrade carries a compatibility conclusion.
-
 ## Contract tests
 
 - **Contract tests must cover**: tool schema matching the implementation, parameter constraints, error paths, return structures, and concurrent calls.

@@ -1,7 +1,5 @@
 # Quality Thresholds and Coverage Records
 
-This file defines each check's command, trigger, threshold, and failure handling, the coverage recording method, and vulnerability and scan thresholds, avoiding unowned thresholds, exemptions without expiry dates, or unreproducible coverage numbers; thresholds are an audited contract, and modifying them is an audited change. After completion, confirm every threshold has an auditable command, owner, exemption, and expiry date.
-
 ## Four check elements and coverage
 
 - Every check must contain the four elements: command, trigger, threshold, and failure handling.

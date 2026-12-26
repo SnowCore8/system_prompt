@@ -1,7 +1,5 @@
 # API and Serialization Naming
 
-This file defines the name forms of HTTP resources, paths, JSON keys, error codes, and amount, ratio, and duration fields, avoiding mixed key casing within one schema, unstable error codes, and amount or ratio semantics not judgeable from the name. After completion, confirm the same schema keeps one key style, every failure reason maps to one registered error code, and amount and ratio units are readable from the name or documentation.
-
 ## Resources and paths
 
 - HTTP resources must use plural nouns, and paths use kebab-case, e.g. `/v1/order-items`.

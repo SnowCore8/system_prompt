@@ -1,7 +1,5 @@
 # Tool and Retrieval Instructions
 
-This file defines the writing of tool-call instructions, retrieval-result data-area handling, and the instruction-hierarchy injection defense, avoiding empty instructions, external text mixing into the system prompt area, or data-area instructions being executed; the server-side contract of tools is governed by `user-mcp-engineering`, and the caller only describes selection and timing. After completion, confirm call timing, parameter constraints, and failure branches are complete, and external text is isolated in the data area.
-
 ## Call-instruction writing
 
 - State when to call which tool, the parameter constraints, and the call timing.

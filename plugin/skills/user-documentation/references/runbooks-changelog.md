@@ -1,7 +1,5 @@
 # Documentation: Runbooks and Changelogs
 
-This file defines the required content and delivery timing, avoiding on-call steps missing a rollback path, release notes missing upgrade actions, or breaking changes released without a migration guide. After completion, confirm every runbook is executable and rollbackable, and every breaking change ships with a migration guide in the corresponding version.
-
 ## Runbooks
 
 - Every runbook must correspond to one alert or incident, and state the trigger condition, impact, first action, steps, verification, rollback, and escalation path completely.

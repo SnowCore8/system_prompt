@@ -1,7 +1,5 @@
 # Debugging Discipline
 
-This file defines scene preservation, rollback, guessing loss-stopping, and commit connection, avoiding rolling back without preserving reproduction conditions and losing evidence, or masking a root cause with a speculative fix. After completion, confirm the defect has reproducible evidence preserved and the fix commit carries regression proof.
-
 ## Connection during the build
 
 - The complete defect-diagnosis flow — defect report, reproduction, bisection location, root cause analysis, complete fix, and regression verification — is governed by `user-debugging`, whose four-step order "reproduce first, locate second, fix third, always verify" must not be skipped.

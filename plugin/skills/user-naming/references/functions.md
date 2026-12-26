@@ -1,7 +1,5 @@
 # Function and Method Naming
 
-This file defines function name forms and role-specific suffixes, avoiding names mismatching their action, vague verbs masking responsibility, and inconsistent role suffixes leaving callers unable to distinguish factory, repository, and adapter. After completion, confirm every function name reads out an action or predicate, and its role suffix matches the responsibility it carries.
-
 ## Name forms
 
 - Actions must use verb phrases, e.g. `sendInvoice`, `parseConfig`.

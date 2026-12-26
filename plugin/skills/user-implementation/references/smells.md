@@ -1,7 +1,5 @@
 # Smell Handling
 
-This file defines smell thresholds, no-refactor cases, and the legacy-project exemption baseline, avoiding gut-feel extraction adding indirection layers, incidental scope expansion, or a one-shot large refactoring abandoned halfway. After completion, confirm every refactoring maps to a threshold or has an auditable escalation reason.
-
 ## Smells and thresholds
 
 The following thresholds are all default trigger conditions; the project may override defaults in `<smell-config>`:

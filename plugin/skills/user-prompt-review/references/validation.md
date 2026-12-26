@@ -1,7 +1,5 @@
 # Prompt and Resident Instruction File Validation
 
-This file defines the machine-checkable items, manual semantic verification, and conclusion recording method for resident instruction files and prompts, avoiding format passing masking undecidable rules, leftover placeholders, or rule conflicts. After completion, confirm the machine checks exit 0 and manual verification gives a decidable conclusion item by item.
-
 ## Machine checks
 
 Machine checks cover auto-decidable items; exit code 0 means pass:

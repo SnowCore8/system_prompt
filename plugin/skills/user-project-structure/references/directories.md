@@ -1,7 +1,5 @@
 # Directory and Package Boundaries
 
-This file defines the physical boundaries of top-level directories, packages, and workspaces, avoiding directories mixed along two axes, unowned directories piling up, and packages importing each other while bypassing public entries. After completion, confirm every top-level code directory has a single responsibility and an owner, and package boundaries and projection lists are synchronously checkable.
-
 ## Top-level directory organization
 
 - Every top-level code directory must correspond to one module or package, with a single responsibility and a clear owner.

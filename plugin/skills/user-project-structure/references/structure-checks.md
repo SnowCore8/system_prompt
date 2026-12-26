@@ -1,7 +1,5 @@
 # Structure Checks and Changes
 
-This file defines the existence of checks, blocking behavior, adjustment steps, and projection sync, avoiding directory conventions failing fast for lack of checks, structural adjustment mixing with behavior modification, and projections diverging from directories. After completion, confirm every package or module has a blocking check, an adjustment redraws one class of boundary at a time, and projections and directories are updated in sync.
-
 ## Structure checks
 
 - Every package or module must have at least one check: import check, build-graph validation, or package export validation; path aliases must be included in the same check.

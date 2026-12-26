@@ -1,7 +1,5 @@
 # File Headers and Package Comments
 
-This file defines the content and placement of file headers and package or module responsibility comments, avoiding file headers rotting by repeating commit metadata, or author banners obscuring the file's real purpose and invariants. After completion, confirm that file headers only state purpose, scope, and invariants and sit in the first comment position.
-
 A file header states a file's purpose, scope, and invariants, helping the reader judge on the first screen whether this is the right place; a package comment states the overall responsibility of a package or module.
 
 ## Rules

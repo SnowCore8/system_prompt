@@ -1,7 +1,5 @@
 # Common Bottlenecks
 
-This file classifies five performance bottleneck types — N+1 queries, excess IO, lock contention, memory allocation, and algorithmic complexity — avoiding misclassification sending the optimization off course, and handling concurrency-semantic problems as performance problems. After completion, confirm the bottleneck category was confirmed by the criteria before the fix with the matching evidence attached, and the symptom after the fix matches the corresponding acceptance.
-
 ## Bottleneck categories
 
 - N+1 queries: querying one row at a time inside a loop, splitting one queryable fetch into many round trips; fix with batch queries, joins, or prefetching, bringing the round-trip count down to a constant.

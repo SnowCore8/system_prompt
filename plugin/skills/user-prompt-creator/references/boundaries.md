@@ -1,7 +1,5 @@
 # Resident Instruction File Effectiveness and Division of Labor
 
-This file delineates the effectiveness boundaries and splitting method between the resident instruction file and project documentation, skills, runtime prompts, and tool contracts, avoiding rule duplication, hierarchy conflicts, and resident-text bloat. After completion, confirm every rule is maintained in one authoritative location only and the resident text is kept per the deletion standard.
-
 ## Effectiveness boundary
 
 - The resident instruction file loads in every session and takes effect immediately; therefore every line is kept per the "does it prevent a specific error" standard.

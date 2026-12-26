@@ -1,7 +1,5 @@
 # Architecture Decision Record
 
-This file defines when to write an ADR, the MADR structure, and the decision lifecycle, avoiding decisions staying only in discussions or accepted records being rewritten and diverging from the implementation. After completion, confirm that every ADR has complete elements, its status matches the implementation, and old-new links are traceable.
-
 ## When to write
 
 - An ADR (Architecture Decision Record) turns architecture decisions from "defaults in someone's memory" into authoritative evidence in the repository.

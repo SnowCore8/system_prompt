@@ -1,7 +1,5 @@
 # Fix Versus Refactor Judgment and Separation
 
-This file defines the fix-versus-refactor criteria, separate commits, and proof requirements, avoiding disguising behavior changes as refactoring, or passing off a change with no fails-to-passes evidence as a fix. After completion, confirm the judgment conclusion is based on observable behavior, and fixes and refactors belong to different commits.
-
 ## Criteria
 
 - Observable behavior includes API and return structures, error semantics, output, side effects, and performance characteristics.

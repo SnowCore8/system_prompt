@@ -1,7 +1,5 @@
 # Delivery Response Writing
 
-This file defines conclusion first, auditable evidence, citation to the line, decisions offering options, and tone and length; it avoids pushing judgment responsibility back to the user, passing off weak evidence as verification, or outputting filler and redundant reports. After completion, confirm the delivery conclusion is auditable, citations are locatable, and the body stays within budget.
-
 ## Conclusion and evidence
 
 - The delivery response states the conclusion and status first, then provides evidence; failures, risks, and items pending confirmation go at the front; do not lay groundwork first and give the conclusion later.

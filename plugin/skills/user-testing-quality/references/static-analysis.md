@@ -1,7 +1,5 @@
 # Static Analysis
 
-This file defines the static-analysis severity grading, baselines, and dependency-check blocking policy, avoiding turning all warnings into errors at once so the team disables rules, or a rising baseline masking new violations. After completion, confirm the baseline count only drops and is lowered in sync with fixes.
-
 ## Severity and baseline
 
 - The purpose of severity levels is to make CI fail only at levels the team actually handles.

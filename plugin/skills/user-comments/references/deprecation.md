@@ -1,7 +1,5 @@
 # Deprecation Notices
 
-This file defines the syntax of deprecation markers and how to state the replacement, avoiding callers depending on an interface that is about to be deleted without a replacement or removal version. After completion, confirm that deprecation notices with replacement and removal version are given only when backward compatibility is explicitly required.
-
 **No backward compatibility by default**: this policy follows the "No backward compatibility by default" rule of the Global Agent Behavior Constraints; this file only defines the deprecation marker syntax, replacement, and removal version wording for when the user explicitly requires backward compatibility, so callers complete the switch before removal happens.
 
 ## Rules

@@ -1,7 +1,5 @@
 # Authorization Boundaries
 
-This file defines where authorization lands, existence policy, and versioning of authorization changes, avoiding object-level data being read across boundaries through missing checks, forged ownership, or existence leakage. After completion, confirm that every protected operation can point to the object-level check location, test cases, and a consistent 401/403/404 policy.
-
 ## Authentication and authorization placement
 
 - Authentication confirms the requester's identity; authorization decides which objects that identity may access; both must be decided by the server on every request.

@@ -1,7 +1,5 @@
 # Complete Fix and Regression Verification
 
-This file defines the fix scope and regression evidence requirements, avoiding a minimal patch, symptom-level patch, or placeholder implementation standing in for a root-cause fix. After completion, confirm the fails-before and passes-after evidence are both auditable.
-
 A fix must cover the root cause and same-class trigger paths, and be proven by one regression test or reproducible steps.
 
 ## Rules

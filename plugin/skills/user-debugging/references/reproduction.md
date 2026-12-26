@@ -1,7 +1,5 @@
 # Defect Reports and Reproduction
 
-This file defines the four report elements and the trimming standard for the minimal reproduction, avoiding vague statements entering changes without reproduction. After completion, confirm the four report elements are complete and the reproduction steps are trimmed until deleting any single step stops triggering it.
-
 A defect report is the process of turning a vague statement into decidable facts; an unreproduced defect cannot have its fix verified, nor can it prevent regression.
 
 ## Rules

@@ -1,7 +1,5 @@
 # Idempotency and Retry
 
-This file defines key scope, conflict determination, and retry determination, avoiding duplicate writes and retry storms caused by missing replay protection or rate control. After completion, confirm that every retryable write can point to its key scope, stored response, TTL, replay behavior, and retry test results.
-
 ## Idempotency contract
 
 - The idempotency contract must state, per item, the key scope, the stored response, the TTL (time to live), and the replay behavior, and must be tested per item.

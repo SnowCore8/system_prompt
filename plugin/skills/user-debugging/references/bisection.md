@@ -1,7 +1,5 @@
 # Bisection Location
 
-This file defines the method of halving the scope step by step with git bisect, logs, breakpoints, or instrumentation, and the evidence recording, avoiding guessing through a bisection and leaving an unauditable location process. After completion, confirm the fix note contains the bisection steps and the excluded items of each step.
-
 Bisection halves the defect scope step by step, leaving auditable evidence at every step.
 
 ## Rules

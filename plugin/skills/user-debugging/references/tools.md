@@ -1,7 +1,5 @@
 # Debugging Tool Discipline
 
-This file defines the applicable scope and cleanup requirements for the three tool categories, avoiding out-of-scope tool use drowning key signals or answering the wrong question. After completion, confirm the committed diff has no temporary logs or breakpoints and tool use corresponds to an explicit hypothesis.
-
 Logs, debuggers, and profilers each have an applicable scope; exceeding it drowns signals or answers the wrong question.
 
 ## Rules

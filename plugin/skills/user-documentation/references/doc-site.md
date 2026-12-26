@@ -1,7 +1,5 @@
 # Documentation: Doc Site and Sync Verification
 
-This file defines content sources, navigation organization, fact authority, and sync verification, avoiding the site and the repository each writing a copy, stale pages continuing to mislead readers, and dead links and non-running examples flowing into release. After completion, confirm the site is generated from repository Markdown, and dead links, broken examples, and duplicate answers are fixed before merge.
-
 ## Doc site
 
 - The doc site must lock a single generator version; page content is stored as portable Markdown in the repository's `<docs-source>` (when unconfigured, use the repository's existing documentation source directory and record the assumption), and the site is a generated artifact.

@@ -1,7 +1,5 @@
 # Prompt Skeleton and Types
 
-This file defines the six-paragraph prompt skeleton, audience and role, type responsibility split, and complex-logic expression methods such as decision tables and state tables; it avoids mixed responsibilities, unclear audiences, undecidable criteria, and conflicts between tables and diagrams.
-
 ## Types and responsibilities
 
 Each prompt type answers one fixed question; responsibilities are not mixed:

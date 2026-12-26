@@ -1,7 +1,5 @@
 # Type and Interface Naming
 
-This file defines the name forms and suffixes of these types, avoiding type names blurring between boundary and domain, interface prefixes polluting other languages, and constraints such as nullability being written repeatedly into names. After completion, confirm type names use singular noun phrases, suffixes only express role or boundary, and constraints are expressed by the type system rather than the name.
-
 ## Name forms
 
 - Classes, structs, records, and type aliases must use singular noun phrases, e.g. `Invoice`, `OrderItem`, `UserId`.

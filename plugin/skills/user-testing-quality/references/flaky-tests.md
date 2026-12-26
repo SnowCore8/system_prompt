@@ -1,7 +1,5 @@
 # Flaky Test Handling
 
-This file defines the flaky-test judgment conditions, evidence preservation, isolation list, and measurement requirements, avoiding infinite retries normalizing failure into an acceptable state, or indefinite shelving after isolation. After completion, confirm every flaky test has complete evidence, isolation approval, a fix deadline, and an owner; when the deadline passes unfixed, escalate as a defect.
-
 ## Judgment and evidence
 
 - Judgment condition: a test whose run results are inconsistent under the same commit and same configuration is a flaky test.

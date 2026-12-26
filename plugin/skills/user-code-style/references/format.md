@@ -1,7 +1,5 @@
 # Formatting and Line Width
 
-This file defines tool uniqueness, line width, and implementation discipline, avoiding multiple formatters rewriting each other, manual line wrapping being overwritten, or style changes mixed into behavior changes. After completion, confirm that every file class has one locked formatter and that pure-formatting commits contain only that command.
-
 ## Formatter and line width
 
 - Every file class must configure exactly one formatter; configuration must live in the repository, and the tool version must be locked in the hooks or CI the repository actually uses; two formatters rewriting the same file produce an endless change loop.

@@ -1,7 +1,5 @@
 # Generated and Vendor Directories
 
-This file defines the ownership, source, and boundaries of these directories, avoiding hand-edited artifacts being lost at the next generation or upgrade, and vendored code losing its source and ownership after mixing into business boundaries. The editing discipline, formatting, and lint exclusion of generated and third-party code follow `user-code-style`. After completion, confirm generated and vendor directories all have a source, owner, and directory boundary.
-
 ## Generated directories
 
 - Every generated directory must state its generation command, source, and owner; artifacts are read-only, and are regenerated after the generator or source comments change.

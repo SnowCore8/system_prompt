@@ -1,7 +1,5 @@
 # Resource and Error Design
 
-This file splits responsibilities between machine-readable and human-readable parts, avoiding errors leaking internal details, distorted error classification, or clients depending on unstable strings. After completion, confirm that error responses conform to RFC 9457 members and extension members, and that resource endpoints expose no storage fields.
-
 ## Resource shape
 
 - Model operations, not storage: **do not expose ORM entities, internal join tables, or storage-layer nullability quirks directly**.

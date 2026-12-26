@@ -1,7 +1,5 @@
 # Async and Concurrency Models
 
-This file defines the applicable boundaries of each model and the execution-flow state recording requirements, avoiding blocking calls entering an event loop or unclear model boundaries. After completion, confirm there are no blocking operations inside the event loop and that each callback's thread and accessible state are answerable.
-
 The model decides what is scheduled when and where blocking occurs; a wrong model choice spreads blocking to places that should not block, or leaves shared state without a clear boundary.
 
 ## Rules

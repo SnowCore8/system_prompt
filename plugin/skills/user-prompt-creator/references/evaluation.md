@@ -1,7 +1,5 @@
 # Evaluation Sets and Regression
 
-This file defines evaluation-set freezing, metric selection, single-variable tuning, regression handling, and versioning requirements, avoiding proving improvement with a single sample, missing cost and latency baselines, or being unable to attribute after degradation. After completion, confirm tuning has a frozen baseline and every conclusion carries accuracy, cost, and latency metrics with reproducible samples.
-
 ## Evaluation sets and metrics
 
 - Freezing comes first: the dataset, assertions, metrics, and cost baseline are fixed and a baseline score is run before tuning is allowed; the pre-tuning baseline score is the only comparison.

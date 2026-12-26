@@ -1,7 +1,5 @@
 # Small-Step Commits and Commit Splitting
 
-This file defines the split granularity, test attachment, commit notes, and pre-commit self-check of small-step commits, avoiding one large commit masking behavior changes, or unrelated changes mixing with a fix so they cannot be rolled back separately. After completion, confirm each commit corresponds to one intent and is independently rollbackable.
-
 ## Splitting discipline
 
 - One logical unit per commit; a logical unit means the complete change set for one intent, excluding unrelated changes, such as one defect, one refactoring, or one feature point.

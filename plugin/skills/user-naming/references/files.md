@@ -1,7 +1,5 @@
 # File and Directory Naming
 
-This file defines name forms and responsibility expression, avoiding import paths changing with the naming scheme, directory names being too generic and absorbing unrelated code, and migrations being unable to locate purpose by name. After completion, confirm file and directory names follow the language's casing conventions, read out their responsibility, and migrations can be ordered and understood by name.
-
 ## Name forms
 
 - Names default to lowercase; **do not include spaces or version suffixes**; when the language requires PascalCase, follow the language convention.

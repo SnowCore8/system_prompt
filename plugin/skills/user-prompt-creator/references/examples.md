@@ -1,7 +1,5 @@
 # Few-Shot Example Design
 
-This file defines the composition of examples, negative examples and contract consistency, data fictionalization, parameterization, and instruction isolation; it avoids having only success samples, examples contradicting each other, or real data entering the prompt. After completion, confirm the examples cover positive, boundary, and negative cases and match the output contract item by item.
-
 ## Example composition
 
 - All three example types are indispensable: positive examples fix the format, boundary examples fix the range, and negative examples fix the refusal; examples of the same kind keep consistent judgments.

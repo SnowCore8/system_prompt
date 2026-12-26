@@ -1,7 +1,5 @@
 # Logging Policy
 
-This file defines logging so it can support production location, preventing misplaced levels, duplicate logging, or sensitive fields entering logs, avoiding production incidents being located only by guesswork. After completion, confirm that every log line sits at the boundary that decides the outcome, the level corresponds to the actor, and samples contain no secrets.
-
 ## Placement and levels
 
 - Log an event once at the boundary that decides the outcome; do not log again when a lower layer returns an error; duplicate log lines amplify log volume and blur first occurrence.

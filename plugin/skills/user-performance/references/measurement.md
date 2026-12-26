@@ -1,7 +1,5 @@
 # Measurement and Profiling
 
-This file defines the reproducible conditions of benchmarks, hotspot location, and result reporting, avoiding optimization without a reproducible benchmark, guessing hotspots by reading code, and treating measurement noise as real benefit. After completion, confirm every optimization has same-definition before/after numbers, sample size, and fluctuation notes, and corresponds to a hotspot from profiling output.
-
 ## Benchmarks and profiling
 
 - Establish the benchmark before implementing optimization: a benchmark is a set of repeatedly measured metrics (latency, throughput, memory) under fixed inputs, and must be reproducible: same script, same inputs, same environment, same definitions.

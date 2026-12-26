@@ -1,7 +1,5 @@
 # Variable, Parameter, and Constant Naming
 
-This file defines name forms and length, avoiding names encoding types or implementation details, length mismatching scope, and constants missing units causing conversion errors. After completion, confirm names are nouns matching scope length, constants carry required units, and no type prefixes or magic values appear.
-
 ## Name forms
 
 - Variables and parameters must use nouns (booleans follow the boolean naming rule); verb naming **must not be used for** variables and parameters.

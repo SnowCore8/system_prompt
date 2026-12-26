@@ -1,7 +1,5 @@
 # Optimization Discipline
 
-This file defines the attributability, reproducibility, and rollbackability of optimization changes, avoiding one change mixing multiple factors so the benefit cannot be attributed, and claiming benefit without re-measuring or keeping an ineffective change. After completion, confirm every optimization corresponds to one explainable variable, carries re-measurement results, and was rolled back when it could not be proven better.
-
 ## Discipline
 
 - Change one thing at a time: each change varies one factor, and re-measure immediately with the same benchmark set after the change.

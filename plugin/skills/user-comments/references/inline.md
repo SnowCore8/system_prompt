@@ -1,7 +1,5 @@
 # Inline and Block Comments
 
-This file defines the content, placement, and format of inline and block comments, avoiding comments that restate code, detach from their object, or become so dense that they mislead later readers. After completion, confirm that each comment only adds information the code itself cannot recover and that its placement matches the code it refers to.
-
 Inline comments explain the non-obvious reason next to code; block comments explain the overall constraints of a code section; both only carry information the reader cannot recover from the code itself.
 
 ## Content

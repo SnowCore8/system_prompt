@@ -1,7 +1,5 @@
 # Root Cause Analysis
 
-This file defines the root cause analysis method and the same-class path fix requirement, avoiding fixing only symptoms or patching input special cases so the defect reappears under another condition. After completion, confirm the fix note distinguishes the root cause from the trigger condition and lists the same-class paths fixed.
-
 The root cause is the code defect that causes the defect; the trigger condition is the input that makes the defect manifest; fixing only the symptom lets the defect reappear under another condition.
 
 ## Rules

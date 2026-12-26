@@ -1,7 +1,5 @@
 # Resident Instruction File Content Rules
 
-This file defines the content standard, prohibition writing, constraint grading, tone, audience, and the context retention and deletion standard, avoiding resident text filled with undecidable requirements, absolute wording, and redundant content the model can derive on its own. After completion, confirm every resident entry can answer the specific error it prevents and gives an observable judgment.
-
 ## Content standard
 
 - The three opening elements: object, audience/applicable role, and scope with the definition of done; the definition of done states clearly "what state constitutes completion", giving acceptance a verifiable basis.

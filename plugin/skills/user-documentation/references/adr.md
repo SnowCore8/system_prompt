@@ -1,7 +1,5 @@
 # Documentation: ADR and Design Documents
 
-This file defines the responsibility split between the two document types, the content elements of design documents, and state maintenance, avoiding writing undecided proposals as established facts, treating a landed design as the current plan, or scattering the reason for one decision across multiple copies. After completion, confirm the ADR records the decided reason, the design document marks its current state, and the two cross-link.
-
 ## ADR and design documents
 
 - The ADR records the decided "why this decision"; the design document records "how we plan to do it" before implementation.

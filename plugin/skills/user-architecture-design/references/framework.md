@@ -1,7 +1,5 @@
 # Framework Choice and Change
 
-This file defines option comparison, one-shot switching, rollback paths, and compatibility windows, avoiding replacements without a rollback plan locking in module division or becoming impossible to roll back. After completion, confirm that before replacement there is an ADR comparing at least two options and an executable rollback path.
-
 ## Choice
 
 - Before introducing or replacing a core framework, compare at least two options (including keeping the status quo), stating each option's constraints, costs, and exit method.

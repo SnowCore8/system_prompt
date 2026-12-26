@@ -1,7 +1,5 @@
 # Data Retention
 
-This file defines the field-level inventory, deletion propagation, soft delete, and copy management, avoiding retention periods and deletion promises being invalidated by data living long in uncovered copies. After completion, confirm that every data category maps to an inventory entry, a retention period, and per-copy verification output.
-
 ## Categories and inventory
 
 - Apply the data inventory at field level: map each category to the tables, collections, and fields carrying it, recorded in schema metadata or a data dictionary; derived fields must inherit the strictest category of their inputs.

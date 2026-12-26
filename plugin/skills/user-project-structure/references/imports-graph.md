@@ -1,7 +1,5 @@
 # Physical Import and Build Graph
 
-This file defines dependency-graph recording, alias and deep-import checks, and failure output, avoiding cycles or reverse dependencies being hidden, deep imports bypassing the public surface, and validation-failure output unable to locate the violating edge. After completion, confirm the dependency graph records both runtime and development dependencies, aliases do not hide deep imports, and violating-edge output includes the edge and file location.
-
 ## Dependency graph
 
 - Physical import and build dependencies must be drawn with modules and packages as nodes, marking cycles, reverse dependencies, cross-layer edges, and deep imports.

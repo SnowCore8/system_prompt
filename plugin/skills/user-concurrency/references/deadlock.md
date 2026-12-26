@@ -1,7 +1,5 @@
 # Deadlocks and Livelocks
 
-This file defines the identification, investigation, and cycle-breaking methods, covering lock order, timeouts, and priority inversion, avoiding circular waits or infinite retries stalling execution flows without locating a cycle-breaking point. After completion, confirm the investigation record contains a resource wait graph or watchdog output and that multi-lock paths are order-auditable.
-
 A deadlock is the four conditions of mutual exclusion, hold and wait, no preemption, and circular wait holding at once; breaking any one of them eliminates it; a livelock is execution flows still active, oscillating between yielding and retrying while no flow makes progress; both present as stalls, but the investigation and repair methods differ.
 
 ## Rules

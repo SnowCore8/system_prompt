@@ -1,7 +1,5 @@
 # Performance Targets and Budgets
 
-This file defines target thresholds and definitions, avoiding optimization without a stopping condition, incomparable metric definitions, and provisional assumptions passed off as project commitments. After completion, confirm a target with thresholds and definitions, or a provisional target with the assumption marked, exists before optimization starts, and achievement has written evidence.
-
 ## Targets and budgets
 
 - A target or provisional target must be set before optimizing: thresholds and definitions (such as p95 latency ≤ 100ms, ≥ 1000 requests per second) come from project commitments or SLOs; when there is no target, establish a benchmark first and propose a provisional target with the assumption marked.

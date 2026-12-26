@@ -1,7 +1,5 @@
 # Pagination and Collections
 
-This file defines page size and sort stability, pagination style, and the filter allow list, avoiding pages skipping or repeating rows when data moves and default changes silently breaking clients. After completion, confirm that the pagination contract states page size, sorting, and tie-breaker key, and that pagination stability has test or query evidence.
-
 ## Collection boundaries
 
 - Collections must have a maximum page size; the default sorting must be recorded in the contract and guaranteed deterministic by a unique key (the tie-breaker key, used to break sort ties); **no unbounded export may exist on the request path**.

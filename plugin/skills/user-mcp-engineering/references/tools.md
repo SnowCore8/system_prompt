@@ -1,7 +1,5 @@
 # Tool Naming, Description, and Parameters
 
-This file defines the contract requirements for tool naming, description, and parameter schema, avoiding the model choosing the wrong tool because of vague descriptions or redundant parameters, or schema-implementation drift causing call failures. After completion, confirm tool names, descriptions, schema, and implementation match item by item.
-
 ## Naming and description
 
 - **Tool names must be lowercase and carry the namespace with dots or underscores**, for example `repo.list_branches` or `repo_list_branches`.

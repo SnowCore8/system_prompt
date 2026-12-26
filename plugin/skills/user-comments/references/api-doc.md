@@ -1,7 +1,5 @@
 # Doc Comments
 
-This file defines the recording requirements and placement of parameters, return values, errors, side effects, and invariants, avoiding comments drifting from the signature so callers use the interface against the wrong contract. After completion, confirm that doc comments cover the public contract item by item and match the current signature.
-
 A doc comment is the contract of a public boundary: callers rely on it to understand parameters, return values, errors, and side effects, and any deviation between comment and signature is a defect.
 
 ## Rules

@@ -1,7 +1,5 @@
 # Local and CI Alignment
 
-This file defines the practice of local and CI sharing one command, pinned versions, and synthetic data, and unifies the pipeline security boundary, avoiding two configurations drifting, floating versions causing unreproducible results, or runs triggered by untrusted branches exceeding permissions. After completion, confirm local and CI read the same version declaration, and consistency defects are fixed before adding checks.
-
 ## One command and pinned versions
 
 - The one-command principle: the bootstrap or build script (`<setup-script>`; when unconfigured, use the project's existing build script; when still unconfirmable, record the gap) must be shared by local and CI.

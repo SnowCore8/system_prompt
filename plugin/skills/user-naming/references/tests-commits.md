@@ -1,7 +1,5 @@
 # Test and Commit Naming
 
-This file defines the naming of test functions, test double categories, and commit titles, avoiding test names that cannot state behavior and condition, test double names mismatching real behavior, and commit titles whose change cannot be located from type and summary. After completion, confirm test names state both behavior and condition, double names match actual behavior, and commit title types and summaries fit the controlled set and length limit.
-
 ## Tests
 
 - Test function names must state behavior plus condition, e.g. `test_list_orders_returns_empty_for_new_user`.

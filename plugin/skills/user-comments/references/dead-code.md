@@ -1,7 +1,5 @@
 # Commented-Out Code
 
-This file defines how to handle commented-out code and temporary disables, avoiding dead code rotting with the source, masking deprecated APIs, disturbing search, or carrying secrets or personal information into release artifacts. After completion, confirm the diff contains no undated commented code.
-
 Commented-out code does not participate in compilation, yet it rots with the source, masks deprecated APIs, and disturbs search; version control already keeps the history, and comments are not an archive.
 
 ## Rules

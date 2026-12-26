@@ -1,7 +1,5 @@
 # Public Entries and Internal Visibility
 
-This file defines the boundary between the public surface and internal implementation, avoiding internal implementation being deeply imported, full barrels exposing unstable structure, and public-surface changes going ungraded for breaking changes. After completion, confirm every package's export list contains only stable APIs and changes are graded for breaking changes.
-
 ## Public entries
 
 - Every package must declare an entry or export list, exposing only stable APIs; internal types, entities, and storage details **must not cross the boundary**.

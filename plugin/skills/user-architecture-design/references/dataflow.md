@@ -1,7 +1,5 @@
 # Data Flow and Control Flow
 
-This file requires all three to be explicitly visible in the code, avoiding data flow becoming unreadable and side effects hard to trace through implicit global state, reflection triggers, or one module serving as both transformer and orchestrator. After completion, confirm that data sources, destinations, and write-operation locations can be read from signatures and call sites.
-
 ## Data flow
 
 - Data must pass between modules through parameters and return values; entry points and destinations must be readable from signatures; **do not rely on module-level or global mutable state**.

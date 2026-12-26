@@ -1,7 +1,5 @@
 # Sync Primitive Selection
 
-This file defines the applicable conditions and selection basis for each primitive, avoiding primitive misuse that slows correct code, complicates problems, or forms busy-waiting and livelocks. After completion, confirm the primitive matches the protected object, the read-write ratio, and the waiting style, with no unbounded spinning.
-
 A wrong primitive choice slows correct code or complicates a simple problem; the selection basis is the protected object, the read-write ratio, and the waiting style; first answer "can it be unshared", then answer "which one to use".
 
 ## Rules

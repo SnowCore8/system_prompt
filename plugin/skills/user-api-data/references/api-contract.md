@@ -1,7 +1,5 @@
 # API Contract
 
-This file defines contract-first practice, breaking-change detection, consumer adaptation, and version boundaries, avoiding contract drift, breaking changes flowing into released versions undetected, or consumers being silently broken. After completion, confirm that every contract change can point to an IDL diff, check result, and consumer update record.
-
 ## Contract-first and generation
 
 - A contract is the interface definition visible to code and callers outside the repository; the machine-readable definition (OpenAPI, protobuf, GraphQL SDL, JSON Schema, or equivalent IDL) must be committed together with the service, and its diff serves as the basis for API change review.

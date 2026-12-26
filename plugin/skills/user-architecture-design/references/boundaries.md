@@ -1,7 +1,5 @@
 # Module and Component Boundaries
 
-This file defines module-splitting criteria, coupling types, and interface minimization, avoiding wrong boundaries letting one change ripple through multiple unrelated modules or modules directly reading each other's internal structure. After completion, confirm that every module has a single reason to change and interacts only through public entry points.
-
 ## Reasons to change
 
 - A module must have only one reason to change; the criterion is that when the same module always changes for two different reasons, the boundary is drawn wrong and must be split.

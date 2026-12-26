@@ -1,7 +1,5 @@
 # Complexity Analysis
 
-This file defines the order of complexity judgment and constant-factor optimization, avoiding local constant tuning masking an order-of-magnitude problem, or paying for nonexistent scalability in a constant-data-volume scenario. After completion, confirm the assessment gives the worst-case and common-case time and space big O, and the respective responsibilities of complexity and profiling are clear.
-
 ## Rules
 
 - Judge scalability with big O: time and space complexity describe an algorithm's behavior as the input size grows; the difference among O(1), O(log n), O(n), O(n log n), and O(n²) is an order of magnitude.

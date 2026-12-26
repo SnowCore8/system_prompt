@@ -1,7 +1,5 @@
 # Safe Techniques
 
-This file defines the source of safe refactoring techniques, single-step equivalence, automated-refactoring preference, and inverse techniques, avoiding large hand-written rewrites losing equivalence, or steps changing public interfaces mixing into a refactor. After completion, confirm every technique is identifiable in the diff and its rollback method is noted.
-
 ## Technique list
 
 - Safe techniques are taken from Fowler's "Refactoring" (2nd edition) catalog, for example extract method or class, inline, move, rename, and replace magic literal.

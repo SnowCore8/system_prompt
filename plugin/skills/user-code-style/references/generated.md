@@ -1,7 +1,5 @@
 # Generated Code and Vendored Third-Party Code
 
-This file defines exclusion markers, modification method, and drift verification; generated code and vendored third-party code belong to the generator or the upstream project, avoiding manual edits being overwritten by the next generation, generated diffs mixing in manual changes, or third-party code being reshaped by local rules. After completion, confirm that generated directories have reviewable exclusions and that changes attach regeneration and drift-check results.
-
 ## Exclusion and header markers
 
 - Generated directories and vendored third-party code must be excluded from formatting and style rules; exclusions must be written into reviewable tool configuration, noting the generator or upstream project.

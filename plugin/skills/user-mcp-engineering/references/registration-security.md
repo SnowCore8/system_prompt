@@ -1,7 +1,5 @@
 # Registration and Security
 
-This file defines the trust boundary of registration configuration, authorization review, credential injection, and the data boundary of tool results, avoiding configuration leakage hijacking the server, or executing instructions inside tool results as commands. After completion, confirm registration changes are reviewed as permission changes and no credentials are in shared configuration or commit history.
-
 ## Registration configuration
 
 - **Registration configuration (command, arguments, environment variables, HTTP address, and headers) is the trust boundary**: an agent only calls registered servers.

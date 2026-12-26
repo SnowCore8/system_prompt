@@ -1,7 +1,5 @@
 # Runnable Increments
 
-This file defines the buildable, testable, and rollbackable state after each increment lands, plus large-change step splitting and blocking handling, avoiding risks accumulating until one final explosion or intermediate commits being unrunnable for a long time and blocking review. After completion, confirm a branch cut from any commit can build immediately and run the relevant tests.
-
 ## State of each step
 
 - An increment is not a minimal implementation: every increment must land as a complete, usable result covering error handling and necessary documentation.

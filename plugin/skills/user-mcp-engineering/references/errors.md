@@ -1,7 +1,5 @@
 # Error Semantics
 
-This file defines structured errors, failure paths, and log redaction, avoiding callers unable to handle failures by category, deciding on guessed defaults, or error messages leaking internal details. After completion, confirm every failure returns a stable error code and caller-actionable information, and diagnostic details stay only in logs.
-
 ## Structured errors
 
 - **Failure must return a structured error**: a stable error code, a one-sentence caller-facing message, and optional structured data.

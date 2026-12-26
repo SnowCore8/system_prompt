@@ -18,7 +18,7 @@ Provides DSH sessions with the global agent behavior constraints, 17 skills, and
 - Global behavior constraints: injects the packaged `rules/global-agent-behavior-constraints.md` through `systemPrompt.section()`. If the user-level `AGENTS.md`, after normalization (strip the BOM, unify line endings, trim surrounding whitespace), has identical content, injection is skipped to avoid duplication.
 - Skills: register the index of the 17 skills through a skill provider and read `SKILL.md` on demand.
 - Reminder: listens for `agent/inbox/inserted` and injects a fixed reminder once per message with `source.kind = user`; the text is wrapped in `<system-reminder>` and declares `source.form = instructions`.
-- Display resources: `locale/en.json` and `locale/zh.json` provide the title, description, and detail path; `icon.svg` is exported through `package.json`'s `exports`, and `docs/DETAIL*.md` and `docs/preview.svg` are published through `files`.
+- Display resources: `locale/en.json` provides the title, description, and detail path; `icon.svg` is exported through `package.json`'s `exports`, and `docs/DETAIL.md` and `docs/preview.svg` are published through `files`.
 
 ## Install
 

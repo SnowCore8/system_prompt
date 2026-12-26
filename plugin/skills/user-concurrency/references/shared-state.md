@@ -1,7 +1,5 @@
 # Shared State and Data Races
 
-This file defines the judgment conditions and synchronization requirements for data races, covering three root causes — atomicity, visibility, and lock granularity — avoiding substituting sleep or luck for synchronization and letting execution flows read intermediate state. After completion, confirm every shared read or write has a synchronization basis and every detector report has been handled item by item.
-
 A data race is decidable: two or more execution flows concurrently accessing the same memory location, at least one of them writing, with no synchronization establishing a happens-before relationship; this section handles the three root causes of races — atomicity, visibility, and lock granularity.
 
 ## Rules

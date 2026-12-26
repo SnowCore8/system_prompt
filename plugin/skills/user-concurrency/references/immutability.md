@@ -1,7 +1,5 @@
 # Immutability and Message Passing
 
-This file defines the selection order among immutable, ownership transfer, and locked sharing, avoiding sharing data wholesale to save a copy and forcing the system to rely on locks for correctness. After completion, confirm the shared-data rework has a recorded judgment and that after ownership transfer the creator no longer accesses it.
-
 The most reliable concurrency correctness is having no shared mutable state; this file's default order is: immutable first, then message passing, and locked sharing last.
 
 ## Rules

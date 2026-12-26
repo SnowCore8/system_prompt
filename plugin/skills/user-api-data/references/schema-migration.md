@@ -1,7 +1,5 @@
 # Schema Migration
 
-This file defines the migration sequence, expand-contract, backfill, constraint ordering, and recovery readiness, avoiding online migrations blocking writes, constraints applied before cleaning causing failures, or old-structure removal causing irreversible data loss. After completion, confirm that the migration review can point to lock estimates, batch progress, recovery points, and consent records.
-
 ## Migration sequence
 
 - Migrations must stay ordered and immutable: migrations live in the repository and are applied in order by the same tool; **a migration applied in any environment must not be edited**; corrections are made as a new migration.

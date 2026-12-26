@@ -1,7 +1,5 @@
 # Branch, Tag, and Asset Naming
 
-This file defines the forms and sources of branches, tags, assets, and GitHub naming artifacts, avoiding branch names not filterable by type, release tags not matching SemVer, and asset names drifting with campaigns or people causing broken links. After completion, confirm branches are filterable by type, release tags are parseable as SemVer 2.0.0 by tooling, asset and resource names are stable and reusable, and GitHub naming follows the controlled vocabulary and stable identifiers.
-
 ## Branches and tags
 
 - Branch names must use the `type/short-description` form, e.g. `feat/order-export`.

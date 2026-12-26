@@ -1,7 +1,5 @@
 # Tool Directives
 
-This file defines the syntax, scope, and cleanup requirements of tool directives, avoiding overly broad or outdated directives masking real violations and accumulating technical debt long-term. After completion, confirm that each suppression is limited to the smallest effective scope, carries a reason, and has an expiry or cleanup condition.
-
 Tool directives are comments read by machines and must exactly match the tool's syntax and scope; a suppression is not a fix, and an outdated directive masks the signal the next time a real violation appears.
 
 ## Rules

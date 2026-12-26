@@ -1,7 +1,5 @@
 # Package and Namespace Naming
 
-This file defines package name forms and naming principles, avoiding layer-based naming blocking refactoring, package names violating the host ecosystem style guide, and repeated qualifiers in package names producing redundant names. After completion, confirm package names are domain-named, follow the host ecosystem style guide, and can explain a qualifier's disambiguation role when needed.
-
 ## Language forms
 
 - Package names must follow the host ecosystem's official style guide: Java follows Google Java Style, Kotlin follows the Kotlin Coding Conventions, Python follows PEP 8, and Go follows Go Code Review Comments.
