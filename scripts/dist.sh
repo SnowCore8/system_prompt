@@ -177,7 +177,7 @@ for entry in names:
         problems.append(f"contains development tests: {entry}")
 if problems:
     sys.exit("zip structure validation failed:\n- " + "\n- ".join(problems))
-  print(f"{name}: zip structure validation passed ({len(names)} entries)")
+print(f"{name}: zip structure validation passed ({len(names)} entries)")
 PY
 }
 
