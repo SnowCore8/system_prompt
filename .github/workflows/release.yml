@@ -119,7 +119,10 @@ jobs:
               raise SystemExit(f"CHANGELOG.md is missing a non-empty version section for {version}")
           body = match.group(1).strip()
           header = f"## {version}\n\n"
-          if "breaking change" in body.lower():
+          # Every release carries a "Breaking Changes and Migration" heading, so the
+          # heading alone is not a signal; flag breaking changes only when the body
+          # describes them instead of stating that there are none.
+          if "breaking change" in body.lower() and "no breaking changes" not in body.lower():
               header += "**This version contains breaking changes; read the migration notes below before upgrading.**\n\n"
           Path("release-notes.md").write_text(header + body + "\n", encoding="utf-8")
           PY
