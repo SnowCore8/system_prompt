@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when context, tool time, or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Never violate **global agent behavior constraints**: unrecognized or uncorrected red-line violations fail the task.';
+  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Never violate **global agent behavior constraints**: unrecognized or uncorrected red-line violations fail the task.';
 
 // Host events that fire before model thinking and support additionalContext.
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
