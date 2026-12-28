@@ -2,6 +2,18 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [12.2.0] - 2026-12-28
+
+### Changed (12.2.0)
+
+- The global agent behavior constraints no longer list context budget exhaustion as a reason to stop with unfinished work; stopping before in-scope work completes remains limited to matters requiring user decision and observable platform limitations such as forced tool timeouts. The Qoder hook reminders, the DSH reminder, and the project instructions use the same wording.
+
+### Migration and Rollback (12.2.0)
+
+- Migration: no changes to package names, paths, hook events, or skill counts; reinstall or upgrade to 12.2.0 to receive the updated rules and reminders, and sync downstream prompts that referenced context budget exhaustion as a stop condition.
+- Rollback: revert to 12.1.2 and reinstall the corresponding version; published versions do not reuse version numbers, and fixes are released as new patch versions.
+- Known issues: none.
+
 ## [12.1.2] - 2026-12-27
 
 ### Fixed (12.1.2)
