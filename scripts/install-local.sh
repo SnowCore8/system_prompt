@@ -12,6 +12,7 @@ Only --apply installs into qodercli and qoderclicn, and removes the old-version 
 <version> must be X.Y.Z; by default it reads global-agent-behavior-constraints-qoder-<version>.zip
 and the corresponding .sha256 from the repository root (run scripts/dist.sh --require-tag first).
 Environment variables: QODER_CLI_BIN, QODER_CN_CLI_BIN, QODER_CLI_HOME, QODER_CN_CLI_HOME.
+Each CLI runs with its config directory pinned to its home, ignoring inherited Qoder config/home variables.
 EOF
 }
 
@@ -271,10 +272,28 @@ list_cache_versions() {
   done
 }
 
+run_cli() {
+  local label="$1" home="$2" bin="$3"
+  shift 3
+  case "$label" in
+    qodercli)
+      env -u QODER_HOME -u QODER_CONFIG_DIR -u QODERCN_HOME -u QODERCN_CONFIG_DIR \
+        QODER_CONFIG_DIR="$home" "$bin" "$@"
+      ;;
+    qoderclicn)
+      env -u QODER_HOME -u QODER_CONFIG_DIR -u QODERCN_HOME -u QODERCN_CONFIG_DIR \
+        QODERCN_CONFIG_DIR="$home" "$bin" "$@"
+      ;;
+    *)
+      die "unknown CLI label: $label"
+      ;;
+  esac
+}
+
 install_cli() {
-  local bin="$1" label="$2" out path
+  local bin="$1" label="$2" home="$3" out path
   note "[$label] installing $VERSION"
-  if ! out="$("$bin" plugins install "$PKG_DIR" --scope user --json 2>&1)"; then
+  if ! out="$(run_cli "$label" "$home" "$bin" plugins install "$PKG_DIR" --scope user --json 2>&1)"; then
     printf '%s\n' "$out" >&2
     die "[$label] installation failed"
   fi
@@ -348,8 +367,8 @@ assert_only_version() {
 }
 
 assert_list() {
-  local bin="$1" label="$2" out
-  out="$("$bin" plugins list 2>&1)" || die "[$label] plugins list failed"
+  local bin="$1" label="$2" home="$3" out
+  out="$(run_cli "$label" "$home" "$bin" plugins list 2>&1)" || die "[$label] plugins list failed"
   printf '%s\n' "$out" | grep -Fq "global-agent-behavior-constraints@local v$VERSION" || die "[$label] global-agent-behavior-constraints@local v$VERSION not listed"
 }
 
@@ -387,8 +406,8 @@ for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
 done
 note "manifest backup: $BACKUP_DIR"
 
-install_cli "$QODER_CLI" "qodercli"
-install_cli "$QODER_CN_CLI" "qoderclicn"
+install_cli "$QODER_CLI" "qodercli" "$QODER_CLI_HOME"
+install_cli "$QODER_CN_CLI" "qoderclicn" "$QODER_CN_CLI_HOME"
 
 for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
   case "$home" in
@@ -404,7 +423,7 @@ for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
   assert_only_version "$home" "$label"
 done
 
-assert_list "$QODER_CLI" "qodercli"
-assert_list "$QODER_CN_CLI" "qoderclicn"
+assert_list "$QODER_CLI" "qodercli" "$QODER_CLI_HOME"
+assert_list "$QODER_CN_CLI" "qoderclicn" "$QODER_CN_CLI_HOME"
 SUCCESS=1
 note "done: both CLIs have global-agent-behavior-constraints@local $VERSION; old-version caches removed"
