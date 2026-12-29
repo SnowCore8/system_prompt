@@ -2,7 +2,7 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
-## [13.0.0] - 2026-12-29
+## [13.0.0] - 2026-12-30
 
 ### Changed (13.0.0)
 
