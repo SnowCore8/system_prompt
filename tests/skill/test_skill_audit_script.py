@@ -201,20 +201,13 @@ class SkillAuditScriptTest(unittest.TestCase):
             self.assertEqual(code, 0, data)
             self.assertEqual(data["summary"]["warnings"], 0)
 
-    def test_restored_skill_and_prompt_skills_pass_strict(self) -> None:
+    def test_bundled_skills_pass_strict(self) -> None:
         skills_root = REPO / "plugin" / "skills"
-        targets = [
-            str(skills_root / name)
-            for name in (
-                "user-skill-creator",
-                "user-skill-review",
-                "user-prompt-creator",
-                "user-prompt-review",
-            )
-        ]
+        targets = sorted(str(path.parent) for path in skills_root.glob("*/SKILL.md"))
+        self.assertEqual(len(targets), 21)
         code, data = self.run_audit(*targets, "--strict")
         self.assertEqual(code, 0, data)
-        self.assertEqual(data["summary"]["passed"], 4)
+        self.assertEqual(data["summary"]["passed"], 21)
         self.assertEqual(data["summary"]["errors"], 0)
         self.assertEqual(data["summary"]["warnings"], 0)
 
