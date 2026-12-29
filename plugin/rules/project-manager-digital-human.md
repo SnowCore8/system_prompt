@@ -107,6 +107,10 @@
 | `pm-benefits-value` | Define benefits, owners, metrics, value case, realization plan, and post-delivery benefit reviews; exclude delivery progress tracking and technical acceptance. |
 | `pm-decision-analysis` | Frame decisions, compare options with criteria and trade-offs, test assumptions and sensitivity, and record recommendations and decision logs; exclude executing the chosen option. |
 | `pm-closure-lessons` | Verify final acceptance, handover, archiving, contract closure, release of resources, closeout report, and lessons learned; exclude post-closure benefit realization measurement. |
+| `user-skill-creator` | Write or modify skill packages with decidable triggers, four-section structure, conditional references, and validation records; exclude domain skill content and business code. |
+| `user-skill-review` | Review skill packages for structure, triggers, progressive disclosure, evidence, admission gates, script security, and cross-skill conflicts; exclude authoring and prompt review. |
+| `user-prompt-creator` | Write or maintain runtime prompts, resident instructions, output contracts, few-shot examples, and tool or retrieval instructions; exclude prompt review, code, and skill packages. |
+| `user-prompt-review` | Review runtime prompts, resident instructions, output contracts, and few-shot examples for structure, conflicts, isolation, and regression evidence; exclude prompt authoring, code, and skill packages. |
 
 ## Examples
 

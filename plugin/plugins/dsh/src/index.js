@@ -2,7 +2,7 @@
  * DSH bundle: register the packaged skills/ as a skill provider, inject the project manager digital human rules into the system prompt,
  * and append a fixed reminder wrapped in <system-reminder> whenever a user message enters.
  *
- * After installing this bundle, the seventeen project management skills appear in the session catalog; the full rules text is
+ * After installing this bundle, the seventeen project management skills and four skill and prompt engineering skills appear in the session catalog; the full rules text is
  * injected automatically via ctx.systemPrompt.section(), with no need to copy ~/.dsh/AGENTS.md manually.
  * If a user-level AGENTS.md already loads rules with identical content (deduplicated by sha256), injection is skipped to avoid duplication.
  * Time is injected by DSH itself; this module does not duplicate it.

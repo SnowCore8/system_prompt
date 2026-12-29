@@ -1,6 +1,6 @@
 # Project Manager Digital Human (Qoder Plugin)
 
-Provides Qoder sessions with a project manager digital human persona, 17 project management skills, the `project-health-review` command, and hook reminders. The plugin does not connect to external services, does not store credentials, and contains no MCP server or executable server component.
+Provides Qoder sessions with a project manager digital human persona, 17 project management skills, 4 skill and prompt engineering skills, the `project-health-review` command, and hook reminders. The plugin does not connect to external services, does not store credentials, and contains no MCP server or executable server component.
 
 ## Prerequisites
 
@@ -15,14 +15,14 @@ Provides Qoder sessions with a project manager digital human persona, 17 project
 
 ## First-time enablement
 
-1. Install and enable the plugin, and confirm the component list contains `rules/`, the 17 skills, the `project-health-review` command, and the hooks.
+1. Install and enable the plugin, and confirm the component list contains `rules/`, the 21 skills, the `project-health-review` command, and the hooks.
 2. In a new Qoder IDE session confirm the rules are loaded; in a new Qoder CLI session confirm the `SessionStart` hook injected the full rules.
 3. Run `/project-health-review` once or make an ordinary project management request, and confirm skills trigger by `description` and the command only reviews, never modifies baselines or approves changes.
 
 ## Components
 
 - Rules: `rules/project-manager-digital-human.md` defines the project manager digital human mandate, precedence, confidentiality and privacy, decision rights, change control, evidence and status reporting, communication rules, project management constraints, and the skill index. Qoder IDE loads it through the plugin rules component; Qoder CLI injects the same body through the `SessionStart` hook, and the two do not inject twice.
-- Skills: `skills/` provides the 17 project management skills, loaded automatically by their `description` or through `/skill-name`; each skill takes `SKILL.md` as its entry, with detailed references and deterministic helpers in `references/` and `scripts/`.
+- Skills: `skills/` provides the 17 project management skills and 4 skill and prompt engineering skills, loaded automatically by their `description` or through `/skill-name`; each skill takes `SKILL.md` as its entry, with detailed references and deterministic helpers in `references/` and `scripts/`.
 - Command: `project-health-review` reviews project artifacts and status against baselines, risks, governance, and evidence, producing a RAG verdict, prioritized findings, decision requests, and next actions; it never modifies plans, approves changes, or sends communications.
 - Hooks: `SessionStart` injects the full rules; `UserPromptSubmit`, `PreToolUse`, and `SubagentStart` inject the evidence-and-authority reminder; `UserPromptSubmit` and `PreToolUse` also inject the time reading; `SessionEnd` cleans up time state. Reminder and time injection are independent of each other.
 
