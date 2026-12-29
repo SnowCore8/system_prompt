@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PLUGIN = REPO / "plugin"
-RULES = PLUGIN / "rules" / "global-agent-behavior-constraints.md"
+RULES = PLUGIN / "rules" / "project-manager-digital-human.md"
 SKILLS = PLUGIN / "skills"
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 INDEX_ROW = re.compile(r"^\| `([a-z][a-z0-9-]*)` \|", re.M)

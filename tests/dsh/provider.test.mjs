@@ -17,15 +17,15 @@ import {
   SECTION_ORDER,
   SOURCE,
 } from '../../plugin/plugins/dsh/src/constants.js'
-import { constraintsSection, sha256 } from '../../plugin/plugins/dsh/src/constraints.js'
 import {
   apply,
   inject,
   name,
-  constraintsSection as reexportedConstraintsSection,
   parseSkill as reexportedParseSkill,
+  personaSection as reexportedPersonaSection,
 } from '../../plugin/plugins/dsh/src/index.js'
 import { findPackageRoot, userInstructionFiles } from '../../plugin/plugins/dsh/src/paths.js'
+import { personaSection, sha256 } from '../../plugin/plugins/dsh/src/persona.js'
 import { createSkillsProvider, parseSkill } from '../../plugin/plugins/dsh/src/skills.js'
 
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..', 'plugin')
@@ -37,9 +37,9 @@ async function temporaryDirectory(t, prefix) {
 }
 
 async function createRulesPackage(t, body) {
-  const root = await temporaryDirectory(t, 'dsh-constraints-')
+  const root = await temporaryDirectory(t, 'dsh-persona-')
   await mkdir(path.join(root, 'rules'))
-  await writeFile(path.join(root, 'rules', 'global-agent-behavior-constraints.md'), body, 'utf8')
+  await writeFile(path.join(root, 'rules', 'project-manager-digital-human.md'), body, 'utf8')
   return root
 }
 
@@ -106,26 +106,26 @@ function createContext() {
 }
 
 test('constants keep the bundle identity and injection contract', () => {
-  assert.equal(NAME, 'global-agent-behavior-constraints-skills')
+  assert.equal(NAME, 'project-manager-digital-human-skills')
   assert.deepEqual(INJECT, ['skills', 'systemPrompt'])
-  assert.equal(PROVIDER, 'global-agent-behavior-constraints')
+  assert.equal(PROVIDER, 'project-manager-digital-human')
   assert.equal(RANK, 700)
   assert.equal(SOURCE, 'bundled')
-  assert.equal(SECTION_NAME, 'global-agent-behavior-constraints')
+  assert.equal(SECTION_NAME, 'project-manager-digital-human')
   assert.equal(SECTION_ORDER, 400)
   assert.equal(
     REMINDER,
-    'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Never violate **global agent behavior constraints**: unrecognized or uncorrected red-line violations fail the task.',
+    'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.',
   )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
-  assert.equal(REMINDER_SOURCE, 'global-agent-behavior-constraints-reminder')
+  assert.equal(REMINDER_SOURCE, 'project-manager-digital-human-reminder')
 })
 
-test('index exports the bundle identity and re-exports legacy helpers', () => {
+test('index exports the bundle identity and re-exports helpers', () => {
   assert.equal(name, NAME)
   assert.deepEqual(inject, INJECT)
   assert.equal(typeof apply, 'function')
-  assert.equal(reexportedConstraintsSection, constraintsSection)
+  assert.equal(reexportedPersonaSection, personaSection)
   assert.equal(reexportedParseSkill, parseSkill)
 })
 
@@ -293,11 +293,11 @@ test('findPackageRoot walks up to the nearest package.json', async (t) => {
   assert.equal(findPackageRoot(moduleUrl), root)
 })
 
-test('constraintsSection returns the stable section metadata', async (t) => {
-  const body = '# Metadata constraints\n\nMARKER-dsh-metadata-8f1c\n'
+test('personaSection returns the stable section metadata', async (t) => {
+  const body = '# Metadata rules\n\nMARKER-dsh-metadata-8f1c\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async () => {
-    const section = constraintsSection(root)
+    const section = personaSection(root)
     assert.ok(section)
     assert.equal(section.name, SECTION_NAME)
     assert.equal(section.order, SECTION_ORDER)
@@ -306,39 +306,39 @@ test('constraintsSection returns the stable section metadata', async (t) => {
   })
 })
 
-test('constraintsSection dedupes against a matching user AGENTS.md', async (t) => {
-  const body = '# Test constraints\n\nMARKER-dsh-dedupe-5e2d\n'
+test('personaSection dedupes against a matching user AGENTS.md', async (t) => {
+  const body = '# Test rules\n\nMARKER-dsh-dedupe-5e2d\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), body, 'utf8')
-    assert.equal(constraintsSection(root), undefined)
+    assert.equal(personaSection(root), undefined)
   })
 })
 
-test('constraintsSection dedupes across CRLF and trailing whitespace', async (t) => {
-  const body = '# Test constraints\n\nMARKER-dsh-dedupe-crlf-6b1f\n'
+test('personaSection dedupes across CRLF and trailing whitespace', async (t) => {
+  const body = '# Test rules\n\nMARKER-dsh-dedupe-crlf-6b1f\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), `${body}\n`.replace(/\n/g, '\r\n'), 'utf8')
-    assert.equal(constraintsSection(root), undefined)
+    assert.equal(personaSection(root), undefined)
   })
 })
 
-test('constraintsSection dedupes against the DSH_AGENTS_HOME AGENTS.md', async (t) => {
-  const body = '# Test constraints\n\nMARKER-dsh-agents-home-7a3e\n'
+test('personaSection dedupes against the DSH_AGENTS_HOME AGENTS.md', async (t) => {
+  const body = '# Test rules\n\nMARKER-dsh-agents-home-7a3e\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async ({ agentsHome }) => {
     await writeFile(path.join(agentsHome, 'AGENTS.md'), body, 'utf8')
-    assert.equal(constraintsSection(root), undefined)
+    assert.equal(personaSection(root), undefined)
   })
 })
 
-test('constraintsSection returns undefined when the rules file is missing', async (t) => {
-  const root = await temporaryDirectory(t, 'dsh-constraints-missing-')
-  assert.equal(constraintsSection(root), undefined)
+test('personaSection returns undefined when the rules file is missing', async (t) => {
+  const root = await temporaryDirectory(t, 'dsh-persona-missing-')
+  assert.equal(personaSection(root), undefined)
 })
 
-test('apply registers only the constraints section', async (t) => {
+test('apply registers only the persona section', async (t) => {
   await withIsolatedUserHomes(t, async () => {
     const { sections } = createContext()
     assert.deepEqual(
@@ -419,20 +419,20 @@ test('apply owns both registrations as plugin effects', async (t) => {
   })
 })
 
-test('apply skips the constraints section when a user AGENTS.md already has it', async (t) => {
-  const constraints = await readFile(path.join(PACKAGE_ROOT, 'rules', 'global-agent-behavior-constraints.md'), 'utf8')
+test('apply skips the persona section when a user AGENTS.md already has it', async (t) => {
+  const personaText = await readFile(path.join(PACKAGE_ROOT, 'rules', 'project-manager-digital-human.md'), 'utf8')
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
-    await writeFile(path.join(dshHome, 'AGENTS.md'), constraints, 'utf8')
+    await writeFile(path.join(dshHome, 'AGENTS.md'), personaText, 'utf8')
     const { sections } = createContext()
     assert.deepEqual(sections, [])
   })
 })
 
-test('constraintsSection preserves literal text including frontmatter and placeholders', async (t) => {
+test('personaSection preserves literal text including frontmatter and placeholders', async (t) => {
   const body = '---\nname: x\n---\n\nBody {{missing variable}}.\n'
   const root = await createRulesPackage(t, body)
   await withIsolatedUserHomes(t, async () => {
-    const section = constraintsSection(root)
+    const section = personaSection(root)
     assert.ok(section)
     assert.equal(section.interpolate, false)
     // With interpolate: false the raw text is preserved as-is, including frontmatter and {{}} placeholders.

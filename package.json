@@ -1,6 +1,6 @@
 {
-  "name": "global-agent-behavior-constraints-repo",
-  "version": "12.2.0",
+  "name": "project-manager-digital-human-repo",
+  "version": "13.0.0",
   "private": true,
   "type": "module",
   "scripts": {

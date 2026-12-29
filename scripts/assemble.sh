@@ -35,7 +35,7 @@ fi
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md" > "$target"
+    "$PLUGIN_ROOT/rules/project-manager-digital-human.md" > "$target"
 }
 
 check_rules_entry() {
@@ -45,9 +45,9 @@ check_rules_entry() {
   expected="$(cat "$snippet")"
   actual="$(head -n "$lines" "$file")"
   [ "$actual" = "$expected" ] || { echo "$file is missing the $platform front matter" >&2; exit 1; }
-  expected="$(cat "$PLUGIN_ROOT/rules/global-agent-behavior-constraints.md")"
+  expected="$(cat "$PLUGIN_ROOT/rules/project-manager-digital-human.md")"
   body="$(tail -n +$((lines + 1)) "$file")"
-  [ "$body" = "$expected" ] || { echo "$file body does not match plugin/rules/global-agent-behavior-constraints.md" >&2; exit 1; }
+  [ "$body" = "$expected" ] || { echo "$file body does not match plugin/rules/project-manager-digital-human.md" >&2; exit 1; }
 }
 
 assemble_into() {
@@ -56,7 +56,7 @@ assemble_into() {
   mkdir -p "$root/.dsh/skills" "$root/.qoder/rules" "$root/.qoder/skills"
   cp -a "$PLUGIN_ROOT/skills/." "$root/.dsh/skills/"
   cp -a "$PLUGIN_ROOT/skills/." "$root/.qoder/skills/"
-  write_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
+  write_rules_entry qoder "$root/.qoder/rules/project-manager-digital-human.md"
 }
 
 assemble_qoder_local() {
@@ -64,7 +64,7 @@ assemble_qoder_local() {
   rm -rf "$pkg/skills" "$pkg/rules" "$pkg/commands" "$pkg/scripts"
   cp -a "$PLUGIN_ROOT/skills" "$pkg/skills"
   mkdir -p "$pkg/rules"
-  write_rules_entry qoder "$pkg/rules/global-agent-behavior-constraints.md"
+  write_rules_entry qoder "$pkg/rules/project-manager-digital-human.md"
   cp -a "$PLUGIN_ROOT/shared/commands" "$pkg/commands"
   cp -a "$PLUGIN_ROOT/shared/scripts" "$pkg/scripts"
 }
@@ -86,8 +86,8 @@ check_assembly() {
     front="$(sed -n 's/^name:[[:space:]]*//p' "$dir/SKILL.md" | head -n 1 | tr -d '\r')"
     [ "$front" = "$name" ] || { echo "$name frontmatter name is '$front'" >&2; exit 1; }
   done
-  [ -f "$root/.qoder/rules/global-agent-behavior-constraints.md" ] || { echo "Qoder rules is missing" >&2; exit 1; }
-  check_rules_entry qoder "$root/.qoder/rules/global-agent-behavior-constraints.md"
+  [ -f "$root/.qoder/rules/project-manager-digital-human.md" ] || { echo "Qoder rules is missing" >&2; exit 1; }
+  check_rules_entry qoder "$root/.qoder/rules/project-manager-digital-human.md"
   echo "assembly check passed: $actual skills, 0 symlinks"
 }
 

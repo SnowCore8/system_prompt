@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = join(REPO, 'plugin');
-const SCRIPT = join(PLUGIN, 'shared', 'scripts', 'inject-constraints.js');
+const SCRIPT = join(PLUGIN, 'shared', 'scripts', 'inject-persona.js');
 const BUDGET_MS = 500;
 const ITERATIONS = 20;
 const PAYLOAD = JSON.stringify({ hook_event_name: 'UserPromptSubmit' });

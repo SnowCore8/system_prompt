@@ -21,7 +21,7 @@ async function readText(relative) {
 
 test('manifest exports and ships the display resources', async () => {
   const manifest = await readJson('plugin/package.json')
-  assert.equal(manifest.name, '@snowcore8/global-agent-behavior-constraints-dsh')
+  assert.equal(manifest.name, '@snowcore8/project-manager-digital-human-dsh')
   assert.deepEqual(manifest.dsh, { bundle: { patch: './plugins/dsh/cordis.patch.yml' } })
   assert.equal(manifest.engines?.dsh, undefined)
   assert.deepEqual(manifest.exports, {
@@ -44,9 +44,9 @@ test('manifest exports and ships the display resources', async () => {
 
 test('qoder manifest declares the renamed plugin identity', async () => {
   const manifest = await readJson('plugin/plugins/qoder/.qoder-plugin/plugin.json')
-  assert.equal(manifest.name, 'global-agent-behavior-constraints')
-  assert.equal(manifest.displayName, 'Global Agent Behavior Constraints')
-  assert.equal(manifest.category, 'Coding')
+  assert.equal(manifest.name, 'project-manager-digital-human')
+  assert.equal(manifest.displayName, 'Project Manager Digital Human')
+  assert.equal(manifest.category, 'Project Management')
   assert.ok(
     Array.isArray(manifest.tags) &&
       manifest.tags.length > 0 &&

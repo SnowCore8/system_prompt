@@ -8,7 +8,7 @@ Usage: scripts/dist.sh [--allow-dirty] [--no-validate] [--require-tag]
 
 The two packages are plugin/plugins/qoder and plugin/plugins/dsh; the version comes from each package manifest:
 the versions in `.qoder-plugin/plugin.json` and `package.json` must match (X.Y.Z),
-and it outputs global-agent-behavior-constraints-<package name>-<version>.zip and the corresponding .sha256.
+and it outputs project-manager-digital-human-<package name>-<version>.zip and the corresponding .sha256.
 
 The Qoder package source includes the manifest, hooks, assets, and README; both packages are assembled by scripts/materialize.sh
 from skills/, rules/, and shared/ under plugin/ into self-contained directories, without depending on symlinks; Qoder's plugins validate runs against the assembled directory.
@@ -130,12 +130,12 @@ import json, sys, zipfile
 
 name, path, version = sys.argv[1], sys.argv[2], sys.argv[3]
 required = {
-    "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/global-agent-behavior-constraints.md",
-              "scripts/inject-constraints.js", "scripts/inject-clock.js", "assets/logo.svg"],
+    "qoder": [".qoder-plugin/plugin.json", "hooks/hooks.json", "rules/project-manager-digital-human.md",
+              "scripts/inject-persona.js", "scripts/inject-clock.js", "assets/logo.svg"],
     "dsh": ["package.json", "plugins/dsh/cordis.patch.yml", "plugins/dsh/src/index.js",
             "icon.svg", "locale/en.json",
             "docs/DETAIL.md", "docs/preview.svg",
-            "rules/global-agent-behavior-constraints.md"],
+            "rules/project-manager-digital-human.md"],
 }[name] + ["LICENSE", "LICENSE-CC-BY-4.0.txt", "LICENSE-MIT.txt", "THIRD-PARTY-NOTICES.md"]
 
 with zipfile.ZipFile(path) as zf:
@@ -191,7 +191,7 @@ retain() {
     fi
     rm -f "$old" "${old%.zip}.sha256"
     echo "deleted older artifact: $(basename "$old")" >&2
-  done < <(ls -1t "$REPO_ROOT"/global-agent-behavior-constraints-"$name"-*.zip 2>/dev/null || true)
+  done < <(ls -1t "$REPO_ROOT"/project-manager-digital-human-"$name"-*.zip 2>/dev/null || true)
 }
 
 # When self-check fails, the EXIT trap does not run inside the function scope and local variables are already gone; use global variables to carry the temporary directories.
@@ -232,7 +232,7 @@ build_one() {
     qoderclicn plugins validate "$STAGE_DIR/pkg"
   fi
 
-  out="$REPO_ROOT/global-agent-behavior-constraints-$name-$VERSION$SUFFIX.zip"
+  out="$REPO_ROOT/project-manager-digital-human-$name-$VERSION$SUFFIX.zip"
   sums="${out%.zip}.sha256"
   mv "$zip" "$out"
   if command -v sha256sum >/dev/null 2>&1; then

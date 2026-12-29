@@ -38,19 +38,19 @@ check_rules_entry() {
   if [ "$actual" != "$expected" ]; then
     fail "$file is missing the $platform front matter"
   fi
-  expected="$(cat plugin/rules/global-agent-behavior-constraints.md)"
+  expected="$(cat plugin/rules/project-manager-digital-human.md)"
   body="$(tail -n +$((lines + 1)) "$file")"
   if [ "$body" != "$expected" ]; then
-    fail "$file body does not match plugin/rules/global-agent-behavior-constraints.md"
+    fail "$file body does not match plugin/rules/project-manager-digital-human.md"
   fi
 }
 
 check_rules_body() {
   local file="$1" expected actual
-  expected="$(cat plugin/rules/global-agent-behavior-constraints.md)"
+  expected="$(cat plugin/rules/project-manager-digital-human.md)"
   actual="$(cat "$file")"
   if [ "$actual" != "$expected" ]; then
-    fail "$file must be a headerless body matching plugin/rules/global-agent-behavior-constraints.md"
+    fail "$file must be a headerless body matching plugin/rules/project-manager-digital-human.md"
   fi
 }
 
@@ -91,24 +91,25 @@ python3 -m pip_audit --version >/dev/null 2>&1 || {
   exit 2
 }
 
-echo "== always-on constraints size =="
-constraints_file="plugin/rules/global-agent-behavior-constraints.md"
-constraints_limit=131072
-if [ ! -f "$constraints_file" ]; then
-  fail "missing always-on constraints body: $constraints_file"
+echo "== always-on project manager rules size =="
+rules_file="plugin/rules/project-manager-digital-human.md"
+rules_limit=131072
+if [ ! -f "$rules_file" ]; then
+  fail "missing always-on project manager rules body: $rules_file"
 else
-  constraints_bytes="$(wc -c < "$constraints_file" | tr -d '[:space:]')"
-  if [ -z "$constraints_bytes" ]; then
-    fail "cannot measure always-on constraints body size: $constraints_file"
-  elif [ "$constraints_bytes" -gt "$constraints_limit" ]; then
-    fail "$constraints_file: ${constraints_bytes} bytes, exceeds the 128 KiB hard limit; extract details by topic into the corresponding skill's references"
+  rules_bytes="$(wc -c < "$rules_file" | tr -d '[:space:]')"
+  if [ -z "$rules_bytes" ]; then
+    fail "cannot measure always-on project manager rules body size: $rules_file"
+  elif [ "$rules_bytes" -gt "$rules_limit" ]; then
+    fail "$rules_file: ${rules_bytes} bytes, exceeds the 128 KiB hard limit; extract details by topic into the corresponding skill's references"
   else
-    echo "$constraints_file: ${constraints_bytes} bytes"
+    echo "$rules_file: ${rules_bytes} bytes"
   fi
 fi
 
 echo "== Markdown format =="
 while IFS= read -r -d '' file; do
+  [ -e "$file" ] || continue
   if ! output="$(python3 "$MDCHECK_DIR/check.py" --strict "$file" 2>&1)"; then
     printf '%s\n' "$output"
     fail "$file"
@@ -209,7 +210,7 @@ fi
 
 echo "== assembly =="
 bash scripts/assemble.sh --check || fail "dev assembly check"
-[ -f plugin/rules/global-agent-behavior-constraints.md ] || fail "missing constraints body plugin/rules/global-agent-behavior-constraints.md"
+[ -f plugin/rules/project-manager-digital-human.md ] || fail "missing project manager rules body plugin/rules/project-manager-digital-human.md"
 [ -s AGENTS.md ] || fail "missing agent project instructions AGENTS.md"
 if [ -L AGENTS.md ]; then
   fail "AGENTS.md must be a real file, not a symlink"
@@ -224,8 +225,8 @@ fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "assemble DSH package"
 fi
-check_rules_entry qoder "$staged/qoder/rules/global-agent-behavior-constraints.md"
-check_rules_body "$staged/dsh/rules/global-agent-behavior-constraints.md"
+check_rules_entry qoder "$staged/qoder/rules/project-manager-digital-human.md"
+check_rules_body "$staged/dsh/rules/project-manager-digital-human.md"
 if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/dsh" <<'PY'
 import json, re, sys
 from xml.etree import ElementTree
@@ -265,8 +266,8 @@ if not (qdir / str(qoder.get("hooks", ""))).is_file():
     problems.append("the Qoder plugin hooks path does not exist")
 if not (qdir / str(qoder.get("skills", ""))).is_dir():
     problems.append("the Qoder plugin skills path does not exist")
-if not (qdir / "rules" / "global-agent-behavior-constraints.md").is_file():
-    problems.append("Qoder package is missing rules/global-agent-behavior-constraints.md")
+if not (qdir / "rules" / "project-manager-digital-human.md").is_file():
+    problems.append("Qoder package is missing rules/project-manager-digital-human.md")
 if qoder.get("rules") != "./rules/":
     problems.append("the Qoder plugin does not declare the rules component")
 if not isinstance(qoder.get("category"), str) or not qoder["category"].strip():
@@ -386,10 +387,10 @@ for relative in ("icon.svg", "locale/en.json",
         problems.append(f"DSH package is missing {relative}")
 if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 17:
     problems.append("DSH package skill count is not 17")
-if not (dsh_dir / "rules" / "global-agent-behavior-constraints.md").is_file():
-    problems.append("DSH package is missing rules/global-agent-behavior-constraints.md")
+if not (dsh_dir / "rules" / "project-manager-digital-human.md").is_file():
+    problems.append("DSH package is missing rules/project-manager-digital-human.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq)):
-    if pkg.get("name") != f"@snowcore8/global-agent-behavior-constraints-{name}":
+    if pkg.get("name") != f"@snowcore8/project-manager-digital-human-{name}":
         problems.append(f"{name} npm package name mismatch")
     if (pkg.get("publishConfig") or {}).get("access") != "public":
         problems.append(f"{name} npm package is missing the public publishConfig")

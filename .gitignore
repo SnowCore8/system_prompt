@@ -13,7 +13,7 @@ coverage/
 !.env.example
 *.pem
 *.key
-global-agent-behavior-constraints-*.sha256
+project-manager-digital-human-*.sha256
 /dist/
 *.tgz
 .ruff_cache/

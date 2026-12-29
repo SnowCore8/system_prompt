@@ -6,16 +6,16 @@ The actual behavior is governed by the implementation in `plugin/` and the host 
 
 | End | Event or mechanism | Injected content |
 |---|---|---|
-| Qoder | plugin `rules/` (IDE) | The global agent behavior constraints is injected into the system prompt as a Rules component; the manifest declares `"rules": "./rules/"`, and the rules file in the package carries the `trigger: always_on` and `alwaysApply: true` header |
-| Qoder | `SessionStart` (CLI only) | The full global agent behavior constraints text, read by `inject-constraints.js` from the package's `rules/global-agent-behavior-constraints.md` with the front matter removed, then injected; injected only when the host carries the `QODER_CLI` or `QODERCN_CLI` marker; the Qoder IDE loads it via the rules component and does not inject it twice |
-| Qoder | `UserPromptSubmit` | The `inject-constraints.js` reminder and the three-line time reading from `inject-clock.js`, injected as two separate entries |
+| Qoder | plugin `rules/` (IDE) | The project manager digital human rules are injected into the system prompt as a Rules component; the manifest declares `"rules": "./rules/"`, and the rules file in the package carries the `trigger: always_on` and `alwaysApply: true` header |
+| Qoder | `SessionStart` (CLI only) | The full project manager digital human rules text, read by `inject-persona.js` from the package's `rules/project-manager-digital-human.md` with the front matter removed, then injected; injected only when the host carries the `QODER_CLI` or `QODERCN_CLI` marker; the Qoder IDE loads it via the rules component and does not inject it twice |
+| Qoder | `UserPromptSubmit` | The `inject-persona.js` reminder and the three-line time reading from `inject-clock.js`, injected as two separate entries |
 | Qoder | `PreToolUse` | The same reminder and the same three-line time reading, injected as two separate entries |
 | Qoder | `SubagentStart` | The same reminder, injected into the subagent session; time is not injected |
 | Qoder | `SessionEnd` | `inject-clock.js` cleans up the time state for this session |
-| DSH | `systemPrompt.section()` | The global agent behavior constraints section; deduplicated by sha256 when identical to the normalized content of the user-level `AGENTS.md` |
+| DSH | `systemPrompt.section()` | The project manager digital human rules section; deduplicated by sha256 when identical to the normalized content of the user-level `AGENTS.md` |
 | DSH | `agent/inbox/inserted` (`source.kind = user`) | The fixed reminder wrapped in `<system-reminder>` (`source.form = instructions`); injected once per user message, as the user context for the next step |
 
-- Only entries that parse the rules header get the platform front matter prepended, sourced from `scripts/rules-front-matter/qoder.yml`: Qoder's `.qoder/rules` and the package's `rules/` carry `trigger: always_on` and `alwaysApply: true`; `inject-constraints.js` strips the header when reading the package rules; the DSH package's `rules/` is headerless body, injected directly by the section.
+- Only entries that parse the rules header get the platform front matter prepended, sourced from `scripts/rules-front-matter/qoder.yml`: Qoder's `.qoder/rules` and the package's `rules/` carry `trigger: always_on` and `alwaysApply: true`; `inject-persona.js` strips the header when reading the package rules; the DSH package's `rules/` is headerless body, injected directly by the section.
 - The DSH user-message reminder is wrapped in `<system-reminder>` following the host injection context structure and declares `source.form = instructions`; section injection keeps the headerless original text and adds no extra outer wrapper.
 - The two Qoder full-text injection paths are mutually exclusive: the IDE uses the plugin Rules component; the CLI does not load the plugin rules component, and the `SessionStart` hook injects when the host carries `QODER_CLI` or `QODERCN_CLI`.
 - The reminder is output by `UserPromptSubmit`, `PreToolUse`, and `SubagentStart`; time is output separately by `inject-clock.js`, and the two do not share text.

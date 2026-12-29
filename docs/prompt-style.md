@@ -25,7 +25,7 @@ Fields and structure follow Qoder's official international public documentation:
 
 - Qoder commands live at `.qoder/commands/**/*.md` or the plugin's `commands/`; the invocation name is determined by the file path, and subdirectories use `:` as the separator.
 - The frontmatter uses `name` (display name, optional) and `description` (required, shown in the candidate list); fields not defined in the Qoder documentation are not added.
-- The body is the prompt submitted to the model when the command runs: write the review or execution target, the steps, the output format, and the boundaries, and keep the command's responsibility single. `constraints-check` only reviews and does not execute the reviewed target.
+- The body is the prompt submitted to the model when the command runs: write the review or execution target, the steps, the output format, and the boundaries, and keep the command's responsibility single. `project-health-review` only reviews and does not modify or execute the reviewed target.
 
 ## Plugins, hooks, and prompts
 

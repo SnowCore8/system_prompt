@@ -1,6 +1,6 @@
 # Contribution and Maintenance Conventions
 
-This convention does not enter the model context; for agent project instructions see [AGENTS.md](AGENTS.md); the two are separate. When this convention conflicts with the global agent behavior constraints, the global agent behavior constraints prevail. Maintainer: SnowCore8 (repository owner); review and release authorization per [GOVERNANCE.md](GOVERNANCE.md).
+This convention does not enter the model context; for agent project instructions see [AGENTS.md](AGENTS.md); the two are separate. When this convention conflicts with the host-loaded agent rules, those rules prevail. Maintainer: SnowCore8 (repository owner); review and release authorization per [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Scope and priority
 
@@ -12,7 +12,7 @@ This convention does not enter the model context; for agent project instructions
 
 | Content | Source of truth | Generated |
 |---|---|---|
-| Global agent behavior constraints | The rules file inside `plugin/` | Two-end entries and in-package `rules/`; Qoder project entries are prepended with a header, DSH `rules/` is headerless; headers see `scripts/rules-front-matter/` |
+| Project manager digital human rules | The rules file inside `plugin/` | Two-end entries and in-package `rules/`; Qoder project entries are prepended with a header, DSH `rules/` is headerless; headers see `scripts/rules-front-matter/` |
 | Skills | The skill directories inside `plugin/` | `.dsh/skills`, `.qoder/skills`, in-package `skills/` |
 | Hooks | The hooks inside `plugin/` | Only the Qoder package's `scripts/` (copied by `scripts/materialize.sh qoder`) |
 | Package manifests | The Qoder, DSH, and npm carrier manifests inside `plugin/` | Install packages assembled by `scripts/materialize.sh` |
@@ -21,7 +21,7 @@ This convention does not enter the model context; for agent project instructions
 
 | Path | Purpose |
 |---|---|
-| `plugin/` | Plugin package source of truth: rules, 17 skills, hooks, two-end manifests, and release resources |
+| `plugin/` | Plugin package source of truth: rules, 17 project management skills, command, hooks, two-end manifests, and release resources |
 | `scripts/` | Assembly, packaging, validation, version sync, benchmarks, and the Markdown validator |
 | `docs/` | Repository maintenance documentation: content map, prompt inventory and style, hooks and injection, threat model, release manual |
 | `tests/`, `.github/` | Tests and CI/Release workflows |
@@ -56,7 +56,7 @@ This convention does not enter the model context; for agent project instructions
 
 - Install commands, package names, paths, and platform differences in the root README and each package README match the actual manifests; do not fabricate commands or behavior; the root README does not enter the release package.
 - **No filler writing**: documents do not write empty talk, boilerplate, tautology, or uninformative summaries; **content whose removal does not change understanding must not be kept**.
-- The skill count mentioned in documents stays 17; the global agent behavior constraints cap stays 128 KiB (131,072 bytes).
+- The skill count mentioned in documents stays 17; the project manager digital human rules cap stays 128 KiB (131,072 bytes).
 - When rewriting rules, skills, or documents, delete replaced old rules, old paths, old counts, and old examples; **once something is determined to no longer be used, you may clean it up on your own without item-by-item confirmation**; do not let old and new content coexist; historical information goes into the CHANGELOG or commit messages.
 - Each paragraph, list item, and blockquote occupies one line; no manual line breaks within a paragraph; no wrapping by character count; do not break inline code, links, URLs, tables, and identifiers; headings, tables, code, HTML, and frontmatter keep their original structure.
 - Relative links point to existing files; no tabs; files end with a single newline.
@@ -77,7 +77,7 @@ Run `scripts/assemble.sh dev` when Qoder/DSH project-level entries are needed fo
 
 `scripts/check.sh` covers:
 
-- Global agent behavior constraints size (≤128 KiB), strict Markdown validation, and the official format contracts of the 17 skills and components.
+- Project manager digital human rules size (≤128 KiB), strict Markdown validation, and the official format contracts of the 17 skills and components.
 - Hooks/validator tests, JS lint and format (Biome), JS coverage.
 - shellcheck, ruff, dependency audit, Python coverage, JSON validation, and sensitive file checks.
 - Zero symlinks, assembly and two-end package manifest and resource consistency.
@@ -88,7 +88,7 @@ When `shellcheck` or `qoderclicn` is missing, the corresponding section prints "
 - Single-file Markdown validation: `python3 scripts/mdcheck/check.py --strict <file>`.
 - Running tests separately: `python3 -B -m unittest discover -s tests/mdcheck -p 'test_*.py'`, `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`, `npm run --silent check:js`, `npm run --silent coverage:js`.
 - Performance budget: `npm run --silent bench:hooks` (hook cold-start p95 < 500ms).
-- Package content check: `scripts/materialize.sh dsh /tmp/global-agent-behavior-constraints-dsh`, `scripts/materialize.sh qoder /tmp/global-agent-behavior-constraints-qoder`; for the Qoder package, additionally run `qoderclicn plugins validate /tmp/global-agent-behavior-constraints-qoder`.
+- Package content check: `scripts/materialize.sh dsh /tmp/project-manager-digital-human-dsh`, `scripts/materialize.sh qoder /tmp/project-manager-digital-human-qoder`; for the Qoder package, additionally run `qoderclicn plugins validate /tmp/project-manager-digital-human-qoder`.
 
 ## Security and changes
 

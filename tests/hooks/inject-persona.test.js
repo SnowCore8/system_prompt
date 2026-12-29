@@ -4,10 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
-import { CONSTRAINTS_HOOK, contextOf, HOOKS_QODER, MANIFEST_QODER, runHook } from './helpers.js';
+import { contextOf, HOOKS_QODER, MANIFEST_QODER, PERSONA_HOOK, runHook } from './helpers.js';
 
 const REMINDER =
-  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Never violate **global agent behavior constraints**: unrecognized or uncorrected red-line violations fail the task.';
+  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };
@@ -16,9 +16,9 @@ const withoutCliMarkers = () => {
   return env;
 };
 
-describe('inject-constraints.js', () => {
+describe('inject-persona.js', () => {
   it('UserPromptSubmit outputs only the fixed reminder', async () => {
-    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+    const { code, stdout, stderr } = await runHook(PERSONA_HOOK, {
       hook_event_name: 'UserPromptSubmit',
     });
     assert.equal(code, 0, stderr);
@@ -26,7 +26,7 @@ describe('inject-constraints.js', () => {
   });
 
   it('PreToolUse outputs the fixed reminder before every tool call', async () => {
-    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+    const { code, stdout, stderr } = await runHook(PERSONA_HOOK, {
       hook_event_name: 'PreToolUse',
       tool_name: 'Bash',
       tool_input: { command: 'ls' },
@@ -37,14 +37,14 @@ describe('inject-constraints.js', () => {
 
   it('other events do not inject the reminder', async () => {
     for (const hook_event_name of ['PostToolUse', 'Stop', 'SessionEnd']) {
-      const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, { hook_event_name });
+      const { code, stdout, stderr } = await runHook(PERSONA_HOOK, { hook_event_name });
       assert.equal(code, 0, stderr);
       assert.equal(stdout, '', `${hook_event_name} must not inject the reminder`);
     }
   });
 
   it('SubagentStart outputs the fixed reminder to subagent sessions', async () => {
-    const { code, stdout, stderr } = await runHook(CONSTRAINTS_HOOK, {
+    const { code, stdout, stderr } = await runHook(PERSONA_HOOK, {
       hook_event_name: 'SubagentStart',
       agent_id: 'a1b2c3d4',
       agent_type: 'task',
@@ -53,20 +53,24 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart injects the full constraints text in the CLI environment (front matter removed)', async (t) => {
+  it('SessionStart injects the full project manager digital human rules text in the CLI environment (front matter removed)', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '---\ntrigger: always_on\n---\n# Body\n');
+    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '---\ntrigger: always_on\n---\n# Body\n');
     for (const source of ['startup', 'compact']) {
       const { code, stdout, stderr } = await runHook(
-        CONSTRAINTS_HOOK,
+        PERSONA_HOOK,
         { hook_event_name: 'SessionStart', source },
         { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
       );
       assert.equal(code, 0, stderr);
-      assert.equal(contextOf(stdout), '# Body', `${source} must inject the full constraints text`);
+      assert.equal(
+        contextOf(stdout),
+        '# Body',
+        `${source} must inject the full project manager digital human rules text`,
+      );
     }
   });
 
@@ -75,9 +79,9 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# Body\n');
+    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODERCN_CLI: '1', QODER_PLUGIN_ROOT: dir } },
     );
@@ -90,9 +94,9 @@ describe('inject-constraints.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '# Body\n');
+    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODER_PLUGIN_ROOT: dir } },
     );
@@ -108,7 +112,7 @@ describe('inject-constraints.js', () => {
     const env = withoutCliMarkers();
     delete env.QODER_PLUGIN_ROOT;
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...env, QODER_CLI: '1' } },
     );
@@ -120,7 +124,7 @@ describe('inject-constraints.js', () => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-norules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
     );
@@ -128,14 +132,14 @@ describe('inject-constraints.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart falls back to the fixed reminder when the constraints body is empty', async (t) => {
+  it('SessionStart falls back to the fixed reminder when the rules body is empty', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-empty-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'global-agent-behavior-constraints.md'), '\n');
+    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '\n');
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
       { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
     );
@@ -145,7 +149,7 @@ describe('inject-constraints.js', () => {
 
   it('the reminder is unaffected when the plugin root is missing', async () => {
     const { code, stdout, stderr } = await runHook(
-      CONSTRAINTS_HOOK,
+      PERSONA_HOOK,
       { hook_event_name: 'UserPromptSubmit' },
       { env: { ...process.env, QODER_PLUGIN_ROOT: '/nonexistent' } },
     );
@@ -156,25 +160,25 @@ describe('inject-constraints.js', () => {
   it('the reminder is still output when invoked through a symlink path', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-symlink-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
-    const link = join(dir, 'inject-constraints-link.js');
-    symlinkSync(CONSTRAINTS_HOOK, link);
+    const link = join(dir, 'inject-persona-link.js');
+    symlinkSync(PERSONA_HOOK, link);
     const { code, stdout, stderr } = await runHook(link, { hook_event_name: 'UserPromptSubmit' });
     assert.equal(code, 0, stderr);
     assert.equal(contextOf(stdout), REMINDER);
   });
 });
 
-describe('constraints injection configuration', () => {
-  it('Qoder calls inject-constraints.js on SessionStart, UserPromptSubmit, PreToolUse, and SubagentStart', () => {
+describe('persona injection configuration', () => {
+  it('Qoder calls inject-persona.js on SessionStart, UserPromptSubmit, PreToolUse, and SubagentStart', () => {
     const hooks = JSON.parse(readFileSync(HOOKS_QODER, 'utf-8'));
     const references = (groups) =>
       (groups || []).some((group) =>
-        group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-constraints.js'))),
+        group.hooks.some((hook) => (hook.args || []).some((arg) => arg.endsWith('inject-persona.js'))),
       );
-    assert.equal(references(hooks.hooks.SessionStart), true, 'SessionStart must call inject-constraints.js');
-    assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit must call inject-constraints.js');
-    assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse must call inject-constraints.js');
-    assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart must call inject-constraints.js');
+    assert.equal(references(hooks.hooks.SessionStart), true, 'SessionStart must call inject-persona.js');
+    assert.equal(references(hooks.hooks.UserPromptSubmit), true, 'UserPromptSubmit must call inject-persona.js');
+    assert.equal(references(hooks.hooks.PreToolUse), true, 'PreToolUse must call inject-persona.js');
+    assert.equal(references(hooks.hooks.SubagentStart), true, 'SubagentStart must call inject-persona.js');
     const compactOnly = (hooks.hooks.SessionStart || []).filter((group) => group.matcher === 'compact');
     assert.equal(compactOnly.length, 0, 'SessionStart must not be restricted to compact by a matcher');
   });

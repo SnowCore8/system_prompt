@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository is a coding constraints suite for coding agents: one global agent behavior constraints file, 17 skills, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. It does not replace the global agent behavior constraints, the coding skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`. Maintainer: SnowCore8.
+This repository is a project manager digital human suite for project delivery agents: one rules file, 17 project management skills, one command, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. It does not replace the project manager digital human rules, the skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`. Maintainer: SnowCore8.
 
 ## Security responsibilities
 
@@ -29,21 +29,21 @@ Personal information and internal addresses in the report are handled per the mi
 
 - Target deadlines: acknowledge receipt within 2 working days, give a preliminary assessment within 5 working days, and fix critical issues within 7 calendar days. Under single-maintainer conditions these are best-effort targets and do not constitute an SLA; when it is confirmed that a target cannot be met, state the progress and the estimated time.
 - Fixes and verification do not disclose details before release, and disclose details after release; the default coordinated disclosure period is 90 days.
-- The fix itself follows the coding constraints: record the impact and stop conditions, keep verification evidence, release a fix version, and complete the retrospective and action items.
+- The fix itself follows the repository rules and the project manager digital human rules: record the impact and stop conditions, keep verification evidence, release a fix version, and complete the retrospective and action items.
 - Do not delete logs or evidence during handling; when cleanup is needed, first complete the impact scope confirmation.
 - Factual errors and wording disputes in documentation content are not security vulnerabilities and are handled as ordinary change requests.
 - Handling must meet the deadline targets, non-disclosure of details before release, and coordinated disclosure requirements; after handling, complete the retrospective and register action items.
 
 ## Scope
 
-- In scope: the hook scripts inside `plugin/` (copied into the Qoder package's `scripts/` by `scripts/materialize.sh`), the scripts inside `plugin/skills/` (e.g. `plugin/skills/user-skill-review/scripts/audit-skill.mjs`), the scripts under `scripts/` and `scripts/mdcheck/`, the DSH provider code and Qoder hook manifests inside `plugin/`, the release and validation pipelines in `.github/workflows/`, and the release artifacts.
+- In scope: the hook scripts inside `plugin/` (copied into the Qoder package's `scripts/` by `scripts/materialize.sh`), the scripts inside `plugin/skills/` (e.g. `plugin/skills/pm-cost-estimation/scripts/evm.mjs`), the scripts under `scripts/` and `scripts/mdcheck/`, the DSH provider code and Qoder hook manifests inside `plugin/`, the release and validation pipelines in `.github/workflows/`, and the release artifacts.
 - Out of scope: compliance judgments of specification text, and vulnerabilities of the third-party tools (Qoder, DeepSeek Harness) themselves.
 
 ## The repository's own security constraints
 
 - Do not store passwords, private keys, secret API keys, session tokens, or connection strings containing credentials; examples and tests use fake values.
 - Protected files (`*.pem`, `*.key`, `.env`, `*.secret`, `credentials.*`) do not enter the repository; `.gitignore` covers local configuration, database dumps, and host local settings.
-- Injected content enters the model context, so sensitive content is not written into the global agent behavior constraints or the skills; install only packages from trusted sources and verify SHA256.
+- Injected content enters the model context, so sensitive content is not written into the project manager digital human rules or the skills; install only packages from trusted sources and verify SHA256.
 - Adding a dependency requires verifying its maintenance status, known vulnerabilities, license compatibility, and removal path; a dependency without a conclusion does not enter the release.
 
 ## Threat model

@@ -6,30 +6,30 @@ Responsibility boundaries and resource index for the 17 skills. This table is ma
 
 | Layer | Content | Carrier |
 |---|---|---|
-| Global agent behavior constraints | The five invariant groups of confidentiality, authorization, irreversibility, honesty, and intent, plus expression and interaction rules and general coding constraints | The rules file in `plugin/` |
-| Coding constraints layer | Rules for code, interfaces, data, tests, build artifacts, and documentation, plus skill engineering rules | The skill directories in `plugin/` |
-| Engineering tools layer | Hooks, assembly, packaging, validation, and release | `plugin/`, `scripts/`, `.github/` |
+| Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
+| Project management skills layer | Project delivery practices across initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure | The skill directories in `plugin/` |
+| Engineering tools layer | Command, hooks, assembly, packaging, validation, and release | `plugin/`, `scripts/`, `.github/` |
 
 ## The 17 skills
 
 | skill | Responsibility scope |
 |---|---|
-| `user-api-data` | API contracts, resources and errors, pagination and idempotency, authorization boundaries, schema migration, data retention |
-| `user-architecture-design` | Module boundaries, layering and dependencies, data flow, framework choice, testable seams, ADR decision records |
-| `user-code-style` | File layout, formatting, dependencies, configuration, errors and logging |
-| `user-comments` | Inline comments, doc comments, file headers, markers, deprecation, legal headers, tool directives, commented-out code |
-| `user-concurrency` | Shared state, synchronization primitives, deadlocks, async and concurrency models, concurrency testing, immutability, message passing |
-| `user-debugging` | Defect reports, reproduction, bisection, root cause analysis, complete fixes, regression verification |
-| `user-documentation` | README, design docs, tutorials, guides, runbooks, change records, doc sites, ADR page organization, sync checks |
-| `user-implementation` | Small-step commits, keeping increments runnable, refactor judgment, cross-platform porting, safe techniques, code smell handling, completion checks |
-| `user-mcp-engineering` | Transports, tool naming and description, parameter schema, error semantics, registration security, contract tests, versions |
-| `user-naming` | Naming for files, directories, packages, types, functions, variables, APIs, databases, configuration, tests, commits, branches, tags, and assets |
-| `user-performance` | Performance goals, benchmarking and profiling, common bottlenecks, optimization discipline, cache and index trade-offs, complexity analysis |
-| `user-project-structure` | Directory and package boundaries, import graphs, public entries, generated and third-party directories, structure checks |
-| `user-prompt-creator` | Prompt structure, output contracts, examples, tool and retrieval instructions, injection defenses, resident instructions, evaluation and versions |
-| `user-prompt-review` | Prompt review, constraint and output contract checks, injection defenses, resident instruction validation, evaluation evidence and regression |
-| `user-skill-creator` | Skill selection, trigger boundaries, progressive disclosure, references/scripts/assets, and validation |
-| `user-skill-review` | Skill structure, triggers, evidence, admission gates, evidence levels, script security, and cross-skill conflict review |
-| `user-testing-quality` | Test layers, quality thresholds, coverage, static analysis, environment alignment, flaky test handling |
+| `pm-agile-delivery` | Delivery approach selection and tailoring, Scrum, Kanban and hybrid practices, backlog, Definition of Done, flow metrics, retrospectives |
+| `pm-benefits-value` | Benefits definition, owners, measures, value case, realization plan, post-delivery benefit reviews |
+| `pm-closure-lessons` | Final acceptance, handover, archiving, contract closure, resource release, closeout reporting, lessons learned |
+| `pm-cost-estimation` | Cost estimation methods, reserves, cash-flow plans, cost baseline, earned-value analysis, forecasting, deterministic EVM helper |
+| `pm-decision-analysis` | Decision framing, options matrix, criteria and trade-offs, assumption and sensitivity testing, decision logs, escalation |
+| `pm-governance-compliance` | Governance model, decision rights, stage gates, PMO and steering interfaces, compliance controls, audit records |
+| `pm-issue-change-control` | Issue log, escalation, integrated change control, impact analysis, approval records, baseline updates |
+| `pm-monitoring-reporting` | KPIs, baseline variance, forecasts, trends, evidence-based RAG status, project health reviews, action lists |
+| `pm-planning-integration` | Integrated project plan, tailored stage plans, aligned baselines, assumptions, dependencies, governance alignment |
+| `pm-procurement-vendor` | Make-or-buy, procurement and evaluation criteria, vendor onboarding, performance, acceptance, payments, exit |
+| `pm-project-charter` | Purpose, business case, objectives, success measures, high-level scope, governance, kickoff readiness |
+| `pm-quality-assurance` | Quality standards, acceptance thresholds, assurance and control activities, defect handling, corrective actions, CAPA log |
+| `pm-requirements-scope` | Requirements, acceptance criteria, scope statement, WBS, WBS dictionary, traceability, scope baseline |
+| `pm-risk-management` | Risk and opportunity identification, analysis, prioritization, responses, triggers, reserves, RAID entries, review cadence |
+| `pm-schedule-planning` | Activity network, estimates, dependencies, milestones, critical path, schedule baseline, compression, range forecasts |
+| `pm-stakeholder-engagement` | Stakeholder analysis, engagement and communication plans, expectations, conflict handling, targeted messages, escalation |
+| `pm-team-resource` | Roles, RACI, staffing and capacity plans, team development, performance handling, conflict resolution |
 
-Each skill's `SKILL.md` gives input requirements, execution steps, output format, and boundary handling; detailed material and resources live in each skill's `references/`, `scripts/`, and `assets/`; see [prompt-inventory.md](prompt-inventory.md) for the prompt inventory. When adding or renaming a skill, update this table and run the relevant validation for the change scope; run `scripts/check.sh` for cross-module changes or when confirming overall state before delivery.
+Each skill's `SKILL.md` gives input requirements, execution steps, output format, and boundary handling; detailed material and deterministic helpers live in each skill's `references/` and `scripts/`; see [prompt-inventory.md](prompt-inventory.md) for the prompt inventory. When adding or renaming a skill, update this table and run the relevant validation for the change scope; run `scripts/check.sh` for cross-module changes or when confirming overall state before delivery.

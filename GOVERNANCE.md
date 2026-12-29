@@ -1,10 +1,10 @@
 # Maintenance and Decisions
 
-For the day-to-day process and validation requirements, see [CONTRIBUTING.md](CONTRIBUTING.md); the rules of the global agent behavior constraints and the coding skills are adjudicated by the rules and skills inside `plugin/`. Maintainer: SnowCore8 (repository owner).
+For the day-to-day process and validation requirements, see [CONTRIBUTING.md](CONTRIBUTING.md); the content rules of the project manager digital human and its skills are adjudicated by the rules and skills inside `plugin/`. Maintainer: SnowCore8 (repository owner).
 
 ## Scope of application
 
-This file applies to this repository's scope decisions, coding review, security, and release matters; it does not replace the global agent behavior constraints or the coding skill rules. Decision, review, and release conclusions are written into commit messages, PRs, the changelog, or exception records; conclusions without a record do not take effect.
+This file applies to this repository's scope decisions, content review, security, and release matters; it does not replace the host-loaded agent rules or the project manager digital human rules and skills. Decision, review, and release conclusions are written into commit messages, PRs, the changelog, or exception records; conclusions without a record do not take effect.
 
 ## Roles and decision authority
 
@@ -13,7 +13,7 @@ This repository is maintained by a single person; roles may be held concurrently
 | Role | Held by in this repository | Main decisions | Record location |
 |---|---|---|---|
 | Maintainer | SnowCore8 | Scope, priorities, release and retirement | Commit messages, PRs, changelog |
-| Coding review | Maintainer; external reviewers may be invited | Coding rule semantics, boundaries, and regression conclusions | PR records, validation output |
+| Content review | Maintainer; external reviewers may be invited | Rule and skill semantics, boundaries, and regression conclusions | PR records, validation output |
 | Security / compliance | Maintainer | Vulnerability handling, dependency and license conclusions | [SECURITY.md](SECURITY.md), exception records |
 | Independent reviewer | External contributors, users, or other maintainers | Independent conclusions on security, credentials, and irreversible operations; release changes reviewed when available | PR or commit records |
 | Human approver | Maintainer or user | Per-instance consent for production releases, irreversible operations, and security exceptions | Explicit approval in a commit or PR |
@@ -24,7 +24,7 @@ Agents may collect evidence and draft checklists, but must not approve productio
 
 | Matter | Decider | Minimum evidence |
 |---|---|---|
-| Semantic change to the global agent behavior constraints | Maintainer | Motivation, impact scope, rollback method, validation output |
+| Semantic change to the project manager digital human rules | Maintainer | Motivation, impact scope, rollback method, validation output |
 | Skill content or boundary adjustment | Maintainer | List of affected skills, semantic verification conclusion, validation output |
 | Assembly, packaging, and CI changes | Maintainer | Assembly result, package manifest consistency, rollbackability statement |
 | Version and release | Maintainer | Release checklist, `release` workflow result |
@@ -33,11 +33,11 @@ Agents may collect evidence and draft checklists, but must not approve productio
 ## Review
 
 - Changes are merged after maintainer review; external contributions or changes needing independent review are reviewed through PR records. `.github/CODEOWNERS` assigns all paths to the repository owner; branch protection is currently not enabled, and review relies on conventions and PR records.
-- Coding rule changes are checked at least for: rule decidability, cross-reference existence, no verbatim duplication; related tests are run per the change scope, and `scripts/check.sh` is run for cross-module, shared-configuration, dependency, or build-system changes or before delivery.
+- Rule and skill changes are checked at least for: rule decidability, cross-reference existence, no verbatim duplication; related tests are run per the change scope, and `scripts/check.sh` is run for cross-module, shared-configuration, dependency, or build-system changes or before delivery.
 - Security, credential, and irreversible operation changes must obtain independent review; the review conclusion must not be self-approved by the executor; release change authorization and evidence follow the Release section.
 - There is currently no standing second reviewer. When an independent conclusion cannot be obtained, narrow the change scope or split into batches that can be independently re-verified; if still infeasible, keep Hold; do not substitute self-check for independent review. The Hold requirement of this clause does not apply to release changes.
 - The PR template requires pasting the real output and exit code of `scripts/check.sh`; verifications not run are written as "not run".
-- Changes involving the global agent behavior constraints, plugin manifests, release scripts, or version numbers are checked during review for whether [CHANGELOG.md](CHANGELOG.md) is synced.
+- Changes involving the project manager digital human rules, plugin manifests, release scripts, or version numbers are checked during review for whether [CHANGELOG.md](CHANGELOG.md) is synced.
 - When a reviewer finds they lack the professional capability or time, or has a conflict of interest, they should recuse themselves and not issue a formal review.
 
 ## Independent review

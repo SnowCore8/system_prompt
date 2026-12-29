@@ -4,13 +4,14 @@ Each skill's terminology standard follows this table; the rules, skills, documen
 
 | Term | Definition |
 |---|---|
-| Global Agent Behavior Constraints | The rules file inside `plugin/`: the constraints an agent must follow in every request |
-| Rule domains | The seven themes of the Global Agent Behavior Constraints: confidentiality and privacy, authorization, irreversible operations, honesty and reporting, intent handling, expression and interaction, general coding constraints |
-| Coding constraints | The code, interface, data, test, build artifact, documentation, and skill engineering rules governed by the 17 skills |
-| Evidence | Reviewable test output, build logs, static checks, scan results, diffs, or review conclusions |
+| Project Manager Digital Human | The rules file inside `plugin/`: the persona, mandate, decision rights, and constraints a project delivery agent must follow in every request |
+| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
+| Project management constraints | The project delivery planning, monitoring, governance, value, and closure rules governed by the 17 skills |
+| Evidence | Reviewable test output, build logs, static checks, scan results, source artifacts, diffs, or review conclusions |
 | Verification | Running the project's configured builds, tests, static checks, or scans per the change scope, keeping commands and exit codes; checks not applicable to this change state the reason and are marked not run |
+| Baseline | An approved reference version of scope, schedule, cost, or quality used for performance comparison and change control |
+| RAG status | A Red, Amber, or Green summary of measured project health against approved baselines and thresholds, supported by evidence |
 | skill | A skill directory inside `plugin/`: `SKILL.md` plus the on-demand `references/`, `scripts/`, and `assets/` |
-| MCP | Model Context Protocol; the protocol for connecting external tools and resources; engineering rules are in the `user-mcp-engineering` skill |
 | hook | An injection script the host runs on session events; it fails silently and does not block the session |
 | Source of truth | The single authoritative source file; both ends' entries and the release packages are assembled from the source of truth by scripts |
 | Default style | Personal habits or preferences the user has not explicitly expressed in the request; does not constitute a constraint |

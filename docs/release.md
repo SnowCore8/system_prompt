@@ -41,7 +41,7 @@ A release is completed in one run of the `release` workflow: validation, buildin
     - Publish the DSH and Qoder npm packages with `--provenance` using `NPM_TOKEN`; skip when the same version already exists.
     - Create the GitHub Release, attaching the two zips, `.sha256`, `THIRD-PARTY-NOTICES.md`, and the SBOM.
     - `release.yml` does not declare `environment: release`; GitHub's `release` environment currently has no protection rules, and the workflow publishes directly after the tag push. When an approval gate is needed, configure required reviewers on the platform first, then declare the environment in the workflow.
-5. Download the two zips and their `.sha256` files and check: `for p in qoder dsh; do sha256sum -c "global-agent-behavior-constraints-$p-<version>.sha256"; done`; verify the build provenance with `gh attestation verify <file> --repo SnowCore8/system_prompt`.
+5. Download the two zips and their `.sha256` files and check: `for p in qoder dsh; do sha256sum -c "project-manager-digital-human-$p-<version>.sha256"; done`; verify the build provenance with `gh attestation verify <file> --repo SnowCore8/system_prompt`.
 6. npm is the only publication channel; GitHub Packages is not a release target.
 7. After the release, run `scripts/install-local.sh <version>` as a rehearsal, then add `--apply` after confirming; the script installs the international `qodercli` and the domestic `qoderclicn` on this machine, and removes the old-version caches of this plugin on both sides, keeping only the latest version.
 
@@ -54,7 +54,7 @@ A release is completed in one run of the `release` workflow: validation, buildin
 
 ## Packaging
 
-- `scripts/dist.sh` only packages and does not rewrite versions; the build normalizes mtime, sorts by name, and uses `zip -X`, so artifacts of the same version and tag are reproducible; the artifact name is `global-agent-behavior-constraints-<package name>-<version>.zip`.
+- `scripts/dist.sh` only packages and does not rewrite versions; the build normalizes mtime, sorts by name, and uses `zip -X`, so artifacts of the same version and tag are reproducible; the artifact name is `project-manager-digital-human-<package name>-<version>.zip`.
 - A clean working tree is required by default; `--allow-dirty` allows it and adds `-dirty` to the file name; shallow clones are rejected outright.
 - `--require-tag` requires HEAD to carry exactly the `v<version>` annotated tag; when a tag-ref checkout is rewritten into a lightweight tag, the script re-queries the remote tag object.
 - By default the assembled Qoder package is validated with `qoderclicn`, failing when missing; `--no-validate` skips validation, and the CI release pipeline uses it in exchange for reproducible builds; validation must be run locally before release.
@@ -67,11 +67,11 @@ Qoder's HTTPS direct-link installation goes through the npm CDN, and the URL mus
 
 ```bash
 qoderclicn plugins install \
-  https://cdn.jsdelivr.net/npm/@snowcore8/global-agent-behavior-constraints-qoder@<version>/global-agent-behavior-constraints-qoder-<version>.zip \
+  https://cdn.jsdelivr.net/npm/@snowcore8/project-manager-digital-human-qoder@<version>/project-manager-digital-human-qoder-<version>.zip \
   --scope user
 ```
 
-The npm carrier inside `plugin/` publishes the same-version zip, `.sha256`, both licenses, `THIRD-PARTY-NOTICES.md`, README, and `package.json`; the zip and `.sha256` match the Release attachments. The DSH bundle is `@snowcore8/global-agent-behavior-constraints-dsh`.
+The npm carrier inside `plugin/` publishes the same-version zip, `.sha256`, both licenses, `THIRD-PARTY-NOTICES.md`, README, and `package.json`; the zip and `.sha256` match the Release attachments. The DSH bundle is `@snowcore8/project-manager-digital-human-dsh`.
 
 ## Observability
 
