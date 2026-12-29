@@ -66,9 +66,16 @@ test('locales declare display text and localized detail documents', async () => 
     assert.ok(locale.meta.description.trim().length > 0)
     assert.equal(locale.meta.detail, details[language])
     const document = (await readText(`plugin/${details[language]}`)).trim()
-    assert.ok(!document.includes('\n'))
-    assert.ok(document.startsWith('!['))
-    assert.ok(document.endsWith('](preview.svg)'))
+    assert.ok(document.length > 0)
+    const lines = document
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+    assert.ok(
+      lines.some((line) => !/^!\[[^\]]*\]\([^)]+\)$/u.test(line)),
+      'detail document must include a text overview',
+    )
+    assert.ok(document.includes('](preview.svg)'), 'detail document must reference the feature preview')
     assert.ok((await stat(resolve('plugin/docs/preview.svg'))).isFile())
   }
 })

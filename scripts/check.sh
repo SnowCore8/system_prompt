@@ -378,9 +378,12 @@ for language, expected in (("en", "docs/DETAIL.md"),):
     if not detail.is_file():
         problems.append(f"the DSH bundle is missing {expected}")
         continue
-    lines = [line for line in detail.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if len(lines) != 1 or not lines[0].startswith("![") or "](preview.svg)" not in lines[0]:
-        problems.append(f"DSH bundle {expected} must be a single preview.svg image line")
+    detail_text = detail.read_text(encoding="utf-8").strip()
+    detail_lines = [line.strip() for line in detail_text.splitlines() if line.strip()]
+    if not detail_lines:
+        problems.append(f"DSH bundle {expected} must not be empty")
+    elif not any(not re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", line) for line in detail_lines):
+        problems.append(f"DSH bundle {expected} must contain a text overview, not only images")
 for relative in ("icon.svg", "locale/en.json",
                  "docs/DETAIL.md", "docs/preview.svg"):
     if not (dsh_dir / relative).is_file():
