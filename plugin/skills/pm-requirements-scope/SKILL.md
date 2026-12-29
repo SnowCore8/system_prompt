@@ -1,6 +1,6 @@
 ---
 name: pm-requirements-scope
-description: Turn stakeholder needs into structured requirements, acceptance criteria, scope statement, WBS, and a verified scope baseline. Load when defining or controlling scope. Outputs registers, WBS dictionary, and traceability. Not used for technical design, schedule, or cost planning.
+description: Turns stakeholder needs into structured requirements, acceptance criteria, a scope statement, WBS, and verified scope baseline. Use when defining or controlling scope. Outputs registers, WBS dictionary, and traceability. Not used for technical design, schedule, or cost planning.
 ---
 
 # Requirements and Scope Definition

@@ -1,6 +1,6 @@
 ---
 name: pm-decision-analysis
-description: Frame decisions, compare options with criteria and trade-offs, test assumptions and sensitivity, and record recommendations and decision logs. Load when a choice needs structured analysis. Outputs options matrix, decision memo, and escalation. Not used for execution or specialist advice.
+description: Frames decisions, compares options with criteria and trade-offs, tests assumptions and sensitivity, and records recommendations and decision logs. Use when a choice needs structured analysis. Outputs options matrix, decision memo, and escalation. Not used for execution or specialist advice.
 ---
 
 # Project Decision Analysis

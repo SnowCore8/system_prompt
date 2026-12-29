@@ -1,6 +1,6 @@
 ---
 name: pm-schedule-planning
-description: Build an activity network, estimates, dependencies, milestones, critical path, and approved schedule baseline. Load when planning, compressing, or forecasting delivery dates. Outputs schedule model, basis, and range forecasts. Not used for budget rates, staffing decisions, or task supervision.
+description: Builds an activity network, estimates, dependencies, milestones, critical path, and approved schedule baseline. Use when planning, compressing, or forecasting delivery dates. Outputs schedule model, basis, and range forecasts. Not used for budget rates, staffing decisions, or task supervision.
 ---
 
 # Schedule Planning and Control

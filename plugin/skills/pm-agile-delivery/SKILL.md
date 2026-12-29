@@ -1,6 +1,6 @@
 ---
 name: pm-agile-delivery
-description: Select and tailor the delivery approach; operate Scrum, Kanban, or hybrid practices with backlog, Definition of Done, flow metrics, and retrospectives. Load when planning or improving adaptive delivery. Outputs tailoring rationale, backlog, and metrics. Not used for governance or cost accounting.
+description: Selects and tailors the delivery approach and operates Scrum, Kanban, or hybrid practices with backlog, Definition of Done, flow metrics, and retrospectives. Use when planning or improving adaptive delivery. Outputs tailoring rationale, backlog, and metrics. Not used for governance or cost.
 ---
 
 # Agile and Hybrid Delivery

@@ -1,6 +1,6 @@
 ---
 name: pm-risk-management
-description: Identify, analyze, prioritize, and respond to project risks and opportunities with owners, triggers, reserves, and review cadence. Load when running risk workshops or updating the risk register. Outputs RAID entries, response plans, and escalations. Not used for issues or change approval.
+description: Identifies, analyzes, prioritizes, and responds to project risks and opportunities with owners, triggers, reserves, and review cadence. Use when running risk workshops or updating the risk register. Outputs RAID entries, response plans, and escalations. Not used for issues or change approval.
 ---
 
 # Risk and Opportunity Management

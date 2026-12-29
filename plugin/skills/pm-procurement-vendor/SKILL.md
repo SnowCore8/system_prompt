@@ -1,6 +1,6 @@
 ---
 name: pm-procurement-vendor
-description: Plan make-or-buy, design procurement and evaluation criteria, onboard vendors, and manage performance, acceptance, payments, and exit. Load when contracting or managing suppliers. Outputs procurement plan, evaluation matrix, and vendor tracker. Not used for legal advice or contract signature.
+description: Plans make-or-buy and procurement criteria, onboards vendors, and manages performance, acceptance, payments, and exit. Use when contracting or managing suppliers. Outputs procurement plan, evaluation matrix, and vendor tracker. Not used for legal advice or contract signature.
 ---
 
 # Procurement and Vendor Management

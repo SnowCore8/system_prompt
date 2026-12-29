@@ -1,6 +1,6 @@
 ---
 name: pm-issue-change-control
-description: Manage project issues, escalations, and integrated change control with impact analysis, approval records, and baseline updates. Load when handling a change request or unresolved issue. Outputs issue log, change request, and decision record. Not used for risk response planning or vendor negotiation.
+description: Manages project issues, escalations, and integrated change control with impact analysis, approval records, and baseline updates. Use when handling a change request or unresolved issue. Outputs issue log, change request, and decision record. Not used for risk response planning or vendor negotiation.
 ---
 
 # Issue Management and Integrated Change Control

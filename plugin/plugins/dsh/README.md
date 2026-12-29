@@ -16,7 +16,7 @@ Provides DSH sessions with the project manager digital human persona rules, 17 p
 ## Components
 
 - Project manager digital human rules: injects the packaged `rules/project-manager-digital-human.md` through `systemPrompt.section()`. If the user-level `AGENTS.md`, after normalization (strip the BOM, unify line endings, trim surrounding whitespace), has identical content, injection is skipped to avoid duplication.
-- Skills: register the index of the 17 project management skills and 4 skill and prompt engineering skills through a skill provider and read `SKILL.md` on demand. The `user-skill-review` audit script requires Node.js 18+ and uses only the Node.js standard library.
+- Skills: register the index of the 17 project management skills and 4 skill and prompt engineering skills through a skill provider and read `SKILL.md` on demand. The `user-skill-review` audit script and `pm-cost-estimation` EVM script require Node.js 18+ and use only the Node.js standard library.
 - Reminder: listens for `agent/inbox/inserted` and injects a fixed reminder once per message with `source.kind = user`; the text is wrapped in `<system-reminder>` and declares `source.form = instructions`.
 - Display resources: `locale/en.json` provides the title, description, and detail path; `icon.svg` is exported through `package.json`'s `exports`, and `docs/DETAIL.md` and `docs/preview.svg` are published through `files`.
 

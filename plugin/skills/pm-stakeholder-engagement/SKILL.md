@@ -1,6 +1,6 @@
 ---
 name: pm-stakeholder-engagement
-description: Analyze stakeholders, plan engagement and communication, manage expectations and conflict, and draft targeted messages. Load when planning communication or handling stakeholder tension. Outputs stakeholder register, communication plan, and escalation. Not used for staffing or status metrics.
+description: Analyzes stakeholders, plans engagement and communication, manages expectations and conflict, and drafts targeted messages. Use when planning communication or handling stakeholder tension. Outputs stakeholder register, communication plan, and escalation. Not used for staffing or status metrics.
 ---
 
 # Stakeholder Engagement and Communication

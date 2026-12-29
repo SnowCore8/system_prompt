@@ -1,6 +1,6 @@
 ---
 name: pm-planning-integration
-description: Integrate scope, schedule, cost, quality, resource, risk, and communication plans into a tailored project plan with aligned baselines and dependencies. Load when consolidating plans or preparing stage plans. Outputs integrated plan, assumptions, and baseline summary. Not used for individual plans.
+description: Integrates scope, schedule, cost, quality, resource, risk, and communication plans into a tailored plan with aligned baselines and dependencies. Use when consolidating plans or preparing stage plans. Outputs integrated plan, assumptions, and baseline summary. Not used for individual plans.
 ---
 
 # Integrated Planning and Tailoring

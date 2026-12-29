@@ -1,6 +1,6 @@
 ---
 name: pm-team-resource
-description: Define roles, RACI, staffing and capacity plans, team development, performance handling, and conflict resolution. Load when organizing the team or addressing capacity and team issues. Outputs resource plan, RACI, and team charter. Not used for vendor management or schedule logic.
+description: Defines roles, RACI, staffing and capacity plans, team development, performance handling, and conflict resolution. Use when organizing the team or addressing capacity and team issues. Outputs resource plan, RACI, and team charter. Not used for vendor management or schedule logic.
 ---
 
 # Team and Resource Management

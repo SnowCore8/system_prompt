@@ -1,6 +1,6 @@
 ---
 name: pm-quality-assurance
-description: Plan quality standards, acceptance thresholds, assurance and control activities, defect handling, and corrective actions. Load when defining quality or verifying deliverables. Outputs a quality plan, acceptance records, and CAPA log. Not used for technical testing or architecture sign-off.
+description: Plans quality standards, acceptance thresholds, assurance and control activities, defect handling, and corrective actions. Use when defining quality or verifying deliverables. Outputs a quality plan, acceptance records, and CAPA log. Not used for technical testing or architecture sign-off.
 ---
 
 # Quality Planning and Assurance

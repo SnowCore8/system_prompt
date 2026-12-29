@@ -1,6 +1,6 @@
 ---
 name: pm-project-charter
-description: Define project purpose, business case, objectives, success measures, high-level scope, governance, and kickoff readiness. Load when starting or resetting a project. Outputs a charter, kickoff pack, and approval gaps. Not used for detailed schedule, cost, or requirements planning.
+description: Defines project purpose, business case, objectives, success measures, high-level scope, governance, and kickoff readiness. Use when starting or resetting a project. Outputs a charter, kickoff pack, and approval gaps. Not used for detailed schedule, cost, or requirements planning.
 ---
 
 # Project Charter and Kickoff

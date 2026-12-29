@@ -1,6 +1,6 @@
 ---
 name: pm-cost-estimation
-description: Estimate and control project costs using documented methods, reserves, cash-flow plans, and earned-value analysis. Load when budgeting, funding, or forecasting cost. Outputs cost baseline, EVM metrics, and assumptions. Not used for schedule logic, benefits valuation, or accounting advice.
+description: Estimates and controls project costs with documented methods, reserves, cash-flow plans, and earned-value analysis. Use when budgeting, funding, or forecasting cost. Outputs cost baseline, EVM metrics, and assumptions. Not used for schedule logic, benefits valuation, or accounting advice.
 ---
 
 # Cost Estimation and Budget Control
@@ -44,4 +44,4 @@ Build a defensible cost estimate and cost baseline, distinguish reserves from es
 
 - [references/cost-estimating.md](references/cost-estimating.md): read when choosing estimating methods, structuring the cost baseline, or setting reserves.
 - [references/earned-value.md](references/earned-value.md): read when computing or interpreting earned value and forecasts.
-- [scripts/evm.mjs](scripts/evm.mjs): run when reliable PV, EV, AC, and BAC inputs are available and deterministic EVM metrics are needed.
+- [scripts/evm.mjs](scripts/evm.mjs): run when reliable PV, EV, AC, and BAC inputs are available and deterministic EVM metrics are needed; requires Node.js 18+ and uses only the Node.js standard library; resolve from the loaded skill root and run `node scripts/evm.mjs --pv <value> --ev <value> --ac <value> --bac <value>`.

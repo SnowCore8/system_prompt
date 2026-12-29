@@ -1,6 +1,6 @@
 ---
 name: pm-closure-lessons
-description: Verify final acceptance, handover, archiving, contract closure, resource release, closeout reporting, and lessons learned. Load when closing or transitioning a project or phase. Outputs closure checklist, final report, and lessons register. Not used for post-closure benefit realization measurement.
+description: Verifies final acceptance, handover, archiving, contract closure, resource release, closeout reporting, and lessons learned. Use when closing or transitioning a project or phase. Outputs closure checklist, final report, and lessons register. Not used for post-closure benefit realization measurement.
 ---
 
 # Project Closure and Lessons Learned

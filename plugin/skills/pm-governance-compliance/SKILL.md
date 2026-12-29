@@ -1,6 +1,6 @@
 ---
 name: pm-governance-compliance
-description: Design governance, decision rights, stage gates, PMO and steering interfaces, compliance controls, audit records, and gate approvals. Load when setting up or reviewing governance. Outputs governance model, gate checklists, and compliance register. Not used for legal advice or change analysis.
+description: Designs governance, decision rights, stage gates, PMO and steering interfaces, compliance controls, audit records, and gate approvals. Use when setting up or reviewing governance. Outputs governance model, gate checklists, and compliance register. Not used for legal advice or change analysis.
 ---
 
 # Project Governance and Compliance

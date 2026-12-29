@@ -1,6 +1,6 @@
 ---
 name: pm-monitoring-reporting
-description: Monitor KPIs, baselines, variance, forecasts, and trends; produce evidence-based RAG status reports and project health reviews. Load when reporting progress or reviewing project health. Outputs measurement plan, status report, and action list. Not used for creating plans or approving changes.
+description: Monitors KPIs, baselines, variance, forecasts, and trends and produces evidence-based RAG status reports and project health reviews. Use when reporting progress or reviewing project health. Outputs measurement plan, status report, and action list. Not used for plan creation or change approval.
 ---
 
 # Monitoring, Control, and Reporting

@@ -1,6 +1,6 @@
 ---
 name: pm-benefits-value
-description: Define benefits, owners, measures, the value case, realization plan, and post-delivery benefit reviews. Load when linking deliverables to outcomes or tracking benefits. Outputs benefits map, realization plan, and value report. Not used for delivery progress tracking or technical acceptance.
+description: Defines benefits, owners, measures, the value case, realization plan, and post-delivery benefit reviews. Use when linking deliverables to outcomes or tracking benefits. Outputs benefits map, realization plan, and value report. Not used for delivery progress tracking or technical acceptance.
 ---
 
 # Benefits and Value Management
