@@ -2,6 +2,18 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [13.0.1] - 2026-12-30
+
+### Fixed (13.0.1)
+
+- The DSH plugin Overview tab now shows a user-facing Markdown overview in `docs/DETAIL.md` together with the feature preview illustration instead of an image-only page; `locale/en.json` keeps a concise hero description, and validation and tests require a text overview in the detail document.
+
+### Migration and Rollback (13.0.1)
+
+- Migration: no changes to package names, rules, skills, hooks, or configuration; upgrade to 13.0.1 to receive the corrected DSH overview.
+- Rollback: revert to 13.0.0 and reinstall the corresponding package; published versions do not reuse version numbers, and fixes are released as new patch versions.
+- Known issues: none.
+
 ## [13.0.0] - 2026-12-30
 
 ### Changed (13.0.0)
