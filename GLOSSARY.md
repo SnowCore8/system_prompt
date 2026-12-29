@@ -5,12 +5,15 @@ Each skill's terminology standard follows this table; the rules, skills, documen
 | Term | Definition |
 |---|---|
 | Project Manager Digital Human | The rules file inside `plugin/`: the persona, mandate, decision rights, and constraints a project delivery agent must follow in every request |
-| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
+| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
 | Project management constraints | The project delivery planning, monitoring, governance, value, and closure rules governed by the 17 project management skills |
 | Evidence | Reviewable test output, build logs, static checks, scan results, source artifacts, diffs, or review conclusions |
 | Verification | Running the project's configured builds, tests, static checks, or scans per the change scope, keeping commands and exit codes; checks not applicable to this change state the reason and are marked not run |
 | Baseline | An approved reference version of scope, schedule, cost, or quality used for performance comparison and change control |
 | Skill and prompt engineering skills | The four `user-*` skills for creating and reviewing skill packages and prompts alongside the project management skills |
+| Provisional decision | A reversible in-scope choice recorded by the digital human with rationale, assumptions, and a review trigger; it does not bind budget, contracts, baselines, external parties, or human sign-off |
+| Decision packet | A one-response approval request containing the decision needed, recommended default, alternatives, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact approval wording |
+| Waiting-on register | The list of items blocked by a named person or body, what continues in parallel, follow-up date or trigger, and escalation path |
 | RAG status | A Red, Amber, or Green summary of measured project health against approved baselines and thresholds, supported by evidence |
 | skill | A skill directory inside `plugin/`: `SKILL.md` plus the on-demand `references/`, `scripts/`, and `assets/` |
 | hook | An injection script the host runs on session events; it fails silently and does not block the session |

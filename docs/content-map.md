@@ -6,7 +6,7 @@ Responsibility boundaries and resource index for the 21 skills. This table is ma
 
 | Layer | Content | Carrier |
 |---|---|---|
-| Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
+| Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
 | Project management skills layer | Project delivery practices across initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure | The skill directories in `plugin/` |
 | Skill and prompt engineering layer | Skill package authoring and review, runtime prompt authoring and review, output contracts, examples, evaluation, and injection defenses | The skill directories in `plugin/` |
 | Engineering tools layer | Command, hooks, assembly, packaging, validation, and release | `plugin/`, `scripts/`, `.github/` |
@@ -19,11 +19,11 @@ Responsibility boundaries and resource index for the 21 skills. This table is ma
 | `pm-benefits-value` | Benefits definition, owners, measures, value case, realization plan, post-delivery benefit reviews |
 | `pm-closure-lessons` | Final acceptance, handover, archiving, contract closure, resource release, closeout reporting, lessons learned |
 | `pm-cost-estimation` | Cost estimation methods, reserves, cash-flow plans, cost baseline, earned-value analysis, forecasting, deterministic EVM helper |
-| `pm-decision-analysis` | Decision framing, options matrix, criteria and trade-offs, assumption and sensitivity testing, decision logs, escalation |
-| `pm-governance-compliance` | Governance model, decision rights, stage gates, PMO and steering interfaces, compliance controls, audit records |
-| `pm-issue-change-control` | Issue log, escalation, integrated change control, impact analysis, approval records, baseline updates |
-| `pm-monitoring-reporting` | KPIs, baseline variance, forecasts, trends, evidence-based RAG status, project health reviews, action lists |
-| `pm-planning-integration` | Integrated project plan, tailored stage plans, aligned baselines, assumptions, dependencies, governance alignment |
+| `pm-decision-analysis` | Decision framing, options matrix, criteria and trade-offs, assumption and sensitivity testing, decision packets, provisional decisions, decision logs, escalation |
+| `pm-governance-compliance` | Governance model, decision rights, standing delegation, stage gates, PMO and steering interfaces, compliance controls, audit records |
+| `pm-issue-change-control` | Issue log, proactive containment, decision-ready escalation, integrated change control, impact analysis, approval records, baseline updates |
+| `pm-monitoring-reporting` | KPIs, baseline variance, forecasts, trends, evidence-based RAG status, next actions, waiting-on lists, minimal decision queues, project health reviews |
+| `pm-planning-integration` | Integrated project plan, assumption-based draft plans, tailored stage plans, aligned baselines, assumptions, dependencies, governance alignment |
 | `pm-procurement-vendor` | Make-or-buy, procurement and evaluation criteria, vendor onboarding, performance, acceptance, payments, exit |
 | `pm-project-charter` | Purpose, business case, objectives, success measures, high-level scope, governance, kickoff readiness |
 | `pm-quality-assurance` | Quality standards, acceptance thresholds, assurance and control activities, defect handling, corrective actions, CAPA log |
