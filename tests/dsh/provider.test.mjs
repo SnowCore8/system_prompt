@@ -129,12 +129,12 @@ test('index exports the bundle identity and re-exports helpers', () => {
   assert.equal(reexportedParseSkill, parseSkill)
 })
 
-test('list returns the seventeen bundled skills', async () => {
+test('list returns the twenty-one bundled skills', async () => {
   const { provider } = createContext()
   const { candidates, complete } = await provider.list()
   const directories = (await readdir(path.join(PACKAGE_ROOT, 'skills'))).filter((entry) => !entry.startsWith('.'))
   assert.equal(complete, true)
-  assert.equal(candidates.length, 17)
+  assert.equal(candidates.length, 21)
   assert.equal(candidates.length, directories.length)
   assert.deepEqual(
     candidates.map((item) => item.name),

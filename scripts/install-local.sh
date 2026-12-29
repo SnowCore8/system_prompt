@@ -150,7 +150,7 @@ for required in rules/project-manager-digital-human.md hooks/hooks.json; do
 done
 [ -d "$PKG_DIR/skills" ] || die "skills missing from the package"
 SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-[ "$SKILL_COUNT" = "17" ] || die "in-package skill count is $SKILL_COUNT, expected 17"
+[ "$SKILL_COUNT" = "21" ] || die "in-package skill count is $SKILL_COUNT, expected 21"
 
 cache_root() {
   printf '%s\n' "$1/plugins/cache/local/project-manager-digital-human"
@@ -346,7 +346,7 @@ assert_installed() {
     [ -f "$dir/$required" ] || die "[$label] cache is missing $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
-  [ "$count" = "17" ] || die "[$label] cache skill count is $count, expected 17"
+  [ "$count" = "21" ] || die "[$label] cache skill count is $count, expected 21"
   return 0
 }
 

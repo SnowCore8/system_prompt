@@ -21,7 +21,7 @@ This convention does not enter the model context; for agent project instructions
 
 | Path | Purpose |
 |---|---|
-| `plugin/` | Plugin package source of truth: rules, 17 project management skills, command, hooks, two-end manifests, and release resources |
+| `plugin/` | Plugin package source of truth: rules, 17 project management skills, 4 skill and prompt engineering skills, command, hooks, two-end manifests, and release resources |
 | `scripts/` | Assembly, packaging, validation, version sync, benchmarks, and the Markdown validator |
 | `docs/` | Repository maintenance documentation: content map, prompt inventory and style, hooks and injection, threat model, release manual |
 | `tests/`, `.github/` | Tests and CI/Release workflows |
@@ -48,7 +48,7 @@ This convention does not enter the model context; for agent project instructions
 1. Create `SKILL.md` and the necessary `references/`, `scripts/`, `assets/` in the skill directory under `plugin/`; the frontmatter `name` matches the directory name.
 2. Organize per the Skill writing section of [AGENTS.md](AGENTS.md) and [docs/prompt-style.md](docs/prompt-style.md): frontmatter keeps only `name` and `description`, the body is organized by input requirements, execution steps, output format, and boundaries and error handling; the main file is at most 500 lines, detailed material in `references/`, deterministic checks in `scripts/`, templates in `assets/`, using one-level relative paths with reading conditions stated.
 3. Update [docs/content-map.md](docs/content-map.md), [docs/prompt-inventory.md](docs/prompt-inventory.md), and the README group table.
-4. Search the whole repository for the old skill count (currently 17) and sync all hardcoded assertions and descriptions, including script assertions, package manifests, plugin descriptions, repository documents, and tests; at least check `scripts/dist.sh`, `scripts/check.sh`, `scripts/install-local.sh`, `scripts/assemble.sh`, the package manifests and descriptions under `plugin/`, `README.md`, `docs/threat-model.md`, `SECURITY.md`, and `tests/dsh/provider.test.mjs`.
+4. Search the whole repository for the old skill count (currently 21) and sync all hardcoded assertions and descriptions, including script assertions, package manifests, plugin descriptions, repository documents, and tests; at least check `scripts/dist.sh`, `scripts/check.sh`, `scripts/install-local.sh`, `scripts/assemble.sh`, the package manifests and descriptions under `plugin/`, `README.md`, `docs/threat-model.md`, `SECURITY.md`, and `tests/dsh/provider.test.mjs`.
 5. Run `scripts/assemble.sh --check` to validate two-end assembly; only run `dev` when two-end project-level entries are needed for local integration, and clean generated directories after integration; run `scripts/materialize.sh <package> <directory>` to validate the install package.
 6. Run `scripts/check.sh`; when distribution is involved, package per [docs/release.md](docs/release.md) and check zip contents.
 
@@ -56,7 +56,7 @@ This convention does not enter the model context; for agent project instructions
 
 - Install commands, package names, paths, and platform differences in the root README and each package README match the actual manifests; do not fabricate commands or behavior; the root README does not enter the release package.
 - **No filler writing**: documents do not write empty talk, boilerplate, tautology, or uninformative summaries; **content whose removal does not change understanding must not be kept**.
-- The skill count mentioned in documents stays 17; the project manager digital human rules cap stays 128 KiB (131,072 bytes).
+- The skill count mentioned in documents stays 21; the project manager digital human rules cap stays 128 KiB (131,072 bytes).
 - When rewriting rules, skills, or documents, delete replaced old rules, old paths, old counts, and old examples; **once something is determined to no longer be used, you may clean it up on your own without item-by-item confirmation**; do not let old and new content coexist; historical information goes into the CHANGELOG or commit messages.
 - Each paragraph, list item, and blockquote occupies one line; no manual line breaks within a paragraph; no wrapping by character count; do not break inline code, links, URLs, tables, and identifiers; headings, tables, code, HTML, and frontmatter keep their original structure.
 - Relative links point to existing files; no tabs; files end with a single newline.
@@ -77,7 +77,7 @@ Run `scripts/assemble.sh dev` when Qoder/DSH project-level entries are needed fo
 
 `scripts/check.sh` covers:
 
-- Project manager digital human rules size (≤128 KiB), strict Markdown validation, and the official format contracts of the 17 skills and components.
+- Project manager digital human rules size (≤128 KiB), strict Markdown validation, and the official format contracts of the 21 skills and components.
 - Hooks/validator tests, JS lint and format (Biome), JS coverage.
 - shellcheck, ruff, dependency audit, Python coverage, JSON validation, and sensitive file checks.
 - Zero symlinks, assembly and two-end package manifest and resource consistency.
@@ -101,4 +101,4 @@ When `shellcheck` or `qoderclicn` is missing, the corresponding section prints "
 - `.github/CODEOWNERS` assigns all paths to the repository owner; the PR template requires pasting the real output and exit code of `scripts/check.sh`.
 - Security, credential, and irreversible operation changes must obtain independent review; conclusions must not be self-approved by the executor; release change authorization is based on the maintainer explicitly tagging and pushing, and `scripts/check.sh` passing before the push; independent review is performed when available and is not a release-blocking gate. Branch protection and release authorization per [GOVERNANCE.md](GOVERNANCE.md).
 - Before delivery, confirm that changes only land in the source of truth and necessary documents, generated directories are unchanged, and commits are split by topic and cross-side boundary; for cross-module, shared-configuration, dependency, or build-system changes, run `scripts/check.sh` and pass, writing unrun items as "not run" and pasting real output.
-- When adding or renaming a skill, confirm the 17 count, content map, inventory, README, and test assertions are synced; components pass the official format contract tests.
+- When adding or renaming a skill, confirm the 21 count, content map, inventory, README, and test assertions are synced; components pass the official format contract tests.

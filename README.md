@@ -1,6 +1,6 @@
 # Project Manager Digital Human
 
-This suite is for project delivery agents: it provides one project manager digital human rules file, 17 project management skills, one project health review command, plus hooks and the two-end plugin packages for Qoder and DSH. The rules govern the project manager mandate, decision rights, change control, evidence and status reporting, confidentiality, authorization, honesty, intent, and communication; the skills govern initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure.
+This suite is for project delivery agents: it provides one project manager digital human rules file, 21 skills (17 project management skills and 4 skill and prompt engineering skills), one project health review command, plus hooks and the two-end plugin packages for Qoder and DSH. The rules govern the project manager mandate, decision rights, change control, evidence and status reporting, confidentiality, authorization, honesty, intent, and communication; the project management skills govern initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure; the skill and prompt engineering skills govern creating and reviewing skill packages and prompts.
 
 Maintainer: SnowCore8.
 
@@ -8,15 +8,15 @@ Maintainer: SnowCore8.
 
 | Component | Content | Carrier |
 |---|---|---|
-| Project Manager Digital Human Rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints, and the 17-skill index | The rules file inside `plugin/` (≤128 KiB; Qoder project entries are prepended with a header; Qoder is injected by the plugin rules and the `SessionStart` hook) |
-| Skills | 17 project management skills covering initiation, scope, planning, delivery, governance, value, and closure | The skill directories inside `plugin/` |
+| Project Manager Digital Human Rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints, and the 21-skill index | The rules file inside `plugin/` (≤128 KiB; Qoder project entries are prepended with a header; Qoder is injected by the plugin rules and the `SessionStart` hook) |
+| Skills | 21 skills: 17 project management skills covering initiation, scope, planning, delivery, governance, value, and closure, plus 4 skill and prompt engineering skills | The skill directories inside `plugin/` |
 | Command | `project-health-review` reviews project artifacts and status, producing an evidence-based RAG verdict, prioritized findings, decision requests, and next actions without modifying plans | The commands inside `plugin/` |
 | Hooks | Full rules injection, evidence-and-authority reminders, time injection, and state cleanup | The hooks inside `plugin/` |
 | Plugin packages | Qoder and DSH two-end manifests, hooks, command, and the DSH provider | The two-end plugins and release manifests inside `plugin/` |
 
 ## Skill groups
 
-The project manager digital human rules define the non-skippable decisions, evidence requirements, and red lines; project management practices are governed by the 17 skills.
+The project manager digital human rules define the non-skippable decisions, evidence requirements, and red lines; project management practices are governed by the 17 project management skills, and skill and prompt engineering practices are governed by the 4 retained skills.
 
 | Group | Skills |
 |---|---|
@@ -25,6 +25,7 @@ The project manager digital human rules define the non-skippable decisions, evid
 | Delivery and control | `pm-agile-delivery`, `pm-issue-change-control`, `pm-procurement-vendor`, `pm-monitoring-reporting` |
 | Governance and value | `pm-governance-compliance`, `pm-benefits-value`, `pm-decision-analysis` |
 | Closure and learning | `pm-closure-lessons` |
+| Skill and prompt engineering | `user-skill-creator`, `user-skill-review`, `user-prompt-creator`, `user-prompt-review` |
 
 Each skill's responsibility boundary is in its description and body.
 

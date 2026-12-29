@@ -1,6 +1,6 @@
 # Security Policy
 
-This repository is a project manager digital human suite for project delivery agents: one rules file, 17 project management skills, one command, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. It does not replace the project manager digital human rules, the skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`. Maintainer: SnowCore8.
+This repository is a project manager digital human suite for project delivery agents: one rules file, 17 project management skills, 4 skill and prompt engineering skills, one command, and two plugin packages for Qoder and DeepSeek Harness. The executable parts are the plugin hooks, the scripts inside skills, the DSH provider code, the Markdown validator, and the release and validation scripts under `scripts/`. It does not replace the project manager digital human rules, the skills, or the release manual; authorization and loss-stop rules during handling are adjudicated by the rules inside `plugin/`. Maintainer: SnowCore8.
 
 ## Security responsibilities
 
@@ -36,7 +36,7 @@ Personal information and internal addresses in the report are handled per the mi
 
 ## Scope
 
-- In scope: the hook scripts inside `plugin/` (copied into the Qoder package's `scripts/` by `scripts/materialize.sh`), the scripts inside `plugin/skills/` (e.g. `plugin/skills/pm-cost-estimation/scripts/evm.mjs`), the scripts under `scripts/` and `scripts/mdcheck/`, the DSH provider code and Qoder hook manifests inside `plugin/`, the release and validation pipelines in `.github/workflows/`, and the release artifacts.
+- In scope: the hook scripts inside `plugin/` (copied into the Qoder package's `scripts/` by `scripts/materialize.sh`), the scripts inside `plugin/skills/` (e.g. `plugin/skills/pm-cost-estimation/scripts/evm.mjs` and `plugin/skills/user-skill-review/scripts/audit-skill.mjs`), the scripts under `scripts/` and `scripts/mdcheck/`, the DSH provider code and Qoder hook manifests inside `plugin/`, the release and validation pipelines in `.github/workflows/`, and the release artifacts.
 - Out of scope: compliance judgments of specification text, and vulnerabilities of the third-party tools (Qoder, DeepSeek Harness) themselves.
 
 ## The repository's own security constraints

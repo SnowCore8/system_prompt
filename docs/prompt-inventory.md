@@ -1,6 +1,6 @@
 # Prompt Inventory
 
-Trigger condition index for the 17 skills, used to check trigger coverage, conflicts, and exclusion boundaries. This table is maintained manually; the source of truth for triggers is each skill's frontmatter `description` and body; `tests/skill/test_derived_indexes.py` checks that this table and the content map list every skill name.
+Trigger condition index for the 21 skills, used to check trigger coverage, conflicts, and exclusion boundaries. This table is maintained manually; the source of truth for triggers is each skill's frontmatter `description` and body; `tests/skill/test_derived_indexes.py` checks that this table and the content map list every skill name.
 
 | skill | Trigger and exclusion summary |
 |---|---|
@@ -21,5 +21,9 @@ Trigger condition index for the 17 skills, used to check trigger coverage, confl
 | `pm-schedule-planning` | Build an activity network, estimates, dependencies, milestones, critical path, and approved schedule baseline. Load when planning, compressing, or forecasting delivery dates. Outputs schedule model, basis, and range forecasts. Not used for budget rates, staffing decisions, or task supervision. |
 | `pm-stakeholder-engagement` | Analyze stakeholders, plan engagement and communication, manage expectations and conflict, and draft targeted messages. Load when planning communication or handling stakeholder tension. Outputs stakeholder register, communication plan, and escalation. Not used for staffing or status metrics. |
 | `pm-team-resource` | Define roles, RACI, staffing and capacity plans, team development, performance handling, and conflict resolution. Load when organizing the team or addressing capacity and team issues. Outputs resource plan, RACI, and team charter. Not used for vendor management or schedule logic. |
+| `user-prompt-creator` | Use to write or maintain runtime prompts, resident instructions, output contracts, few-shot examples, and tool and retrieval instructions. When writing a prompt and fixing degradation. Outputs prompts, contracts, examples, and evidence. Not used for prompt review, code, or skill packages. |
+| `user-prompt-review` | Use to review runtime prompts, resident instructions, output contracts, and few-shot examples. When checking prompt structure, conflicts, isolation, and regression evidence. Outputs graded findings, evidence, and fixes. Not used for prompt writing, code, or skill packages. |
+| `user-skill-creator` | Use to write or modify Qoder skill packages. When creating a skill, designing trigger and exclusion boundaries, and organizing SKILL.md with references/scripts/assets. Outputs skill files, trigger use cases, and validation records. Not used for business code, tool integration, docs, or prompts. |
+| `user-skill-review` | Use to review Qoder skill packages. When checking skill structure, triggers, progressive disclosure, evidence, admission gates, script security, and cross-skill conflicts. Outputs admission conclusion, evidence level, findings, and fixes. Not used for writing skills or prompts. |
 
 When changing a skill's description or body, update this table and run the relevant tests; run `scripts/check.sh` only for cross-module, shared-configuration, dependency, or build-system changes, or when confirming overall state before delivery.

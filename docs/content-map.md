@@ -1,6 +1,6 @@
 # Content Map
 
-Responsibility boundaries and resource index for the 17 skills. This table is maintained manually; the source of truth for rules and skills is in `plugin/`; [AGENTS.md](../AGENTS.md) serves only as the agent project instructions. `tests/skill/test_derived_indexes.py` checks that this table and the prompt inventory list every skill name.
+Responsibility boundaries and resource index for the 21 skills. This table is maintained manually; the source of truth for rules and skills is in `plugin/`; [AGENTS.md](../AGENTS.md) serves only as the agent project instructions. `tests/skill/test_derived_indexes.py` checks that this table and the prompt inventory list every skill name.
 
 ## Content layers
 
@@ -8,9 +8,10 @@ Responsibility boundaries and resource index for the 17 skills. This table is ma
 |---|---|---|
 | Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
 | Project management skills layer | Project delivery practices across initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure | The skill directories in `plugin/` |
+| Skill and prompt engineering layer | Skill package authoring and review, runtime prompt authoring and review, output contracts, examples, evaluation, and injection defenses | The skill directories in `plugin/` |
 | Engineering tools layer | Command, hooks, assembly, packaging, validation, and release | `plugin/`, `scripts/`, `.github/` |
 
-## The 17 skills
+## The 21 skills
 
 | skill | Responsibility scope |
 |---|---|
@@ -31,5 +32,9 @@ Responsibility boundaries and resource index for the 17 skills. This table is ma
 | `pm-schedule-planning` | Activity network, estimates, dependencies, milestones, critical path, schedule baseline, compression, range forecasts |
 | `pm-stakeholder-engagement` | Stakeholder analysis, engagement and communication plans, expectations, conflict handling, targeted messages, escalation |
 | `pm-team-resource` | Roles, RACI, staffing and capacity plans, team development, performance handling, conflict resolution |
+| `user-prompt-creator` | Runtime prompts, resident instructions, output contracts, few-shot examples, tool and retrieval instructions, evaluation and regression |
+| `user-prompt-review` | Prompt structure, conflicts, injection isolation, evaluation evidence, and regression review |
+| `user-skill-creator` | Skill package authoring, trigger and exclusion design, progressive disclosure, references, scripts, and validation |
+| `user-skill-review` | Skill admission gates, evidence levels, structure and trigger review, script security, and cross-skill conflicts |
 
 Each skill's `SKILL.md` gives input requirements, execution steps, output format, and boundary handling; detailed material and deterministic helpers live in each skill's `references/` and `scripts/`; see [prompt-inventory.md](prompt-inventory.md) for the prompt inventory. When adding or renaming a skill, update this table and run the relevant validation for the change scope; run `scripts/check.sh` for cross-module changes or when confirming overall state before delivery.

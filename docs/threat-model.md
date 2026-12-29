@@ -14,7 +14,7 @@ The maintainer is SnowCore8. The handling process and reporting channel are in [
 
 | Asset | Location | Why it matters |
 |---|---|---|
-| Project manager digital human rules and the 17 project management skills | Rules and skills in `plugin/` | They enter the model context and directly determine agent behavior |
+| Project manager digital human rules and all 21 skills (17 project management and 4 skill and prompt engineering) | Rules and skills in `plugin/` | They enter the model context and directly determine agent behavior |
 | Hook and DSH provider code | Hooks and providers in `plugin/` | They run on the user's machine with user privileges |
 | Release artifacts | Two zips, two npm packages, the SBOM, and SHA256 | The object users install; replacing them equals replacing the code |
 | Release credentials | GitHub Actions secrets, npm token | Can publish or overwrite artifacts |

@@ -6,7 +6,7 @@ Fields and structure follow Qoder's official international public documentation:
 
 - The source of truth is `plugin/skills/<name>/`; the directory name matches the frontmatter `name`; optionally add `references/`, `scripts/`, and `assets/`, and do not add empty directories.
 - `name` is required: 1–64 lowercase letters, digits, and hyphens, and does not start or end with a hyphen.
-- `description` is required; 50–300 characters is recommended, stating what it does, the trigger scenarios and keywords, the target inputs, the verifiable outputs, and the exclusion boundaries; the 17 descriptions are mutually distinct. When trigger and exclusion boundaries conflict, fix the description first rather than compensating in the body.
+- `description` is required; 50–300 characters is recommended, stating what it does, the trigger scenarios and keywords, the target inputs, the verifiable outputs, and the exclusion boundaries; the 21 descriptions are mutually distinct. When trigger and exclusion boundaries conflict, fix the description first rather than compensating in the body.
 - The frontmatter keeps only `name` and `description`, for compatibility with both Qoder and Agent Skills.
 - The body is unified as a short description plus `## Input requirements`, `## Execution steps`, `## Output format`, and `## Boundaries and error handling`; `## References` may be kept to state the reading condition of each referenced file. Execution steps use numbered observable criteria and do not require loading every reference on each invocation.
 - Long rule tables, multi-scenario examples, and detailed standards go in `references/`; deterministic checks or transformations go in `scripts/`; output templates or static resources go in `assets/`; `SKILL.md` links them with one-level relative paths and states the reading conditions, without copying long body text. The main file does not exceed 500 lines.
@@ -44,5 +44,5 @@ Fields and structure follow Qoder's official international public documentation:
 ## Format validation
 
 - Single Markdown: `python3 scripts/mdcheck/check.py --strict <file>`.
-- After modifying skills or rules, run `scripts/assemble.sh --check` and confirm 17 skills and 0 symlinks.
+- After modifying skills or rules, run `scripts/assemble.sh --check` and confirm 21 skills and 0 symlinks.
 - The component contracts are verified by `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'`; the hooks, DSH provider, and metadata are verified by `npm run --silent coverage:js`.
