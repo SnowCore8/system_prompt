@@ -14,7 +14,7 @@ export const SECTION_ORDER = 400
 export const PERSONA_FILENAME = 'project-manager-digital-human.md'
 // Fixed reminder appended when each user message enters.
 export const REMINDER =
-  'Continue all in-scope work before replying. Stop only at an enumerated critical decision point or when tool time or platform limits make completion impossible; finish all work that does not depend on the decision and batch questions once. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.'
+  'Advance all in-scope work before replying. Do not stop at reversible gaps: make explicit assumptions, prepare drafts, and continue unblocked work. Stop only for an irreducible approval, a hard red line, or tool or platform limits; batch user decisions to at most three, each with a recommendation, deadline, and consequence of delay. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.'
 // Wrap the reminder in the standard DSH injected-context structure so the model treats it as injected context rather than user input.
 export const REMINDER_TEXT = `<system-reminder>\n${REMINDER}\n</system-reminder>`
 export const REMINDER_SOURCE = 'project-manager-digital-human-reminder'

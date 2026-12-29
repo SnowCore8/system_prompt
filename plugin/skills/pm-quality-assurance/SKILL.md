@@ -13,7 +13,7 @@ Define what quality means for the project, how it will be assured and controlled
 - Organizational quality policies, standards, templates, test and review expectations, and customer or sponsor quality expectations.
 - Delivery approach, schedule, supplier quality arrangements, and available quality roles or specialist resources.
 - Existing defect, incident, audit, or lessons-learned data relevant to quality risk.
-- Missing standards or acceptance thresholds: record the gap and draft proposed criteria for owner confirmation; do not invent compliance.
+- Missing standards or acceptance thresholds: record the gap, use labeled draft criteria, and continue the quality plan; confirm thresholds with the owner and do not invent compliance.
 
 ## Execution steps
 

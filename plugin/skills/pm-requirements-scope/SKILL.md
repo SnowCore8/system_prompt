@@ -13,7 +13,7 @@ Convert stakeholder needs and business objectives into verifiable requirements, 
 - Stakeholder needs, source documents, existing requirements, process descriptions, and applicable standards or regulations.
 - Technical and operational feasibility inputs from specialists; constraints on delivery approach, acceptance, and transition.
 - Existing requirement identifiers, prioritization rules, and change-control thresholds when the project is already underway.
-- Missing inputs: record gaps and assumptions; do not invent requirements, acceptance thresholds, or regulatory obligations.
+- Missing inputs: record gaps and assumptions and continue drafting requirements, scope, and WBS with validation actions; do not invent requirements, acceptance thresholds, or regulatory obligations.
 
 ## Execution steps
 

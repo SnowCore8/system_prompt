@@ -28,3 +28,4 @@
 - Reconcile time: cost periods, funding, schedule milestones, vendor lead times, and stage gates use the same calendar assumptions.
 - Reconcile risk: high risks have time and cost contingency, response owners, and links to assumptions or dependencies.
 - Confirm each baseline has a version, owner, approver, date, and change-control path.
+- When component plans are missing or conflicting, record explicit assumptions and provisional decisions in the draft, list missing plans and minimal approvals needed, and keep building all unblocked sections.

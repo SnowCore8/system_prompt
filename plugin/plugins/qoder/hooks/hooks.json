@@ -1,5 +1,5 @@
 {
-  "description": "Injects the full project manager digital human rules at session start and after compaction recovery; injects the evidence-and-authority reminder on user prompt submission, before tool calls, and at subagent start; injects the time reading on user prompt submission and before tool calls; cleans up time state at session end. Qoder CLI injects via hooks; Qoder IDE loads via the rules component.",
+  "description": "Injects the full project manager digital human rules at session start and after compaction recovery; injects the proactive evidence-and-authority reminder on user prompt submission, before tool calls, and at subagent start; injects the time reading on user prompt submission and before tool calls; cleans up time state at session end. Qoder CLI injects via hooks; Qoder IDE loads via the rules component.",
   "hooks": {
     "SessionStart": [
       {

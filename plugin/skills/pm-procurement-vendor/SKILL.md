@@ -13,7 +13,7 @@ Determine what to buy, design a fair and clear procurement, select and onboard s
 - Organizational procurement, legal, finance, security, ethics, and approval policies; contract thresholds and required reviews.
 - Market information, supplier capabilities, benchmarks, draft contract or statement-of-work inputs, and regulatory or data-protection constraints.
 - Vendor history, performance data, and existing agreements or obligations.
-- Missing information: label assumptions and gaps; do not invent supplier qualifications, prices, or legal terms; refer legal and financial questions to specialists.
+- Missing information: label assumptions and gaps and continue drafting the procurement plan and evaluation framework; do not invent supplier qualifications, prices, or legal terms; refer legal and financial questions to specialists.
 
 ## Execution steps
 

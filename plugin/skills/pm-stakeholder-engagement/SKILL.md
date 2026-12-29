@@ -13,7 +13,7 @@ Identify who affects or is affected by the project, plan purposeful engagement a
 - Stakeholder names, roles, organizations, influence, interests, expectations, concerns, and known dependencies or history.
 - Communication requirements, language, accessibility, confidentiality, time zones, channels, cadence, and organizational norms.
 - Feedback, survey or interview results, engagement signals, and known conflict or resistance.
-- Missing information: state assumptions and open questions; do not fabricate stakeholder attitudes, commitments, or consensus.
+- Missing information: state assumptions and open questions and continue drafting the stakeholder register, engagement plan, and messages; do not fabricate stakeholder attitudes, commitments, or consensus.
 
 ## Execution steps
 

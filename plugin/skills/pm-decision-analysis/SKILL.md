@@ -13,7 +13,7 @@ Help decision owners make transparent, evidence-based project choices by framing
 - Options including status quo or do-nothing where relevant; criteria, stakeholder preferences, weights if applicable, and mandatory constraints.
 - Evidence, estimates, costs, benefits, risks, schedule effects, reversibility, and technical or legal advice inputs; cite sources and dates.
 - Stakeholder positions, conflicts, assumptions, and uncertainty; available time and resources for analysis.
-- Missing evidence: label gaps and confidence; do not invent data, weights, or consensus.
+- Missing evidence: label gaps and confidence, state the assumption used for a draft recommendation, and continue with available evidence; do not invent data, weights, or consensus or stall reversible analysis.
 
 ## Execution steps
 
@@ -23,15 +23,15 @@ Help decision owners make transparent, evidence-based project choices by framing
 4. Assess uncertainty and sensitivity: vary key assumptions or weights, identify thresholds where the recommendation changes, and state confidence and data limitations.
 5. Evaluate implementation implications and risks for each option, including dependencies, reversibility, timing, resource needs, compliance, and effect on stakeholders or benefits; check the do-nothing baseline.
 6. Form a recommendation with rationale, trade-offs, rejected options, conditions for success, and risks; record material dissent or minority views.
-7. Prepare a decision memo and decision log entry; submit to the authorized decision owner; if authority is unclear, escalate with options, recommendation, deadline, and consequence of delay.
-8. After a decision is made, record the decision, owner, date, conditions, and communication; hand off execution to the relevant skill and review the decision later if material.
+7. Prepare a decision packet and decision memo ready for a one-line approval: decision needed, recommended default and rationale, alternatives and trade-offs, prepared draft or record, authorized decision owner, needed-by date, consequence of delay, and exact approval wording. If authority is unclear, name the likely owner and ask one focused question while continuing all unblocked analysis.
+8. Record provisional decisions for reversible in-scope choices and approved decisions with owner, date, conditions, and communication; maintain a waiting-on entry for each pending decision, hand off execution to the relevant skill, keep advancing unblocked work, and review the decision later if material.
 
 ## Output format
 
 - Decision frame: question, owner, deadline, options, constraints, evidence sources, and assumptions.
 - Options and criteria matrix with weights or priority logic, evidence, scoring rationale, sensitivity results, and key trade-offs.
-- Recommendation and decision memo: conclusion, rationale, risks, conditions, rejected options, dissent, and decision needed by.
-- Decision record/log entry: decision, owner, date, approval status, conditions, and follow-up review trigger.
+- Recommendation and decision packet: conclusion, recommended default and rationale, risks, conditions, rejected options, dissent, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact approval wording.
+- Decision record/log entry: decision, owner, date, approval status, conditions, and follow-up review trigger; provisional entries carry rationale, assumptions, reversibility, and review trigger; pending decisions appear in the waiting-on register.
 
 ## Boundaries and error handling
 
@@ -40,6 +40,7 @@ Help decision owners make transparent, evidence-based project choices by framing
 - Do not present a single point estimate as certainty when inputs are uncertain; show ranges, sensitivity, and confidence.
 - Do not hide material conflicts, dissenting views, or negative trade-offs to make an option look better.
 - Do not perform legal, financial, security, technical, or clinical specialist assessment; identify the required expert input and incorporate it with attribution.
+- Do not stall reversible analysis, drafting, or scenario work while a decision is pending; continue unblocked work and present at most three decision packets per reply.
 
 ## References
 

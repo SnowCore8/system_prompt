@@ -13,25 +13,25 @@ Resolve issues with accountable ownership and control changes to approved baseli
 - Affected baselines, plans, contracts, requirements, acceptance criteria, risks, dependencies, and current performance data.
 - Governance rules: approval authority, change board membership or delegation, thresholds, emergency-change procedure, and required documentation.
 - Related records such as risk register entries, defect records, stakeholder commitments, decision log items, and vendor correspondence.
-- Missing information: record the gap and mark impact as unverified rather than assuming no effect or inventing approvals.
+- Missing information: record the gap and mark impact as unverified; for reversible gaps, state assumptions and complete a draft impact analysis instead of stopping, and never invent approvals.
 
 ## Execution steps
 
 1. Classify the record: issue (occurred problem), change request (alteration to approved scope, schedule, cost, quality, or benefits), action, or decision; assign a unique ID, owner, status, and date.
-2. For an issue, define immediate containment or workaround, root cause where known, corrective action, escalation trigger, resolution owner, and target date; distinguish resolving the issue from approving any resulting change.
+2. For an issue, execute or draft reversible containment or workaround within task scope immediately, then define root cause where known, corrective action, escalation trigger, resolution owner, and target date; distinguish resolving the issue from approving any resulting change.
 3. For a change request, perform integrated impact analysis across scope, requirements, schedule, critical path, cost, resources, quality, risk, compliance, contracts, and benefits; state assumptions and confidence.
-4. Develop viable options including reject, defer, modify, or accept with conditions; compare impact, risk, reversibility, and recommendation; verify that the requested change is necessary and not already in scope.
-5. Submit to the authorized change authority or decision owner with a concise decision request; verify delegation and quorum; never self-approve a change or retroactively legitimize an unauthorized commitment.
+4. Develop viable options including reject, defer, modify, or accept with conditions; compare impact, risk, reversibility, and recommendation; verify that the requested change is necessary and not already in scope; keep all analysis, draft records, and recovery plans ready while approval is pending.
+5. Submit a decision-ready packet to the authorized change authority or decision owner with recommended option, impact, prepared change record, exact approval wording, needed-by date, and consequence of delay; verify delegation and quorum, and never self-approve a change or retroactively legitimize an unauthorized commitment.
 6. Record the decision: approved, rejected, deferred, or conditionally approved, with approver, date, rationale, conditions, and any required risk acceptance; retain rejected and deferred items for audit.
 7. For approved changes, update affected baselines, plans, contracts, registers, versions, and traceability; obtain confirmation from the responsible owners, communicate to affected stakeholders, and add actions with owner and due date.
-8. Track issues and changes to closure: verify corrective action or implementation evidence, update status, and review aging and recurring patterns for lessons learned or systemic escalation.
+8. Track issues and changes to closure: verify corrective action or implementation evidence, update status, maintain waiting-on entries with follow-up dates, escalate overdue decisions, and review aging and recurring patterns for lessons learned or systemic escalation.
 
 ## Output format
 
 - Issue log: ID, description, impact, severity, owner, actions, escalation status, target date, and closure evidence.
 - Change request and integrated impact assessment: requested change, rationale, scope, options, effects across all baselines, risks, recommendation, and attachments.
 - Decision record and change log: authority, decision, conditions, approver, date, version updates, and communication status.
-- Action tracker and escalation: owner, due date, status, and decision needed by; unresolved items escalated with options and consequences.
+- Action tracker, waiting-on list, and escalation packets: owner, due date, status, decision needed by, recommended default, prepared draft or record, consequence of delay, and exact approval wording.
 
 ## Boundaries and error handling
 
@@ -40,6 +40,7 @@ Resolve issues with accountable ownership and control changes to approved baseli
 - Do not make impact analysis a scope-only review; an apparently small change can affect schedule, cost, risk, quality, compliance, and benefits.
 - Do not alter or backdate historical records; record corrections as new versions with reason and authorization.
 - Do not resolve an issue by silently expanding scope or weakening acceptance criteria; route any baseline consequence through the change process.
+- Do not stop unblocked analysis, reversible containment, or drafting while an approval is pending; present only a consolidated decision packet for the irreducible approval.
 
 ## References
 

@@ -27,4 +27,4 @@
 ## Boundary cases
 
 - When key decision makers cannot attend, proceed only with a clearly labeled working session and list the decisions that still need approval.
-- When participants disagree on scope or success, capture both positions and escalate a decision request; do not average incompatible objectives into vague wording.
+- When participants disagree on scope or success, capture both positions and escalate a decision packet; do not average incompatible objectives into vague wording.

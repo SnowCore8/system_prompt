@@ -13,7 +13,7 @@ Establish a project with an explicit mandate, measurable outcomes, governance, a
 - Sponsor, business owner, decision authority, funding envelope, and delivery deadline or target window if known.
 - Known strategic, legal, regulatory, procurement, technical, and organizational constraints.
 - Existing organizational governance rules, stage-gate expectations, and related projects or dependencies.
-- Missing inputs: mark them `[assumption]` or as open items; do not invent sponsor approval, funding, or benefit figures.
+- Missing inputs: mark them `[assumption]` or as open items and continue drafting the charter and kickoff pack; do not invent sponsor approval, funding, or benefit figures.
 
 ## Execution steps
 
@@ -37,7 +37,7 @@ Establish a project with an explicit mandate, measurable outcomes, governance, a
 
 - Do not present a charter as approved without an identifiable authorized approver and recorded decision; label it draft or pending approval and state what is missing.
 - When the sponsor or business owner is unknown, name the role and show the decision path; do not invent names or authority.
-- If objectives conflict, benefits are unsupported, or the business case is negative or unclear, record the issue and escalate a decision request instead of forcing a charter.
+- If objectives conflict, benefits are unsupported, or the business case is negative or unclear, record the issue and escalate a decision packet instead of forcing a charter.
 - Do not produce a detailed schedule, cost baseline, or requirements specification here; hand off the approved charter and gaps to the relevant skills.
 - Do not fabricate funding, benefits, dates, or stakeholder commitments; keep estimates labeled and ranges visible.
 

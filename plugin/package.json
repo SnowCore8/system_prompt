@@ -1,7 +1,7 @@
 {
   "name": "@snowcore8/project-manager-digital-human-dsh",
   "version": "13.0.0",
-  "description": "DSH bundle: project manager digital human persona rules, 17 project management skills, 4 skill and prompt engineering skills, and per-message evidence-and-authority reminders without extra model requests.",
+  "description": "DSH bundle: project manager digital human persona rules, 17 project management skills, 4 skill and prompt engineering skills, proactive progress and decision-compression rules, and per-message evidence-and-authority reminders without extra model requests.",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
   "exports": {

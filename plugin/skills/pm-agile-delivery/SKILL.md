@@ -13,7 +13,7 @@ Choose and tailor an appropriate development approach and life cycle, then use a
 - Team size, skills, availability, stakeholder access, delivery cadence, governance gates, compliance obligations, and technical context.
 - Historical delivery data, current impediments, organizational policies, vendor arrangements, and dependencies.
 - Explicit tailoring expectations from governance or the sponsor, and any contractual flow-down requirements.
-- Missing data: mark assumptions; do not invent velocity, commitment reliability, or team capacity.
+- Missing data: make explicit assumptions and continue drafting the approach with labeled ranges; do not invent velocity, commitment reliability, or team capacity.
 
 ## Execution steps
 

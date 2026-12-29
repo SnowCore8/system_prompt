@@ -13,7 +13,7 @@ Close a project or phase in a controlled way by verifying acceptance, transferri
 - Contract and procurement status, vendor obligations, invoices and payments, warranty or support terms, and legal or records requirements.
 - Open risks, issues, changes, actions, defects, assumptions, and dependencies; actual and forecast cost, schedule, quality, and benefits data.
 - Operational handover requirements, support model, documentation, training, access or account transfer procedures, and benefit owner or operations acceptance.
-- Missing acceptance or handover evidence: report closure blockers and conditions; do not declare closure by assumption.
+- Missing acceptance or handover evidence: prepare the closure-readiness draft, handover drafts, and decision packet while reporting blockers and conditions; do not declare closure by assumption.
 
 ## Execution steps
 

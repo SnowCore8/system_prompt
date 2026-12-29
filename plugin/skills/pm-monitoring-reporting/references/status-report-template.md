@@ -8,10 +8,12 @@
 | Overall status | RAG with threshold evidence, one-paragraph summary of what changed, and decisions needed |
 | Outcomes and milestones | Delivered or accepted outcomes, upcoming milestones, forecast dates, and confidence |
 | Performance | Schedule, cost, scope, quality, resources, risks, issues, changes, and benefits against baseline |
-| Exceptions | Variance, cause, impact, options, recommendation, owner, and decision needed by |
+| Exceptions | Variance, cause, impact, options, recommendation, owner, decision packet if required, and decision needed by |
 | Forecast | End-date or phase forecast range, cost or benefit forecast, key assumptions and dependencies |
-| Actions and decisions | ID, description, owner, due date, status, and decision authority; overdue items highlighted |
-| Data gaps | Missing or unverified information, impact on confidence, and owner of resolution |
+| Decision queue for the user | At most three items: decision needed, recommended default and rationale, prepared draft or record, owner, needed-by date, consequence of delay, and exact approval wording |
+| Next actions | What the digital human will advance without waiting, with owner, due date or trigger, and status; overdue items highlighted |
+| Waiting-on | Who or what is awaited, blocked item, work continuing in parallel, follow-up date or trigger, and escalation path |
+| Assumptions and data gaps | Assumptions used to proceed, missing or unverified information, impact on confidence, minimal data request, and owner of resolution |
 
 ## Audience tailoring
 
@@ -28,8 +30,9 @@
 - Verify cost and schedule forecasts use current remaining work and known constraints, not stale assumptions.
 - Inspect change and decision logs for overdue approvals, unrecorded commitments, and baseline drift.
 - Verify actions from prior reviews are closed with evidence or escalated; list open items with consequences.
-- Check data gaps and contradictions; state confidence and request specific missing evidence.
+- Check data gaps and contradictions; state confidence, assumptions used to proceed, and one consolidated request for specific missing evidence.
+- Convert every finding into either an autonomous next action with owner and due date or a decision packet; keep user decisions to the fewest material items and track the rest in the waiting-on list.
 
 ## Example (illustrative)
 
-`PRJ-2041` status `Amber`: `MS-04 vendor API sandbox` forecast `2026-05-15` against baseline `2026-05-06`, variance 6 working days, cause supplier environment delay; recovery option approved in principle, funding for 2 extra test days status `pending approval`; top risk `RSK-006` response on track; decision requested from `Sponsor` by `2026-05-04`. Data gap: vendor productivity for the past week unverified.
+`PRJ-2041` status `Amber`: `MS-04 vendor API sandbox` forecast `2026-05-15` against baseline `2026-05-06`, variance 6 working days, cause supplier environment delay; `RSK-006` response on track. Decision queue: funding for 2 extra test days, recommended approve within contingency reserve with draft approval attached, needed by `2026-05-04`, delay slips recovery by 3 days. Next actions: confirm vendor environment plan by `2026-05-02`; draft supplier follow-up. Waiting-on: Sponsor decision; vendor productivity data for the past week unverified, assumption: prior weekly rate continues, minimal request: weekly vendor report.

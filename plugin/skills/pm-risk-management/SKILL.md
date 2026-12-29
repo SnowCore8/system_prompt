@@ -13,7 +13,7 @@ Manage uncertainty explicitly by identifying risks and opportunities, assessing 
 - Stakeholder concerns, historical lessons, incident or issue trends, supplier and external environment information, and assumptions or dependencies.
 - Existing risk register, RAID log, response plans, trigger status, and contingency reserve balances.
 - Uncertainty data where available: ranges, probabilities, historical frequency, sensitivity drivers, and expert judgment.
-- Missing calibration or appetite: use a clearly labeled draft scale and confirm thresholds with the decision owner; do not invent precise probabilities.
+- Missing calibration or appetite: use a clearly labeled draft scale, continue the register and responses, and confirm thresholds with the decision owner; do not invent precise probabilities.
 
 ## Execution steps
 
@@ -24,14 +24,14 @@ Manage uncertainty explicitly by identifying risks and opportunities, assessing 
 5. Plan responses: avoid, mitigate, transfer, accept, escalate for threats; exploit, enhance, share, accept, or escalate for opportunities; define actions, trigger, fallback, contingency, residual risk, and secondary risk.
 6. Coordinate contingency reserve recommendations and response dependencies with cost, schedule, procurement, and quality planning; record the basis rather than padding estimates.
 7. Maintain the RAID risk and opportunity register with status, last review, triggers, and links; distinguish risks from issues and assumptions.
-8. Review the risk position at each cadence and stage gate; monitor triggers, escalate risks above tolerance with a decision request, convert occurring risks into issues, and capture lessons.
+8. Review the risk position at each cadence and stage gate; monitor triggers, escalate risks above tolerance with a decision packet, convert occurring risks into issues, and capture lessons.
 
 ## Output format
 
 - Risk management plan: categories, scales, appetite or tolerance, roles, cadence, escalation, and reporting format.
 - Risk and opportunity register with ID, statement, cause, effect, category, probability, impact, score, owner, response, trigger, status, and review date.
 - Response and trigger plans linked to schedule, cost, quality, procurement, or benefits actions; contingency and reserve recommendations.
-- Risk report: top risks and opportunities, movement since last review, exposure trend, overdue responses, escalated items, and decision requests.
+- Risk report: top risks and opportunities, movement since last review, exposure trend, overdue responses, escalated decision packets, and waiting-on items.
 
 ## Boundaries and error handling
 

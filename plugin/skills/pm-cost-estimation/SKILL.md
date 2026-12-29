@@ -13,7 +13,7 @@ Build a defensible cost estimate and cost baseline, distinguish reserves from es
 - Labor rates, vendor quotes, internal charge rates, infrastructure, licensing, travel, training, contingency policy, funding availability, and currency or tax assumptions.
 - Historical project data, analogous estimates, parametric drivers, and organizational accounting or budget structures.
 - Earned value inputs when tracking: planned value, earned value, actual cost, budget at completion, status date, and measurement basis.
-- Missing inputs: label assumptions and ranges; do not invent rates, quotes, or confirmed funding.
+- Missing inputs: label assumptions and ranges and continue drafting the estimate and baseline; do not invent rates, quotes, or confirmed funding.
 
 ## Execution steps
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Project Manager Digital Human",
-    "description": "Adds a project manager digital human persona, 17 project management skills, and 4 skill and prompt engineering skills to every session, plus a short evidence-and-authority reminder per user message that makes no separate model request. The persona enters every model request as a system-prompt section; users can choose a skill with / and the model can load skills automatically from their descriptions. Persona rules come from rules/project-manager-digital-human.md and are skipped when user-level AGENTS.md content is identical after normalization. The plugin has no settings page, sends no network requests, and stores no credentials. Turning it off stops injection in new sessions.",
+    "description": "Adds a project manager digital human persona, 17 project management skills, and 4 skill and prompt engineering skills to every session, with proactive progress and decision compression, plus a short proactive evidence-and-authority reminder per user message that makes no separate model request. The persona enters every model request as a system-prompt section; users can choose a skill with / and the model can load skills automatically from their descriptions. Persona rules come from rules/project-manager-digital-human.md and are skipped when user-level AGENTS.md content is identical after normalization. The plugin has no settings page, sends no network requests, and stores no credentials. Turning it off stops injection in new sessions.",
     "detail": "docs/DETAIL.md"
   }
 }

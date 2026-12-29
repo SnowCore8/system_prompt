@@ -18,8 +18,9 @@
 - Constraints are limits that cannot be changed freely, such as regulatory deadlines, fixed funding, technology standards, or contractual terms; verify their source and flexibility.
 - Dependencies include internal teams, external organizations, vendors, facilities, approvals, and data; record provider, consumer, deliverable, need date, and commitment status.
 - Distinguish a dependency commitment from a stakeholder hope; unconfirmed dependencies are assumptions or risks until evidenced.
+- For reversible gaps, use explicit, labeled assumptions to keep planning and drafting moving; record validation actions and follow-up dates instead of waiting.
 - When an assumption is invalidated, update affected baselines and plans through change control; do not silently recalculate commitments.
-- When a dependency is late or threatened, record an issue and assess schedule, cost, risk, and benefit impact; escalate with options.
+- When a dependency is late or threatened, record an issue, assess schedule, cost, risk, and benefit impact, and keep parallel work moving; escalate with options and track it in the waiting-on register with follow-up date or trigger.
 
 ## Example (illustrative)
 

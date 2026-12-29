@@ -13,7 +13,7 @@ Connect project deliverables to measurable outcomes and benefits, define ownersh
 - Deliverables, change and transition plan, operational owner, benefit owner candidates, and post-delivery measurement data availability.
 - Cost, risk, dependency, and disbenefit information that affects net value; stakeholder expectations and governance thresholds.
 - Existing benefits register, benefit reviews, or lessons from similar initiatives.
-- Missing data: label assumptions and confidence; do not invent realized benefits, financial returns, or owner commitments.
+- Missing data: label assumptions and confidence and continue drafting the benefits map, value case, and plan with available evidence; do not invent realized benefits, financial returns, or owner commitments.
 
 ## Execution steps
 

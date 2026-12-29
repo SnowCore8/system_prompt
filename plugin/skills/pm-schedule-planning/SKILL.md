@@ -13,7 +13,7 @@ Create a realistic, dependency-aware schedule with an explicit basis, critical p
 - Calendar assumptions, working days, holidays, time zones, resource availability or capacity constraints, and external commitments.
 - Estimate inputs for effort and duration, historical productivity data, vendor lead times, approval cycles, and required milestones or deadlines.
 - Risk, quality, procurement, and resource planning inputs that affect sequencing or duration.
-- Missing inputs: label assumptions and ranges; do not convert an unvalidated target date into a committed schedule.
+- Missing inputs: label assumptions and ranges and continue drafting the schedule with scenarios; do not convert an unvalidated target date into a committed schedule.
 
 ## Execution steps
 
