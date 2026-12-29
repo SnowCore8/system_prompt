@@ -1,0 +1,29 @@
+# Change Request and Impact Analysis
+
+## Change request fields
+
+| Field | Content |
+|---|---|
+| ID and title | Unique identifier and concise description of the requested change |
+| Requester and date | Source, role, date received, and business or technical sponsor |
+| Rationale | Problem, opportunity, or obligation driving the change |
+| Proposed change | Specific alteration and affected deliverables or baselines |
+| Scope impact | Requirements, WBS, deliverables, acceptance criteria, exclusions, and traceability |
+| Schedule impact | Activities, critical path, milestones, dependencies, float, and forecast dates |
+| Cost and resource impact | One-time and recurring cost, budget or reserve use, staffing, and funding timing |
+| Quality and risk impact | Acceptance, testing, defects, residual risk, secondary risks, and compliance |
+| Other impacts | Benefits, contracts, regulatory obligations, operations, security, and stakeholder commitments |
+| Options | Reject, defer, modify, or approve with conditions; rationale and recommendation |
+| Authority and decision | Approver or board, quorum or delegation, decision, date, conditions, and version updates |
+
+## Impact analysis rules
+
+- Analyze the change against the current approved baseline and forecast, labeling the reference date and version.
+- Include downstream and cross-team effects; ask affected owners for impact statements when material rather than guessing.
+- Distinguish effort to analyze or implement from the value of the change; a low-cost change can still be harmful to scope or risk.
+- For urgent regulatory or safety changes, apply the approved emergency process, document evidence, and obtain retrospective approval within the stated window.
+- Record rejected requests with reasons and revisit only through a new request or approved decision.
+
+## Example (illustrative)
+
+`CR-012` requests an additional export format for the finance report. Scope adds one report variant; schedule adds 4 days on a non-critical path; cost adds `CNY 18,000 [estimate]`; risk of interface regression rises from Low to Medium; benefits are convenience only. Options: defer to phase 2 (recommended pending sponsor decision) or approve with schedule relief elsewhere. The decision record must name the sponsor's delegate; the project manager cannot approve baseline cost growth.

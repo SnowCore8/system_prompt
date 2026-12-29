@@ -1,29 +1,40 @@
 <svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="global-agent-behavior-constraints-preview" x1="40" y1="60" x2="600" y2="250" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#4C6FE0" />
-      <stop offset="1" stop-color="#3B5BDB" />
+    <linearGradient id="project-manager-digital-human-preview" x1="40" y1="40" x2="600" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5A4" />
+      <stop offset="1" stop-color="#2563EB" />
     </linearGradient>
   </defs>
-  <rect x="40" y="58" width="172" height="184" rx="18" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.5" />
-  <path d="M78 92 88 96v7.5c0 5.2-3.9 9.4-9.5 11.2-5.6-1.8-9.5-6-9.5-11.2V96l10.5-4Z" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.2" stroke-linejoin="round" />
-  <rect x="64" y="138" width="118" height="7" rx="3.5" fill="#4C6FE0" />
-  <rect x="64" y="158" width="92" height="7" rx="3.5" fill="#4169D8" />
-  <rect x="64" y="178" width="106" height="7" rx="3.5" fill="#3B5BDB" />
-  <path d="M212 150c22 0 30-18 52-18M212 168c22 0 30 18 52 18" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
-  <rect x="264" y="84" width="150" height="48" rx="12" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2" />
-  <rect x="264" y="150" width="150" height="48" rx="12" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2" />
-  <rect x="264" y="216" width="150" height="48" rx="12" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2" />
-  <path d="M284 108l5 5 9-9" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="308" y="102" width="82" height="6" rx="3" fill="#4169D8" />
-  <path d="M288 166h-7v16h16v-9" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="308" y="168" width="82" height="6" rx="3" fill="#4169D8" />
-  <path d="M282 240a6 6 0 1 0 6-6M288 234v6h-6" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="308" y="234" width="82" height="6" rx="3" fill="#4169D8" />
-  <path d="M414 108c20 0 26-14 40-14" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
-  <path d="M414 174c20 0 26 14 40 14" stroke="#4C6FE0" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
-  <path d="M468 84h116a14 14 0 0 1 14 14v66a14 14 0 0 1-14 14h-52l-16 16-16-16h-32a14 14 0 0 1-14-14v-66a14 14 0 0 1 14-14Z" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.5" stroke-linejoin="round" />
-  <path d="M494 126l9 9 16-18" stroke="url(#global-agent-behavior-constraints-preview)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="530" y="122" width="48" height="6" rx="3" fill="#4169D8" />
-  <rect x="530" y="138" width="34" height="6" rx="3" fill="#3B5BDB" />
+  <rect x="36" y="44" width="184" height="212" rx="18" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.5" />
+  <circle cx="88" cy="90" r="22" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.5" />
+  <path d="M52 142c8-18 20-27 36-27s28 9 36 27" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.5" stroke-linecap="round" />
+  <rect x="68" y="156" width="120" height="7" rx="3.5" fill="#0EA5A4" />
+  <rect x="68" y="176" width="88" height="7" rx="3.5" fill="#3B82F6" />
+  <rect x="68" y="196" width="104" height="7" rx="3.5" fill="#2563EB" />
+  <rect x="68" y="220" width="54" height="18" rx="9" stroke="url(#project-manager-digital-human-preview)" stroke-width="2" />
+  <path d="m228 128 34 14 34-14" stroke="#0EA5A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8" />
+  <path d="m228 168 34-14 34 14" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8" />
+  <rect x="304" y="58" width="144" height="54" rx="12" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.2" />
+  <circle cx="328" cy="85" r="7" fill="#0EA5A4" />
+  <rect x="346" y="75" width="82" height="6" rx="3" fill="#0EA5A4" />
+  <rect x="346" y="91" width="58" height="6" rx="3" fill="#93C5FD" />
+  <rect x="304" y="126" width="144" height="54" rx="12" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.2" />
+  <circle cx="328" cy="153" r="7" fill="#F59E0B" />
+  <rect x="346" y="143" width="82" height="6" rx="3" fill="#F59E0B" />
+  <rect x="346" y="159" width="58" height="6" rx="3" fill="#93C5FD" />
+  <rect x="304" y="194" width="144" height="54" rx="12" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.2" />
+  <circle cx="328" cy="221" r="7" fill="#2563EB" />
+  <rect x="346" y="211" width="82" height="6" rx="3" fill="#2563EB" />
+  <rect x="346" y="227" width="58" height="6" rx="3" fill="#93C5FD" />
+  <path d="M462 85h28M462 153h28M462 221h28" stroke="#0EA5A4" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 8" />
+  <rect x="500" y="46" width="104" height="208" rx="16" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.5" />
+  <path d="M522 78h60" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.4" stroke-linecap="round" />
+  <rect x="522" y="102" width="60" height="7" rx="3.5" fill="#0EA5A4" />
+  <rect x="522" y="122" width="42" height="7" rx="3.5" fill="#3B82F6" />
+  <path d="m522 160 7 7 13-15" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="552" y="157" width="30" height="7" rx="3.5" fill="#2563EB" />
+  <path d="m522 190 7 7 13-15" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="552" y="187" width="30" height="7" rx="3.5" fill="#2563EB" />
+  <path d="m522 220 7 7 13-15" stroke="url(#project-manager-digital-human-preview)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="552" y="217" width="30" height="7" rx="3.5" fill="#2563EB" />
 </svg>

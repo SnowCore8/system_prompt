@@ -1,4 +1,4 @@
 # Mount this bundle's skill provider into the profile; the entry id lets users override or disable it in their own patch.
 - insert:
-    - id: global-agent-behavior-constraints-skills
-      name: '@snowcore8/global-agent-behavior-constraints-dsh'
+    - id: project-manager-digital-human-skills
+      name: '@snowcore8/project-manager-digital-human-dsh'

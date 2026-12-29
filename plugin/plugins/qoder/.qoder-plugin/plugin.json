@@ -1,33 +1,34 @@
 {
-  "name": "global-agent-behavior-constraints",
-  "displayName": "Global Agent Behavior Constraints",
-  "version": "12.2.0",
-  "description": "Adds persistent behavior constraints and 17 skills to Qoder, with a review command and hook reminders that keep authorization, secrecy, irreversibility, honesty, and completion boundaries.",
+  "name": "project-manager-digital-human",
+  "displayName": "Project Manager Digital Human",
+  "version": "13.0.0",
+  "description": "Adds a project manager digital human persona and 17 project management skills to Qoder, with a project health review command and hook reminders that keep evidence, authority, change control, and delivery discipline.",
   "author": {
     "name": "SnowCore8"
   },
   "keywords": [
     "qoder-plugin",
+    "project-management",
+    "project-manager",
+    "digital-human",
     "rules",
-    "constraints",
-    "coding-skills",
-    "security"
+    "skills"
   ],
-  "category": "Coding",
+  "category": "Project Management",
   "tags": [
-    "rules",
-    "constraints",
-    "skills",
+    "project-management",
     "governance",
-    "security"
+    "risk",
+    "planning",
+    "delivery"
   ],
   "logo": "./assets/logo.svg",
   "skills": "./skills/",
   "rules": "./rules/",
   "commands": {
-    "constraints-check": {
-      "source": "./commands/constraints-check.md",
-      "description": "Review whether the requests, plans, or commands pending execution in the current conversation comply with the global behavior constraints and coding skills"
+    "project-health-review": {
+      "source": "./commands/project-health-review.md",
+      "description": "Review project artifacts and current status against baselines, risks, governance, and evidence requirements, producing a RAG verdict, findings, and decision requests"
     }
   },
   "hooks": "./hooks/hooks.json",

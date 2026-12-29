@@ -1,22 +1,22 @@
 /**
- * DSH bundle: register the packaged skills/ as a skill provider, inject the global agent behavior constraints into the system prompt,
+ * DSH bundle: register the packaged skills/ as a skill provider, inject the project manager digital human rules into the system prompt,
  * and append a fixed reminder wrapped in <system-reminder> whenever a user message enters.
  *
- * After installing this bundle, the seventeen skills appear in the session catalog; the full constraints text is
+ * After installing this bundle, the seventeen project management skills appear in the session catalog; the full rules text is
  * injected automatically via ctx.systemPrompt.section(), with no need to copy ~/.dsh/AGENTS.md manually.
- * If a user-level AGENTS.md already loads constraints with identical content (deduplicated by sha256), injection is skipped to avoid duplication.
+ * If a user-level AGENTS.md already loads rules with identical content (deduplicated by sha256), injection is skipped to avoid duplication.
  * Time is injected by DSH itself; this module does not duplicate it.
  */
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 
 import { INJECT, NAME, REMINDER_SOURCE, REMINDER_TEXT } from './constants.js'
-import { constraintsSection } from './constraints.js'
 import { findPackageRoot } from './paths.js'
+import { personaSection } from './persona.js'
 import { createSkillsProvider } from './skills.js'
 
 export { parseSkill } from './skills.js'
-export { constraintsSection }
+export { personaSection }
 export const name = NAME
 export const inject = INJECT
 
@@ -26,7 +26,7 @@ const SKILLS_ROOT = path.join(PACKAGE_ROOT, 'skills')
 const REMINDER_MEMORY = 512
 
 export function apply(ctx) {
-  const section = constraintsSection(PACKAGE_ROOT)
+  const section = personaSection(PACKAGE_ROOT)
   if (section) ctx.effect(() => ctx.systemPrompt.section(section))
 
   ctx.effect(() => ctx.skills.registerProvider(createSkillsProvider(SKILLS_ROOT)))

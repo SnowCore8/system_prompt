@@ -1,10 +1,10 @@
-# @snowcore8/global-agent-behavior-constraints-qoder
+# @snowcore8/project-manager-digital-human-qoder
 
-This package carries the Qoder plugin zip and `.sha256` of `global-agent-behavior-constraints`, for direct HTTPS download by `plugins install` of `qoderclicn` (CN) and `qodercli` (international). The URL must end with `.zip`:
+This package carries the Qoder plugin zip and `.sha256` of `project-manager-digital-human`, for direct HTTPS download by `plugins install` of `qoderclicn` (CN) and `qodercli` (international). The URL must end with `.zip`:
 
 ```bash
 qoderclicn plugins install \
-  https://cdn.jsdelivr.net/npm/@snowcore8/global-agent-behavior-constraints-qoder@<version>/global-agent-behavior-constraints-qoder-<version>.zip \
+  https://cdn.jsdelivr.net/npm/@snowcore8/project-manager-digital-human-qoder@<version>/project-manager-digital-human-qoder-<version>.zip \
   --scope user
 ```
 

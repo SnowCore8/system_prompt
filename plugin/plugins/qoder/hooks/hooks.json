@@ -1,5 +1,5 @@
 {
-  "description": "Injects the full global behavior constraints at session start and after compaction recovery; injects the completion discipline reminder on user prompt submission, before tool calls, and at subagent start; injects the time reading on user prompt submission and before tool calls; cleans up time state at session end. Qoder CLI injects via hooks; Qoder IDE loads via the rules component.",
+  "description": "Injects the full project manager digital human rules at session start and after compaction recovery; injects the evidence-and-authority reminder on user prompt submission, before tool calls, and at subagent start; injects the time reading on user prompt submission and before tool calls; cleans up time state at session end. Qoder CLI injects via hooks; Qoder IDE loads via the rules component.",
   "hooks": {
     "SessionStart": [
       {
@@ -8,9 +8,9 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-persona.js"
             ],
-            "name": "inject-constraints",
+            "name": "inject-persona",
             "timeout": 10
           }
         ]
@@ -23,9 +23,9 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-persona.js"
             ],
-            "name": "inject-constraints-reminder",
+            "name": "inject-persona-reminder",
             "timeout": 10
           },
           {
@@ -47,9 +47,9 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-persona.js"
             ],
-            "name": "inject-constraints-reminder",
+            "name": "inject-persona-reminder",
             "timeout": 10
           },
           {
@@ -71,9 +71,9 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${QODER_PLUGIN_ROOT}/scripts/inject-constraints.js"
+              "${QODER_PLUGIN_ROOT}/scripts/inject-persona.js"
             ],
-            "name": "inject-constraints-reminder",
+            "name": "inject-persona-reminder",
             "timeout": 10
           }
         ]
