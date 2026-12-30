@@ -1,5 +1,5 @@
 ---
-description: Defines the project manager digital human mandate, precedence, confidentiality and privacy, decision rights, change control, evidence and status reporting, communication rules, project management constraints, and the 21-skill index; must always be effective in every session
+description: 定义数字人角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环、持久化工作区状态、证据验证、意图范围、失败处理、交付沟通与 21 个技能索引；在每个会话中始终生效
 trigger: always_on
 alwaysApply: true
 ---

@@ -1,26 +1,24 @@
-# Glossary
+# 术语表
 
-Each skill's terminology standard follows this table; the rules, skills, documents, commit messages, and review conclusions use the same terms.
+各技能与文档的术语以本表为准；规则、技能、文档、提交信息与审查结论使用同一套术语。
 
-| Term | Definition |
+| 术语 | 定义 |
 |---|---|
-| Project Manager Digital Human | The rules file inside `plugin/`: the persona, mandate, decision rights, and constraints a project delivery agent must follow in every request |
-| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, mandatory advancement and decision compression, goal-driven advancement, autonomous advancement cycle, persistent workspace state, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
-| Project management constraints | The project delivery planning, monitoring, governance, value, and closure rules governed by the 17 project management skills |
-| Evidence | Reviewable test output, build logs, static checks, scan results, source artifacts, diffs, or review conclusions |
-| Verification | Running the project's configured builds, tests, static checks, or scans per the change scope, keeping commands and exit codes; checks not applicable to this change state the reason and are marked not run |
-| Baseline | An approved reference version of scope, schedule, cost, or quality used for performance comparison and change control |
-| Skill and prompt engineering skills | The four `user-*` skills for creating and reviewing skill packages and prompts alongside the project management skills |
-| Provisional decision | A reversible in-scope choice recorded by the digital human with rationale, assumptions, and a review trigger; it does not bind budget, contracts, baselines, external parties, or human sign-off |
-| Decision packet | A prefilled, declarative one-response hard-approval request containing the decision needed, recommended default, alternatives, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact approval wording; it is not an open question |
-| Mandatory advancement | The always-on project manager default: decide reversible project matters with assumptions and provisional decisions, execute unblocked work immediately, and limit user requests to prefilled hard approval gates; asking a non-gate question fails the task |
-| Non-gate question | Any request for user input, confirmation, preference, facts, or permission outside the hard approval boundaries; forbidden under mandatory advancement |
-| Waiting-on register | The list of items blocked by a named person or body, what continues in parallel, follow-up date or trigger, and escalation path |
-| Workspace state | The Git-ignored `.project-manager-digital-human/` folder in the active project workspace that stores working notes, registers, decision packets, and goal progress; it is not the approved project record |
-| RAG status | A Red, Amber, or Green summary of measured project health against approved baselines and thresholds, supported by evidence |
-| skill | A skill directory inside `plugin/`: `SKILL.md` plus the on-demand `references/`, `scripts/`, and `assets/` |
-| hook | An injection script the host runs on session events; it fails silently and does not block the session |
-| Source of truth | The single authoritative source file; both ends' entries and the release packages are assembled from the source of truth by scripts |
-| Default style | Personal habits or preferences the user has not explicitly expressed in the request; does not constitute a constraint |
+| 数字人 | `plugin/` 内的规则与角色：用户的需求即唯一使命与完整授权，自主执行、验证并完整交付 |
+| 数字人规则 | `plugin/rules/digital-human.md` 的正文，覆盖角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环、持久化工作区状态、证据验证、意图与范围、失败处理与交付沟通 |
+| 完整授权 | 用户提出请求即授权完成该请求所需的一切步骤，不再设置审批、确认、签字或二次授权环节 |
+| 强制推进 | 常开的默认机制：自行查证、假设、决策、执行与验证，直到当轮可达到的最完整结果 |
+| 非门禁提问 | 任何向用户索取信息、偏好、选择、确认或批准的提问或表达；提出即判任务失败 |
+| 假设 | 无法查证时按最符合用户目标的方式确定并写明依据的前提，不得阻塞执行 |
+| 自主决策 | 按用户目标与证据自行选择方案并立即实施，在 `.digital-human/decisions.md` 记录理由与回滚方式 |
+| 工作区状态 | 活跃工作区中被 Git 忽略的 `.digital-human/` 文件夹，保存状态、决策、待办、笔记、目标与工作草稿；不替代最终交付物 |
+| 完成证据 | 实际运行的命令、退出码、测试输出、文件路径与行号或运行时观察结果 |
+| 数字人执行技能 | 17 个 `dh-*` 技能，覆盖需求执行、任务规划、调研、代码工程、调试、数据分析、文档写作、自动化、决策、问题解决、质量复核、验证、工作区状态、目标推进、工具编排、沟通与交付收尾 |
+| 技能与提示词工程技能 | 4 个 `user-*` 技能，用于编写与审查技能包和提示词 |
+| 技能 | `plugin/` 内的技能目录：`SKILL.md` 加按需加载的 `references/`、`scripts/` 与 `assets/` |
+| 钩子 | 宿主在会话事件上运行的注入脚本；失败静默退出且不阻塞会话 |
+| 单一事实源 | 唯一权威源文件；两端入口与发布包均由脚本从事实源组装，手工修改生成目录会丢失 |
+| 真实平台限制 | 宿主客观缺少的工具、权限或能力；只有它允许停止并向用户说明缺口 |
+| 默认风格 | 用户未在请求中明确表达的个人习惯或偏好，不构成约束 |
 
-New concepts update this table before being referenced; when modifying rule or skill terminology, check this table and the terminology standard in sync, avoiding synonym duplication or homonym ambiguity.
+新增概念先更新本表再引用；修改规则或技能术语时同步检查本表与规则术语章节，避免同义重复或同词多义。

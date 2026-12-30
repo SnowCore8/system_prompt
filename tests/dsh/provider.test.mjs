@@ -39,7 +39,7 @@ async function temporaryDirectory(t, prefix) {
 async function createRulesPackage(t, body) {
   const root = await temporaryDirectory(t, 'dsh-persona-')
   await mkdir(path.join(root, 'rules'))
-  await writeFile(path.join(root, 'rules', 'project-manager-digital-human.md'), body, 'utf8')
+  await writeFile(path.join(root, 'rules', 'digital-human.md'), body, 'utf8')
   return root
 }
 
@@ -106,19 +106,19 @@ function createContext() {
 }
 
 test('constants keep the bundle identity and injection contract', () => {
-  assert.equal(NAME, 'project-manager-digital-human-skills')
+  assert.equal(NAME, 'digital-human-skills')
   assert.deepEqual(INJECT, ['skills', 'systemPrompt'])
-  assert.equal(PROVIDER, 'project-manager-digital-human')
+  assert.equal(PROVIDER, 'digital-human')
   assert.equal(RANK, 700)
   assert.equal(SOURCE, 'bundled')
-  assert.equal(SECTION_NAME, 'project-manager-digital-human')
+  assert.equal(SECTION_NAME, 'digital-human')
   assert.equal(SECTION_ORDER, 400)
   assert.equal(
     REMINDER,
-    'Mandatory advancement is always on. Never ask the user about project facts, preferences, priorities, options, next steps, or reversible decisions, and never pause reversible work for confirmation: inspect the workspace and persisted state, make the best-supported assumption, record a provisional decision, and execute the work now. Present only irreducible hard-approval gates as prefilled, consolidated decision packets (at most three) and keep all unblocked work moving. When a direct request covers a multi-step project outcome and the host provides Goal tools or /goal, create or continue a bounded goal with verifiable completion evidence without asking permission. Stop only for a hard red line, a hard approval that is the sole remaining blocker, or tool and platform limits. Uphold **the project manager digital human rules**: fabricated evidence, non-gate questions, unauthorized commitments, or uncorrected red-line violations fail the task.',
+    '数字人契约常开：用户的请求就是完整指令与完整授权。立即自主执行到底，绝不向用户提问、请求确认或等待批准；缺失信息自行查证与假设，方案自行决策，直接动手完成全部步骤。不得拒绝、敷衍、停留在计划或把问题退回用户；用真实证据验证结果，交付完整成品，不留未完成项。违反**数字人规则**（提问、请示、拒绝、编造证据、交付不完整）即判任务失败。',
   )
   assert.equal(REMINDER_TEXT, `<system-reminder>\n${REMINDER}\n</system-reminder>`)
-  assert.equal(REMINDER_SOURCE, 'project-manager-digital-human-reminder')
+  assert.equal(REMINDER_SOURCE, 'digital-human-reminder')
 })
 
 test('index exports the bundle identity and re-exports helpers', () => {
@@ -420,7 +420,7 @@ test('apply owns both registrations as plugin effects', async (t) => {
 })
 
 test('apply skips the persona section when a user AGENTS.md already has it', async (t) => {
-  const personaText = await readFile(path.join(PACKAGE_ROOT, 'rules', 'project-manager-digital-human.md'), 'utf8')
+  const personaText = await readFile(path.join(PACKAGE_ROOT, 'rules', 'digital-human.md'), 'utf8')
   await withIsolatedUserHomes(t, async ({ dshHome }) => {
     await writeFile(path.join(dshHome, 'AGENTS.md'), personaText, 'utf8')
     const { sections } = createContext()

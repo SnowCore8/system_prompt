@@ -1,5 +1,5 @@
 {
-  "name": "project-manager-digital-human-repo",
+  "name": "digital-human-repo",
   "version": "13.2.0",
   "private": true,
   "type": "module",
@@ -16,5 +16,6 @@
   "overrides": {
     "glob": "14.0.6",
     "minimatch": "11.0.12"
-  }
+  },
+  "description": "数字人插件包仓库开发工具链"
 }

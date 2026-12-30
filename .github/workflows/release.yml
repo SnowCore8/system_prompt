@@ -58,7 +58,7 @@ jobs:
           scripts/materialize.sh dsh /tmp/npm-dsh
           mkdir -p /tmp/npm-qoder
           cp plugin/npm/qoder/package.json plugin/npm/qoder/README.md /tmp/npm-qoder/
-          cp project-manager-digital-human-qoder-*.zip project-manager-digital-human-qoder-*.sha256 /tmp/npm-qoder/
+          cp digital-human-qoder-*.zip digital-human-qoder-*.sha256 /tmp/npm-qoder/
           cp plugin/LICENSE plugin/LICENSE-CC-BY-4.0.txt plugin/LICENSE-MIT.txt plugin/THIRD-PARTY-NOTICES.md /tmp/npm-qoder/
       - name: Remove JS dependencies
         run: rm -rf node_modules
@@ -91,14 +91,14 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
         with:
           subject-path: |
-            project-manager-digital-human-*.zip
-            project-manager-digital-human-*.sha256
+            digital-human-*.zip
+            digital-human-*.sha256
             sbom.spdx.json
       - name: Verify build provenance
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in project-manager-digital-human-*.zip sbom.spdx.json; do
+          for file in digital-human-*.zip sbom.spdx.json; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY"
           done
       - name: Generate Release notes
@@ -132,7 +132,7 @@ jobs:
         run: |
           version="$(node -p "require('./plugin/package.json').version")"
           for p in dsh qoder; do
-            pkg="@snowcore8/project-manager-digital-human-$p"
+            pkg="@snowcore8/digital-human-$p"
             if npm view "$pkg@$version" version >/dev/null 2>&1; then
               echo "$pkg@$version already published, skipping"
             else
@@ -145,8 +145,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            project-manager-digital-human-*.zip \
-            project-manager-digital-human-*.sha256 \
+            digital-human-*.zip \
+            digital-human-*.sha256 \
             plugin/THIRD-PARTY-NOTICES.md \
             sbom.spdx.json \
             --title "$GITHUB_REF_NAME" \

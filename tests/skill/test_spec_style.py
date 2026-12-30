@@ -15,9 +15,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PLUGIN = REPO / "plugin"
-RULES = PLUGIN / "rules" / "project-manager-digital-human.md"
+RULES = PLUGIN / "rules" / "digital-human.md"
 QODER = REPO / "scripts" / "rules-front-matter" / "qoder.yml"
-COMMAND = PLUGIN / "shared" / "commands" / "project-health-review.md"
+COMMAND = PLUGIN / "shared" / "commands" / "execute-requirement.md"
 SKILLS = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
 REFERENCES = sorted((PLUGIN / "skills").glob("*/references/*.md"))
 RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}

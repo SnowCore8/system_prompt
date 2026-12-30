@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Mandatory advancement contract checks.
+"""数字人强制推进与完整授权契约检查。
 
-The rules, every bundled skill, the health-review command, and both runtime reminders must forbid non-gate questions, require provisional decisions and immediate execution, and keep only hard approval gates as prefilled decision packets.
-Written with the standard-library unittest:
+规则、21 个技能、execute-requirement 命令与两端提醒必须禁止提问、请求确认与等待批准，
+要求完整授权、自主决策、立即执行与证据验证，并清除旧的项目经理审批门禁提法。
+只使用标准库 unittest：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
 
@@ -14,78 +15,81 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PLUGIN = REPO / "plugin"
-RULES = PLUGIN / "rules" / "project-manager-digital-human.md"
+RULES = PLUGIN / "rules" / "digital-human.md"
 SKILLS = sorted((PLUGIN / "skills").glob("*/SKILL.md"))
 SKILL_DOCS = sorted((PLUGIN / "skills").glob("**/*.md"))
-COMMAND = PLUGIN / "shared" / "commands" / "project-health-review.md"
+COMMAND = PLUGIN / "shared" / "commands" / "execute-requirement.md"
 HOOK = PLUGIN / "shared" / "scripts" / "inject-persona.js"
 CONSTANTS = PLUGIN / "plugins" / "dsh" / "src" / "constants.js"
 REMINDER = re.compile(r"^(?:export )?const REMINDER =\s*'([^']*)'", re.M)
 FORBIDDEN = (
-    re.compile(r"\bask one focused question\b", re.I),
-    re.compile(r"\bask only\b", re.I),
-    re.compile(r"\bask first\b", re.I),
-    re.compile(r"\bask or declare\b", re.I),
-    re.compile(r"\bask affected owners\b", re.I),
-    re.compile(r"\bask at most one or two\b", re.I),
-    re.compile(r"open questions and continue", re.I),
-    re.compile(r"consolidated request for specific missing evidence", re.I),
-    re.compile(r"minimal data request", re.I),
-    re.compile(r"confirm weights and scoring scale", re.I),
-    re.compile(r"confirm thresholds with", re.I),
-    re.compile(r"before confirmation", re.I),
+    re.compile(r"项目经理|Project Manager|project-manager", re.I),
+    re.compile(r"hard approval|decision packet|waiting-on|escalat|pending approval|approver|per-instance", re.I),
+    re.compile(r"审批门禁|硬审批|审批边界|决策包|等待清单|上报升级|等待用户批准|等待用户决定|需经批准|需要批准|获得批准|签字批准|决策权"),
+    re.compile(r"\bask one focused question\b|\bask only\b|\bask first\b|open questions and continue", re.I),
+    re.compile(r"征求[^。；\n]*同意"),
 )
 
 
-class MandatoryAdvancementTest(unittest.TestCase):
-    def test_rules_declare_mandatory_advancement_and_question_prohibition(self) -> None:
+class DigitalHumanContractTest(unittest.TestCase):
+    def test_rules_declare_full_authorization_and_mandatory_advancement(self) -> None:
         text = RULES.read_text(encoding="utf-8")
         for phrase in (
-            "## Mandatory advancement and decision compression",
-            "### Mandatory advancement default",
-            "**Never ask the user a non-gate project question and never pause reversible work for confirmation; doing so fails the task.**",
-            "Missing information is never a reason to ask the user",
-            "Before sending any reply or artifact, scan it for questions and confirmation requests",
-            "**Mandatory advancement**:",
-            "**Non-gate question**:",
+            "# 数字人",
+            "## 角色与使命",
+            "## 完整授权与执行",
+            "## 强制推进与完整交付",
+            "## 目标驱动推进",
+            "## 持久化工作区状态",
+            "## 证据、验证与质量",
+            "### 技能索引",
+            "**绝不向用户提出任何问题、请求确认、请求批准或等待指令；提问、请示或停顿即判任务失败。**",
+            "缺少信息不是提问的理由",
+            "禁止最小实现",
+            "用户提出请求即授权你完成该请求所需的一切步骤",
+            "**完整授权**",
+            "**非门禁提问**",
+            "`.digital-human/`",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
 
-    def test_rules_do_not_restore_question_permissions(self) -> None:
-        text = RULES.read_text(encoding="utf-8")
-        for pattern in FORBIDDEN:
-            with self.subTest(pattern=pattern.pattern):
-                self.assertIsNone(pattern.search(text), "rules restore a non-gate question permission")
-
-    def test_every_skill_carries_the_non_gate_prohibition(self) -> None:
-        self.assertEqual(len(SKILLS), 21, "the bundled skill set must stay at 21 skills")
-        for path in SKILLS:
-            with self.subTest(skill=path.parent.name):
-                text = path.read_text(encoding="utf-8")
-                self.assertIn("non-gate", text, "SKILL.md must forbid non-gate questions")
-
-    def test_skill_docs_and_command_do_not_restore_question_permissions(self) -> None:
+    def test_rules_do_not_restore_gating_permissions(self) -> None:
         for path in [RULES, COMMAND, *SKILL_DOCS]:
             text = path.read_text(encoding="utf-8")
             for pattern in FORBIDDEN:
                 with self.subTest(doc=path.relative_to(REPO).as_posix(), pattern=pattern.pattern):
-                    self.assertIsNone(pattern.search(text), "document restores a non-gate question permission")
+                    self.assertIsNone(pattern.search(text), "文档恢复了旧的项目经理审批或提问提法")
 
-    def test_runtime_reminders_match_and_forbid_non_gate_questions(self) -> None:
+    def test_every_skill_forbids_user_questions(self) -> None:
+        self.assertEqual(len(SKILLS), 21, "内置技能数量必须保持 21 个")
+        for path in SKILLS:
+            with self.subTest(skill=path.parent.name):
+                text = path.read_text(encoding="utf-8")
+                self.assertIn("不得向用户提问", text, "SKILL.md 必须禁止向用户提问")
+
+    def test_command_forbids_user_questions(self) -> None:
+        text = COMMAND.read_text(encoding="utf-8")
+        for phrase in ("不得向用户提问", "不向用户提问", "请求确认", "等待批准", "强制推进"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, text)
+
+    def test_runtime_reminders_match_and_declare_digital_human_contract(self) -> None:
         hook_match = REMINDER.search(HOOK.read_text(encoding="utf-8"))
         dsh_match = REMINDER.search(CONSTANTS.read_text(encoding="utf-8"))
-        self.assertIsNotNone(hook_match, "Qoder hook reminder not found")
-        self.assertIsNotNone(dsh_match, "DSH reminder not found")
+        self.assertIsNotNone(hook_match, "未找到 Qoder 钩子提醒")
+        self.assertIsNotNone(dsh_match, "未找到 DSH 提醒")
         reminder = hook_match.group(1)
-        self.assertEqual(reminder, dsh_match.group(1), "Qoder and DSH reminders diverged")
+        self.assertEqual(reminder, dsh_match.group(1), "Qoder 与 DSH 提醒不一致")
         for phrase in (
-            "Mandatory advancement is always on.",
-            "Never ask the user about project facts",
-            "record a provisional decision, and execute the work now",
-            "irreducible hard-approval gates as prefilled, consolidated decision packets",
-            "create or continue a bounded goal with verifiable completion evidence without asking permission",
-            "non-gate questions",
+            "数字人契约常开",
+            "完整指令与完整授权",
+            "绝不向用户提问、请求确认或等待批准",
+            "自行查证与假设",
+            "直接动手完成全部步骤",
+            "真实证据验证结果",
+            "交付完整成品",
+            "判任务失败",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, reminder)

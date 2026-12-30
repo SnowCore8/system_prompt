@@ -14,7 +14,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 PLUGIN = REPO / "plugin"
-RULES = PLUGIN / "rules" / "project-manager-digital-human.md"
+RULES = PLUGIN / "rules" / "digital-human.md"
 SKILLS = PLUGIN / "skills"
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 INDEX_ROW = re.compile(r"^\| `([a-z][a-z0-9-]*)` \|", re.M)
@@ -27,7 +27,7 @@ def skill_names() -> set[str]:
 class RulesSkillIndexTest(unittest.TestCase):
     def test_skill_index_matches_skill_directories(self) -> None:
         text = RULES.read_text(encoding="utf-8")
-        start = text.find("### Skill index")
+        start = text.find("### 技能索引")
         self.assertNotEqual(start, -1, "the rules body is missing the skill index")
         section = text[start:]
         end = section.find("\n## ", 8)

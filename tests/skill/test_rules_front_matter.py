@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Front matter contract checks for the project manager digital human rules.
+"""数字人规则的 front matter 契约检查。
 
-The source project manager digital human rules stays headerless; only the Qoder rules whose header the host parses take their header from scripts/rules-front-matter/.
-The rules/ inside the DSH package use the headerless body.
-Written with the standard-library unittest:
+源数字人规则保持无头部；只有宿主解析头部的 Qoder 规则从 scripts/rules-front-matter/ 前置头部。
+DSH 包内的 rules/ 使用无头部正文。
+只使用标准库 unittest：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
 """
 
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RULES = REPO / "plugin" / "rules" / "project-manager-digital-human.md"
+RULES = REPO / "plugin" / "rules" / "digital-human.md"
 FRONT_MATTER = REPO / "scripts" / "rules-front-matter"
 RULE_FIELDS = {"description", "trigger", "alwaysApply", "glob", "paths"}
 
@@ -41,7 +41,7 @@ def parse_front_matter(path: Path) -> dict[str, str]:
 class RulesFrontMatterTest(unittest.TestCase):
     def test_source_charter_has_no_front_matter(self) -> None:
         text = RULES.read_text(encoding="utf-8")
-        self.assertFalse(text.startswith("---\n"), "the source project manager digital human rules must stay headerless; the header is prepended only by the assembly script")
+        self.assertFalse(text.startswith("---\n"), "源数字人规则必须保持无头部；头部只由组装脚本前置")
 
     def test_qoder_front_matter(self) -> None:
         fields = parse_front_matter(FRONT_MATTER / "qoder.yml")

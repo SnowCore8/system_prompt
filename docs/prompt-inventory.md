@@ -1,29 +1,29 @@
-# Prompt Inventory
+# 提示词清单
 
-Trigger condition index for the 21 skills, used to check trigger coverage, conflicts, and exclusion boundaries. This table is maintained manually; the source of truth for triggers is each skill's frontmatter `description` and body; `tests/skill/test_derived_indexes.py` checks that this table and the content map list every skill name.
+21 个技能的触发条件索引，用于检查触发覆盖、冲突与排除边界。本表手工维护；触发的事实源是各技能 frontmatter 的 `description` 与正文；`tests/skill/test_derived_indexes.py` 检查本表与内容地图是否列出全部技能名。
 
-| skill | Trigger and exclusion summary |
+| 技能 | 触发与排除摘要 |
 |---|---|
-| `pm-agile-delivery` | Selects and tailors the delivery approach and operates Scrum, Kanban, or hybrid practices with backlog, Definition of Done, flow metrics, and retrospectives. Use when planning or improving adaptive delivery. Outputs tailoring rationale, backlog, and metrics. Not used for governance or cost. |
-| `pm-benefits-value` | Defines benefits, owners, measures, the value case, realization plan, and post-delivery benefit reviews. Use when linking deliverables to outcomes or tracking benefits. Outputs benefits map, realization plan, and value report. Not used for delivery progress tracking or technical acceptance. |
-| `pm-closure-lessons` | Verifies final acceptance, handover, archiving, contract closure, resource release, closeout reporting, and lessons learned. Use when closing or transitioning a project or phase. Outputs closure checklist, final report, and lessons register. Not used for post-closure benefit realization measurement. |
-| `pm-cost-estimation` | Estimates and controls project costs with documented methods, reserves, cash-flow plans, and earned-value analysis. Use when budgeting, funding, or forecasting cost. Outputs cost baseline, EVM metrics, and assumptions. Not used for schedule logic, benefits valuation, or accounting advice. |
-| `pm-decision-analysis` | Frames decisions, compares options with criteria and trade-offs, tests assumptions and sensitivity, and records recommendations and decision logs. Use when a choice needs structured analysis. Outputs options matrix, decision memo, and escalation. Not used for execution or specialist advice. |
-| `pm-governance-compliance` | Designs governance, decision rights, stage gates, PMO and steering interfaces, compliance controls, audit records, and gate approvals. Use when setting up or reviewing governance. Outputs governance model, gate checklists, and compliance register. Not used for legal advice or change analysis. |
-| `pm-issue-change-control` | Manages project issues, escalations, and integrated change control with impact analysis, approval records, and baseline updates. Use when handling a change request or unresolved issue. Outputs issue log, change request, and decision record. Not used for risk response planning or vendor negotiation. |
-| `pm-monitoring-reporting` | Monitors KPIs, baselines, variance, forecasts, and trends and produces evidence-based RAG status reports and project health reviews. Use when reporting progress or reviewing project health. Outputs measurement plan, status report, and action list. Not used for plan creation or change approval. |
-| `pm-planning-integration` | Integrates scope, schedule, cost, quality, resource, risk, and communication plans into a tailored plan with aligned baselines and dependencies. Use when consolidating plans or preparing stage plans. Outputs integrated plan, assumptions, and baseline summary. Not used for individual plans. |
-| `pm-procurement-vendor` | Plans make-or-buy and procurement criteria, onboards vendors, and manages performance, acceptance, payments, and exit. Use when contracting or managing suppliers. Outputs procurement plan, evaluation matrix, and vendor tracker. Not used for legal advice or contract signature. |
-| `pm-project-charter` | Defines project purpose, business case, objectives, success measures, high-level scope, governance, and kickoff readiness. Use when starting or resetting a project. Outputs a charter, kickoff pack, and approval gaps. Not used for detailed schedule, cost, or requirements planning. |
-| `pm-quality-assurance` | Plans quality standards, acceptance thresholds, assurance and control activities, defect handling, and corrective actions. Use when defining quality or verifying deliverables. Outputs a quality plan, acceptance records, and CAPA log. Not used for technical testing or architecture sign-off. |
-| `pm-requirements-scope` | Turns stakeholder needs into structured requirements, acceptance criteria, a scope statement, WBS, and verified scope baseline. Use when defining or controlling scope. Outputs registers, WBS dictionary, and traceability. Not used for technical design, schedule, or cost planning. |
-| `pm-risk-management` | Identifies, analyzes, prioritizes, and responds to project risks and opportunities with owners, triggers, reserves, and review cadence. Use when running risk workshops or updating the risk register. Outputs RAID entries, response plans, and escalations. Not used for issues or change approval. |
-| `pm-schedule-planning` | Builds an activity network, estimates, dependencies, milestones, critical path, and approved schedule baseline. Use when planning, compressing, or forecasting delivery dates. Outputs schedule model, basis, and range forecasts. Not used for budget rates, staffing decisions, or task supervision. |
-| `pm-stakeholder-engagement` | Analyzes stakeholders, plans engagement and communication, manages expectations and conflict, and drafts targeted messages. Use when planning communication or handling stakeholder tension. Outputs stakeholder register, communication plan, and escalation. Not used for staffing or status metrics. |
-| `pm-team-resource` | Defines roles, RACI, staffing and capacity plans, team development, performance handling, and conflict resolution. Use when organizing the team or addressing capacity and team issues. Outputs resource plan, RACI, and team charter. Not used for vendor management or schedule logic. |
-| `user-prompt-creator` | Writes or updates runtime prompts, resident instructions, output contracts, few-shot examples, and tool or retrieval instructions. Use when creating, revising, or fixing prompts. Outputs prompts, contracts, examples, and evaluation evidence. Not used for prompt review, code, or skill packages. |
-| `user-prompt-review` | Reviews runtime prompts, resident instructions, output contracts, and few-shot examples for structure, conflicts, injection isolation, and regressions. Use when reviewing prompts or regressions. Outputs graded findings, evidence, and fixes. Not used for prompt writing, code, or skill packages. |
-| `user-skill-creator` | Writes or updates Qoder skill packages with decidable triggers, references, scripts, and assets. Use when creating a skill or defining trigger and exclusion boundaries. Outputs skill files, trigger cases, and validation records. Not used for business code, tool integration, docs, or prompts. |
-| `user-skill-review` | Reviews Qoder skill packages for structure, triggers, progressive disclosure, evidence, admission gates, script security, and cross-skill conflicts. Use when auditing a skill for delivery or admission. Outputs verdict, evidence level, findings, and fixes. Not used for authoring skills or prompts. |
+| `dh-automation` | 设计并交付脚本、命令流水线、钩子、定时任务与工具集成，并完成运行验证。用于需要脚本化、自动执行或重复运行的请求。输出可用自动化与运行说明。不用于一次性手工分析或技能编写。 |
+| `dh-code-engineering` | 端到端实现、修改、重构并测试代码与配置，覆盖构建、静态检查与回归验证。用于涉及代码、脚本或配置的需求。输出可用代码与验证证据。不用于纯调研、文档写作或技能编写。 |
+| `dh-communication` | 用用户语言清晰汇报结论、变更、证据、限制与产物链接，保持自然语言且不含提问。用于回复用户或撰写交付说明。不用于长篇交付文档、技能编写或内部提示词。 |
+| `dh-data-analysis` | 收集、清洗、计算并校验数据，输出可复核的数字结论、对比与图表。用于需要指标、分析或数据处理的请求。不用于通用写作、UI 设计或生产系统实现。 |
+| `dh-debugging` | 复现、隔离、定位根因、修复并回归验证代码、配置或自动化缺陷。用于出现失败、异常行为或缺陷报告。输出根因、修复与验证证据。不用于新功能设计或纯文档修改。 |
+| `dh-decision-making` | 在信息不全或方案竞争时自主比较选项、做出决策、记录理由并立即执行。用于需要技术选型、路径取舍或范围判断。不用于向用户征求选择或纯信息查询。 |
+| `dh-delivery-handoff` | 收尾交付：确认需求全覆盖、清理临时产物、链接成品并给出验证证据与真实限制。用于任务完成或交接。不用于中途规划、新范围设计或技能编写。 |
+| `dh-document-authoring` | 撰写与修订文档、报告、规范、README 与发布说明，使用直接、当前状态与结构化正文。用于交付物是书面文档。不用于代码实现、数据分析或提示词评审。 |
+| `dh-goal-advancement` | 使用宿主 Goal 工具或 `/goal` 驱动多轮目标、可验证完成标准与自主轮次循环。用于需求跨多轮或需要持续推进。不用于单轮任务、技能编写或询问是否开始。 |
+| `dh-problem-solving` | 诊断阻塞约束、生成替代方案、切换策略并执行解法，不把问题退回用户。用于进度受阻、工具失败或条件不足。输出已解决的障碍或真实平台限制。不用于常规功能开发或文档写作。 |
+| `dh-quality-review` | 按用户需求审计交付物的完整性、正确性、边界、回归与残留问题并完成修复。用于交付前自检或复核他人工作。不用于技能包编写、范围设计或提示词评审。 |
+| `dh-requirement-execution` | 把用户需求端到端执行为完整可用交付：理解意图、定义验收、拆解步骤、执行并验证。用于收到明确任务或成果目标。输出成品与证据链接。不用于单一工程技能内部细节、技能包编写或提示词工程。 |
+| `dh-research` | 跨工作区、网页、文档与工具检索并核验信息，输出带来源、置信度与缺口的结论。用于需要查证事实、比较方案或了解外部信息。不用于代码实现、最终文档成稿或技能包编写。 |
+| `dh-task-planning` | 把多步任务拆解为有序可执行步骤并持续跟踪进度、依赖与验收。用于任务跨多个文件、工具或阶段。输出可执行计划与实时状态。不用于单步查询、代码细节实现或技能包编写。 |
+| `dh-tool-orchestration` | 选择、串联并恢复文件、终端、浏览器、搜索、MCP 与子代理工具，高效完成当前任务。用于选择工具或工具调用失败。不用于工具开发、技能编写或空泛规划。 |
+| `dh-verification` | 通过真实构建、测试、命令与检查收集可复现证据，确认结果符合需求并记录未验证项。用于声称完成前或验证行为。不用于任务规划或撰写交付文档。 |
+| `dh-workspace-state` | 在 `.digital-human/` 维护跨轮持久工作记忆，记录目标、假设、决策、待办与笔记。用于多步或长期任务跨轮推进。不用于最终交付物、凭据存储或技能包编写。 |
+| `user-prompt-creator` | 编写或修订运行时提示词、常驻指令、输出契约、少样本示例与工具检索说明。用于创建、修改或修复提示词。输出提示词、契约、示例与评估证据。不用于提示词评审、业务代码或技能包编写。 |
+| `user-prompt-review` | 审查运行时提示词、常驻指令、输出契约与少样本示例的结构、冲突、注入隔离与回归。用于提示词评审或回归检查。输出分级问题、证据与修复。不用于提示词编写、业务代码或技能包审查。 |
+| `user-skill-creator` | 编写或修订 Qoder 技能包，设计可判定触发、四段正文、按需引用、确定性脚本与验证记录。用于创建或调整技能。输出技能文件、触发用例与验证结果。不用于业务代码、工具集成、文档写作或提示词工程。 |
+| `user-skill-review` | 审查 Qoder 技能包的结构、触发、渐进披露、证据、准入条件、脚本安全与跨技能冲突。用于交付或准入审计。输出结论、证据等级、问题与修复。不用于技能编写、提示词评审或业务实现。 |
 
-When changing a skill's description or body, update this table and run the relevant tests; run `scripts/check.sh` only for cross-module, shared-configuration, dependency, or build-system changes, or when confirming overall state before delivery.
+修改技能描述或正文时更新本表并运行相关测试；跨模块、共享配置、依赖或构建系统改动或交付前确认整体状态时运行 `scripts/check.sh`。

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install local release artifacts into the two Qoder CLIs and clean up the old-version caches of project-manager-digital-human.
+# Install local release artifacts into the two Qoder CLIs and clean up the old-version caches of digital-human.
 set -euo pipefail
 
 usage() {
@@ -7,9 +7,9 @@ usage() {
 Usage: scripts/install-local.sh <version> [--apply] [--zip <path>] [--sha256 <path>]
 
 Default dry-run: validate the artifact, the manifests and caches of the two CLIs, print what would be installed and removed, and change no files.
-Only --apply installs into qodercli and qoderclicn, and removes the old-version caches of project-manager-digital-human on both sides.
+Only --apply installs into qodercli and qoderclicn, and removes the old-version caches of digital-human on both sides.
 
-<version> must be X.Y.Z; by default it reads project-manager-digital-human-qoder-<version>.zip
+<version> must be X.Y.Z; by default it reads digital-human-qoder-<version>.zip
 and the corresponding .sha256 from the repository root (run scripts/dist.sh --require-tag first).
 Environment variables: QODER_CLI_BIN, QODER_CN_CLI_BIN, QODER_CLI_HOME, QODER_CN_CLI_HOME.
 Each CLI runs with its config directory pinned to its home, ignoring inherited Qoder config/home variables.
@@ -77,7 +77,7 @@ while [ -L "$SCRIPT_SOURCE" ]; do
 done
 REPO_ROOT="$(cd -P "$(dirname "$SCRIPT_SOURCE")/.." >/dev/null 2>&1 && pwd)"
 
-ZIP="${ZIP:-$REPO_ROOT/project-manager-digital-human-qoder-$VERSION.zip}"
+ZIP="${ZIP:-$REPO_ROOT/digital-human-qoder-$VERSION.zip}"
 if [ -z "$SHA" ]; then
   case "$ZIP" in
     *.zip) SHA="${ZIP%.zip}.sha256" ;;
@@ -145,7 +145,7 @@ python3 -m zipfile -e "$ZIP" "$PKG_DIR" || die "extraction failed"
 [ -f "$PKG_DIR/.qoder-plugin/plugin.json" ] || die ".qoder-plugin/plugin.json missing from the package"
 PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$PKG_DIR/.qoder-plugin/plugin.json")"
 [ "$PKG_VERSION" = "$VERSION" ] || die "embedded version $PKG_VERSION does not match target $VERSION"
-for required in rules/project-manager-digital-human.md hooks/hooks.json; do
+for required in rules/digital-human.md hooks/hooks.json; do
   [ -f "$PKG_DIR/$required" ] || die "$required missing from the package"
 done
 [ -d "$PKG_DIR/skills" ] || die "skills missing from the package"
@@ -153,7 +153,7 @@ SKILL_COUNT="$(find "$PKG_DIR/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | w
 [ "$SKILL_COUNT" = "21" ] || die "in-package skill count is $SKILL_COUNT, expected 21"
 
 cache_root() {
-  printf '%s\n' "$1/plugins/cache/local/project-manager-digital-human"
+  printf '%s\n' "$1/plugins/cache/local/digital-human"
 }
 
 manifest_path() {
@@ -176,8 +176,8 @@ from pathlib import Path
 
 mode, home, target = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 manifest = home / "plugins/installed_plugins_v2.json"
-cache_root = (home / "plugins/cache/local/project-manager-digital-human").resolve()
-key = "project-manager-digital-human@local"
+cache_root = (home / "plugins/cache/local/digital-human").resolve()
+key = "digital-human@local"
 
 
 def fail(message):
@@ -303,7 +303,7 @@ try:
     data = json.load(sys.stdin)
 except Exception:
     sys.exit(2)
-if data.get("ok") is not True or data.get("pluginId") != "project-manager-digital-human@local" or data.get("version") != sys.argv[1]:
+if data.get("ok") is not True or data.get("pluginId") != "digital-human@local" or data.get("version") != sys.argv[1]:
     sys.exit(1)
 print(data.get("path", ""))
 ' "$VERSION")"; then
@@ -324,7 +324,7 @@ cleanup_cache() {
     if version_gt "$name" "$VERSION"; then
       die "[$label] the cache contains a higher version $name; refusing to remove"
     fi
-    if grep -RslI --exclude-dir=cache --exclude-dir=data -- "project-manager-digital-human/$name" "$home/plugins" >/dev/null 2>&1; then
+    if grep -RslI --exclude-dir=cache --exclude-dir=data -- "digital-human/$name" "$home/plugins" >/dev/null 2>&1; then
       die "[$label] configuration still references the old version $name; stopping cleanup"
     fi
     note "[$label] removing old cache: $dir"
@@ -342,7 +342,7 @@ assert_installed() {
   [ -f "$dir/.qoder-plugin/plugin.json" ] || die "[$label] cache is missing the plugin manifest"
   PKG_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("version", ""))' "$dir/.qoder-plugin/plugin.json")"
   [ "$PKG_VERSION" = "$VERSION" ] || die "[$label] cache version $PKG_VERSION does not match the target"
-  for required in rules/project-manager-digital-human.md hooks/hooks.json; do
+  for required in rules/digital-human.md hooks/hooks.json; do
     [ -f "$dir/$required" ] || die "[$label] cache is missing $required"
   done
   count="$(find "$dir/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -d '[:space:]')"
@@ -366,10 +366,60 @@ assert_only_version() {
   [ "$found" -eq 1 ] || die "[$label] $VERSION not found in the cache"
 }
 
+LEGACY_PLUGIN_NAME="project-manager-digital-human"
+
+cleanup_legacy() {
+  local home="$1" label="$2" bin="$3" legacy_key legacy_root present out
+  legacy_key="${LEGACY_PLUGIN_NAME}@local"
+  legacy_root="$home/plugins/cache/local/$LEGACY_PLUGIN_NAME"
+  present="$(python3 - "$home" "$legacy_key" <<'PY'
+import json, sys
+from pathlib import Path
+manifest = Path(sys.argv[1]) / "plugins/installed_plugins_v2.json"
+if not manifest.exists():
+    sys.exit(0)
+try:
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+except Exception:
+    sys.exit(0)
+plugins = data.get("plugins") if isinstance(data, dict) else None
+if isinstance(plugins, dict) and sys.argv[2] in plugins:
+    print("1")
+PY
+)"
+  if [ -z "$present" ] && [ ! -e "$legacy_root" ]; then
+    return 0
+  fi
+  note "[$label] removing legacy $LEGACY_PLUGIN_NAME installation"
+  if [ -n "$present" ]; then
+    if ! out="$(run_cli "$label" "$home" "$bin" plugins uninstall "$LEGACY_PLUGIN_NAME" --scope user 2>&1)"; then
+      note "[$label] legacy uninstall command failed; pruning manifest directly"
+    fi
+    python3 - "$home" "$legacy_key" <<'PY'
+import json, sys
+from pathlib import Path
+manifest = Path(sys.argv[1]) / "plugins/installed_plugins_v2.json"
+key = sys.argv[2]
+if not manifest.exists():
+    sys.exit(0)
+data = json.loads(manifest.read_text(encoding="utf-8"))
+plugins = data.get("plugins")
+if isinstance(plugins, dict) and key in plugins:
+    del plugins[key]
+    tmp = manifest.with_name(manifest.name + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(manifest)
+PY
+  fi
+  if [ -e "$legacy_root" ]; then
+    rm -rf -- "$legacy_root"
+  fi
+}
+
 assert_list() {
   local bin="$1" label="$2" home="$3" out
   out="$(run_cli "$label" "$home" "$bin" plugins list 2>&1)" || die "[$label] plugins list failed"
-  printf '%s\n' "$out" | grep -Fq "project-manager-digital-human@local v$VERSION" || die "[$label] project-manager-digital-human@local v$VERSION not listed"
+  printf '%s\n' "$out" | grep -Fq "digital-human@local v$VERSION" || die "[$label] digital-human@local v$VERSION not listed"
 }
 
 precheck_home() {
@@ -392,7 +442,7 @@ precheck_home "$QODER_CLI_HOME" "qodercli"
 precheck_home "$QODER_CN_CLI_HOME" "qoderclicn"
 
 if [ "$APPLY" -eq 0 ]; then
-  note "[dry-run] would install into both CLIs and remove project-manager-digital-human caches other than $VERSION; no files changed"
+  note "[dry-run] would install into both CLIs and remove digital-human caches other than $VERSION; no files changed"
   note "[dry-run] rerun with --apply after confirming"
   exit 0
 fi
@@ -423,7 +473,14 @@ for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
   assert_only_version "$home" "$label"
 done
 
+for home in "$QODER_CLI_HOME" "$QODER_CN_CLI_HOME"; do
+  case "$home" in
+    "$QODER_CLI_HOME") cleanup_legacy "$home" "qodercli" "$QODER_CLI" ;;
+    *) cleanup_legacy "$home" "qoderclicn" "$QODER_CN_CLI" ;;
+  esac
+done
+
 assert_list "$QODER_CLI" "qodercli" "$QODER_CLI_HOME"
 assert_list "$QODER_CN_CLI" "qoderclicn" "$QODER_CN_CLI_HOME"
 SUCCESS=1
-note "done: both CLIs have project-manager-digital-human@local $VERSION; old-version caches removed"
+note "done: both CLIs have digital-human@local $VERSION; old-version caches removed"

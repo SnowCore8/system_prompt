@@ -68,7 +68,7 @@ jobs:
       - name: Rebuild across time zones and compare artifacts
         run: |
           TZ=UTC ./scripts/dist.sh --no-validate
-          sha256sum project-manager-digital-human-*.zip > /tmp/repro.sha256
+          sha256sum digital-human-*.zip > /tmp/repro.sha256
           TZ=Asia/Shanghai ./scripts/dist.sh --no-validate
           sha256sum -c /tmp/repro.sha256
 

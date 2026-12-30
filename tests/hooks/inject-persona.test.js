@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { contextOf, HOOKS_QODER, MANIFEST_QODER, PERSONA_HOOK, runHook } from './helpers.js';
 
 const REMINDER =
-  'Mandatory advancement is always on. Never ask the user about project facts, preferences, priorities, options, next steps, or reversible decisions, and never pause reversible work for confirmation: inspect the workspace and persisted state, make the best-supported assumption, record a provisional decision, and execute the work now. Present only irreducible hard-approval gates as prefilled, consolidated decision packets (at most three) and keep all unblocked work moving. When a direct request covers a multi-step project outcome and the host provides Goal tools or /goal, create or continue a bounded goal with verifiable completion evidence without asking permission. Stop only for a hard red line, a hard approval that is the sole remaining blocker, or tool and platform limits. Uphold **the project manager digital human rules**: fabricated evidence, non-gate questions, unauthorized commitments, or uncorrected red-line violations fail the task.';
+  '数字人契约常开：用户的请求就是完整指令与完整授权。立即自主执行到底，绝不向用户提问、请求确认或等待批准；缺失信息自行查证与假设，方案自行决策，直接动手完成全部步骤。不得拒绝、敷衍、停留在计划或把问题退回用户；用真实证据验证结果，交付完整成品，不留未完成项。违反**数字人规则**（提问、请示、拒绝、编造证据、交付不完整）即判任务失败。';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };
@@ -53,12 +53,12 @@ describe('inject-persona.js', () => {
     assert.equal(contextOf(stdout), REMINDER);
   });
 
-  it('SessionStart injects the full project manager digital human rules text in the CLI environment (front matter removed)', async (t) => {
+  it('SessionStart injects the full digital human rules text in the CLI environment (front matter removed)', async (t) => {
     const dir = mkdtempSync(join(tmpdir(), 'hooks-rules-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '---\ntrigger: always_on\n---\n# Body\n');
+    writeFileSync(join(rulesDir, 'digital-human.md'), '---\ntrigger: always_on\n---\n# Body\n');
     for (const source of ['startup', 'compact']) {
       const { code, stdout, stderr } = await runHook(
         PERSONA_HOOK,
@@ -66,11 +66,7 @@ describe('inject-persona.js', () => {
         { env: { ...withoutCliMarkers(), QODER_CLI: '1', QODER_PLUGIN_ROOT: dir } },
       );
       assert.equal(code, 0, stderr);
-      assert.equal(
-        contextOf(stdout),
-        '# Body',
-        `${source} must inject the full project manager digital human rules text`,
-      );
+      assert.equal(contextOf(stdout), '# Body', `${source} must inject the full digital human rules text`);
     }
   });
 
@@ -79,7 +75,7 @@ describe('inject-persona.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '# Body\n');
+    writeFileSync(join(rulesDir, 'digital-human.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
       PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
@@ -94,7 +90,7 @@ describe('inject-persona.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '# Body\n');
+    writeFileSync(join(rulesDir, 'digital-human.md'), '# Body\n');
     const { code, stdout, stderr } = await runHook(
       PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },
@@ -137,7 +133,7 @@ describe('inject-persona.js', () => {
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const rulesDir = join(dir, 'rules');
     mkdirSync(rulesDir, { recursive: true });
-    writeFileSync(join(rulesDir, 'project-manager-digital-human.md'), '\n');
+    writeFileSync(join(rulesDir, 'digital-human.md'), '\n');
     const { code, stdout, stderr } = await runHook(
       PERSONA_HOOK,
       { hook_event_name: 'SessionStart', source: 'startup' },

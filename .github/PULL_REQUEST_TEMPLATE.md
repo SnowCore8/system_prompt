@@ -1,17 +1,17 @@
 # Pull Request
 
-## Changes
+## 变更
 
-(Explain what was done and why)
+（说明做了什么以及为什么）
 
-## Validation
+## 校验
 
-- [ ] **`scripts/check.sh` passes**, with the real output and exit code pasted
-- [ ] README / CHANGELOG is synchronized
-- [ ] Commits are split by topic; no multiple topics mixed
-- [ ] Superseded outdated rules and content are removed
-- [ ] No secrets, private information, or build artifacts committed
+- [ ] **`scripts/check.sh` 通过**，并粘贴真实输出与退出码
+- [ ] README / CHANGELOG 已同步
+- [ ] 提交按主题拆分，未混合多个主题
+- [ ] 已被替换的旧规则与旧内容已删除
+- [ ] 未提交密钥、隐私信息或构建产物
 
-## Related
+## 关联
 
-(Related issue or background link, optional)
+（关联 issue 或背景链接，可选）

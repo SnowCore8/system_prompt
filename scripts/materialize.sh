@@ -49,7 +49,7 @@ trap cleanup EXIT
 write_rules_entry() {
   local platform="$1" target="$2"
   cat "$REPO_ROOT/scripts/rules-front-matter/$platform.yml" \
-    "$PLUGIN_ROOT/rules/project-manager-digital-human.md" > "$target"
+    "$PLUGIN_ROOT/rules/digital-human.md" > "$target"
 }
 
 case "$1" in
@@ -64,14 +64,14 @@ case "$1" in
     cp -a "$PLUGIN_ROOT/docs" "$BUILD/docs"
     cp "$PLUGIN_ROOT/icon.svg" "$BUILD/icon.svg"
     mkdir -p "$BUILD/rules"
-    cp "$PLUGIN_ROOT/rules/project-manager-digital-human.md" "$BUILD/rules/project-manager-digital-human.md"
+    cp "$PLUGIN_ROOT/rules/digital-human.md" "$BUILD/rules/digital-human.md"
     cp "$PLUGIN_ROOT/plugins/dsh/README.md" "$BUILD/README.md"
     ;;
   qoder)
     cp -a "$PACKAGE/.qoder-plugin" "$PACKAGE/hooks" "$PACKAGE/assets" "$PACKAGE/README.md" "$BUILD/"
     cp -a "$PLUGIN_ROOT/skills" "$BUILD/skills"
     mkdir -p "$BUILD/rules"
-    write_rules_entry qoder "$BUILD/rules/project-manager-digital-human.md"
+    write_rules_entry qoder "$BUILD/rules/digital-human.md"
     cp -a "$PLUGIN_ROOT/shared/commands" "$BUILD/commands"
     cp -a "$PLUGIN_ROOT/shared/scripts" "$BUILD/scripts"
     ;;

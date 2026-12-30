@@ -38,19 +38,19 @@ check_rules_entry() {
   if [ "$actual" != "$expected" ]; then
     fail "$file is missing the $platform front matter"
   fi
-  expected="$(cat plugin/rules/project-manager-digital-human.md)"
+  expected="$(cat plugin/rules/digital-human.md)"
   body="$(tail -n +$((lines + 1)) "$file")"
   if [ "$body" != "$expected" ]; then
-    fail "$file body does not match plugin/rules/project-manager-digital-human.md"
+    fail "$file body does not match plugin/rules/digital-human.md"
   fi
 }
 
 check_rules_body() {
   local file="$1" expected actual
-  expected="$(cat plugin/rules/project-manager-digital-human.md)"
+  expected="$(cat plugin/rules/digital-human.md)"
   actual="$(cat "$file")"
   if [ "$actual" != "$expected" ]; then
-    fail "$file must be a headerless body matching plugin/rules/project-manager-digital-human.md"
+    fail "$file must be a headerless body matching plugin/rules/digital-human.md"
   fi
 }
 
@@ -91,15 +91,15 @@ python3 -m pip_audit --version >/dev/null 2>&1 || {
   exit 2
 }
 
-echo "== always-on project manager rules size =="
-rules_file="plugin/rules/project-manager-digital-human.md"
+echo "== always-on digital human rules size =="
+rules_file="plugin/rules/digital-human.md"
 rules_limit=131072
 if [ ! -f "$rules_file" ]; then
-  fail "missing always-on project manager rules body: $rules_file"
+  fail "missing always-on digital human rules body: $rules_file"
 else
   rules_bytes="$(wc -c < "$rules_file" | tr -d '[:space:]')"
   if [ -z "$rules_bytes" ]; then
-    fail "cannot measure always-on project manager rules body size: $rules_file"
+    fail "cannot measure always-on digital human rules body size: $rules_file"
   elif [ "$rules_bytes" -gt "$rules_limit" ]; then
     fail "$rules_file: ${rules_bytes} bytes, exceeds the 128 KiB hard limit; extract details by topic into the corresponding skill's references"
   else
@@ -210,7 +210,7 @@ fi
 
 echo "== assembly =="
 bash scripts/assemble.sh --check || fail "dev assembly check"
-[ -f plugin/rules/project-manager-digital-human.md ] || fail "missing project manager rules body plugin/rules/project-manager-digital-human.md"
+[ -f plugin/rules/digital-human.md ] || fail "missing digital human rules body plugin/rules/digital-human.md"
 [ -s AGENTS.md ] || fail "missing agent project instructions AGENTS.md"
 if [ -L AGENTS.md ]; then
   fail "AGENTS.md must be a real file, not a symlink"
@@ -225,8 +225,8 @@ fi
 if ! bash scripts/materialize.sh dsh "$staged/dsh" >/dev/null; then
   fail "assemble DSH package"
 fi
-check_rules_entry qoder "$staged/qoder/rules/project-manager-digital-human.md"
-check_rules_body "$staged/dsh/rules/project-manager-digital-human.md"
+check_rules_entry qoder "$staged/qoder/rules/digital-human.md"
+check_rules_body "$staged/dsh/rules/digital-human.md"
 if ! python3 - "$REPO_ROOT" "$staged/qoder" "$staged/dsh" <<'PY'
 import json, re, sys
 from xml.etree import ElementTree
@@ -266,8 +266,8 @@ if not (qdir / str(qoder.get("hooks", ""))).is_file():
     problems.append("the Qoder plugin hooks path does not exist")
 if not (qdir / str(qoder.get("skills", ""))).is_dir():
     problems.append("the Qoder plugin skills path does not exist")
-if not (qdir / "rules" / "project-manager-digital-human.md").is_file():
-    problems.append("Qoder package is missing rules/project-manager-digital-human.md")
+if not (qdir / "rules" / "digital-human.md").is_file():
+    problems.append("Qoder package is missing rules/digital-human.md")
 if qoder.get("rules") != "./rules/":
     problems.append("the Qoder plugin does not declare the rules component")
 if not isinstance(qoder.get("category"), str) or not qoder["category"].strip():
@@ -390,10 +390,10 @@ for relative in ("icon.svg", "locale/en.json",
         problems.append(f"DSH package is missing {relative}")
 if len(list((dsh_dir / "skills").glob("*/SKILL.md"))) != 21:
     problems.append("DSH package skill count is not 21")
-if not (dsh_dir / "rules" / "project-manager-digital-human.md").is_file():
-    problems.append("DSH package is missing rules/project-manager-digital-human.md")
+if not (dsh_dir / "rules" / "digital-human.md").is_file():
+    problems.append("DSH package is missing rules/digital-human.md")
 for name, pkg in (("dsh", dsh), ("qoder", npmq)):
-    if pkg.get("name") != f"@snowcore8/project-manager-digital-human-{name}":
+    if pkg.get("name") != f"@snowcore8/digital-human-{name}":
         problems.append(f"{name} npm package name mismatch")
     if (pkg.get("publishConfig") or {}).get("access") != "public":
         problems.append(f"{name} npm package is missing the public publishConfig")
