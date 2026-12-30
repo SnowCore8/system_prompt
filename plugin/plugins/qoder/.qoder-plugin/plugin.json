@@ -1,34 +1,34 @@
 {
-  "name": "project-manager-digital-human",
-  "displayName": "Project Manager Digital Human",
+  "name": "digital-human",
+  "displayName": "数字人",
   "version": "13.2.0",
-  "description": "Adds a project manager digital human persona, 17 project management skills, and 4 skill and prompt engineering skills to Qoder, with mandatory advancement and decision compression, a project health review command, and hook reminders that keep evidence, authority, change control, and delivery discipline.",
+  "description": "为 Qoder 会话提供数字人角色规则、17 个数字人执行技能、4 个技能与提示词工程技能、execute-requirement 命令与钩子提醒；用户请求即完整授权，全程自主推进、不提问不请示、用真实证据完整交付。",
   "author": {
     "name": "SnowCore8"
   },
   "keywords": [
     "qoder-plugin",
-    "project-management",
-    "project-manager",
     "digital-human",
+    "数字人",
+    "自主执行",
     "rules",
     "skills"
   ],
-  "category": "Project Management",
+  "category": "数字人",
   "tags": [
-    "project-management",
-    "governance",
-    "risk",
-    "planning",
-    "delivery"
+    "数字人",
+    "自主执行",
+    "完整交付",
+    "强制推进",
+    "证据验证"
   ],
   "logo": "./assets/logo.svg",
   "skills": "./skills/",
   "rules": "./rules/",
   "commands": {
-    "project-health-review": {
-      "source": "./commands/project-health-review.md",
-      "description": "Review project artifacts and current status against baselines, risks, governance, and evidence requirements, producing a RAG verdict, prioritized findings, a minimal decision queue of prefilled decision packets, and next actions"
+    "execute-requirement": {
+      "source": "./commands/execute-requirement.md",
+      "description": "立即把用户需求执行到底：读取状态与仓库事实，自主决策并完成全部实现、验证与交付，不向用户提问或等待批准"
     }
   },
   "hooks": "./hooks/hooks.json",

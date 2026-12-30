@@ -1,56 +1,21 @@
-# Review Output Format
+# 审查报告格式
 
-Use the following structure to output the review conclusion. When content is insufficient, omit empty subsections and state the reason; do not keep uninformative placeholders.
+## 结论段
 
-```markdown
-# Skill review: <pass | needs fixes | undecidable>
+- 准入结论：通过、需修复或不可判定。
+- 证据等级与依据：实际执行的检查、命令与结果。
+- 审查范围：文件列表、未覆盖对象与未验证项。
 
-## Conclusion and scope
-<Conclusion, judgment basis, and the scope of skill and resource files read.>
+## 问题条目
 
-## Admission and evidence levels
-- Target purpose and required evidence level:
-- Gates: G1 Structure and discoverability / G2 Security boundary / G3 Side-effect control / G4 Execution and reproducibility / G5 Licensing and provenance
-- Evidence level and declaration cap:
-- Scoring dimensions and quality judgment:
+- 严重程度：阻断、重要、次要、提示。
+- 位置：文件路径与行号或章节。
+- 证据：原文摘录或命令输出。
+- 观察与期望：实际内容、应满足的要求。
+- 影响：对触发、行为或安全的影响。
+- 修复建议与验证方式。
 
-## Findings
+## 检查记录
 
-### [blocking | major | minor | informational | pending decision] <issue title>
-- Location:
-- Evidence:
-- Observation:
-- Expectation:
-- Impact:
-- Suggested fix:
-- Verification:
-
-## Trigger matrix
-| Use case | Type | Expected | Observed | Result |
-| --- | --- | --- | --- | --- |
-| ... | should-trigger / should-not-trigger | ... | ... | ... |
-
-## Mechanical checks
-- Commands and exit codes:
-- Output summary:
-- Unrun items:
-
-## Coverage and gaps
-- Files fully read:
-- Uncovered objects and reasons:
-- Unverified assumptions:
-
-## Fixes and regression
-<Write "review only" when no fix was executed; when fixes were executed, list the modification locations and rerun results.>
-```
-
-## Filling requirements
-
-- The conclusion states first whether it is deliverable; when undecidable, state the missing evidence or run environment clearly, and do not write a vague "basically usable".
-- Admission and evidence levels state each gate's conclusion and reference location; when any gate fails, the conclusion must not be pass; the evidence level corresponds to actual run evidence, and unrun items are marked unrun.
-- Findings are sorted from high to low level; location goes to file and line number, and evidence quotes the minimal necessary fragment, without pasting the whole file or log.
-- Level judgment: blocking affects installation, execution, or a security red line; major affects key rules, triggers, or evidence validity; minor affects local completeness or maintainability; informational and pending decision are not treated as defects but must be kept.
-- The trigger matrix lists at least two should-trigger and one should-not-trigger use case; when the model cannot run, write unrun and the reason in "Observed/Result".
-- Mechanical checks list the actual commands, exit codes, and summary; a passing format is not written as semantic passing.
-- Uncovered files, unrun verifications, missing specifications, or specification conflicts must be listed separately, not covered by "completed".
-- Matters needing the user's decision state the options, impact, and recommendation; do not make irreversible decisions for the user.
+- 列出执行的命令、退出码与摘要；未运行项写明原因。
+- 修复记录：修改文件、重跑结果与回归结论。

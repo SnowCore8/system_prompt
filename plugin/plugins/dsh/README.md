@@ -1,51 +1,51 @@
-# Project Manager Digital Human (DSH bundle)
+# 数字人（DSH 组合包）
 
-Provides DSH sessions with the project manager digital human persona rules, 17 project management skills, 4 skill and prompt engineering skills, and a mandatory-advancement reminder on every user message. The persona forces progress by deciding reversible work itself with recorded provisional decisions, never asks non-gate questions, limits user requests to prefilled hard-approval decision packets, and keeps hard approval boundaries; the rules enter every model request as a system-prompt section, the reminder is wrapped in `<system-reminder>`, issues no extra model request, and stores no credentials or accesses the network.
+为 DSH 会话提供数字人角色规则、17 个数字人执行技能、4 个技能和提示词工程技能，以及每条用户消息的强制推进提醒。用户请求即完整指令与完整授权：数字人绝不提问、请求确认或等待批准，缺失信息自行查证与假设，自行决策并执行到底，用真实证据完整交付。规则作为系统提示词段落进入每次模型请求，提醒包裹在 `<system-reminder>` 中，不产生额外模型请求，不存储凭据，不访问网络。
 
-## Prerequisites
+## 前置条件
 
-- Use a DSH environment that supports bundles and skill providers.
-- Install through pnpm or a local directory; after installation, enable the bundle on the Plugins page.
+- 使用支持组合包与技能提供者的 DSH 环境。
+- 通过 pnpm 或本地目录安装；安装后在插件页面启用组合包。
 
-## First-time enablement
+## 首次启用
 
-1. Install the bundle with the command below.
-2. Find `@snowcore8/project-manager-digital-human-dsh` on the **Plugins** page and enable it, or use `plugin_manager install_bundle`.
-3. Open a new session and confirm the rules section, the 21 skills, and the user-message reminder all appear; after disabling the bundle, new sessions are no longer injected.
+1. 使用下方命令安装组合包。
+2. 在**插件**页面找到 `@snowcore8/digital-human-dsh` 并启用，或使用 `plugin_manager install_bundle`。
+3. 打开新会话，确认规则段落、21 个技能与用户消息提醒均已出现；禁用后新会话不再注入。
 
-## Components
+## 组件
 
-- Project manager digital human rules: injects the packaged `rules/project-manager-digital-human.md`, including mandatory advancement, decision compression, goal-driven advancement, autonomous advancement cycle, and persistent workspace state rules, through `systemPrompt.section()`. If the user-level `AGENTS.md`, after normalization (strip the BOM, unify line endings, trim surrounding whitespace), has identical content, injection is skipped to avoid duplication.
-- Skills: register the index of the 17 project management skills and 4 skill and prompt engineering skills through a skill provider and read `SKILL.md` on demand. The `user-skill-review` audit script and `pm-cost-estimation` EVM script require Node.js 18+ and use only the Node.js standard library.
-- Workspace state: persistent project working memory lives in the active workspace's `.project-manager-digital-human/` folder, excluded from Git by `.gitignore`; approved project artifacts remain the source of truth.
-- Reminder: listens for `agent/inbox/inserted` and injects a fixed mandatory-advancement reminder once per message with `source.kind = user`; the text is wrapped in `<system-reminder>` and declares `source.form = instructions`.
-- Display resources: `locale/en.json` provides the title, description, and detail path; `icon.svg` is exported through `package.json`'s `exports`; `docs/DETAIL.md` provides the user-facing overview with its `docs/preview.svg` illustration and is published through `files`.
+- 数字人规则：通过 `systemPrompt.section()` 注入包内 `rules/digital-human.md`，包含完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环与持久化工作区状态。用户级 `AGENTS.md` 经规范化（去 BOM、统一换行、去首尾空白）后内容完全相同时跳过注入以避免重复。
+- 技能：通过技能提供者注册 17 个数字人执行技能与 4 个技能和提示词工程技能的索引，并按需读取 `SKILL.md`。`user-skill-review` 的审查脚本要求 Node.js 18+，仅使用 Node.js 标准库。
+- 工作区状态：跨轮工作记忆保存在工作区的 `.digital-human/` 文件夹，由 `.gitignore` 排除，不进入 Git。
+- 提醒：监听 `agent/inbox/inserted`，对每条 `source.kind = user` 的消息注入一次固定的强制推进提醒；文本包裹在 `<system-reminder>` 中并声明 `source.form = instructions`。
+- 展示资源：`locale/en.json` 提供标题、描述与详情路径；`icon.svg` 通过 `package.json` 的 `exports` 导出；`docs/DETAIL.md` 提供面向用户的概述与 `docs/preview.svg` 配图，并通过 `files` 发布。
 
-## Install
-
-```bash
-pnpm dsh plugin --profile web add @snowcore8/project-manager-digital-human-dsh@<version>
-```
-
-Install from a local directory:
+## 安装
 
 ```bash
-pnpm dsh plugin --profile web add ./project-manager-digital-human-dsh
+pnpm dsh plugin --profile web add @snowcore8/digital-human-dsh@<version>
 ```
 
-Or use:
+从本地目录安装：
+
+```bash
+pnpm dsh plugin --profile web add ./digital-human-dsh
+```
+
+或使用：
 
 ```text
 plugin_manager install_bundle
-  target: "@snowcore8/project-manager-digital-human-dsh@<version>"
+  target: "@snowcore8/digital-human-dsh@<version>"
 ```
 
-## Limitations and uninstall
+## 限制与卸载
 
-- The bundle has no settings page, issues no network requests, and stores no credentials.
-- After disabling or uninstalling the bundle, new sessions are no longer injected with the section, skills, and reminder; content already in context is not withdrawn automatically.
-- Time is injected by DSH itself; this bundle does not inject it twice.
+- 组合包没有设置页，不发起网络请求，不存储凭据。
+- 禁用或卸载组合包后，新会话不再注入规则段落、技能与提醒；已进入上下文的内容不会自动撤回。
+- 时间由 DSH 自身注入；本组合包不重复注入时间。
 
-## Post-install confirmation
+## 安装后确认
 
-After enabling the bundle on the Plugins page, open a new session and confirm the project manager digital human rules section and the user-message reminder are injected; if the user-level `AGENTS.md` already has identical content after normalization, the section is skipped by design.
+在插件页面启用组合包后打开新会话，确认数字人规则段落与用户消息提醒已注入；若用户级 `AGENTS.md` 已有规范化后完全相同的内容，规则段落按设计跳过。

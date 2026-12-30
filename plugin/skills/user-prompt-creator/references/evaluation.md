@@ -1,25 +1,12 @@
-# Evaluation Sets and Regression
+# 提示词评估与迭代
 
-## Evaluation sets and metrics
+## 评估设计
 
-- Freezing comes first: the dataset, assertions, metrics, and cost baseline are fixed and a baseline score is run before tuning is allowed; the pre-tuning baseline score is the only comparison.
-- Use cases cover normal, boundary, failure, and injection samples; favorable samples must be reproducible within the evaluation set, otherwise they do not count toward the conclusion.
-- Metrics include at least accuracy, cost, and latency; reporting only accuracy masks cost and speed degradation.
-- The evaluation-set path, model name, and budget are written as parameters or configuration (such as `<eval-set>`, `<model>`, `<budget>`; when unconfigured, use the project's existing evaluation set and current model, record the budget by measured cost, and mark unverified and record the gap when the evaluation set or budget is missing); rerun the baseline when they change.
+- 调优前冻结数据集、断言、指标、成本与延迟基线；样本覆盖常规、边界、失败与注入场景。
+- 记录模型名称与版本、工具集、采样参数、准确率、成本与延迟。
 
-| Approach | Example | Reason |
-|---|---|---|
-| Good | "Baseline: accuracy 82%, p95 latency 1.8s, cost 0.03 CNY per call; compare all three in one table after the prompt change." | The baseline is reproducible and can find cost and latency degradation |
-| Bad | "The new prompt's output improved on one sample." | A single sample is not reproducible, and missing cost and latency easily masks degradation |
+## 迭代与回归
 
-## Regression and versioning
-
-- Change one variable at a time: changing the prompt, swapping the model, and changing the temperature are done separately, for attribution.
-- Changing the model, temperature, or tool set is a behavior change and must rerun the evaluation.
-- Version-control objects: the prompt, evaluation set, and evaluation results live in the same repository; production changes and evaluation results are committed in the same batch.
-- Degradation handling: preserve the degradation samples and comparison metrics first, locate which change caused the degradation, then fix; when production is already affected, preserve the scene and evidence first, and rollback obtains the user's explicit consent per the critical decision point; only the emergency exception may minimize loss first and report immediately; after rollback, attribution and a fix plan must still be given.
-- When samples are insufficient or the environment is unreproducible, mark unverified and the minimal reproduction conditions needed; do not replace evaluation conclusions with speculation.
-
-## Boundary cases
-
-- When the environment or data is insufficient to reproduce the evaluation, freeze the existing samples first, mark the gap and supplement conditions, and do not claim improvement.
+- 每次修改后重跑评估并对比基线；模型、采样或工具变化时重新运行。
+- 提示词版本化并记录回滚路径；效果下降时冻结样本、定位原因、修复并验证。
+- 评估无法归因提升时如实标注未验证并说明最小补充实验。

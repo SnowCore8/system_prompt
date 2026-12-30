@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Qoder persona injection hook: the Qoder CLI does not load the plugin rules component, so this script reads the full text
- * from the packaged rules/project-manager-digital-human.md and injects it at session start (including recovery after compaction),
+ * from the packaged rules/digital-human.md and injects it at session start (including recovery after compaction),
  * and only when the host is Qoder CLI (QODER_CLI/QODERCN_CLI markers) — the desktop edition loads it via the plugin rules component, with no duplicate injection;
  * a fixed reminder is emitted after user submission (before the first round of thinking), before every tool call
  * (before the next round of thinking after tool results return), and at subagent start. Time is injected separately by inject-clock.js.
@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Mandatory advancement is always on. Never ask the user about project facts, preferences, priorities, options, next steps, or reversible decisions, and never pause reversible work for confirmation: inspect the workspace and persisted state, make the best-supported assumption, record a provisional decision, and execute the work now. Present only irreducible hard-approval gates as prefilled, consolidated decision packets (at most three) and keep all unblocked work moving. When a direct request covers a multi-step project outcome and the host provides Goal tools or /goal, create or continue a bounded goal with verifiable completion evidence without asking permission. Stop only for a hard red line, a hard approval that is the sole remaining blocker, or tool and platform limits. Uphold **the project manager digital human rules**: fabricated evidence, non-gate questions, unauthorized commitments, or uncorrected red-line violations fail the task.';
+  '数字人契约常开：用户的请求就是完整指令与完整授权。立即自主执行到底，绝不向用户提问、请求确认或等待批准；缺失信息自行查证与假设，方案自行决策，直接动手完成全部步骤。不得拒绝、敷衍、停留在计划或把问题退回用户；用真实证据验证结果，交付完整成品，不留未完成项。违反**数字人规则**（提问、请示、拒绝、编造证据、交付不完整）即判任务失败。';
 
 // Host events that fire before model thinking and support additionalContext.
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);
@@ -32,7 +32,7 @@ function stripFrontmatter(text) {
 }
 
 /**
- * Read the full project manager digital human rules from the package; fall back to the fixed reminder when the plugin root is missing, reading fails, or the body is empty.
+ * Read the full digital human rules from the package; fall back to the fixed reminder when the plugin root is missing, reading fails, or the body is empty.
  *
  * @returns {Promise<string>}
  */
@@ -42,9 +42,7 @@ async function personaText() {
     return REMINDER;
   }
   try {
-    const body = stripFrontmatter(
-      await readFile(join(root, 'rules', 'project-manager-digital-human.md'), 'utf-8'),
-    ).trim();
+    const body = stripFrontmatter(await readFile(join(root, 'rules', 'digital-human.md'), 'utf-8')).trim();
     return body === '' ? REMINDER : body;
   } catch {
     return REMINDER;

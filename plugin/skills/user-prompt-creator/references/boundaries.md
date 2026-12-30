@@ -1,28 +1,11 @@
-# Resident Instruction File Effectiveness and Division of Labor
+# 常驻指令、文档、技能与提示词的分工
 
-## Effectiveness boundary
-
-- The resident instruction file loads in every session and takes effect immediately; therefore every line is kept per the "does it prevent a specific error" standard.
-- The order of precedence follows the project manager digital human rules; the instruction file must not relax a higher level, and on conflict implement per the higher level and record the deviation.
-- Project files provide only facts (build commands, directory structure, default style), not exemptions; on conflict with the project manager digital human rules, those rules prevail and the conflict is recorded.
-- When two mandatory rules at the same level cannot be satisfied simultaneously, follow the project manager digital human rules and choose the lower-risk or stricter one to implement, recording the conflict in the delivery; report for the user's ruling only when the choice would change the object or cause an irreversible consequence; when an interpretation satisfying both exists, proceed by default autonomously and do not stop for a potential conflict.
-
-## Division of labor and splitting
-
-- Division with project documentation: the instruction part follows this skill, and the explanatory part follows the project's documentation artifacts.
-- Division with skills: on-demand loaded domain rules go into skills; the instruction file holds only the always-in-effect entries and exceptions, and does not copy skill text.
-- Division with runtime prompts: one-off task prompts are written per this skill's "goal, audience, and structure" and "output contract and structured output"; for delivery response writing see `references/output-contract.md`, and the instruction file points to it by reference, not copying the text.
-- Division with tool contracts: tool naming, schema, and error semantics are maintained in the tool or API contract documentation; the instruction file only writes "when to use which confirmed tool".
-- Splitting order: first turn long documents into links, then move details used by only some tasks into skills, and finally compress the resident text per the deletion standard.
-- Project paths, commands, and thresholds are written as placeholders or project configuration references; content that cannot be shared across projects does not enter the resident text.
-
-## Examples
-
-| Approach | Example | Reason |
+| 类型 | 职责 | 不承担 |
 |---|---|---|
-| Good | AGENTS writes "test command: `<test-command>`; for architecture conventions see `docs/architecture.md`" | Holds only resident facts and links details; the reader can locate them |
-| Bad | Copying the API contract's error-envelope rules wholesale into AGENTS | Rules maintained in duplicate inevitably drift after the source updates |
+| 常驻指令 | 长期生效、跨任务必须遵守的规则与事实 | 单次任务细节、长教程 |
+| 项目文档 | 项目当前状态、用法与设计说明 | 代理行为约束 |
+| 技能 | 特定任务的执行流程与资源 | 全局常驻指令 |
+| 运行时提示词 | 单次调用的任务、输入与输出契约 | 长期全局规则 |
 
-## Boundary cases
-
-- When project-fact ownership is unclear, check the existing documentation and configuration first; when still uncertain, mark the assumption and handle per the higher level of effectiveness; do not copy rules.
+- 跨类别内容移到对应载体，避免重复与矛盾。
+- 冲突时按优先级处理：宿主系统消息 > 数字人规则 > 用户明确偏好 > 技能 > 项目说明。

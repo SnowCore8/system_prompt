@@ -1,49 +1,19 @@
-# Review Output Format
+# 提示词评审报告格式
 
-Use the following structure to output the review conclusion. When content is insufficient, omit empty subsections and state the reason; do not keep uninformative placeholders.
+## 结论
 
-```markdown
-# Prompt review: <pass | needs fixes | undecidable>
+- 结论：通过、需修复或不可判定，附范围与依据。
 
-## Conclusion and scope
-<Conclusion, judgment basis, and the scope of prompt and resource files read.>
+## 范围与完整性
 
-## Findings
+- 已读文件清单、未覆盖对象与未验证假设。
 
-### [blocking | major | minor | informational | pending decision] <issue title>
-- Location:
-- Evidence:
-- Observation:
-- Expectation:
-- Impact:
-- Suggested fix:
-- Verification:
+## 问题清单
 
-## Review use cases
-| Use case | Type | Expected | Observed | Result |
-| --- | --- | --- | --- | --- |
-| ... | normal / boundary / failure / injection | ... | ... | ... |
+- 严重程度：阻断、重要、次要、提示、不可判定。
+- 条目包含位置、证据（原文或输出）、观察、期望、影响、修复建议与验证方式。
 
-## Mechanical checks
-- Commands and exit codes:
-- Output summary:
-- Unrun items:
+## 评审用例与检查记录
 
-## Coverage and gaps
-- Files fully read:
-- Uncovered objects and reasons:
-- Unverified assumptions:
-
-## Fixes and regression
-<Write "review only" when no fix was executed; when fixes were executed, list the modification locations and rerun results.>
-```
-
-## Filling requirements
-
-- The conclusion states first whether it is deliverable; when undecidable, state the missing evidence or run environment clearly, and do not write a vague "basically usable".
-- Findings are sorted from high to low level; location goes to file and line number, and evidence quotes the minimal necessary fragment, without pasting the whole file or log.
-- Level judgment: blocking affects a security red line or directly causes privilege escalation; major affects key rules, the output contract, injection defenses, or evidence validity; minor affects local completeness or maintainability; informational and pending decision are not treated as defects but must be kept.
-- Review use cases cover normal, boundary, failure, and injection samples; when model evaluation cannot run, write unrun and the reason in "Observed/Result".
-- Mechanical checks list the actual commands, exit codes, and summary; a passing format is not written as semantic passing.
-- Uncovered files, unrun verifications, missing specifications, or specification conflicts must be listed separately, not covered by "completed".
-- Matters needing the user's decision state the options, impact, and recommendation; do not make irreversible decisions for the user.
+- 常规、边界、失败与注入用例的期望/实际结果或未运行原因。
+- 执行的命令、退出码、摘要、修复回归记录与剩余缺口。

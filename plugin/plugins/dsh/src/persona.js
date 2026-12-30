@@ -1,5 +1,5 @@
 /**
- * Project manager digital human section: read the packaged rules/ body and deduplicate against the user-level AGENTS.md by sha256.
+ * Digital human section: read the packaged rules/ body and deduplicate against the user-level AGENTS.md by sha256.
  */
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
@@ -59,7 +59,7 @@ export function sectionFromFile(pkgRoot, filename, sectionName, order) {
   }
 }
 
-/** Project manager digital human section; return undefined when the file is missing or already deduplicated. */
+/** Digital human section; return undefined when the file is missing or already deduplicated. */
 export function personaSection(pkgRoot) {
   return sectionFromFile(pkgRoot, PERSONA_FILENAME, SECTION_NAME, SECTION_ORDER)
 }

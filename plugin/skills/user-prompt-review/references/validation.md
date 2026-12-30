@@ -1,33 +1,16 @@
-# Prompt and Resident Instruction File Validation
+# 评审验证方法
 
-## Machine checks
+## 自动检查
 
-Machine checks cover auto-decidable items; exit code 0 means pass:
+- 运行严格 Markdown 校验与链接检查；模板与脚本存在时实际执行并记录退出码。
+- 可用评估脚本时运行并记录指标、成本与延迟；无法运行时标注未运行与原因。
 
-- No trailing whitespace at line ends; the file does not use tabs.
-- Code fences are paired; heading levels do not skip; the file ends with a single newline.
-- Relative links point to existing files; link anchors resolve.
-- When the project has CI, the check command runs in CI in strict mode with warnings treated as failures and eliminated at the source; without CI, run the same check before commit.
+## 语义核验
 
-Machine checks judge format only, not semantics: whether rules are decidable, whether prohibitions give alternatives, and whether examples cover boundaries must all be judged manually item by item; do not let format passing mask content problems.
+- 完整阅读全部在范围文件；对照评审标准逐项检查结构、自由度、契约、示例与注入防御。
+- 核对提示词引用的事实（命令、路径、配置键、版本）与仓库实际一致。
+- 检查问题修复后是否引入新矛盾或残留旧内容。
 
-## Manual verification
+## 记录
 
-- Go through it line by line per the deletion standard: for any line that cannot state which specific error it prevents, delete it.
-- Move details used by only some tasks into the corresponding skill or documentation, keeping a summary and loading guidance in the body.
-- Check unconfirmed items: verify per `user-prompt-creator`'s `references/content-rules.md` write-after-verifying requirement; send back for supplementation when unverified items are found.
-- Check placeholders and to-be-filled items: do not keep unmarked TODOs or false values; not-ready markers such as TODO and FIXME left when conditions are insufficient must state the location, reason, impact, and resolution condition and be explicitly disclosed, then actively resolved, completed, and verified once the conditions are met.
-- Check whether two rules conflict: trigger conditions, exceptions, and failure paths must be closed, and every rule decidable.
-- Check audience and examples: every specification has a clear reader; when trigger conditions, exclusion boundaries, and failure paths admit multiple interpretations, give a positive or negative example, with fictional example data.
-- Check uncertainty and constraint grading: there is a clear action when information is insufficient, and hard constraints and soft preferences are distinguished with different modal words.
-
-## Examples
-
-| Approach | Example | Reason |
-|---|---|---|
-| Good | Format check exit 0; manual verification keeps the line after noting "deleting this line would miss the pinned-version requirement" | Machine and manual conclusions are recorded separately |
-| Bad | Declaring rules unambiguous just because the format check passes | Format passing does not prove semantic decidability |
-
-## Boundary cases
-
-- Semantic items the machine checks cannot decide must be verified manually; those that cannot be verified are marked unverified with the supplementation method, not covered by format passing.
+- 检查记录包含命令、退出码与摘要；未覆盖范围与未验证项如实写出。

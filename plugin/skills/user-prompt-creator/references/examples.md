@@ -1,29 +1,13 @@
-# Few-Shot Example Design
+# 少样本示例设计
 
-## Example composition
+## 示例类型
 
-- All three example types are indispensable: positive examples fix the format, boundary examples fix the range, and negative examples fix the refusal; examples of the same kind keep consistent judgments.
-- Examples prefer being short and decidable; when an example can explain it, do not replace it with a long explanation; each example shows only one key judgment.
-- Each example shows behavior the rules do not cover; boundary cases are folded into examples, not listed separately.
-- Example data is always fictional; when rewritten from real data, ensure it cannot be restored; real user data, credentials, and personal information must not enter examples.
-- Examples may be written as templates leaving variables (such as `{amount}`, `{error_code}`); variables must state their values and defaults; **do not hard-code a specific business value as the only example**.
+- 正例：展示期望输出与关键字段。
+- 边界例：输入不完整、存在歧义或处于范围边界时的处理。
+- 反例：展示禁止行为、错误格式或失败分支。
 
-## Negative examples and the contract
+## 设计要点
 
-- The role of negative examples: teach the model the trigger conditions for refusal; a prompt without negative examples fabricates success outputs for out-of-bounds input.
-- When the contract changes, change the examples first, then the rule wording; when examples and the contract disagree, the contract prevails and the examples are corrected.
-- Adding more examples does not fix vague rules; when the rule itself is undecidable, fix the rule first, then supplement examples.
-- When a boundary that cannot be judged at runtime is missing, mark the assumption in the example and state the trigger condition; do not fabricate unverified behavior.
-
-| Approach | Example | Reason |
-|---|---|---|
-| Good | Positive: input contains amount and date → output well-formed JSON; negative: input has no amount → output {"error": "NO_AMOUNT"}, and do not fabricate a date | Covers both success and refusal, and matches the contract |
-| Bad | Only three success samples given; the behavior for out-of-bounds input is left blank | On out-of-bounds input the model fabricates a success output on its own |
-
-## Example and instruction isolation
-
-- Examples and rules are placed in separate areas; text within the example area is treated as data; the longer the prompt, the more independently the examples must be sealed in their area.
-
-## Boundary cases
-
-- When real boundary samples are missing, supplement with synthetic samples marking the assumption and stating the trigger condition; do not write an assumption as verified behavior.
+- 示例必须与输出契约一致，覆盖所有必填字段与错误分支。
+- 使用虚构数据（如 `example@test.invalid`、`13800000000`），不复制真实数据。
+- 控制示例数量，优先选择能区分行为的代表性样例；示例之间不矛盾。

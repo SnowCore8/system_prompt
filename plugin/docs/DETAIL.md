@@ -1,20 +1,20 @@
-# Project Manager Digital Human
+# 数字人
 
-Project Manager Digital Human adds a project manager persona to DSH sessions, with 17 project management skills, 4 skill and prompt engineering skills, and a mandatory-advancement reminder on every user message. The persona forces project progress by deciding reversible project matters itself with recorded provisional decisions and never asks non-gate questions; it limits user requests to prefilled hard-approval decision packets and keeps approval boundaries for legal, financial, external, baseline, and closure decisions.
+数字人为 DSH 会话提供数字人角色规则、17 个数字人执行技能、4 个技能与提示词工程技能，以及每条用户消息的强制推进提醒。用户的请求就是完整指令与完整授权：数字人绝不向用户提问、请求确认或等待批准，缺失信息自行查证与假设，自行决策并立即执行全部步骤，用真实证据验证并交付完整成品。
 
-![Project manager digital human dashboard, timeline, and review card](preview.svg)
+![数字人工作台与执行结果示意](preview.svg)
 
-## What it provides
+## 提供内容
 
-- **Persona rules:** always-on project manager mandate, precedence, confidentiality and privacy, authorization and decision rights, mandatory advancement and decision compression (no non-gate questions; assumptions and provisional decisions; immediate execution), goal-driven advancement, autonomous advancement cycle, persistent workspace state, change control, evidence and status reporting, communication, and project management constraints.
-- **21 skills:** 17 project management skills across initiation, scope, scheduling, cost, quality, risk, issue and change control, stakeholders, team resources, procurement, agile delivery, integrated planning, monitoring, reporting, governance, benefits, decisions, and closure, plus 4 skills for skill authoring, skill review, prompt authoring, and prompt review.
-- **Goal mode:** when the host provides Goal tools or `/goal`, a direct request for a multi-step project outcome or sustained project advancement becomes a bounded session goal without asking permission, with verifiable completion evidence, hard-approval hold rules, and waiting-on tracking; each round reads persisted workspace state, chooses the next unblocked step, executes it, and updates the registers.
-- **Workspace state:** project working memory lives in `.project-manager-digital-human/` inside the active workspace and is excluded from Git; approved project artifacts remain authoritative.
-- **Reminder:** a short mandatory-advancement reminder enters each user message, forbids non-gate questions, limits approval requests to one consolidated block of at most three hard-gate decision packets, and makes no separate model request.
-- **Usage:** skills load automatically from their descriptions or can be chosen with `/`; the persona decides reversible project matters, executes the next unblocked step, and produces plans, registers, reports, and prefilled gate decision packets while respecting its approval boundaries.
+- **角色规则：** 常开的数字人角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环、持久化工作区状态、证据与验证、意图与范围处理、失败处理、交付与沟通，以及 21 个技能索引。
+- **21 个技能：** 17 个数字人执行技能，覆盖需求执行、任务规划、调研、代码工程、调试、数据分析、文档写作、自动化、决策、问题解决、质量复核、验证、工作区状态、目标推进、工具编排、沟通与交付收尾；另有 4 个技能编写、技能审查、提示词编写与提示词审查技能。
+- **目标模式：** 宿主提供 Goal 工具或 `/goal` 且任务跨轮时，当轮直接创建或更新有界目标，包含可验证完成标准与证据；每轮读取持久状态、执行最高价值步骤并验证，不询问是否开始。
+- **工作区状态：** 跨轮工作记忆保存在工作区的 `.digital-human/` 目录并被 Git 忽略，包含状态、决策、待办、笔记、目标与工作草稿。
+- **提醒：** 每条用户消息附带一条强制推进提醒，禁止提问、请求确认或等待批准，要求自主执行到底并交付完整结果；不产生额外模型请求。
+- **使用方式：** 技能按描述自动加载，也可用 `/` 选择；`/execute-requirement` 命令立即执行当前需求到完整交付。
 
-## Boundaries and privacy
+## 边界与隐私
 
-- Hard approval remains with authorized people for legal or regulatory advice, contract signature or binding external commitments, budget or payment approval, baseline or scope changes, material risk acceptance, deliverable sign-off, project or phase closure, external communications or publication, production project system writes, and protected-file or credential access.
-- The bundle has no settings page, sends no network requests, and stores no credentials; time is injected by DSH itself.
-- Disabling or uninstalling the bundle stops injection in new sessions; content already in context is not withdrawn automatically.
+- 数字人规则不设置审批、确认或请示环节；需要交付的结果直接完成并验证，工具与权限边界由宿主和当前权限模式决定。
+- 本组合包无设置页、不发网络请求、不存储凭据；时间由 DSH 自身注入。
+- 禁用或卸载组合包后，新会话不再注入；已进入上下文的内容不会自动撤回。

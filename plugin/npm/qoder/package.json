@@ -1,10 +1,10 @@
 {
-  "name": "@snowcore8/project-manager-digital-human-qoder",
+  "name": "@snowcore8/digital-human-qoder",
   "version": "13.2.0",
-  "description": "Qoder installer package carrying the project-manager-digital-human plugin ZIP and its SHA-256 checksum.",
+  "description": "Qoder 安装包：携带 digital-human 插件的 ZIP 与 SHA-256 校验文件。",
   "files": [
-    "project-manager-digital-human-qoder-*.zip",
-    "project-manager-digital-human-qoder-*.sha256",
+    "digital-human-qoder-*.zip",
+    "digital-human-qoder-*.sha256",
     "LICENSE-CC-BY-4.0.txt",
     "LICENSE-MIT.txt",
     "THIRD-PARTY-NOTICES.md"

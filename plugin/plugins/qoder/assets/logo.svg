@@ -1,12 +1,12 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="project-manager-digital-human-logo" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+    <linearGradient id="digital-human-logo" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse">
       <stop stop-color="#0EA5A4" />
       <stop offset="1" stop-color="#2563EB" />
     </linearGradient>
   </defs>
-  <rect x="3.2" y="3.2" width="29.6" height="29.6" rx="8" stroke="url(#project-manager-digital-human-logo)" stroke-width="2.2" />
-  <circle cx="14" cy="13.6" r="4.1" stroke="url(#project-manager-digital-human-logo)" stroke-width="2.2" />
-  <path d="M6.8 27.2c1.6-4 4.1-6 7.2-6s5.6 2 7.2 6" stroke="url(#project-manager-digital-human-logo)" stroke-width="2.2" stroke-linecap="round" />
-  <path d="m21.4 19.2 2.5 2.5 4.5-5.2" stroke="url(#project-manager-digital-human-logo)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="3.2" y="3.2" width="29.6" height="29.6" rx="8" stroke="url(#digital-human-logo)" stroke-width="2.2" />
+  <circle cx="14" cy="13.6" r="4.1" stroke="url(#digital-human-logo)" stroke-width="2.2" />
+  <path d="M6.8 27.2c1.6-4 4.1-6 7.2-6s5.6 2 7.2 6" stroke="url(#digital-human-logo)" stroke-width="2.2" stroke-linecap="round" />
+  <path d="m21.4 19.2 2.5 2.5 4.5-5.2" stroke="url(#digital-human-logo)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
