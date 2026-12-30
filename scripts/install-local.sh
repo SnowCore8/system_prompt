@@ -324,7 +324,7 @@ cleanup_cache() {
     if version_gt "$name" "$VERSION"; then
       die "[$label] the cache contains a higher version $name; refusing to remove"
     fi
-    if grep -RslI --exclude-dir=cache -- "project-manager-digital-human/$name" "$home/plugins" >/dev/null 2>&1; then
+    if grep -RslI --exclude-dir=cache --exclude-dir=data -- "project-manager-digital-human/$name" "$home/plugins" >/dev/null 2>&1; then
       die "[$label] configuration still references the old version $name; stopping cleanup"
     fi
     note "[$label] removing old cache: $dir"
