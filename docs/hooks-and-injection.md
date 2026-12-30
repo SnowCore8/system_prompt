@@ -8,9 +8,9 @@
 |---|---|---|
 | Qoder | 插件 `rules/`（IDE） | 数字员工规则作为 Rules 组件注入系统提示词；清单声明 `"rules": "./rules/"`，包内规则文件带 `trigger: always_on` 与 `alwaysApply: true` 头部 |
 | Qoder | `SessionStart`（仅 CLI） | 完整数字员工规则文本：`inject-persona.js` 读取包内 `rules/digital-human.md` 并去掉 front matter 后注入；仅在宿主带 `QODER_CLI` 或 `QODERCN_CLI` 标记时注入；Qoder IDE 通过 rules 组件加载，不重复注入 |
-| Qoder | `UserPromptSubmit` | `inject-persona.js` 的强制推进提醒与 `inject-clock.js` 的三行时间读数，作为两条独立条目注入 |
-| Qoder | `PreToolUse` | 同一条强制推进提醒与同一条三行时间读数，作为两条独立条目注入 |
-| Qoder | `SubagentStart` | 同一条强制推进提醒，注入子代理会话；不注入时间 |
+| Qoder | `UserPromptSubmit` | `inject-persona.js` 的数字员工工作提醒与 `inject-clock.js` 的三行时间读数，作为两条独立条目注入 |
+| Qoder | `PreToolUse` | 同一条数字员工工作提醒与同一条三行时间读数，作为两条独立条目注入 |
+| Qoder | `SubagentStart` | 同一条数字员工工作提醒，注入子代理会话；不注入时间 |
 | Qoder | `SessionEnd` | `inject-clock.js` 清理本会话的时间状态 |
 | DSH | `systemPrompt.section()` | 数字员工规则段落；与用户级 `AGENTS.md` 规范化内容完全相同时按 sha256 去重跳过 |
 | DSH | `agent/inbox/inserted`（`source.kind = user`） | 包裹在 `<system-reminder>` 中的固定提醒（`source.form = instructions`）；每条用户消息注入一次，作为下一步的用户上下文 |
