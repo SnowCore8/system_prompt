@@ -10,7 +10,7 @@ dev     generates .dsh/skills, .qoder/rules, .qoder/skills;
         these directories are ignored by .gitignore and not committed.
 qoder   generates skills/rules/commands/scripts for plugin/plugins/qoder, for the Qoder local marketplace;
         generated directories are ignored by .gitignore and not committed.
---check assembles into a temporary directory and validates 21 skills, the Qoder rules entry, and zero symlinks; does not modify the workspace.
+--check assembles into a temporary directory and validates 4 skills, the Qoder rules entry, and zero symlinks; does not modify the workspace.
 EOF
 }
 
@@ -72,7 +72,7 @@ assemble_qoder_local() {
 check_assembly() {
   local root="$1" expected actual dir name front
   expected="$(find "$PLUGIN_ROOT/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
-  [ "$expected" -eq 21 ] || { echo "source skill count is $expected, expected 21" >&2; exit 1; }
+  [ "$expected" -eq 4 ] || { echo "source skill count is $expected, expected 4" >&2; exit 1; }
   actual="$(find "$root/.dsh/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)"
   [ "$actual" -eq "$expected" ] || { echo "assembled skill count is $actual, expected $expected" >&2; exit 1; }
   if [ -n "$(find "$root/.dsh" "$root/.qoder" -type l -print -quit)" ]; then

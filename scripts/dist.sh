@@ -154,8 +154,8 @@ for item in required:
 if embedded_version != version:
     problems.append(f"embedded version {embedded_version!r} does not match {version}")
 skills = [entry for entry in names if entry.count("/") == 2 and entry.endswith("/SKILL.md")]
-if len(skills) != 21:
-    problems.append(f"skill count is {len(skills)}, expected 21")
+if len(skills) != 4:
+    problems.append(f"skill count is {len(skills)}, expected 4")
 for info in infos:
     mode = (info.external_attr >> 16) & 0o170000
     if mode == 0o120000:

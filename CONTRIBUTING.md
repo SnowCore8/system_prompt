@@ -21,7 +21,7 @@
 
 | 路径 | 用途 |
 |---|---|
-| `plugin/` | 插件包事实源：数字人规则、17 个数字人执行技能、4 个技能和提示词工程技能、命令、钩子、两端清单与发布资源 |
+| `plugin/` | 插件包事实源：数字人规则、4 个通用技能、命令、钩子、两端清单与发布资源 |
 | `scripts/` | 组装、打包、校验、版本同步、基准与 Markdown 校验器 |
 | `docs/` | 仓库维护文档：内容地图、提示词清单与风格、钩子与注入、威胁模型、发布手册 |
 | `tests/`、`.github/` | 测试与 CI/发布工作流 |
@@ -48,7 +48,7 @@
 1. 在 `plugin/` 下创建技能目录，包含 `SKILL.md` 与必要的 `references/`、`scripts/`、`assets/`；frontmatter `name` 与目录名一致。
 2. 按 [AGENTS.md](AGENTS.md) 的技能编写章节与 [docs/prompt-style.md](docs/prompt-style.md) 组织：frontmatter 只保留 `name` 与 `description`，正文按输入要求、执行步骤、输出格式、边界与错误处理组织；主文件最多 500 行；详细材料放 `references/`，确定性检查放 `scripts/`，模板放 `assets/`；使用一级相对路径并写明阅读条件。
 3. 更新 [docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md) 与 README 分组表。
-4. 全仓库搜索旧技能数量（当前 21），同步所有硬编码断言与描述，包括脚本断言、包清单、插件描述、仓库文档与测试；至少检查 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与描述、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
+4. 全仓库搜索旧技能数量（当前 4），同步所有硬编码断言与描述，包括脚本断言、包清单、插件描述、仓库文档与测试；至少检查 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与描述、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`。
 5. 运行 `scripts/assemble.sh --check` 校验两端组装；只在需要两端项目级入口做本地集成时运行 `dev`，集成后清理生成目录；运行 `scripts/materialize.sh <package> <directory>` 校验安装包。
 6. 运行 `scripts/check.sh`；涉及分发时按 [docs/release.md](docs/release.md) 打包并检查 zip 内容。
 
@@ -56,7 +56,7 @@
 
 - 根 README 与各包 README 中的安装命令、包名、路径与平台差异必须与实际清单一致；不得编造命令或行为；根 README 不进入发布包。
 - **禁止空话写作**：文档不得写空话、套话、同义反复或无信息量总结；**删除后不改变理解的内容不得保留**。
-- 文档中的技能数量保持 21；数字人规则上限保持 128 KiB（131,072 字节）。
+- 文档中的技能数量保持 4；数字人规则上限保持 128 KiB（131,072 字节）。
 - 改写规则、技能或文档时删除被替换的旧规则、旧路径、旧数量与旧示例；**确定不再使用的内容可自行清理，无需逐项确认**；不得让新旧内容并存；历史信息写进 CHANGELOG 或提交信息。
 - 每段、每个列表项与引用块占一行；段内不手动换行，不按字符数折行；不打断行内代码、链接、URL、表格与标识符；标题、表格、代码、HTML 与 frontmatter 保持原有结构。
 - 相对链接指向存在的文件；不使用制表符；文件以单个换行结尾。
@@ -77,7 +77,7 @@ scripts/check.sh
 
 `scripts/check.sh` 覆盖：
 
-- 数字人规则大小（≤128 KiB）、严格 Markdown 校验、21 个技能与组件的官方格式契约。
+- 数字人规则大小（≤128 KiB）、严格 Markdown 校验、4 个技能与组件的官方格式契约。
 - 钩子/校验器测试、JS lint 与格式（Biome）、JS 覆盖率。
 - shellcheck、ruff、依赖审计、Python 覆盖率、JSON 校验与敏感文件检查。
 - 零符号链接、组装与两端包清单及资源一致性。
@@ -101,4 +101,4 @@ scripts/check.sh
 - `.github/CODEOWNERS` 将全部路径分配给仓库所有者；PR 模板要求粘贴 `scripts/check.sh` 的真实输出与退出码。
 - 安全、凭据与不可逆操作变更必须获得独立评审；结论不得由执行者自行批准；发布变更授权以维护者明确打标签并推送、且推送前 `scripts/check.sh` 通过为依据；可获得时进行独立评审，不作为发布阻塞门禁。分支保护与发布授权按 [GOVERNANCE.md](GOVERNANCE.md)。
 - 交付前确认改动只落在事实源与必要文档，生成目录未变，提交按主题与跨侧边界拆分；跨模块、共享配置、依赖或构建系统变更运行 `scripts/check.sh` 并通过，未运行项写"未运行"并粘贴真实输出。
-- 新增或重命名技能时确认 21 个数量、内容地图、提示词清单、README 与测试断言同步；组件通过官方格式契约测试。
+- 新增或重命名技能时确认 4 个数量、内容地图、提示词清单、README 与测试断言同步；组件通过官方格式契约测试。

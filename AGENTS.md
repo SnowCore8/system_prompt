@@ -4,9 +4,9 @@
 
 ## 仓库定位
 
-- 本仓库是数字人插件包 **digital-human**：一份数字人规则 + 17 个数字人执行技能 + 4 个技能和提示词工程技能 + 一个命令 + 钩子与脚本，单一事实源位于 `plugin/`，由 `.github/workflows/` 中的校验与发布工作流分发到 Qoder 与 DSH 两端。
-- 数字人规则是插件包的最高行为标准，位于 `plugin/rules/digital-human.md`：角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环、持久化工作区状态、证据、验证与质量、意图与范围处理、失败处理与问题解决、交付与沟通、21 个技能索引；优先级以规则文件为准。
-- 数字人执行实践由 17 个 `dh-*` 技能约束，技能与提示词工程实践由 4 个 `user-*` 技能约束；技能触发适用时必须加载，不得跳过。仓库维护与技能工程遵循 Qoder 官方规范与下述校验规则。
+- 本仓库是数字人插件包 **digital-human**：一份数字人规则 + 4 个通用技能 + 一个命令 + 钩子与脚本，单一事实源位于 `plugin/`，由 `.github/workflows/` 中的校验与发布工作流分发到 Qoder 与 DSH 两端。
+- 数字人规则是插件包的最高行为标准，位于 `plugin/rules/digital-human.md`：角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、自主推进循环、持久化工作区状态、证据与验证、意图、失败与沟通、4 个技能索引；优先级以规则文件为准。
+- 技能与提示词工程实践由 4 个 `user-*` 通用技能约束；技能触发适用时必须加载，不得跳过。仓库维护与技能工程遵循 Qoder 官方规范与下述校验规则。
 - **规则、技能、提示词、插件描述与文档正文统一使用中文**；代码标识符、命令、路径、文件名、frontmatter 键名与技术缩写保持原样。
 - 两端保持一致：同一事实源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 组装分发，发布为 npm 包并附带构建来源证明与 SBOM；产物可复现、可校验。
 - 工程标准：校验先行；没有验证不得宣称完成；授权、不可逆、保密与诚实红线高于进度；方案取舍顺序：正确性 → 功能完整性 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全性。
@@ -14,7 +14,7 @@
 
 ## 单一事实源与入口
 
-- 单一事实源：插件包侧集中在 `plugin/`，包含数字人规则、21 个技能、命令、钩子、两端插件清单与发布资源。
+- 单一事实源：插件包侧集中在 `plugin/`，包含数字人规则、4 个技能、命令、钩子、两端插件清单与发布资源。
 - 两端入口由 `scripts/assemble.sh` 从 `plugin/` 生成：`.dsh/skills`、`.qoder/rules`、`.qoder/skills`；生成目录不提交，不手写第二事实源。
 - 平台头部表位于 `scripts/rules-front-matter/`：Qoder 规则有头部；DSH `rules/` 为无头部正文；源规则保持无头部。
 - 发布包由 `scripts/materialize.sh` 从 `plugin/` 事实源组装，不依赖也不提交符号链接。
@@ -35,11 +35,11 @@
 
 - 始终按 Qoder 国际 Skill Specification 与 Agent Skills 规范组织技能；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)；字段与官方公开文档一致；正文遵循官方推荐结构，不套用仓库专属模板。
 - 技能事实源是 `plugin/` 下的技能目录；目录名与 frontmatter `name` 一致。
-- 技能 frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 位小写字母、数字或连字符，与目录名一致；`description` 为 50–300 字符，写明功能、触发场景、输入、输出与排除边界，21 个描述互不相同。平台规则文件头部由 `scripts/rules-front-matter/qoder.yml` 生成，技能 frontmatter 的两字段限制不适用于规则文件。
+- 技能 frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 位小写字母、数字或连字符，与目录名一致；`description` 为 50–300 字符，写明功能、触发场景、输入、输出与排除边界，4 个描述互不相同。平台规则文件头部由 `scripts/rules-front-matter/qoder.yml` 生成，技能 frontmatter 的两字段限制不适用于规则文件。
 - `SKILL.md` 按四段组织：`## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`；可保留 `## 参考` 说明阅读条件；主文件最多 500 行。
 - 详细材料放 `references/`，确定性检查或转换放 `scripts/`，输出模板放 `assets/`；`SKILL.md` 用一级相对路径链接并写明阅读条件；不得复制长规则表、多场景示例或与引用重复的正文；示例使用虚构数据；不得写历史叙述（来源、取证日期、版本基线、历史演变、新旧对比、迁移说明）；迁移与回滚路径写在 CHANGELOG 与发布说明中。
 - 规则正文写稳定、具体、可判定的直接指令；红线、例外与证据要求不得弱化；命令正文写审查或执行对象、步骤、输出与边界；插件清单、README、钩子与内联提示按 [docs/prompt-style.md](docs/prompt-style.md) 的插件要求同步，不改变事件、状态与去重逻辑。
-- 仓库共 21 个技能（17 个数字人执行技能与 4 个技能和提示词工程技能）。新增或重命名技能时同步 README 分组表、[docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓库搜索旧技能数量，更新全部硬编码断言与描述（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与描述、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`）。
+- 仓库共 4 个通用技能（`user-skill-creator`、`user-skill-review`、`user-prompt-creator`、`user-prompt-review`）。新增或重命名技能时同步 README 分组表、[docs/content-map.md](docs/content-map.md)、[docs/prompt-inventory.md](docs/prompt-inventory.md)，并全仓库搜索旧技能数量，更新全部硬编码断言与描述（至少包括 `scripts/dist.sh`、`scripts/check.sh`、`scripts/install-local.sh`、`scripts/assemble.sh`、`plugin/` 下的包清单与描述、`README.md`、`docs/threat-model.md`、`SECURITY.md` 与 `tests/dsh/provider.test.mjs`）。
 
 ## 与用户交互
 
@@ -58,7 +58,7 @@
 ## 约束与文档
 
 - 数字人规则 UTF-8 字节数硬上限 128 KiB（131,072 字节）；超出时按主题拆分细节到对应技能的 `references/`。
-- 文档中的技能数量保持 21；根 README 与面向用户的仓库文档只通过 `plugin/` 目录入口引用插件包，不罗列插件内部路径；维护文档确实需要定位组件时使用 `plugin/` 内路径并注明维护用途；不得把维护文档放进插件包；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 描述、术语表与派生索引面向各自读者编写。
+- 文档中的技能数量保持 4；根 README 与面向用户的仓库文档只通过 `plugin/` 目录入口引用插件包，不罗列插件内部路径；维护文档确实需要定位组件时使用 `plugin/` 内路径并注明维护用途；不得把维护文档放进插件包；相对链接指向存在的文件。组件格式遵循 [docs/prompt-style.md](docs/prompt-style.md) 的官方依据；README、插件与 npm 描述、术语表与派生索引面向各自读者编写。
 
 ## 校验与交付
 
@@ -69,4 +69,4 @@
 - 按改动范围选择相关用例：规则与技能改动运行 `python3 -B -m unittest discover -s tests/skill -p 'test_*.py'` 与 `scripts/assemble.sh --check`；Markdown 校验器改动运行 `tests/mdcheck`；钩子、DSH 提供者或脚本改动运行 `npm run --silent check:js`、对应 `npm run --silent coverage:js` 或 `npm run --silent bench:hooks`；每次修改不必重复全部用例。JS 工具链先运行 `npm ci`；安装声明依赖与创建本地校验环境属于任务级预授权，直接执行无需等待批准。
 - **默认按逻辑单元拆分提交，无需许可、不推送**：每个逻辑单元完成并通过相关验证后立即提交，不等用户要求；一个提交只承载一个逻辑单元；同一逻辑单元可包含实现目标所需的源码、测试与必要文档；任务执行中发现的功能缺陷修复同批提交，并在提交信息中说明缺陷与验证；不同逻辑单元分别提交。提交信息使用 `type(scope): 简短说明`，空一行后写变更原因；发布提交按 [docs/release.md](docs/release.md) 的格式例外；不提交生成目录、缓存、构建产物或调试残留；默认不推送，推送仍需明确同意；跨侧拆分的两个连续提交直接完成，无需等待批准。
 - 发布、打标签与打包遵循 [docs/release.md](docs/release.md)；不得自行发布；发布完成以 `release` 工作流成功为准。
-- 修改技能或规则后确认技能数量为 21、数字人规则字节数不超过 131072，且 `scripts/assemble.sh --check` 通过。
+- 修改技能或规则后确认技能数量为 4、数字人规则字节数不超过 131072，且 `scripts/assemble.sh --check` 通过。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """数字人强制推进与完整授权契约检查。
 
-规则、21 个技能、execute-requirement 命令与两端提醒必须禁止提问、请求确认与等待批准，
+规则、4 个技能、execute-requirement 命令与两端提醒必须禁止提问、请求确认与等待批准，
 要求完整授权、自主决策、立即执行与证据验证，并清除旧的项目经理审批门禁提法。
 只使用标准库 unittest：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -41,7 +41,7 @@ class DigitalHumanContractTest(unittest.TestCase):
             "## 强制推进与完整交付",
             "## 目标驱动推进",
             "## 持久化工作区状态",
-            "## 证据、验证与质量",
+            "## 证据与验证",
             "### 技能索引",
             "**绝不向用户提出任何问题、请求确认、请求批准或等待指令；提问、请示或停顿即判任务失败。**",
             "缺少信息不是提问的理由",
@@ -62,12 +62,13 @@ class DigitalHumanContractTest(unittest.TestCase):
                     self.assertIsNone(pattern.search(text), "文档恢复了旧的项目经理审批或提问提法")
 
     def test_skill_question_contract(self) -> None:
-        self.assertEqual(len(SKILLS), 21, "内置技能数量必须保持 21 个")
+        self.assertEqual(len(SKILLS), 4, "内置技能数量必须保持 4 个")
         for path in SKILLS:
             with self.subTest(skill=path.parent.name):
                 text = path.read_text(encoding="utf-8")
                 if path.parent.name in ("user-skill-creator", "user-prompt-creator"):
-                    self.assertIn("先向用户提问", text, "创建类通用技能必须在创建前先向用户提问")
+                    self.assertIn("创建前必须先完成澄清提问", text, "创建类通用技能必须先完成创建前澄清提问")
+                    self.assertIn("向用户提问", text, "创建类通用技能必须向用户提问")
                     self.assertNotIn("不得向用户提问", text, "创建类通用技能不得禁止向用户提问")
                 else:
                     self.assertIn("不得向用户提问", text, "技能必须禁止向用户提问")
