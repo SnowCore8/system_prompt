@@ -14,6 +14,7 @@ coverage/
 *.pem
 *.key
 project-manager-digital-human-*.sha256
+.project-manager-digital-human/
 /dist/
 *.tgz
 .ruff_cache/

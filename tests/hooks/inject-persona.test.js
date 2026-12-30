@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { contextOf, HOOKS_QODER, MANIFEST_QODER, PERSONA_HOOK, runHook } from './helpers.js';
 
 const REMINDER =
-  'Advance all in-scope work before replying. Do not stop at reversible gaps: make explicit assumptions, prepare drafts, and continue unblocked work. Stop only for an irreducible approval, a hard red line, or tool or platform limits; batch user decisions to at most three, each with a recommendation, deadline, and consequence of delay. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.';
+  'Advance all in-scope work before replying. Do not stop at reversible gaps: make explicit assumptions, prepare drafts, and continue unblocked work. When the user requests sustained project advancement and the host provides Goal tools or /goal, use a bounded goal with verifiable completion evidence. Stop only for an irreducible approval, a hard red line, or tool or platform limits; batch user decisions to at most three, each with a recommendation, deadline, and consequence of delay. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.';
 
 const withoutCliMarkers = () => {
   const env = { ...process.env };
