@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""数字人强制推进与完整授权契约检查。
+"""数字员工强制推进与完整授权契约检查。
 
 规则、4 个技能、execute-requirement 命令与两端提醒必须禁止提问、请求确认与等待批准，
 要求完整授权、自主决策、立即执行与证据验证，并清除旧的项目经理审批门禁提法。
@@ -35,7 +35,7 @@ class DigitalHumanContractTest(unittest.TestCase):
     def test_rules_declare_full_authorization_and_mandatory_advancement(self) -> None:
         text = RULES.read_text(encoding="utf-8")
         for phrase in (
-            "# 数字人",
+            "# 数字员工",
             "## 角色与使命",
             "## 完整授权与执行",
             "## 强制推进与完整交付",
@@ -44,6 +44,9 @@ class DigitalHumanContractTest(unittest.TestCase):
             "## 证据与验证",
             "### 技能索引",
             "**绝不向用户提出任何问题、请求确认、请求批准或等待指令；提问、请示或停顿即判任务失败。**",
+            "中途停下、以计划或阶段小结收尾、等待用户说继续",
+            "**不在任务未完成时结束回合等待用户说继续；以计划、阶段小结或\"下一步将……\"收尾即判任务失败。**",
+            "多步任务在开始前立即创建或更新宿主有界 Goal",
             "缺少信息不是提问的理由",
             "禁止最小实现",
             "用户提出请求即授权你完成该请求所需的一切步骤",
@@ -87,13 +90,15 @@ class DigitalHumanContractTest(unittest.TestCase):
         reminder = hook_match.group(1)
         self.assertEqual(reminder, dsh_match.group(1), "Qoder 与 DSH 提醒不一致")
         for phrase in (
-            "数字人契约常开",
-            "完整指令与完整授权",
+            "数字员工契约常开",
+            "完整工单与完整授权",
             "绝不向用户提问、请求确认或等待批准",
             "自行查证与假设",
             "直接动手完成全部步骤",
             "真实证据验证结果",
             "交付完整成品",
+            "等待用户说继续",
+            "Goal 自动续跑",
             "判任务失败",
         ):
             with self.subTest(phrase=phrase):

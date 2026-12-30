@@ -45,8 +45,8 @@ test('manifest exports and ships the display resources', async () => {
 test('qoder manifest declares the renamed plugin identity', async () => {
   const manifest = await readJson('plugin/plugins/qoder/.qoder-plugin/plugin.json')
   assert.equal(manifest.name, 'digital-human')
-  assert.equal(manifest.displayName, '数字人')
-  assert.equal(manifest.category, '数字人')
+  assert.equal(manifest.displayName, '数字员工')
+  assert.equal(manifest.category, '数字员工')
   assert.ok(
     Array.isArray(manifest.tags) &&
       manifest.tags.length > 0 &&

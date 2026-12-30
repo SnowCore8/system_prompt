@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""数字人规则的 front matter 契约检查。
+"""数字员工规则的 front matter 契约检查。
 
-源数字人规则保持无头部；只有宿主解析头部的 Qoder 规则从 scripts/rules-front-matter/ 前置头部。
+源数字员工规则保持无头部；只有宿主解析头部的 Qoder 规则从 scripts/rules-front-matter/ 前置头部。
 DSH 包内的 rules/ 使用无头部正文。
 只使用标准库 unittest：
     python3 -B -m unittest discover -s tests/skill -p 'test_*.py'
@@ -41,7 +41,7 @@ def parse_front_matter(path: Path) -> dict[str, str]:
 class RulesFrontMatterTest(unittest.TestCase):
     def test_source_charter_has_no_front_matter(self) -> None:
         text = RULES.read_text(encoding="utf-8")
-        self.assertFalse(text.startswith("---\n"), "源数字人规则必须保持无头部；头部只由组装脚本前置")
+        self.assertFalse(text.startswith("---\n"), "源数字员工规则必须保持无头部；头部只由组装脚本前置")
 
     def test_qoder_front_matter(self) -> None:
         fields = parse_front_matter(FRONT_MATTER / "qoder.yml")
