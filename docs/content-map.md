@@ -6,7 +6,7 @@ Responsibility boundaries and resource index for the 21 skills. This table is ma
 
 | Layer | Content | Carrier |
 |---|---|---|
-| Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, goal-driven advancement, persistent workspace state, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
+| Project manager digital human rules | Role and mandate, order of precedence, confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, goal-driven advancement, autonomous advancement cycle, persistent workspace state, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, and project management constraints | The rules file in `plugin/` |
 | Project management skills layer | Project delivery practices across initiation, scope, planning, cost, quality, risk, change, stakeholders, team, procurement, agile delivery, integration, monitoring, governance, benefits, decisions, and closure | The skill directories in `plugin/` |
 | Skill and prompt engineering layer | Skill package authoring and review, runtime prompt authoring and review, output contracts, examples, evaluation, and injection defenses | The skill directories in `plugin/` |
 | Engineering tools layer | Command, hooks, assembly, packaging, validation, and release | `plugin/`, `scripts/`, `.github/` |

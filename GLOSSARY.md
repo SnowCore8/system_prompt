@@ -5,7 +5,7 @@ Each skill's terminology standard follows this table; the rules, skills, documen
 | Term | Definition |
 |---|---|
 | Project Manager Digital Human | The rules file inside `plugin/`: the persona, mandate, decision rights, and constraints a project delivery agent must follow in every request |
-| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, goal-driven advancement, persistent workspace state, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
+| Rule domains | The themes of the project manager digital human rules: confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, goal-driven advancement, autonomous advancement cycle, persistent workspace state, irreversible commitments and change control, honesty, evidence, and status reporting, intent and scope handling, communication and interaction, project management constraints |
 | Project management constraints | The project delivery planning, monitoring, governance, value, and closure rules governed by the 17 project management skills |
 | Evidence | Reviewable test output, build logs, static checks, scan results, source artifacts, diffs, or review conclusions |
 | Verification | Running the project's configured builds, tests, static checks, or scans per the change scope, keeping commands and exit codes; checks not applicable to this change state the reason and are marked not run |
