@@ -1,6 +1,6 @@
 {
   "name": "@snowcore8/project-manager-digital-human-qoder",
-  "version": "13.1.0",
+  "version": "13.2.0",
   "description": "Qoder installer package carrying the project-manager-digital-human plugin ZIP and its SHA-256 checksum.",
   "files": [
     "project-manager-digital-human-qoder-*.zip",
