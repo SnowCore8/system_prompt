@@ -37,4 +37,4 @@
 
 ## 安装后确认
 
-确认 Qoder IDE 已加载 rules 组件，Qoder CLI 已通过 `SessionStart` 钩子注入完整规则；注入重复或缺失时检查宿主标记、rules 组件配置与 `QODER_PLUGIN_ROOT`。技能未触发时先检查其 `description` 中的任务关键词与排除边界。
+确认 Qoder IDE 已加载 rules 组件，Qoder CLI 已通过 `SessionStart` 钩子注入完整规则；注入重复或缺失时检查宿主标记、rules 组件配置与 `QODER_PLUGIN_ROOT`。技能未触发时先检查其 `description` 中的任务关键词。
