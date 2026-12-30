@@ -61,12 +61,16 @@ class DigitalHumanContractTest(unittest.TestCase):
                 with self.subTest(doc=path.relative_to(REPO).as_posix(), pattern=pattern.pattern):
                     self.assertIsNone(pattern.search(text), "文档恢复了旧的项目经理审批或提问提法")
 
-    def test_every_skill_forbids_user_questions(self) -> None:
+    def test_skill_question_contract(self) -> None:
         self.assertEqual(len(SKILLS), 21, "内置技能数量必须保持 21 个")
         for path in SKILLS:
             with self.subTest(skill=path.parent.name):
                 text = path.read_text(encoding="utf-8")
-                self.assertIn("不得向用户提问", text, "SKILL.md 必须禁止向用户提问")
+                if path.parent.name in ("user-skill-creator", "user-prompt-creator"):
+                    self.assertIn("先向用户提问", text, "创建类通用技能必须在创建前先向用户提问")
+                    self.assertNotIn("不得向用户提问", text, "创建类通用技能不得禁止向用户提问")
+                else:
+                    self.assertIn("不得向用户提问", text, "技能必须禁止向用户提问")
 
     def test_command_forbids_user_questions(self) -> None:
         text = COMMAND.read_text(encoding="utf-8")
