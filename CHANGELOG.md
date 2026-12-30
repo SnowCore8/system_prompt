@@ -2,6 +2,19 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [13.1.0] - 2026-12-30
+
+### Added (13.1.0)
+
+- The project manager digital human can use host Goal tools or `/goal` for sustained project advancement: when a direct user request calls for ongoing progress, it creates a bounded session goal with verifiable completion evidence, approval stop conditions, round-limit and user-resume rules, and waiting-on tracking; the shared Qoder and DSH reminder and the health-review command now reference Goal-driven advancement.
+- Persistent project workspace state now lives in `.project-manager-digital-human/` at the active workspace root and is excluded from Git; the folder keeps the project profile, baseline summary, status, actions, RAID register, decisions, waiting-on list, Goal state, and working artifacts linked to authoritative project records, and `pm-planning-integration` includes the workspace-state reference.
+
+### Migration and Rollback (13.1.0)
+
+- Migration: no breaking changes to package names, existing skills, hooks, or configuration; upgrade to 13.1.0 to enable Goal-driven advancement and persistent workspace state, and add `.project-manager-digital-human/` to each managed project's `.gitignore` if it is not already present.
+- Rollback: revert to 13.0.1 and reinstall the corresponding package; published versions do not reuse version numbers, and fixes are released as new versions.
+- Known issues: none.
+
 ## [13.0.1] - 2026-12-30
 
 ### Fixed (13.0.1)
