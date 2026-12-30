@@ -149,13 +149,13 @@ export function renderBrowserTimeZone(context) {
   if (context.kind === 'mixed') {
     return (
       `Browser time zone for this request: mixed ${JSON.stringify(context.timeZones)}. ` +
-      'Ask the user to clarify otherwise-unqualified dates and times.'
+      'Interpret otherwise-unqualified dates and times using the request context.'
     );
   }
   if (context.kind === 'missing') {
     return (
       'Browser time zone for this request: unavailable. ' +
-      'Ask the user to clarify otherwise-unqualified dates and times.'
+      'Interpret otherwise-unqualified dates and times using the request context.'
     );
   }
   return (

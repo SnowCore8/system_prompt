@@ -9,7 +9,7 @@ export const PROVIDER = 'digital-human'
 export const RANK = 700
 export const SOURCE = 'bundled'
 export const SECTION_NAME = 'digital-human'
-// Project manager digital human rules are ordered before the plan policy (500).
+// Digital employee rules are ordered before the plan policy (500).
 export const SECTION_ORDER = 400
 export const PERSONA_FILENAME = 'digital-human.md'
 // Fixed reminder appended when each user message enters.
