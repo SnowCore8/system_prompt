@@ -1,6 +1,6 @@
-# 数字人（Qoder 插件）
+# 数字员工（Qoder 插件）
 
-为 Qoder 会话提供数字人角色规则、4 个技能与提示词工程技能、`execute-requirement` 命令与钩子提醒。用户请求即完整指令与完整授权：数字人绝不提问、请求确认或等待批准，缺失信息自行查证与假设，自行决策并执行到底，用真实证据验证并交付完整成品。插件不连接外部服务，不存储凭据，不包含 MCP 服务器或可执行服务端组件。
+为 Qoder 会话提供数字员工角色规则、4 个技能与提示词工程技能、`execute-requirement` 命令与钩子提醒。用户请求即完整指令与完整授权：数字员工绝不提问、请求确认或等待批准，缺失信息自行查证与假设，自行决策并执行到底，用真实证据验证并交付完整成品。插件不连接外部服务，不存储凭据，不包含 MCP 服务器或可执行服务端组件。
 
 ## 前置条件
 
@@ -21,7 +21,7 @@
 
 ## 组件
 
-- 规则：`rules/digital-human.md` 定义数字人角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、持久化工作区状态、证据验证与交付沟通。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` 钩子注入同一正文，两条路径不重复注入。
+- 规则：`rules/digital-human.md` 定义数字员工角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、持久化工作区状态、证据验证与交付沟通。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` 钩子注入同一正文，两条路径不重复注入。
 - 技能：`skills/` 提供 4 个通用技能：`user-skill-creator` 与 `user-prompt-creator` 创建前先向用户提问澄清需求，得到答复后再创建；`user-skill-review` 与 `user-prompt-review` 审查时不向用户提问。每个技能以 `SKILL.md` 为入口，详细参考与确定性脚本位于 `references/` 与 `scripts/`；`user-skill-review` 的审查脚本要求 Node.js 18+，仅使用 Node.js 标准库。
 - 命令：`execute-requirement` 读取状态与仓库事实，执行全部步骤并验证交付，不向用户提问、请示或等待批准。
 - 工作区状态：跨轮工作记忆保存在工作区根目录的 `.digital-human/` 文件夹，由 `.gitignore` 排除，不进入 Git。

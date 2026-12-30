@@ -1,22 +1,22 @@
 {
   "name": "digital-human",
-  "displayName": "数字人",
+  "displayName": "数字员工",
   "version": "14.0.0",
-  "description": "为 Qoder 会话提供数字人角色规则、4 个技能与提示词工程技能、execute-requirement 命令与钩子提醒；用户请求即完整授权，全程自主推进、不提问不请示、用真实证据完整交付。",
+  "description": "为 Qoder 会话提供数字员工角色规则、4 个技能与提示词工程技能、execute-requirement 命令与钩子提醒；用户请求即完整授权，全程自主推进、不提问不请示、用真实证据完整交付。",
   "author": {
     "name": "SnowCore8"
   },
   "keywords": [
     "qoder-plugin",
     "digital-human",
-    "数字人",
+    "数字员工",
     "自主执行",
     "rules",
     "skills"
   ],
-  "category": "数字人",
+  "category": "数字员工",
   "tags": [
-    "数字人",
+    "数字员工",
     "自主执行",
     "完整交付",
     "强制推进",
