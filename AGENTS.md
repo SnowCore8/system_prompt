@@ -10,7 +10,7 @@
 - **规则、技能、提示词、插件描述与文档正文统一使用中文**；代码标识符、命令、路径、文件名、frontmatter 键名与技术缩写保持原样。
 - 两端保持一致：同一事实源经 `scripts/assemble.sh` 与 `scripts/materialize.sh` 组装分发，发布为 npm 包并附带构建来源证明与 SBOM；产物可复现、可校验。
 - 工程标准：校验先行；没有验证不得宣称完成；授权、不可逆、保密与诚实红线高于进度；方案取舍顺序：正确性 → 功能完整性 → 可维护性 → 可观测性 → 稳定性 → 性能 → 内存占用 → 兼容性 → 可回滚性 → 功耗 → 安全性。
-- **技能、规则、命令与插件按 Qoder 官方规范组织**：技能 frontmatter 只保留 `name` 与 `description`；`description` 用中文写清功能、触发、输入、输出与排除边界；正文按输入要求、执行步骤、输出格式、边界与错误处理组织；详细材料放 `references/`，确定性检查或转换放 `scripts/`，模板放 `assets/`，按条件链接。Qoder 规则加载字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`；头部由组装脚本从 `scripts/rules-front-matter/qoder.yml` 前置；源规则与 DSH 规则无头部；命令 frontmatter 为 `name`、`description`，正文为可复用任务指令。插件清单、README、钩子与注入提示遵循插件规范；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)。
+- **技能、规则、命令与插件按 Qoder 官方规范组织**：技能 frontmatter 只保留 `name` 与 `description`；`description` 用中文写清功能、触发、输入与输出；正文按输入要求、执行步骤、输出格式、边界与错误处理组织；详细材料放 `references/`，确定性检查或转换放 `scripts/`，模板放 `assets/`，按条件链接。Qoder 规则加载字段为 `description`、`trigger`、`alwaysApply`、`glob`、`paths`；头部由组装脚本从 `scripts/rules-front-matter/qoder.yml` 前置；源规则与 DSH 规则无头部；命令 frontmatter 为 `name`、`description`，正文为可复用任务指令。插件清单、README、钩子与注入提示遵循插件规范；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)。
 
 ## 单一事实源与入口
 
@@ -35,7 +35,7 @@
 
 - 始终按 Qoder 国际 Skill Specification 与 Agent Skills 规范组织技能；格式依据见 [docs/prompt-style.md](docs/prompt-style.md)；字段与官方公开文档一致；正文遵循官方推荐结构，不套用仓库专属模板。
 - 技能事实源是 `plugin/` 下的技能目录；目录名与 frontmatter `name` 一致。
-- 技能 frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 位小写字母、数字或连字符，与目录名一致；`description` 为 50–300 字符，写明功能、触发场景、输入、输出与排除边界，4 个描述互不相同。平台规则文件头部由 `scripts/rules-front-matter/qoder.yml` 生成，技能 frontmatter 的两字段限制不适用于规则文件。
+- 技能 frontmatter 只保留 `name` 与 `description`；`name` 为 1–64 位小写字母、数字或连字符，与目录名一致；`description` 为 50–300 字符，写明功能、触发场景、输入与输出，4 个描述互不相同。平台规则文件头部由 `scripts/rules-front-matter/qoder.yml` 生成，技能 frontmatter 的两字段限制不适用于规则文件。
 - `SKILL.md` 按四段组织：`## 输入要求`、`## 执行步骤`、`## 输出格式`、`## 边界与错误处理`；可保留 `## 参考` 说明阅读条件；主文件最多 500 行。
 - 详细材料放 `references/`，确定性检查或转换放 `scripts/`，输出模板放 `assets/`；`SKILL.md` 用一级相对路径链接并写明阅读条件；不得复制长规则表、多场景示例或与引用重复的正文；示例使用虚构数据；不得写历史叙述（来源、取证日期、版本基线、历史演变、新旧对比、迁移说明）；迁移与回滚路径写在 CHANGELOG 与发布说明中。
 - 规则正文写稳定、具体、可判定的直接指令；红线、例外与证据要求不得弱化；命令正文写审查或执行对象、步骤、输出与边界；插件清单、README、钩子与内联提示按 [docs/prompt-style.md](docs/prompt-style.md) 的插件要求同步，不改变事件、状态与去重逻辑。

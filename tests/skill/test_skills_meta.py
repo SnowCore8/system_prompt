@@ -79,7 +79,6 @@ class SkillContractTest(unittest.TestCase):
                 self.assertTrue(description, "description 不能为空")
                 self.assertGreaterEqual(len(description), MIN_DESCRIPTION, "description 少于 50 字符")
                 self.assertLessEqual(len(description), MAX_DESCRIPTION, "description 超过 300 字符")
-                self.assertRegex(description, r"不用于|Not used for|Not for", "description 缺少排除边界")
 
     def test_required_sections_in_order(self) -> None:
         for path in skill_files():
