@@ -1,7 +1,7 @@
 {
   "name": "@snowcore8/digital-human-dsh",
   "version": "14.0.0",
-  "description": "DSH 组合包：数字人角色规则、17 个数字人执行技能、4 个技能与提示词工程技能、强制推进与完整交付规则，以及每条用户消息的零提问提醒；用户请求即完整授权。",
+  "description": "DSH 组合包：数字人角色规则、4 个技能与提示词工程技能、强制推进与完整交付规则，以及每条用户消息的零提问提醒；用户请求即完整授权。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
   "exports": {

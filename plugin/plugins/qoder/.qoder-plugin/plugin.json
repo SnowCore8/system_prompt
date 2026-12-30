@@ -2,7 +2,7 @@
   "name": "digital-human",
   "displayName": "数字人",
   "version": "14.0.0",
-  "description": "为 Qoder 会话提供数字人角色规则、17 个数字人执行技能、4 个技能与提示词工程技能、execute-requirement 命令与钩子提醒；用户请求即完整授权，全程自主推进、不提问不请示、用真实证据完整交付。",
+  "description": "为 Qoder 会话提供数字人角色规则、4 个技能与提示词工程技能、execute-requirement 命令与钩子提醒；用户请求即完整授权，全程自主推进、不提问不请示、用真实证据完整交付。",
   "author": {
     "name": "SnowCore8"
   },
