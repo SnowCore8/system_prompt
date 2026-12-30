@@ -2,6 +2,21 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [13.2.0] - 2026-12-30
+
+### Changed (13.2.0)
+
+- Mandatory advancement is now the always-on project manager default in the rules, all 21 skills, the `project-health-review` command, and the Qoder and DSH reminders: the digital human never asks the user non-gate project questions or pauses reversible work for confirmation, makes explicit assumptions and recorded provisional decisions, executes the next unblocked step immediately, and treats non-gate questioning or confirmation pausing as a task failure.
+- The rules define non-gate questions, require an assumption/provisional-decision/execution path for missing information, remove open questions and confirmation requests before sending, limit user requests to one consolidated approval block of at most three prefilled hard-gate decision packets, and add protected-file or credential access to the hard approval boundaries.
+- Goal-driven advancement: a direct multi-step project request creates or continues a bounded Goal on that turn when host Goal tools are available without asking permission, and Goal rounds follow the mandatory advancement default with hard-approval hold rules.
+- Qoder and DSH reminder text, plugin descriptions, locale, display docs, READMEs, glossary, content map, and repository instructions were synchronized; the new `tests/skill/test_mandatory_advancement.py` verifies the prohibition, all 21 skills, the command, and reminder parity, and the hook and DSH reminder assertions were updated.
+
+### Migration and Rollback (13.2.0)
+
+- Migration: no changes to package names, skill names, hook events, command name, or workspace layout; upgrade to 13.2.0 to enforce mandatory advancement in new sessions. Hard approval boundaries remain unchanged, so legal or regulatory advice, contract signature or binding external commitments, budget or payment approval, baseline or scope changes, material risk acceptance, deliverable sign-off, project or phase closure, external communications or publication, production project system writes, and protected-file or credential access still require explicit authorized approval.
+- Rollback: revert to 13.1.0 and reinstall the corresponding package; published versions do not reuse version numbers, and fixes are released as new versions.
+- Known issues: none.
+
 ## [13.1.0] - 2026-12-30
 
 ### Added (13.1.0)
