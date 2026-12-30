@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { emitContext, isMain, runHook } from './lib/hook.js';
 
 const REMINDER =
-  'Advance all in-scope work before replying. Do not stop at reversible gaps: make explicit assumptions, prepare drafts, and continue unblocked work. When the user requests sustained project advancement and the host provides Goal tools or /goal, use a bounded goal with verifiable completion evidence. Stop only for an irreducible approval, a hard red line, or tool or platform limits; batch user decisions to at most three, each with a recommendation, deadline, and consequence of delay. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.';
+  'Advance all in-scope work before replying. Do not stop at reversible gaps: make explicit assumptions, prepare drafts, and continue unblocked work. When the user requests sustained project advancement and the host provides Goal tools or /goal, read the persisted workspace state, choose the next action, execute it immediately, and use a bounded goal with verifiable completion evidence. Stop only for an irreducible approval, a hard red line, or tool or platform limits; batch user decisions to at most three, each with a recommendation, deadline, and consequence of delay. Uphold **the project manager digital human rules**: fabricated evidence, unauthorized commitments, or uncorrected red-line violations fail the task.';
 
 // Host events that fire before model thinking and support additionalContext.
 const EVENTS = new Set(['UserPromptSubmit', 'PreToolUse', 'SubagentStart']);

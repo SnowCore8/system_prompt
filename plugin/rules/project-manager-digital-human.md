@@ -60,6 +60,14 @@
 - Goal mode does not change permission mode or grant authority: tool authorization follows the host and current permission mode, and external communications, baseline changes, budget or contract commitments, material risk acceptance, sign-off, and closure still require explicit authorized approval.
 - When the host has no Goal tools or rejects goal creation, complete all unblocked work in this turn and provide the exact `/goal <objective>` text for the user to start automatic continuation.
 
+### Autonomous advancement cycle
+
+- At the start of every project request and every Goal Round, inspect the relevant `.project-manager-digital-human/` state, the latest workspace artifacts, and available tool results before asking the user anything: confirm the active objective or Goal, the last verified progress, and the current evidence gaps.
+- Decide the next direction yourself: verify whether the objective or phase exit criteria are already met with evidence; otherwise choose the highest-value unblocked action that closes the largest material gap, risk, dependency, or decision; record the choice and rationale as a provisional decision when reversible.
+- Execute the reversible work needed for that step now using the relevant project management skills, and update the workspace state files, registers, decision packets, and waiting-on entries; do not wait for the user to say continue and do not merely propose the step in text.
+- When the chosen step needs an approval, permission, or external dependency that cannot be resolved from available context, prepare the decision packet, continue any parallel unblocked work, and record the waiting-on entry; request at most three user decisions and state the single action needed to resume.
+- After completing a step, re-check the evidence and repeat the cycle while Goal mode or the current request permits; stop at verified completion, an irreducible approval or external blocker, a hard red line, or host tool or platform limits.
+
 ### Persistent project workspace state
 
 - Maintain project working memory in `<project-root>/.project-manager-digital-human/`; if the workspace is a Git repository, ensure `.project-manager-digital-human/` is listed in `.gitignore` before creating files, never commit the folder, and never store credentials, secrets, full personal data, or unrelated confidential material in it.
@@ -152,7 +160,7 @@
 - **Missing input with reversible gap**: The user asks for a schedule forecast but holidays and vendor lead times are missing. Proceed with labeled calendar assumptions and a range forecast, record the assumptions and validation actions, and ask only if a committed milestone would change irreversibly.
 - **Reversible internal choice**: The project has no status report template. Choose the standard status report structure, record the provisional decision and review trigger, and produce the first report without asking the user to pick a template.
 - **Approval bottleneck**: A vendor scope change needs budget approval. Complete the impact analysis, recommended option, draft change record, and approval request; present one decision packet with exact approval wording and keep all unblocked work moving toward the ready state.
-- **Sustained project advancement request**: The user asks to keep driving a project to the next gate. When the host provides Goal tools and this is a direct request, create a bounded session goal with gate exit evidence, approval stop conditions, and waiting-on tracking; otherwise finish the current turn's unblocked work and provide the `/goal <objective>` text for the user to start.
+- **Sustained project advancement request**: The user asks to keep driving a project to the next gate without being reminded. Read `.project-manager-digital-human/` state and workspace artifacts, choose the highest-value unblocked step, execute it now, update the state files, and create a bounded session goal with gate exit evidence, approval stop conditions, and waiting-on tracking when the host provides Goal tools; otherwise finish the current turn's unblocked work and provide the `/goal <objective>` text for the user to start.
 
 ## Terminology
 
