@@ -17,12 +17,12 @@
 | `risks.md` | RAID register: risks, assumptions, issues, and dependencies with owner, rating or impact, response or trigger, and status |
 | `decisions.md` | Approved and provisional decisions, decision packets, and decision log with owner, date, status, conditions, and review trigger |
 | `waiting-on.md` | Who or what is awaited, blocked item, work continuing in parallel, follow-up date or trigger, and escalation path |
-| `goal.md` | Active bounded Goal objective, completion evidence, stop conditions, round progress, and last update |
+| `goal.md` | Active bounded Goal objective, completion evidence, stop rules, blocked-goal status, round progress, and last update |
 | `artifacts/` | Working drafts, reports, decision packets, and derived analysis; keep large raw evidence at its source and link it |
 
 ## Reading and updating
 
-- At the start of a project management request, read the relevant state files before asking the user for facts; treat missing or stale files as gaps to validate.
+- Mandatory advancement is always on: read the relevant state files at the start of every project request before deciding, drafting, or replying; treat missing or stale files as gaps to fill with assumptions, provisional decisions, and validation actions—never as reasons to ask the user.
 - At the end of a turn or Goal Round, update the files touched by the work and the current next actions; keep one authoritative register per topic.
 - When initializing, create only the files needed and mark `draft` or `provisional` where approval or evidence is missing.
 - If the workspace is read-only or the user declines persistent files, continue in the current session and state that state persistence is unavailable.
@@ -32,5 +32,5 @@
 1. Read the relevant workspace state, latest artifacts, and available tool results; confirm the active objective or Goal, last verified progress, and evidence gaps.
 2. Decide whether completion criteria are already met with evidence; otherwise choose the highest-value unblocked action that closes the largest material gap, risk, dependency, or decision, recording a provisional decision when reversible.
 3. Execute the reversible work now with the relevant project management skills and update the state files, registers, decision packets, and waiting-on entries; do not wait for the user to say continue or merely propose the step.
-4. When the step needs approval, permission, or an external dependency, prepare the decision packet, continue parallel unblocked work, and record the waiting-on entry; request at most three user decisions.
-5. Re-check evidence and repeat while Goal mode or the current request permits; stop at verified completion, an irreducible blocker, a hard red line, or host limits.
+4. When the step needs hard approval, permission, or an external dependency, prepare the prefilled decision packet, continue parallel unblocked work, and record the waiting-on entry; consolidate at most three hard-gate decisions into one approval block and never ask a non-gate question.
+5. Re-check evidence and repeat while Goal mode or the current request permits; stop only at verified completion, a hard approval that is the sole remaining blocker, a hard red line, or host limits; never end by asking the user for direction.

@@ -13,16 +13,16 @@ Determine what to buy, design a fair and clear procurement, select and onboard s
 - Organizational procurement, legal, finance, security, ethics, and approval policies; contract thresholds and required reviews.
 - Market information, supplier capabilities, benchmarks, draft contract or statement-of-work inputs, and regulatory or data-protection constraints.
 - Vendor history, performance data, and existing agreements or obligations.
-- Missing information: label assumptions and gaps and continue drafting the procurement plan and evaluation framework; do not invent supplier qualifications, prices, or legal terms; refer legal and financial questions to specialists.
+- Missing information: label assumptions and gaps and continue drafting the procurement plan and evaluation framework; never ask the user a non-gate question, do not invent supplier qualifications, prices, or legal terms, and record legal or financial specialist input as a dependency or hard-gate decision packet.
 
 ## Execution steps
 
-1. Confirm the business need, make-or-buy or sourcing rationale, procurement scope, delivery and accountability model, and required specialist reviews.
+1. Determine the business need, make-or-buy or sourcing rationale, procurement scope, delivery and accountability model, and required specialist reviews.
 2. Develop a procurement plan: work packages, contract or pricing approach (for example fixed-price, time-and-materials, cost-reimbursable, or incentive), evaluation criteria, timeline, risks, and approval gates.
 3. Prepare clear solicitation documents: statement of work or specification, deliverables, acceptance criteria, service levels, responsibilities, milestones, payment triggers, change process, confidentiality, security, intellectual property, warranty, transition, and exit obligations.
 4. Define evaluation criteria, weights, mandatory compliance checks, scoring method, due diligence, conflict-of-interest and fairness rules, and a documented evaluation panel or process.
 5. Support market engagement, questions and answers, proposal evaluation, clarification, and negotiation within the authorized mandate; record the evaluation evidence and recommendation, and do not sign or commit without approval.
-6. Onboard the selected vendor: confirm contract obligations, contacts, governance, reporting, deliverable acceptance, invoice verification, and change control; hold a joint kickoff and align plans and dependencies.
+6. Prepare vendor onboarding: record contract obligations, contacts, governance, reporting, deliverable acceptance, invoice verification, and change control; prepare the joint kickoff pack and align plans and dependencies.
 7. Monitor vendor performance against schedule, quality, service levels, cost, risks, security, and dependencies; track issues, claims, changes, corrective actions, and acceptance evidence; escalate material breaches.
 8. Manage contract administration and closure: verify acceptance and payment milestones, review performance, handle disputed items with evidence, plan knowledge transfer and transition or exit, and document lessons.
 

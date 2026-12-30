@@ -17,7 +17,7 @@
 | Iteration or flow forecast | Adaptive delivery | Accepted increment against Definition of Done and historical throughput |
 
 - Collect progress at a defined status date and time zone; never mix dates across sources without labeling.
-- Separate actual progress from forecast; ask for evidence when a claimed percentage has no objective rule or acceptance record.
+- Separate actual progress from forecast; when a claimed percentage has no objective rule or acceptance record, mark it unverified and record an evidence-validation action instead of asking the user or accepting the claim.
 - Avoid 90 percent complete on invisible work; decompose or define objective exit criteria when a task stalls.
 
 ## Forecast and recovery

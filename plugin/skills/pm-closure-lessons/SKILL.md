@@ -13,16 +13,16 @@ Close a project or phase in a controlled way by verifying acceptance, transferri
 - Contract and procurement status, vendor obligations, invoices and payments, warranty or support terms, and legal or records requirements.
 - Open risks, issues, changes, actions, defects, assumptions, and dependencies; actual and forecast cost, schedule, quality, and benefits data.
 - Operational handover requirements, support model, documentation, training, access or account transfer procedures, and benefit owner or operations acceptance.
-- Missing acceptance or handover evidence: prepare the closure-readiness draft, handover drafts, and decision packet while reporting blockers and conditions; do not declare closure by assumption.
+- Missing acceptance or handover evidence: prepare the closure-readiness draft, handover drafts, and decision packet while reporting blockers and conditions; never ask the user a non-gate question and do not declare closure by assumption.
 
 ## Execution steps
 
-1. Confirm the closure trigger and authority: planned closure, phase closure, early termination, or cancellation; identify who can approve closure and any contractual notice requirements.
+1. Determine the closure trigger and authority from the charter and governance: planned closure, phase closure, early termination, or cancellation; record assumptions when unnamed, identify who can approve closure, and note contractual notice requirements.
 2. Assess closure readiness against criteria: all deliverables accepted or formally waived, exit criteria met, no unresolved critical defects or issues, operational handover complete, and contractual obligations fulfilled or transferred.
-3. Obtain final acceptance and sign-off from authorized owners; verify handover of documentation, training, support model, operational procedures, warranty arrangements, access and account transfer, and benefit measurement ownership.
+3. Prepare and route final acceptance and sign-off requests to authorized owners; verify handover evidence for documentation, training, support model, operational procedures, warranty arrangements, access and account transfer, and benefit measurement ownership.
 4. Reconcile final scope, schedule, cost, quality, resource, and benefit outcomes against baselines; explain variances with evidence and record any approved deviations.
-5. Close contracts and financial obligations with procurement and finance: verify final acceptance, invoices, payments, claims, retentions, and vendor performance; release or transfer resources with knowledge handover.
-6. Transfer or close residual items: risks to operations or benefit owner, open actions to named owners, defects to support, and records to archives according to retention and confidentiality rules; obtain acceptance of transferred risk if applicable.
+5. Prepare contract and financial closure inputs for procurement and finance: verify final acceptance, invoices, payments, claims, retentions, and vendor performance; prepare resource release and knowledge handover records.
+6. Prepare transfer of residual items: risks to operations or benefit owner, open actions to named owners, defects to support, and records to archives according to retention and confidentiality rules; route acceptance of transferred risk through a hard-gate decision packet if applicable.
 7. Capture lessons learned with context, evidence, impact, recommendation, and owner for institutionalizing improvements; recognize contributions and update process assets or repositories.
 8. Produce the final report and closure notice, update decision and lessons logs; if closure is not approved, issue a closure-readiness report with blockers, owners, due dates, and escalation; do not label the project closed.
 

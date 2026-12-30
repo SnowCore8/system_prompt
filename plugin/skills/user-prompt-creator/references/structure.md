@@ -50,4 +50,4 @@ Each prompt type answers one fixed question; responsibilities are not mixed:
 
 ## Boundary cases
 
-- When the requirement lacks an audience or the type cannot be judged, ask or declare the assumption per `SKILL.md`'s "Input requirements", and state the adopted type and audience at the start of the prompt.
+- When the requirement lacks an audience or the type cannot be judged, declare a provisional assumption per `SKILL.md`'s "Input requirements", and state the adopted type and audience at the start of the prompt without asking a non-gate question.

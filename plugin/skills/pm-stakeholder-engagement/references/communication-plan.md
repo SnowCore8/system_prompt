@@ -14,7 +14,7 @@
 - Provide only the detail needed for the audience's role; reference source artifacts rather than pasting sensitive or bulky content.
 - State clearly what is a fact, assumption, estimate, forecast, or decision; avoid certainty when evidence is limited.
 - For bad news or change, include impact, options, recommendation, decision owner, and timeline; do not hide behind neutral language.
-- Confirm the message, channel, timing, language, accessibility, and sender authority before distribution; mark drafts clearly.
+- Verify the message, channel, timing, language, accessibility, and sender authority from available context; mark drafts clearly and leave distribution to the authorized sender.
 
 ## Feedback and conflict
 

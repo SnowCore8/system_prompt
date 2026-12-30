@@ -13,7 +13,7 @@ Manage uncertainty explicitly by identifying risks and opportunities, assessing 
 - Stakeholder concerns, historical lessons, incident or issue trends, supplier and external environment information, and assumptions or dependencies.
 - Existing risk register, RAID log, response plans, trigger status, and contingency reserve balances.
 - Uncertainty data where available: ranges, probabilities, historical frequency, sensitivity drivers, and expert judgment.
-- Missing calibration or appetite: use a clearly labeled draft scale, continue the register and responses, and confirm thresholds with the decision owner; do not invent precise probabilities.
+- Missing calibration or appetite: use a clearly labeled draft scale and provisional thresholds, continue the register and responses, and prepare a hard-gate decision packet only when risk acceptance above tolerance requires approval; never ask a non-gate question and do not invent precise probabilities.
 
 ## Execution steps
 

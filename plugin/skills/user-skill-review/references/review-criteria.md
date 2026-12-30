@@ -21,7 +21,7 @@ Check the following criteria item by item. Structural items can be checked mecha
 
 ## Body and judgment
 
-- Input requirements cover required materials, fact sources, and the ask/assumption/partial-execution rules when missing.
+- Input requirements cover required materials, fact sources, and the assumption/provisional-decision/partial-execution rules when missing; they never ask the user non-gate questions.
 - Steps are imperative and numbered, one observable action or judgment per step; decisions state conditions, order, and default branch; when state changes exist, the state table or transition rules are closed.
 - Hard constraints use "must / must not"; soft preferences use "prefer / suggested / may"; prohibitions give an alternative behavior or reason.
 - The output format gives the conclusion or status first, then evidence, findings, verification, and gaps; when machine-readable output is needed, give the schema, fields, null values, and error representation.

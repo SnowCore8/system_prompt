@@ -10,6 +10,7 @@ Review skill packages by reading all in-scope files and references completely, c
 ## Input requirements
 
 - Define the scope: skill directories, `SKILL.md`, `references/`, `scripts/`, `assets/`, and adjacent skills when relevant; provide paths and current status.
+- When a non-gate detail is missing, choose a reversible provisional assumption, state it in the review basis, and continue; never ask the user a non-gate question.
 - Provide the applicable Qoder and Agent Skills specifications, validation commands, and a runnable environment; state assumptions and unverifiable scope when missing.
 - State the target purpose and required evidence level; when undeclared, assume a reversible trial goal (at least E1) and assess actual evidence from executed checks.
 - Read all in-scope files completely; grep, sampling, and structure checks do not replace full-text verification.

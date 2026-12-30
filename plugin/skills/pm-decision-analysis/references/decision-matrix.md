@@ -17,7 +17,7 @@
 | Operational fit | 15% | Readiness score from operations | 4 | 4 | 2 |
 | Reversibility | 10% | 1 hard to reverse to 5 easy | 2 | 3 | 5 |
 
-- Confirm weights and scoring scale with the decision owner; normalize scores if needed and show raw evidence alongside them.
+- Derive weights and scoring scale from the charter, objectives, and constraints; label them provisional, normalize scores if needed, show raw evidence alongside them, and never ask the user to confirm weights.
 - Use ranges or scenarios when evidence is uncertain; do not let precise-looking scores hide weak data.
 - Test sensitivity: would the recommendation change if a weight moved materially, a cost rose, or a delay occurred? Record the threshold.
 - Include a written rationale for each score and distinguish objective evidence from judgment.

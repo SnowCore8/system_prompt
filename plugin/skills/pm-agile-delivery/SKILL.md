@@ -13,13 +13,13 @@ Choose and tailor an appropriate development approach and life cycle, then use a
 - Team size, skills, availability, stakeholder access, delivery cadence, governance gates, compliance obligations, and technical context.
 - Historical delivery data, current impediments, organizational policies, vendor arrangements, and dependencies.
 - Explicit tailoring expectations from governance or the sponsor, and any contractual flow-down requirements.
-- Missing data: make explicit assumptions and continue drafting the approach with labeled ranges; do not invent velocity, commitment reliability, or team capacity.
+- Missing data: make explicit assumptions and continue drafting the approach with labeled ranges; never ask the user a non-gate question, and do not invent velocity, commitment reliability, or team capacity.
 
 ## Execution steps
 
 1. Select the development approach and life cycle using context: predictive for stable, regulated, or contract-defined work; iterative or incremental for evolving requirements; agile for high uncertainty and frequent feedback; hybrid where phases differ.
 2. Document the tailoring rationale, governance fit, decision points, and boundaries; identify which predictive, agile, or hybrid practices apply and how baselines, change, and reporting work.
-3. Clarify roles and interfaces, such as product owner or customer proxy, facilitator or scrum master, delivery team, product or technical authority, and sponsor; define decision rights and stakeholder availability.
+3. Define roles and interfaces, such as product owner or customer proxy, facilitator or scrum master, delivery team, product or technical authority, and sponsor, from available context and labeled assumptions when unstated; define decision rights and stakeholder availability.
 4. Structure work items with clear outcomes, acceptance criteria, value or risk, size, dependencies, and a Definition of Done; apply an ordering method such as WSJF, MoSCoW, or value-risk prioritization transparently.
 5. Establish a purposeful cadence: planning, daily coordination, review or demonstration, retrospective, and flow or queue policies; set work-in-progress limits and refinement or readiness practices where useful.
 6. Plan increments and releases using capacity-based forecasts with ranges; align dependencies and risk with the schedule and proactive risk practices, and avoid converting story points into false individual productivity targets.

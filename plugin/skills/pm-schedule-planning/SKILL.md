@@ -13,7 +13,7 @@ Create a realistic, dependency-aware schedule with an explicit basis, critical p
 - Calendar assumptions, working days, holidays, time zones, resource availability or capacity constraints, and external commitments.
 - Estimate inputs for effort and duration, historical productivity data, vendor lead times, approval cycles, and required milestones or deadlines.
 - Risk, quality, procurement, and resource planning inputs that affect sequencing or duration.
-- Missing inputs: label assumptions and ranges and continue drafting the schedule with scenarios; do not convert an unvalidated target date into a committed schedule.
+- Missing inputs: label assumptions and ranges and continue drafting the schedule with scenarios; never ask the user a non-gate question, and do not convert an unvalidated target date into a committed schedule.
 
 ## Execution steps
 
@@ -39,7 +39,7 @@ Create a realistic, dependency-aware schedule with an explicit basis, critical p
 - Do not set cost rates or budgets; provide schedule quantities and duration/effort ranges to `pm-cost-estimation`.
 - Do not present a single-point end date as certain when estimates or dependencies are uncertain; show ranges, confidence, and key assumptions.
 - Do not compress a schedule by silently removing quality activities, reviews, or contingency; record trade-offs and require approval for baseline changes.
-- When logic is incomplete or calendars are unknown, mark the schedule draft and list the missing inputs instead of inventing dates.
+- When logic is incomplete or calendars are unknown, mark the schedule draft, use labeled assumptions and range scenarios, record validation actions, and continue; never ask the user a non-gate question and never invent dates.
 
 ## References
 

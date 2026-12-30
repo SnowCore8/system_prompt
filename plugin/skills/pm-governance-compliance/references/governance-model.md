@@ -20,7 +20,7 @@
 
 ## Standing delegation and decision cadence
 
-- Define standing authorization for the project manager or digital human over reversible internal work such as artifact structure, register maintenance, analysis, drafting, and preparing follow-ups so routine work does not wait for per-instance approval.
+- Define standing authorization for the project manager or digital human over reversible internal work such as artifact structure, register maintenance, analysis, drafting, and preparing follow-ups so routine work never waits for per-instance approval; mandatory advancement is always on, and reversible choices never become user questions.
 - Define decision response expectations and default-to-proceed rules within approved tolerances; when approval is overdue, continue unblocked work, record provisional decisions and a waiting-on entry, and escalate at the threshold.
 - Record in the decision-rights matrix which routine choices are delegated, which require explicit approval, the recommended default, required preparation, and exact approval wording.
 
@@ -28,6 +28,6 @@
 
 - Entry criteria: required artifacts, approvals, readiness checks, and resources available to proceed with the gate review.
 - Exit criteria: evidence that the phase objectives are met, accepted deliverables, updated plans and risk position, benefits readiness, and an approved decision for the next phase.
-- Gate pack: status summary, exceptions, evidence index, at most three decision packets with recommended defaults and prepared drafts, risk and benefits position, and forward plan; continue unblocked preparation while gate approval is pending.
+- Gate pack: status summary, exceptions, evidence index, one consolidated hard-gate approval block of at most three prefilled decision packets with recommended defaults and prepared drafts, risk and benefits position, and forward plan; continue unblocked preparation while gate approval is pending.
 - Gate outcomes: proceed, proceed with conditions, hold, recycle, or stop; each condition has an owner, due date, and verification route; overdue actions remain in the waiting-on register with escalation at the agreed threshold.
 - Record attendance, conflicts, decision, rationale, and date; do not release the next phase on a verbal or implied approval.

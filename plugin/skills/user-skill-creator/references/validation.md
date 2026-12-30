@@ -20,7 +20,7 @@ Check item by item after the first draft or a modification. Machine checks can o
 
 ## Workflow and rules
 
-- Input requirements state the required materials and the ask/mark-assumption/partial-execution rules when materials are missing.
+- Input requirements state the required materials and the assumption/provisional-decision/partial-execution rules when materials are missing; they never ask the user non-gate questions.
 - Steps use imperative mood and numbering; criteria are observable; decisions have an explicit order and default branch; failure paths cover missing input, tool failure, insufficient permission, insufficient evidence, and irreversible actions.
 - Hard constraints use "must / must not"; soft preferences use "prefer / suggested / may"; prohibitions give an alternative behavior or reason.
 - Evidence-type skills state evidence levels, the current/target/inference distinction, conclusion prerequisites, and the output when undecidable.

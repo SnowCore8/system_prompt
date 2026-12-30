@@ -13,7 +13,7 @@ Define what quality means for the project, how it will be assured and controlled
 - Organizational quality policies, standards, templates, test and review expectations, and customer or sponsor quality expectations.
 - Delivery approach, schedule, supplier quality arrangements, and available quality roles or specialist resources.
 - Existing defect, incident, audit, or lessons-learned data relevant to quality risk.
-- Missing standards or acceptance thresholds: record the gap, use labeled draft criteria, and continue the quality plan; confirm thresholds with the owner and do not invent compliance.
+- Missing standards or acceptance thresholds: record the gap, use labeled draft criteria and provisional thresholds, and continue the quality plan; prepare a hard-gate decision packet only when threshold approval is required, never ask a non-gate question, and do not invent compliance.
 
 ## Execution steps
 
@@ -36,7 +36,7 @@ Define what quality means for the project, how it will be assured and controlled
 
 - Do not implement technical tests, choose architecture, or sign technical acceptance on behalf of the accountable technical authority; specify quality evidence and acceptance governance.
 - Do not waive acceptance criteria, regulatory requirements, or contractual quality obligations without an authorized decision and recorded risk acceptance or change.
-- Do not fabricate test results, audit findings, or sign-offs; when evidence is missing, report it as unverified and request the evidence or action.
+- Do not fabricate test results, audit findings, or sign-offs; when evidence is missing, report it as unverified and record a validation action or evidence owner instead of asking the user.
 - Do not treat a sample-based check as full coverage; state sampling basis, limitations, and residual risk.
 - Do not convert quality issues into individual blame; focus on process, evidence, root cause, and corrective action while respecting privacy.
 

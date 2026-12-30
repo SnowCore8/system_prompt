@@ -1,6 +1,6 @@
 # Project Manager Digital Human (DSH bundle)
 
-Provides DSH sessions with the project manager digital human persona rules, 17 project management skills, 4 skill and prompt engineering skills, and a proactive evidence-and-authority reminder on every user message. The persona proactively advances reversible work, compresses user decisions into prefilled decision packets, and keeps hard approval boundaries; the rules enter every model request as a system-prompt section, the reminder is wrapped in `<system-reminder>`, issues no extra model request, and stores no credentials or accesses the network.
+Provides DSH sessions with the project manager digital human persona rules, 17 project management skills, 4 skill and prompt engineering skills, and a mandatory-advancement reminder on every user message. The persona forces progress by deciding reversible work itself with recorded provisional decisions, never asks non-gate questions, limits user requests to prefilled hard-approval decision packets, and keeps hard approval boundaries; the rules enter every model request as a system-prompt section, the reminder is wrapped in `<system-reminder>`, issues no extra model request, and stores no credentials or accesses the network.
 
 ## Prerequisites
 
@@ -15,10 +15,10 @@ Provides DSH sessions with the project manager digital human persona rules, 17 p
 
 ## Components
 
-- Project manager digital human rules: injects the packaged `rules/project-manager-digital-human.md`, including proactive progress, decision-compression, goal-driven advancement, autonomous advancement cycle, and persistent workspace state rules, through `systemPrompt.section()`. If the user-level `AGENTS.md`, after normalization (strip the BOM, unify line endings, trim surrounding whitespace), has identical content, injection is skipped to avoid duplication.
+- Project manager digital human rules: injects the packaged `rules/project-manager-digital-human.md`, including mandatory advancement, decision compression, goal-driven advancement, autonomous advancement cycle, and persistent workspace state rules, through `systemPrompt.section()`. If the user-level `AGENTS.md`, after normalization (strip the BOM, unify line endings, trim surrounding whitespace), has identical content, injection is skipped to avoid duplication.
 - Skills: register the index of the 17 project management skills and 4 skill and prompt engineering skills through a skill provider and read `SKILL.md` on demand. The `user-skill-review` audit script and `pm-cost-estimation` EVM script require Node.js 18+ and use only the Node.js standard library.
 - Workspace state: persistent project working memory lives in the active workspace's `.project-manager-digital-human/` folder, excluded from Git by `.gitignore`; approved project artifacts remain the source of truth.
-- Reminder: listens for `agent/inbox/inserted` and injects a proactive fixed reminder once per message with `source.kind = user`; the text is wrapped in `<system-reminder>` and declares `source.form = instructions`.
+- Reminder: listens for `agent/inbox/inserted` and injects a fixed mandatory-advancement reminder once per message with `source.kind = user`; the text is wrapped in `<system-reminder>` and declares `source.form = instructions`.
 - Display resources: `locale/en.json` provides the title, description, and detail path; `icon.svg` is exported through `package.json`'s `exports`; `docs/DETAIL.md` provides the user-facing overview with its `docs/preview.svg` illustration and is published through `files`.
 
 ## Install

@@ -14,7 +14,7 @@ Check the following criteria item by item. Structural items can be checked mecha
 - The freedom level matches task brittleness: high freedom for context judgments where multiple writings work, medium freedom for preferred patterns or parameterized steps, low freedom for error-prone, verbatim-required, or fixed-order outputs; do not use vague wording throughout, and do not stack fixed commands for exploratory tasks.
 - The context window is a shared resource: keep only information the model cannot derive from code and common sense; each paragraph can explain what deleting it would change; filler, platitudes, and repeated long tutorials are deleted.
 - Long rule tables, multi-scenario examples, and reference materials live in `references/` with reading conditions stated; not all references are listed as unconditionally required reading; the main body length fits the project limit.
-- The clarification approach allows at most one or two key questions at a time, preferring a concrete default proposal; do not turn the task into continuous interrogation.
+- The clarification approach follows mandatory advancement: choose concrete provisional defaults for missing details and never turn the task into continuous interrogation or ask the user non-gate questions.
 
 ## Constraints and ambiguity
 

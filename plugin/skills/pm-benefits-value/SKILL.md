@@ -13,18 +13,18 @@ Connect project deliverables to measurable outcomes and benefits, define ownersh
 - Deliverables, change and transition plan, operational owner, benefit owner candidates, and post-delivery measurement data availability.
 - Cost, risk, dependency, and disbenefit information that affects net value; stakeholder expectations and governance thresholds.
 - Existing benefits register, benefit reviews, or lessons from similar initiatives.
-- Missing data: label assumptions and confidence and continue drafting the benefits map, value case, and plan with available evidence; do not invent realized benefits, financial returns, or owner commitments.
+- Missing data: label assumptions and confidence and continue drafting the benefits map, value case, and plan with available evidence; never ask the user a non-gate question, and do not invent realized benefits, financial returns, or owner commitments.
 
 ## Execution steps
 
 1. Distinguish outputs, outcomes, and benefits: outputs are deliverables, outcomes are changes in capability or behavior, and benefits are measurable value to beneficiaries or the organization.
 2. Identify benefits and disbenefits across financial and non-financial categories; map each to strategic objectives, beneficiaries, and the change or deliverable that enables it.
 3. Define each benefit with a unique ID, owner, baseline value, target, measurement method and source, frequency, target date, assumptions, dependencies, and attribution logic.
-4. Assess the value case with the business owner or finance: costs, benefits, timing, cash flow, net present value, return, payback, or non-financial criteria as appropriate; show scenarios, sensitivity, and key assumptions rather than false precision.
+4. Prepare the value case from available business and financial inputs: costs, benefits, timing, cash flow, net present value, return, payback, or non-financial criteria as appropriate; show scenarios, sensitivity, and key assumptions rather than false precision, and route investment or financial review through a hard-gate packet.
 5. Build the benefits realization plan and tracker: leading and lagging indicators, transition milestones, measurement schedule, governance reviews, and ownership transfer to the operational benefit owner.
 6. Track leading indicators during delivery and verify whether deliverables remain sufficient to enable benefits; integrate benefit dependencies, risks, and changes into project registers and decisions.
 7. Compare actual benefit measurements with baseline and target at agreed intervals; explain variance, recommend corrective action or approved target revision, and avoid double counting.
-8. Conduct or prepare post-implementation and post-delivery benefit reviews; record lessons, update the business case, and confirm ongoing measurement responsibility.
+8. Conduct or prepare post-implementation and post-delivery benefit reviews; record lessons, update the business case, and assign and record ongoing measurement responsibility from available context, marking assumptions if unnamed.
 
 ## Output format
 

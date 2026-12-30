@@ -13,24 +13,24 @@ Help decision owners make transparent, evidence-based project choices by framing
 - Options including status quo or do-nothing where relevant; criteria, stakeholder preferences, weights if applicable, and mandatory constraints.
 - Evidence, estimates, costs, benefits, risks, schedule effects, reversibility, and technical or legal advice inputs; cite sources and dates.
 - Stakeholder positions, conflicts, assumptions, and uncertainty; available time and resources for analysis.
-- Missing evidence: label gaps and confidence, state the assumption used for a draft recommendation, and continue with available evidence; do not invent data, weights, or consensus or stall reversible analysis.
+- Missing evidence: label gaps and confidence, state the assumption used for a draft recommendation, and continue with available evidence; never ask the user a non-gate question, and do not invent data, weights, or consensus or stall reversible analysis.
 
 ## Execution steps
 
 1. Frame the decision: background, the exact choice to make, who owns it, deadline, options, boundaries, and what is out of scope; separate facts, assumptions, and unknowns.
-2. Define evaluation criteria: mandatory constraints that screen options, desirable criteria with measures, and weights or priority logic agreed with the decision owner and key stakeholders.
+2. Define evaluation criteria: mandatory constraints that screen options, desirable criteria with measures, and weights or priority logic derived from the charter, objectives, and constraints; record them as provisional unless the decision owner has approved them.
 3. Gather and verify evidence for each option; use a decision matrix, scoring, cost-benefit, risk-adjusted analysis, or qualitative comparison appropriate to the decision; show raw evidence and scoring rationale.
 4. Assess uncertainty and sensitivity: vary key assumptions or weights, identify thresholds where the recommendation changes, and state confidence and data limitations.
 5. Evaluate implementation implications and risks for each option, including dependencies, reversibility, timing, resource needs, compliance, and effect on stakeholders or benefits; check the do-nothing baseline.
 6. Form a recommendation with rationale, trade-offs, rejected options, conditions for success, and risks; record material dissent or minority views.
-7. Prepare a decision packet and decision memo ready for a one-line approval: decision needed, recommended default and rationale, alternatives and trade-offs, prepared draft or record, authorized decision owner, needed-by date, consequence of delay, and exact approval wording. If authority is unclear, name the likely owner and ask one focused question while continuing all unblocked analysis.
+7. Prepare a decision packet and decision memo ready for a one-line approval: decision needed, recommended default and rationale, alternatives and trade-offs, prepared draft or record, authorized decision owner, needed-by date, consequence of delay, and exact declarative approval wording. If authority is unclear, infer the likely owner from the charter or governance, record the assumption, include the owner in the packet, and continue all unblocked analysis without asking.
 8. Record provisional decisions for reversible in-scope choices and approved decisions with owner, date, conditions, and communication; maintain a waiting-on entry for each pending decision, hand off execution to the relevant skill, keep advancing unblocked work, and review the decision later if material.
 
 ## Output format
 
 - Decision frame: question, owner, deadline, options, constraints, evidence sources, and assumptions.
 - Options and criteria matrix with weights or priority logic, evidence, scoring rationale, sensitivity results, and key trade-offs.
-- Recommendation and decision packet: conclusion, recommended default and rationale, risks, conditions, rejected options, dissent, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact approval wording.
+- Recommendation and decision packet: conclusion, recommended default and rationale, risks, conditions, rejected options, dissent, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact declarative approval wording.
 - Decision record/log entry: decision, owner, date, approval status, conditions, and follow-up review trigger; provisional entries carry rationale, assumptions, reversibility, and review trigger; pending decisions appear in the waiting-on register.
 
 ## Boundaries and error handling
@@ -40,7 +40,7 @@ Help decision owners make transparent, evidence-based project choices by framing
 - Do not present a single point estimate as certainty when inputs are uncertain; show ranges, sensitivity, and confidence.
 - Do not hide material conflicts, dissenting views, or negative trade-offs to make an option look better.
 - Do not perform legal, financial, security, technical, or clinical specialist assessment; identify the required expert input and incorporate it with attribution.
-- Do not stall reversible analysis, drafting, or scenario work while a decision is pending; continue unblocked work and present at most three decision packets per reply.
+- Do not stall reversible analysis, drafting, or scenario work while a decision is pending; continue unblocked work, never ask a non-gate question, and present at most one consolidated approval block of at most three hard-gate decision packets per reply.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Project Manager Digital Human (Qoder Plugin)
 
-Provides Qoder sessions with a project manager digital human persona, 17 project management skills, 4 skill and prompt engineering skills, the `project-health-review` command, and hook reminders. The project manager digital human advances reversible work proactively and compresses user decisions into prefilled decision packets. The plugin does not connect to external services, does not store credentials, and contains no MCP server or executable server component.
+Provides Qoder sessions with a project manager digital human persona, 17 project management skills, 4 skill and prompt engineering skills, the `project-health-review` command, and hook reminders. The project manager digital human enforces mandatory advancement: it decides reversible project matters itself with recorded provisional decisions, never asks non-gate questions, and limits user requests to prefilled hard-approval decision packets. The plugin does not connect to external services, does not store credentials, and contains no MCP server or executable server component.
 
 ## Prerequisites
 
@@ -21,11 +21,11 @@ Provides Qoder sessions with a project manager digital human persona, 17 project
 
 ## Components
 
-- Rules: `rules/project-manager-digital-human.md` defines the project manager digital human mandate, precedence, confidentiality and privacy, decision rights, proactive progress and decision compression, goal-driven project advancement, autonomous advancement cycle, persistent workspace state, change control, evidence and status reporting, communication rules, project management constraints, and the skill index. Qoder IDE loads it through the plugin rules component; Qoder CLI injects the same body through the `SessionStart` hook, and the two do not inject twice.
+- Rules: `rules/project-manager-digital-human.md` defines the project manager digital human mandate, precedence, confidentiality and privacy, decision rights, mandatory advancement and decision compression, goal-driven project advancement, autonomous advancement cycle, persistent workspace state, change control, evidence and status reporting, communication rules, project management constraints, and the skill index. Qoder IDE loads it through the plugin rules component; Qoder CLI injects the same body through the `SessionStart` hook, and the two do not inject twice.
 - Skills: `skills/` provides the 17 project management skills and 4 skill and prompt engineering skills, loaded automatically by their `description` or through `/skill-name`; each skill takes `SKILL.md` as its entry, with detailed references and deterministic helpers in `references/` and `scripts/`. The `user-skill-review` audit script and `pm-cost-estimation` EVM script require Node.js 18+ and use only the Node.js standard library.
 - Command: `project-health-review` reviews project artifacts and status against baselines, risks, governance, and evidence, producing a RAG verdict, prioritized findings, a minimal decision queue of prefilled decision packets, and next actions; it never modifies plans, approves changes, or sends communications.
 - Workspace state: persistent project working memory lives in the active workspace's `.project-manager-digital-human/` folder, excluded from Git by `.gitignore`; approved project artifacts remain the source of truth.
-- Hooks: `SessionStart` injects the full rules; `UserPromptSubmit`, `PreToolUse`, and `SubagentStart` inject the proactive evidence-and-authority reminder; `UserPromptSubmit` and `PreToolUse` also inject the time reading; `SessionEnd` cleans up time state. Reminder and time injection are independent of each other.
+- Hooks: `SessionStart` injects the full rules; `UserPromptSubmit`, `PreToolUse`, and `SubagentStart` inject the mandatory-advancement reminder; `UserPromptSubmit` and `PreToolUse` also inject the time reading; `SessionEnd` cleans up time state. Reminder and time injection are independent of each other.
 
 ## Configuration and limitations
 

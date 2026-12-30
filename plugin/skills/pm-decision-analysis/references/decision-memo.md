@@ -10,12 +10,12 @@
 | Evaluation | Criteria, weights, scores, costs, benefits, risks, and sensitivity |
 | Recommendation | Preferred option, rationale, conditions, and key trade-offs |
 | Risks and mitigations | Material risks, dependencies, and how they are managed |
-| Dissent or open questions | Disagreements, unresolved assumptions, and evidence gaps |
+| Dissent or unresolved items | Disagreements, unresolved assumptions, and evidence gaps |
 | Decision and record | Decision, owner, date, conditions, review trigger, and communication plan |
 
 ## Decision packet, provisional decision, and waiting-on fields
 
-- Decision packet: ID, decision needed, recommended default and rationale, alternatives and trade-offs, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact approval wording; the packet must be ready for a one-line approval.
+- Decision packet: ID, decision needed, recommended default and rationale, alternatives and trade-offs, prepared draft or record, decision owner, needed-by date, consequence of delay, and exact declarative approval wording; the packet must be ready for a one-line approval and never phrased as an open question.
 - Provisional decision record: status `provisional`, chosen option, rationale, assumptions, reversibility, review trigger, and evidence that would reverse it; keep it distinct from an approved decision.
 - Waiting-on entry: person or body awaited, blocked item, work continuing in parallel, follow-up date or trigger, and escalation path.
 

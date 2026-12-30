@@ -13,7 +13,7 @@ Establish clear roles, accountability, capacity, working agreements, and healthy
 - Organizational structure, role descriptions, availability, skills, constraints, labor or contracting policies, and budget for resources.
 - Stakeholder and governance expectations, decision rights, RACI conventions, and interfaces with vendors or other teams.
 - Team location, time zones, language, culture, working agreements, and existing performance or conflict information.
-- Missing availability or skill data: label assumptions and gaps and continue drafting the resource plan, RACI, and options; do not commit named staff, salaries, or employment changes.
+- Missing availability or skill data: label assumptions and gaps and continue drafting the resource plan, RACI, and options; never ask the user a non-gate question, and do not commit named staff, salaries, or employment changes.
 
 ## Execution steps
 
