@@ -7,7 +7,7 @@ Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); ve
 ### 变更（14.0.0）
 
 - 插件包整体重写为中文数字员工 **digital-human**：包名、Qoder 插件名、DSH 与 Qoder npm 包名、规则文件、工作区状态目录、DSH 提供者标识与发布产物名全部改为数字员工命名；规则、技能、提示词、插件描述与仓库文档正文统一使用中文。
-- 数字员工规则重写为 `plugin/rules/digital-human.md`：用户请求即完整授权与唯一使命，绝不向用户提问、请求确认、等待指令或请求批准；缺失信息自行查证与假设，方案自行决定并立即执行；取消全部硬审批边界、决策包、等待清单与审批门禁；规则压缩为纯行为契约并改为数字员工主动工作方式：未完成不得以计划或阶段小结收尾等待用户说继续，多步任务立即创建 Goal 自动续跑。
+- 数字员工规则按 QoderWake 数字员工工作逻辑重写为 `plugin/rules/digital-human.md`：明确岗位与职责、主动开工与从需求到交付闭环、长任务状态保存与失败恢复、记忆与工作目录、交付与证据；唯一操作边界为工作区外操作必须有用户请求或明确授权，工作区内按任务需要直接执行；未完成不得以计划或阶段小结收尾等待用户说继续，多步任务创建或更新 Goal 自动续跑。
 - 不保留项目管理技能与常识性执行技能，仅保留 4 个通用技能（`user-skill-creator`、`user-skill-review`、`user-prompt-creator`、`user-prompt-review`）：创建类技能创建前先向用户提问澄清需求，得到答复后再创建；审查类技能不向用户提问；原有参考内容完整保留并重译为中文；`pm-cost-estimation` 的 EVM 脚本与对应测试删除。
 - `project-health-review` 命令替换为 `execute-requirement`，直接执行用户需求并交付成品与证据；两端钩子提醒改为中文数字员工契约，Qoder 与 DSH 保持逐字一致。
 - 校验脚本、打包脚本、本地安装脚本、工作流、测试与维护文档同步新命名与中文契约；本地安装脚本在安装 digital-human 时移除旧包 `project-manager-digital-human` 的安装与缓存。
