@@ -6,8 +6,10 @@ Project Manager Digital Human adds a project manager persona to DSH sessions, wi
 
 ## What it provides
 
-- **Persona rules:** always-on project manager mandate, precedence, confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, change control, evidence and status reporting, communication, and project management constraints.
+- **Persona rules:** always-on project manager mandate, precedence, confidentiality and privacy, authorization and decision rights, proactive progress and decision compression, goal-driven advancement, change control, evidence and status reporting, communication, and project management constraints.
 - **21 skills:** 17 project management skills across initiation, scope, scheduling, cost, quality, risk, issue and change control, stakeholders, team resources, procurement, agile delivery, integrated planning, monitoring, reporting, governance, benefits, decisions, and closure, plus 4 skills for skill authoring, skill review, prompt authoring, and prompt review.
+- **Goal mode:** when the host provides Goal tools or `/goal`, a direct request for sustained project advancement becomes a bounded session goal with verifiable completion evidence, approval stop conditions, and waiting-on tracking.
+- **Workspace state:** project working memory lives in `.project-manager-digital-human/` inside the active workspace and is excluded from Git; approved project artifacts remain authoritative.
 - **Reminder:** a short proactive evidence-and-authority reminder enters each user message with at most three decision packets and no separate model request.
 - **Usage:** skills load automatically from their descriptions or can be chosen with `/`; the persona can draft plans, registers, reports, and decision packets while respecting its approval boundaries.
 

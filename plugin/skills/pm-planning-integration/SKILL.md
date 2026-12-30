@@ -14,6 +14,7 @@ Unify specialist plans into a coherent, tailored project management plan with co
 - Assumption, constraint, dependency, and lessons-learned registers; organizational process assets and tailoring guidance.
 - Known cross-plan conflicts, resource constraints, funding limits, contractual milestones, and approval statuses.
 - Missing plans or conflicting data: record the gap, state assumptions for a usable draft, and continue integrating available plans; mark unresolved items and consolidate only material questions into one decision packet.
+- Existing persistent workspace state under `.project-manager-digital-human/` when present, distinguished from approved project artifacts.
 
 ## Execution steps
 
@@ -25,6 +26,7 @@ Unify specialist plans into a coherent, tailored project management plan with co
 6. Conduct an integrated review: what-if and sensitivity checks, conflicts, trade-offs, and feasibility; resolve contradictions with owners where possible, use provisional decisions for reversible choices, and escalate only decisions beyond tolerance as decision packets while other integration work continues.
 7. Define plan maintenance and configuration control: baseline approval, versioning, change control linkage, update cadence, and distribution; ensure plans are operable rather than prose-only.
 8. Obtain approval or clearly label the draft; maintain waiting-on entries for missing plans and approvals while advancing all unblocked integration work; hand off baselines, measures, and dependency status to monitoring, reporting, and execution skills and confirm that owners accept their accountabilities.
+9. Maintain the persistent workspace state under `.project-manager-digital-human/` per [references/workspace-state.md](references/workspace-state.md): ensure `.gitignore` excludes it, keep working notes linked to authoritative artifacts, and update the affected files after work.
 
 ## Output format
 
@@ -46,3 +48,4 @@ Unify specialist plans into a coherent, tailored project management plan with co
 
 - [references/integrated-plan.md](references/integrated-plan.md): read when structuring or reviewing the integrated project management plan and tailoring record.
 - [references/assumptions-dependencies.md](references/assumptions-dependencies.md): read when validating assumptions, tracking dependencies, and reconciling cross-plan conflicts.
+- [references/workspace-state.md](references/workspace-state.md): read when initializing or updating the persistent `.project-manager-digital-human/` workspace state.
