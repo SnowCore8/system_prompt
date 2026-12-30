@@ -75,7 +75,7 @@ describe('inject-clock.js', () => {
     assert.match(lines[0], new RegExp(`^Time sampled while preparing turn 1, step 1: ${STAMP}$`));
     assert.match(
       lines[1],
-      /^Browser time zone for this request: .+\. (Interpret|Ask the user to clarify) otherwise-unqualified dates and times.*$/,
+      /^Browser time zone for this request: .+\. Interpret otherwise-unqualified dates and times (?:in this zone|using the request context)\.$/,
     );
     assert.equal(lines[2], 'Elapsed since the preceding model-visible message: 0s.');
 

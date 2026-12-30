@@ -62,12 +62,12 @@ describe('time text formatting', () => {
     assert.equal(
       renderBrowserTimeZone({ kind: 'mixed', timeZones: ['UTC', 'Asia/Shanghai'] }),
       'Browser time zone for this request: mixed ["UTC","Asia/Shanghai"]. ' +
-        'Ask the user to clarify otherwise-unqualified dates and times.',
+        'Interpret otherwise-unqualified dates and times using the request context.',
     );
     assert.equal(
       renderBrowserTimeZone({ kind: 'missing' }),
       'Browser time zone for this request: unavailable. ' +
-        'Ask the user to clarify otherwise-unqualified dates and times.',
+        'Interpret otherwise-unqualified dates and times using the request context.',
     );
   });
 
