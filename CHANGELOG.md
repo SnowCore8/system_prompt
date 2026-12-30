@@ -6,7 +6,7 @@ Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); ve
 
 ### Added (13.1.0)
 
-- The project manager digital human can use host Goal tools or `/goal` for sustained project advancement: when a direct user request calls for ongoing progress, it creates a bounded session goal with verifiable completion evidence, approval stop conditions, round-limit and user-resume rules, and waiting-on tracking; the shared Qoder and DSH reminder and the health-review command now reference Goal-driven advancement.
+- The project manager digital human can use host Goal tools or `/goal` for sustained project advancement: when a direct user request calls for ongoing progress, it creates a bounded session goal with verifiable completion evidence, approval stop conditions, round-limit and user-resume rules, and waiting-on tracking; the shared Qoder and DSH reminder and the health-review command now reference Goal-driven advancement, and each active Goal or explicit advancement request runs a state-first autonomous cycle that reads workspace state, selects the next unblocked step, executes it, and updates the registers.
 - Persistent project workspace state now lives in `.project-manager-digital-human/` at the active workspace root and is excluded from Git; the folder keeps the project profile, baseline summary, status, actions, RAID register, decisions, waiting-on list, Goal state, and working artifacts linked to authoritative project records, and `pm-planning-integration` includes the workspace-state reference.
 
 ### Migration and Rollback (13.1.0)
