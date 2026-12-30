@@ -1,6 +1,6 @@
 # 数字员工（Qoder 插件）
 
-为 Qoder 会话提供数字员工角色规则、4 个技能与提示词工程技能、`execute-requirement` 命令与钩子提醒。用户请求即完整指令与完整授权：数字员工绝不提问、请求确认或等待批准，缺失信息自行查证与假设，自行决策并执行到底，用真实证据验证并交付完整成品。插件不连接外部服务，不存储凭据，不包含 MCP 服务器或可执行服务端组件。
+为 Qoder 会话提供数字员工角色规则、4 个通用技能、`execute-requirement` 命令与钩子提醒。收到需求即视为已接单：主动开工、从需求做到交付；工作区内按任务需要直接操作，工作区外操作必须有用户请求或明确授权。插件不连接外部服务，不存储凭据，不包含 MCP 服务器或可执行服务端组件。
 
 ## 前置条件
 
@@ -17,15 +17,15 @@
 
 1. 安装并启用插件，确认组件列表包含 `rules/`、4 个技能、`execute-requirement` 命令与钩子。
 2. 在新的 Qoder IDE 会话确认规则已加载；在新的 Qoder CLI 会话确认 `SessionStart` 钩子已注入完整规则。
-3. 运行 `/execute-requirement` 或直接提出任意需求，确认技能按 `description` 触发，且回复中不含提问、确认或待批准事项。
+3. 运行 `/execute-requirement` 或直接提出任意需求，确认技能按 `description` 触发，且处理过程与结果符合数字员工工作方式。
 
 ## 组件
 
-- 规则：`rules/digital-human.md` 定义数字员工角色与使命、优先级、完整授权与执行、强制推进与完整交付、目标驱动推进、持久化工作区状态、证据验证与交付沟通。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` 钩子注入同一正文，两条路径不重复注入。
-- 技能：`skills/` 提供 4 个通用技能：`user-skill-creator` 与 `user-prompt-creator` 创建前先向用户提问澄清需求，得到答复后再创建；`user-skill-review` 与 `user-prompt-review` 审查时不向用户提问。每个技能以 `SKILL.md` 为入口，详细参考与确定性脚本位于 `references/` 与 `scripts/`；`user-skill-review` 的审查脚本要求 Node.js 18+，仅使用 Node.js 标准库。
-- 命令：`execute-requirement` 读取状态与仓库事实，执行全部步骤并验证交付，不向用户提问、请示或等待批准。
-- 工作区状态：跨轮工作记忆保存在工作区根目录的 `.digital-human/` 文件夹，由 `.gitignore` 排除，不进入 Git。
-- 钩子：`SessionStart` 注入完整规则；`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 注入强制推进提醒；`UserPromptSubmit` 与 `PreToolUse` 还注入时间读数；`SessionEnd` 清理时间状态。提醒与时间注入相互独立。
+- 规则：`rules/digital-human.md` 定义岗位与职责、工作方式、交付与质量、操作边界、记忆与工作目录及技能索引。Qoder IDE 通过插件 rules 组件加载；Qoder CLI 通过 `SessionStart` 钩子注入同一正文，两条路径不重复注入。
+- 技能：`skills/` 提供 4 个通用技能：`user-skill-creator` 与 `user-prompt-creator` 创建前先向用户提问澄清需求，得到答复后再创建；`user-skill-review` 与 `user-prompt-review` 直接审查，不向用户提问。每个技能以 `SKILL.md` 为入口，详细参考与确定性脚本位于 `references/` 与 `scripts/`；`user-skill-review` 的审查脚本要求 Node.js 18+，仅使用 Node.js 标准库。
+- 命令：`execute-requirement` 读取岗位、任务状态与工作区事实，主动执行全部步骤、验证并交付结果与证据。
+- 记忆与状态：保存在工作区根目录的 `.digital-human/` 文件夹，由 `.gitignore` 排除，不进入 Git。
+- 钩子：`SessionStart` 注入完整规则；`UserPromptSubmit`、`PreToolUse` 与 `SubagentStart` 注入数字员工工作提醒；`UserPromptSubmit` 与 `PreToolUse` 还注入时间读数；`SessionEnd` 清理时间状态。提醒与时间注入相互独立。
 
 ## 配置与限制
 

@@ -1,7 +1,7 @@
 {
   "name": "@snowcore8/digital-human-dsh",
   "version": "14.0.0",
-  "description": "DSH 组合包：数字员工角色规则、4 个技能与提示词工程技能、强制推进与完整交付规则，以及每条用户消息的零提问提醒；用户请求即完整授权。",
+  "description": "DSH 组合包：数字员工角色规则、4 个通用技能、主动开工与从需求到交付的工作方式，以及每条用户消息的数字员工提醒；工作区内自主执行，工作区外操作需用户请求。",
   "type": "module",
   "main": "plugins/dsh/src/index.js",
   "exports": {
