@@ -2,6 +2,22 @@
 
 Organized per [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/); version numbers follow [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html).
 
+## [14.0.0] - 2026-12-30
+
+### 变更（14.0.0）
+
+- 插件包整体重写为中文数字人 **digital-human**：包名、Qoder 插件名、DSH 与 Qoder npm 包名、规则文件、工作区状态目录、DSH 提供者标识与发布产物名全部改为数字人命名；规则、技能、提示词、插件描述与仓库文档正文统一使用中文。
+- 数字人规则重写为 `plugin/rules/digital-human.md`：用户请求即完整授权与唯一使命，绝不向用户提问、请求确认、等待指令或请求批准；缺失信息自行查证与假设，方案自行决定并立即执行；取消全部硬审批边界、决策包、等待清单与审批门禁；保留强制推进、目标驱动推进、自主推进循环、持久化工作区状态、证据与完整交付要求。
+- 17 个项目管理技能替换为 17 个数字人执行技能（`dh-requirement-execution`、`dh-task-planning`、`dh-research`、`dh-code-engineering`、`dh-debugging`、`dh-data-analysis`、`dh-document-authoring`、`dh-automation`、`dh-decision-making`、`dh-problem-solving`、`dh-quality-review`、`dh-verification`、`dh-workspace-state`、`dh-goal-advancement`、`dh-tool-orchestration`、`dh-communication`、`dh-delivery-handoff`）；4 个技能与提示词工程技能（`user-skill-creator`、`user-skill-review`、`user-prompt-creator`、`user-prompt-review`）同步重写为中文并去除旧审批提法；`pm-cost-estimation` 的 EVM 脚本与对应测试删除。
+- `project-health-review` 命令替换为 `execute-requirement`，直接执行用户需求并交付成品与证据；两端钩子提醒改为中文数字人契约，Qoder 与 DSH 保持逐字一致。
+- 校验脚本、打包脚本、本地安装脚本、工作流、测试与维护文档同步新命名与中文契约；本地安装脚本在安装 digital-human 时移除旧包 `project-manager-digital-human` 的安装与缓存。
+
+### 迁移与回滚（14.0.0）
+
+- 迁移：Qoder 插件名由 `project-manager-digital-human` 改为 `digital-human`，npm 包改为 `@snowcore8/digital-human-qoder` 与 `@snowcore8/digital-human-dsh`；工作区状态目录由 `.project-manager-digital-human/` 改为 `.digital-human/`；命令由 `/project-health-review` 改为 `/execute-requirement`；旧 `pm-*` 技能目录与 `/project-health-review` 不再提供。升级后卸载旧插件并安装新包，删除旧状态目录或将其内容迁移到 `.digital-human/`，并将 `.digital-human/` 加入受管项目的 `.gitignore`。
+- 回滚：回退到 13.2.0 并重新安装 `project-manager-digital-human` 对应包；已发布版本不复用版本号，修复通过新版本发布。
+- 已知问题：无。
+
 ## [13.2.0] - 2026-12-30
 
 ### Changed (13.2.0)
